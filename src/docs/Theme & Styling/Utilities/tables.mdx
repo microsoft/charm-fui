@@ -1,0 +1,384 @@
+<div class="sb-unstyled">
+
+# Table
+
+CSS table utilities are designed to display consistent tabular data throughout the application while providing you with flexibility in your content.
+
+<code-bubble>
+
+```html
+<table class="table">
+  <thead>
+    <tr>
+      <th>Column 1</th>
+      <th>Column 2</th>
+      <th>Column 3</th>
+      <th>Column 4</th>
+      <th>Column 5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Item #1</th>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <th scope="row">Item #2</th>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <th scope="row">Item #3</th>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <th scope="row">Item #4</th>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <th scope="row">Item #5</th>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+</code-bubble>
+
+## Hover
+
+You can provide an additional layer of focus to your rows by adding the `table--hover` class. This will set a darker background color for the row in the `<tbody>` that is being hovered over.
+
+<code-bubble>
+
+```html
+<table class="table table--hover">
+  <thead>
+    <tr>
+      <th>Column 1</th>
+      <th>Column 2</th>
+      <th>Column 3</th>
+      <th>Column 4</th>
+      <th>Column 5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Item #1</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>Item #2</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>Item #3</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>Item #4</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>Item #5</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+      <td>Description</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+</code-bubble>
+
+## Responsive Table
+
+Typically, large table on small displays run over the edge of the viewport and can cause undesired effects. Wrapping the table in a `<div>` with the class `responsive-table` will hide the overflow and allow the user to scroll the content without shifting the entire page.
+
+<code-bubble>
+
+```html
+<div class="responsive-table">
+  <table class="table" style="width:1200px;">
+    <thead>
+      <tr>
+        <th>Column 1</th>
+        <th>Column 2</th>
+        <th>Column 3</th>
+        <th>Column 4</th>
+        <th>Column 5</th>
+        <th>Column 6</th>
+        <th>Column 7</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Item #1</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #2</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #3</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #4</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #5</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+</code-bubble>
+
+## Fixed Heading
+
+If you have a long table and would like the heading of the table to follow the user down as the scroll, you can add the `table--fixed-heading` class to your table.
+
+<code-bubble>
+
+```html
+<div style="max-height: 165px; overflow-y:auto;">
+  <table class="table table--fixed-heading">
+    <thead>
+      <tr>
+        <th>Column 1</th>
+        <th>Column 2</th>
+        <th>Column 3</th>
+        <th>Column 4</th>
+        <th>Column 5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Item #1</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #2</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #3</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #4</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #5</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #6</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #7</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #8</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #5</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #9</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #10</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+</code-bubble>
+
+## Fixed Column
+
+If you have an especially table that requires horizontal scrolling, you can also fix the first column so it will follow the user as they scroll using the `fixed-column` class.
+
+<code-bubble>
+
+```html
+<div style="width:275px; overflow-x:auto;">
+  <table class="table table--fixed-column" style="width:800px;">
+    <thead>
+      <tr>
+        <th>Column 1</th>
+        <th>Column 2</th>
+        <th>Column 3</th>
+        <th>Column 4</th>
+        <th>Column 5</th>
+        <th>Column 6</th>
+        <th>Column 7</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Item #1</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #2</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #3</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #4</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+      <tr>
+        <td>Item #5</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+        <td>Description</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+</code-bubble>
+
+## CSS Custom Properties
+
+| Name                          | Description                                             | Default                        |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------ |
+| `--border-color`              | color of the border between rows                        | `--neutral-stroke3`            |
+| `--table-background-color`    | background color of table                               | `--neutral-background1`        |
+| `--table-foreground-color`    | foreground color of table                               | `--neutral-foreground2`        |
+| `--table-header-color`        | foreground color of column headers (first row of table) | `--neutral-foreground1`        |
+| `--row-header-color`          | foreground color of row headers (first column of table) | `--neutral-foreground1`        |
+| `--hover-background-color`    | background color of row when hovered                    | `--subtle-background-hover`    |
+| `--hover-foreground-color`    | foreground color of row when hovered                    | `--neutral-foreground2hover`   |
+| `--selected-background-color` | background color of row when `aria-selected='true'`     | `--subtle-background-selected` |
+| `--selected-foreground-color` | foreground color of row when `aria-selected='true'`     | `--subtle-background-pressed`  |
+
+</div>

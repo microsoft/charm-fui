@@ -1,0 +1,22 @@
+.DS_Store
+.cache
+.eslintcache
+# We don't use yarn and want to ensure no one commits this if they happen to use it
+
+
+# directories
+cdn
+dist
+eslint
+node_modules
+public
+react
+results
+types
+storybook-static*
+
+settings.json
+kitchen-sink.ts
+vscode.css-custom-data.json
+vscode.html-custom-data.json
+web-types.json

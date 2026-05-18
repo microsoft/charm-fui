@@ -1,0 +1,621 @@
+### Menu
+
+A menu displays a list of actions.
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Toggle menu</fui-button>
+  <fui-menu-item>New</fui-menu-item>
+  <fui-menu-item>New Window</fui-menu-item>
+  <fui-menu-item disabled>Open File</fui-menu-item>
+  <fui-menu-item>Open Folder</fui-menu-item>
+</fui-menu>
+```
+
+```jsx
+import { FluentButton, FluentMenu, FluentMenuItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Toggle menu</FluentButton>
+      <FluentMenuItem>New</FluentMenuItem>
+      <FluentMenuItem>New Window</FluentMenuItem>
+      <FluentMenuItem disabled>Open File</FluentMenuItem>
+      <FluentMenuItem>Open Folder</FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Interaction
+
+HTML event listeners can be easily attached to any sub component of the Menu that renders DOM elements. For instance, you can directly add an onClick listener to specific MenuItem components without managing the entire Menu.
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Edit content</fui-button>
+  <fui-menu-item id="cut">
+    <fui-icon name="cut" slot="start"></fui-icon>
+    Cut
+  </fui-menu-item>
+  <fui-menu-item id="copy">
+    <fui-icon name="copy" slot="start"></fui-icon>
+    Copy
+  </fui-menu-item>
+  <fui-menu-item id="paste">
+    <fui-icon name="paste" slot="start"></fui-icon>
+    Paste
+  </fui-menu-item>
+</fui-menu>
+<script>
+  const cutItem = document.getElementById('cut');
+  const copyItem = document.getElementById('copy');
+  const pasteItem = document.getElementById('paste');
+  cutItem.addEventListener('click', () => alert('Cut to clipboard'));
+  copyItem.addEventListener('click', () => alert('Copy to clipboard'));
+  pasteItem.addEventListener('click', () => alert('Paste to clipboard'));
+</script>
+```
+
+```jsx
+import { FluentButton, FluentIcon, FluentMenu, FluentMenuItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Edit content</FluentButton>
+      <FluentMenuItem onClick={() => alert('Cut to clipboard')}>
+        <FluentIcon name="cut" slot="start" />
+        Cut
+      </FluentMenuItem>
+      <FluentMenuItem onClick={() => alert('Copy to clipboard')}>
+        <FluentIcon name="copy" slot="start" />
+        Copy
+      </FluentMenuItem>
+      <FluentMenuItem onClick={() => alert('Paste to clipboard')}>
+        <FluentIcon name="paste" slot="start" />
+        Paste
+      </FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Secondary Content
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Toggle menu</fui-button>
+  <fui-menu-item>
+    New File
+    <div slot="end" class="font-base font-base200 regular fg-neutral-38">Ctrl+N</div>
+  </fui-menu-item>
+  <fui-menu-item>
+    New Window
+    <div slot="end" class="font-base font-base200 regular fg-neutral-38">Ctrl+Shift+N</div>
+  </fui-menu-item>
+  <fui-menu-item>
+    Open File
+    <div slot="end" class="font-base font-base200 regular fg-neutral-38">Ctrl+O</div>
+  </fui-menu-item>
+</fui-menu>
+```
+
+```jsx
+import { FluentButton, FluentMenu, FluentMenuItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Toggle menu</FluentButton>
+      <FluentMenuItem>
+        New File
+        <div slot="end" className="font-base font-base200 regular fg-neutral-38">
+          Ctrl+N
+        </div>
+      </FluentMenuItem>
+      <FluentMenuItem>
+        New Window
+        <div slot="end" className="font-base font-base200 regular fg-neutral-38">
+          Ctrl+Shift+N
+        </div>
+      </FluentMenuItem>
+      <FluentMenuItem>
+        Open File
+        <div slot="end" className="font-base font-base200 regular fg-neutral-38">
+          Ctrl+O
+        </div>
+      </FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Visual Divider Only
+
+For purely visual separation, the `FluentDivider` component can be used independently.
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Toggle menu</fui-button>
+  <fui-menu-item>New</fui-menu-item>
+  <fui-menu-item>New Window</fui-menu-item>
+  <fui-menu-item>Open Folder</fui-menu-item>
+  <fui-divider class="my-xs"></fui-divider>
+  <fui-menu-item>New</fui-menu-item>
+  <fui-menu-item>New Window</fui-menu-item>
+  <fui-menu-item>Open Folder</fui-menu-item>
+</fui-menu>
+```
+
+```jsx
+import { FluentButton, FluentDivider, FluentMenu, FluentMenuItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Toggle menu</FluentButton>
+      <FluentMenuItem>New</FluentMenuItem>
+      <FluentMenuItem>New Window</FluentMenuItem>
+      <FluentMenuItem>Open Folder</FluentMenuItem>
+      <FluentDivider style={{ margin: '4px 0' }} />
+      <FluentMenuItem>New</FluentMenuItem>
+      <FluentMenuItem>New Window</FluentMenuItem>
+      <FluentMenuItem>Open Folder</FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Checkbox Items
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Toggle menu</fui-button>
+  <fui-menu-group select="multiple">
+    <fui-menu-item>
+      <fui-icon name="cut" slot="start"></fui-icon>
+      Cut
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon name="copy" slot="start"></fui-icon>
+      Copy
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon name="paste"></fui-icon>
+      Paste
+    </fui-menu-item>
+  </fui-menu-group>
+</fui-menu>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+  FluentMenuGroup,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Toggle menu</FluentButton>
+      <FluentMenuGroup select="multiple">
+        <FluentMenuItem role="menuitemcheckbox">
+          <FluentIcon slot="start" name="cut" />
+          Cut
+        </FluentMenuItem>
+        <FluentMenuItem role="menuitemcheckbox">
+          <FluentIcon slot="start" name="copy" />
+          Copy
+        </FluentMenuItem>
+        <FluentMenuItem role="menuitemcheckbox">
+          <FluentIcon slot="start" name="paste" />
+          Paste
+        </FluentMenuItem>
+      </FluentMenuGroup>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Radio Items
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Toggle menu</fui-button>
+  <fui-menu-group select="single">
+    <fui-menu-item>
+      <fui-icon name="cut" slot="start"></fui-icon>
+      Cut
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon name="copy" slot="start"></fui-icon>
+      Copy
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon slot="start" name="paste"></fui-icon>
+      Paste
+    </fui-menu-item>
+  </fui-menu-group>
+</fui-menu>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+  FluentMenuGroup,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Toggle menu</FluentButton>
+      <FluentMenuGroup select="single">
+        <FluentMenuItem>
+          <FluentIcon slot="start" name="cut" />
+          Cut
+        </FluentMenuItem>
+        <FluentMenuItem>
+          <FluentIcon slot="start" name="copy" />
+          Copy
+        </FluentMenuItem>
+        <FluentMenuItem>
+          <FluentIcon slot="start" name="paste" />
+          Paste
+        </FluentMenuItem>
+      </FluentMenuGroup>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Nested Submenus
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Toggle menu</fui-button>
+  <fui-menu-item>New</fui-menu-item>
+  <fui-menu-item>New Window</fui-menu-item>
+  <fui-menu-item>
+    Preference
+    <fui-menu-item slot="submenu">
+      <fui-menu-item>Settings</fui-menu-item>
+      <fui-menu-item>Appearance</fui-menu-item>
+      <fui-menu-item>
+        Editor Layout
+        <fui-menu-item slot="submenu">
+          <fui-menu-item>Split Up</fui-menu-item>
+          <fui-menu-item>Split Down</fui-menu-item>
+        </fui-menu-item>
+      </fui-menu-item>
+    </fui-menu-item>
+  </fui-menu-item>
+</fui-menu>
+```
+
+```jsx
+import { FluentButton, FluentMenu, FluentMenuItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Toggle menu</FluentButton>
+      <FluentMenuItem>New</FluentMenuItem>
+      <FluentMenuItem>New Window</FluentMenuItem>
+      <FluentMenuItem>
+        Preference
+        <FluentMenuItem>Settings</FluentMenuItem>
+        <FluentMenuItem>Appearance</FluentMenuItem>
+        <FluentMenuItem>
+          Editor Layout
+          <FluentMenuItem>Split Up</FluentMenuItem>
+          <FluentMenuItem>Split Down</FluentMenuItem>
+        </FluentMenuItem>
+      </FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Grouped Items
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-button slot="trigger">Edit content</fui-button>
+  <fui-menu-group heading="Section Header">
+    <fui-menu-item>
+      <fui-icon slot="start" name="cut"></fui-icon>
+      Cut
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon slot="start" name="copy"></fui-icon>
+      Copy
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon slot="start" name="paste"></fui-icon>
+      Paste
+    </fui-menu-item>
+  </fui-menu-group>
+  <fui-divider></fui-divider>
+  <fui-menu-group heading="Section Header">
+    <fui-menu-item>
+      <fui-icon slot="start" name="cut"></fui-icon>
+      Cut
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon slot="start" name="copy"></fui-icon>
+      Copy
+    </fui-menu-item>
+    <fui-menu-item>
+      <fui-icon slot="start" name="paste"></fui-icon>
+      Paste
+    </fui-menu-item>
+  </fui-menu-group>
+</fui-menu>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentDivider,
+  FluentMenu,
+  FluentMenuItem,
+  FluentMenuGroup,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentButton slot="trigger">Open Menu</FluentButton>
+      <FluentMenuGroup heading="Section Header" />
+      <FluentMenuItem>New</FluentMenuItem>
+      <FluentMenuItem>New Window</FluentMenuItem>
+      <FluentMenuItem>Open File</FluentMenuItem>
+      <FluentDivider />
+      <FluentMenuGroup heading="Section Header" />
+      <FluentMenuItem>Cut</FluentMenuItem>
+      <FluentMenuItem>Copy Window</FluentMenuItem>
+      <FluentMenuItem>Paste File</FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Responsive Nested
+
+<code-bubble>
+
+```html
+<style>
+  #resizable-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 474px;
+    height: 406px;
+    border: 2px solid var(--brand-background);
+    resize: both;
+    overflow: hidden;
+    padding: 20px 10px 10px;
+    position: relative;
+  }
+  #resizable-container::before {
+    content: 'Resizable Area';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    padding: 1px 4px;
+    background-color: var(--brand-background);
+    color: var(--neutral-foreground-on-brand);
+    pointer-events: none;
+    letter-spacing: 1px;
+    line-height: 1;
+    font-family: var(--font-family-base);
+    font-weight: 900;
+    font-size: 15px;
+    font-family: monospace;
+  }
+</style>
+
+<div id="resizable-container">
+  <fui-menu id="dropdown" shift="true">
+    <fui-button slot="trigger">Menu</fui-button>
+    <fui-menu-item>New</fui-menu-item>
+    <fui-menu-item>New Window</fui-menu-item>
+    <fui-menu-item id="submenu-item">
+      Toggle menu
+      <fui-menu-item slot="submenu">
+        <fui-menu-item>Cut</fui-menu-item>
+        <fui-menu-item>Paste</fui-menu-item>
+        <fui-menu-item>Edit</fui-menu-item>
+      </fui-menu-item>
+    </fui-menu-item>
+  </fui-menu>
+</div>
+
+<script>
+  const resizableContainer = document.getElementById('resizable-container');
+  const dropdown = document.getElementById('dropdown');
+  const submenuItem = document.getElementById('submenu-item');
+
+  if (resizableContainer) {
+    // Prevent closing the menu when clicking inside the container
+    resizableContainer.addEventListener('click', event => {
+      if (dropdown.hasAttribute('open')) {
+        event.stopPropagation();
+      }
+    });
+  }
+</script>
+```
+
+```jsx
+import { useRef } from 'react';
+import { FluentButton, FluentMenu, FluentMenuItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const dropdownRef = useRef(null);
+
+  const responsiveStyles = `
+    #resizable-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 474px;
+      height: 406px;
+      border: 2px solid var(--brand-background);
+      resize: both;
+      overflow: hidden;
+      padding: 20px 10px 10px;
+      position: relative;
+    }
+    #resizable-container::before {
+      content: 'Resizable Area';
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      padding: 1px 4px;
+      background-color: var(--brand-background);
+      color: var(--neutral-foreground-on-brand);
+      pointer-events: none;
+      letter-spacing: 1px;
+      line-height: 1;
+      font-family: var(--font-family-base);
+      font-weight: 900;
+      font-size: 15px;
+      font-family: monospace;
+    }
+  `;
+
+  // Prevent closing the menu when clicking inside the container
+  const handleContainerClick = event => {
+    if (dropdownRef.current.hasAttribute('open')) {
+      event.stopPropagation();
+    }
+  };
+
+  return (
+    <>
+      <style>{responsiveStyles}</style>
+      <div id="resizable-container" onClick={handleContainerClick}>
+        <FluentMenu>
+          <FluentButton slot="trigger">Menu</FluentButton>
+          <FluentMenuItem>New</FluentMenuItem>
+          <FluentMenuItem>Open Window</FluentMenuItem>
+          <FluentMenuItem>
+            Toggle submenu
+            <FluentMenuItem>Cut</FluentMenuItem>
+            <FluentMenuItem>Paste</FluentMenuItem>
+            <FluentMenuItem>Edit</FluentMenuItem>
+          </FluentMenuItem>
+        </FluentMenu>
+      </div>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Custom Trigger
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <button slot="trigger">Custom Trigger</button>
+  <fui-menu-item>New</fui-menu-item>
+  <fui-menu-item>New Window</fui-menu-item>
+  <fui-menu-item>Open Folder</fui-menu-item>
+</fui-menu>
+```
+
+```jsx
+import { FluentMenu, FluentMenuItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <button slot="trigger">Custom Trigger</button>
+      <FluentMenuItem>New</FluentMenuItem>
+      <FluentMenuItem>New Window</FluentMenuItem>
+      <FluentMenuItem>Open Folder</FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>
+
+### Menu Trigger With Tooltip
+
+<code-bubble>
+
+```html
+<fui-menu>
+  <fui-tooltip content="This is a tooltip" placement="top" anchor="trigger"></fui-tooltip>
+  <fui-button slot="trigger" id="trigger">Toggle menu</fui-button>
+  <fui-menu-item>New</fui-menu-item>
+  <fui-menu-item>New Window</fui-menu-item>
+  <fui-menu-item>Open Folder</fui-menu-item>
+</fui-menu>
+```
+
+```jsx
+import { FluentButton, FluentMenu, FluentMenuItem, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMenu>
+      <FluentTooltip content="This is a tooltip" placement="top" anchor="trigger" />
+      <FluentButton slot="trigger" id="trigger">
+        Toggle menu
+      </FluentButton>
+      <FluentMenuItem>New</FluentMenuItem>
+      <FluentMenuItem>New Window</FluentMenuItem>
+      <FluentMenuItem>Open Folder</FluentMenuItem>
+    </FluentMenu>
+  );
+};
+```
+
+</code-bubble>

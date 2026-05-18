@@ -1,0 +1,22 @@
+import { html } from 'lit/static-html.js';
+import CharmElement from '@charm-ux/core/dist/base/charm-element/charm-element.js';
+import styles from './{{kebabCase name}}.styles.js';
+
+/**
+ * @tag fui-{{kebabCase name}}
+ * @since 0.0.0
+ * @figma https://www.figma.com/...
+ **/
+export class Fluent{{pascalCase name}} extends CharmElement {
+  public static override styles = [...super.styles, styles];
+  public static override baseName = '{{kebabCase name}}';
+
+  protected override render() {
+    return html`<todo-replace-this
+      part="{{kebabCase name}}-base"
+    >
+    </todo-replace-this>`;
+  }
+}
+
+export default Fluent{{pascalCase name}};

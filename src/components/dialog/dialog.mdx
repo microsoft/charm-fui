@@ -1,0 +1,413 @@
+### Dialog
+
+Dialog is a window overlaid on either the primary window or another dialog window. Windows under a modal dialog are inert. That is, users cannot interact with content outside an active dialog window. Inert content outside an active dialog is typically visually obscured or dimmed so it is difficult to discern, and in some implementations, attempts to interact with the inert content cause the dialog to close.
+
+<code-bubble>
+
+```html
+<fui-dialog heading="Dialog" id="dialog-overview">
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis laoreet
+    justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus a sed risus.
+    Vivamus a sodales dolor
+  </p>
+
+  <fui-button slot="footer" appearance="primary">Ok</fui-button>
+  <fui-button slot="footer" hides="dialog-overview">Close</fui-button>
+</fui-dialog>
+
+<fui-button shows="dialog-overview">Open Dialog</fui-button>
+```
+
+```jsx
+import { FluentButton, FluentDialog } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDialog heading="Dialog" id="dialog-overview">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus
+          a sed risus. Vivamus a sodales dolor
+        </p>
+
+        <FluentButton slot="footer" appearance="primary" hides="dialog-overview">
+          Ok
+        </FluentButton>
+        <FluentButton slot="footer" hides="dialog-overview">
+          Close
+        </FluentButton>
+      </FluentDialog>
+
+      <FluentButton shows="dialog-overview">Open Dialog</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Scrolling Long Content
+
+Overflowed content in the dialog will be scrollable.
+
+<code-bubble>
+
+```html
+<fui-dialog heading="Dialog" id="dialog-scroll">
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+    repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum
+    impedit voluptates in natus iure cumque eaque?
+  </p>
+  <fui-button slot="footer" appearance="primary" hides="dialog-scroll">Ok</fui-button>
+  <fui-button slot="footer" hides="dialog-scroll">Close</fui-button>
+</fui-dialog>
+
+<fui-button shows="dialog-scroll">Open Dialog</fui-button>
+```
+
+```jsx
+import { FluentButton, FluentDialog } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDialog heading="Dialog" id="dialog-scroll">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque
+          repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut
+          voluptatum impedit voluptates in natus iure cumque eaque?
+        </p>
+
+        <FluentButton slot="footer" appearance="primary" hides="dialog-scroll">
+          Ok
+        </FluentButton>
+        <FluentButton slot="footer" hides="dialog-scroll">
+          Close
+        </FluentButton>
+      </FluentDialog>
+
+      <FluentButton shows="dialog-scroll">Open Dialog</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Alert
+
+By default, dialog will close when the user clicks the close button, clicks the overlay, or presses the `Escape` key. In most cases, the default behavior is the best behavior in terms of UX. However, there are situations where this may be undesirable, such as when data loss will occur.
+
+To keep the dialog open in such cases, you can use the `alert` attribute so that the dialog can only be closed programmatically or by clicking the close button.
+
+<code-bubble>
+
+```html
+<fui-dialog heading="Dialog" id="dialog-alert" alert>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis laoreet
+    justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus a sed risus.
+    Vivamus a sodales dolor
+  </p>
+
+  <fui-button slot="footer" appearance="primary">Ok</fui-button>
+  <fui-button slot="footer" hides="dialog-alert">Close</fui-button>
+</fui-dialog>
+
+<fui-button shows="dialog-alert">Open Dialog</fui-button>
+```
+
+```jsx
+import { FluentButton, FluentDialog } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDialog heading="Dialog" id="dialog-alert" alert>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus
+          a sed risus. Vivamus a sodales dolor
+        </p>
+
+        <FluentButton slot="footer" appearance="primary">
+          Ok
+        </FluentButton>
+        <FluentButton slot="footer" hides="dialog-alert">
+          Close
+        </FluentButton>
+      </FluentDialog>
+
+      <FluentButton shows="dialog-alert">Open Dialog</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Actions
+
+Use the `actions` slot to add content to the top of the dialog, above the title.
+
+<code-bubble>
+
+```html
+<fui-dialog heading="Dialog" id="dialog-actions">
+  <fui-button slot="actions" icon-only appearance="subtle">
+    <fui-icon name="person"></fui-icon>
+  </fui-button>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis laoreet
+    justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus a sed risus.
+    Vivamus a sodales dolor
+  </p>
+
+  <fui-button slot="footer" appearance="primary" hides="dialog-actions">Ok</fui-button>
+  <fui-button slot="footer" hides="dialog-actions">Close</fui-button>
+</fui-dialog>
+
+<fui-button shows="dialog-actions">Open Dialog</fui-button>
+```
+
+```jsx
+import { FluentButton, FluentDialog, FluentIcon } from '@charm-ux/cui/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDialog heading="Dialog" id="dialog-actions">
+        <FluentButton slot="actions" iconOnly appearance="subtle">
+          <FluentIcon name="person" />
+        </FluentButton>
+
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus
+          a sed risus. Vivamus a sodales dolor
+        </p>
+
+        <FluentButton slot="footer" appearance="primary" hides="dialog-actions">
+          Ok
+        </FluentButton>
+        <FluentButton slot="footer" hides="dialog-actions">
+          Close
+        </FluentButton>
+      </FluentDialog>
+
+      <FluentButton shows="dialog-actions">Open Dialog</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### No header
+
+Use the `no-header` attribute to disable the dialog's header from rendering. When using this option, you should provide the user with a clear way to dismiss the dialog.
+
+<code-bubble>
+
+```html
+<fui-dialog heading="Dialog" id="dialog-no-header" no-header>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis laoreet
+    justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus a sed risus.
+    Vivamus a sodales dolor
+  </p>
+
+  <fui-button slot="footer" appearance="primary" hides="dialog-no-header">Ok</fui-button>
+  <fui-button slot="footer" hides="dialog-no-header">Close</fui-button>
+</fui-dialog>
+
+<fui-button shows="dialog-no-header">Open Dialog</fui-button>
+```
+
+```jsx
+import { FluentButton, FluentDialog } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDialog heading="Dialog" id="dialog-no-header" noHeader>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum maximus
+          a sed risus. Vivamus a sodales dolor
+        </p>
+
+        <FluentButton slot="footer" appearance="primary" hides="dialog-no-header">
+          Ok
+        </FluentButton>
+        <FluentButton slot="footer" hides="dialog-no-header">
+          Close
+        </FluentButton>
+      </FluentDialog>
+
+      <FluentButton shows="dialog-no-header">Open Dialog</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Setting initial focus
+
+To set an element to be the first focusable element, add the attribute autofocus to the element. This is a global HTML attribute and will work on focusable HTML elements.
+
+We do not recommend focusing on a button in the footer, as it may cause screen readers to skip the content in the dialog.
+
+<code-bubble>
+
+```html
+<fui-dialog heading="Dialog" id="dialog-autofocus">
+  <input type="text" autofocus />
+  <p>Autofocus on first input</p>
+
+  <fui-button slot="footer" appearance="primary hides="dialog-autofocus">Ok</fui-button>
+  <fui-button slot="footer" hides="dialog-autofocus">Close</fui-button>
+</fui-dialog>
+
+<fui-button shows="dialog-autofocus">Open Dialog</fui-button>
+```
+
+```jsx
+import { FluentButton, FluentDialog } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDialog heading="Dialog" id="dialog-autofocus">
+        <input type="text" autofocus />
+        <p>Autofocus on first input</p>
+        <FluentButton slot="footer" appearance="primary" hides="dialog-autofocus">
+          Ok
+        </FluentButton>
+        <FluentButton slot="footer" hides="dialog-autofocus">
+          Close
+        </FluentButton>
+      </FluentDialog>
+
+      <FluentButton shows="dialog-autofocus">Open Dialog</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>

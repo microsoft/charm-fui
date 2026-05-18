@@ -1,0 +1,32 @@
+:not(:defined) {
+  opacity: 0;
+}
+
+code-bubble {
+  margin-bottom: 2rem;
+}
+
+.fluent-dark code-bubble {
+  --code-bubble-preview-bg-color: var(--body-bg-color);
+  --code-bubble-button-fg-color: var(--body-fg-color);
+  --code-bubble-button-hover-bg-color: var(--body-bg-color);
+}
+
+code-bubble[code-bubble] pre[slot] {
+  margin: 0;
+}
+
+code-bubble[code-bubble] pre button {
+  display: none;
+}
+
+.docblock-source {
+  margin: 0;
+  border: 0;
+}
+
+code-bubble .docblock-source.sb-unstyled {
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}

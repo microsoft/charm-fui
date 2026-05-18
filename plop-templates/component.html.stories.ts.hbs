@@ -1,0 +1,25 @@
+import { StoryObj } from '@storybook/web-components';
+import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import './index.js';
+import type { Fluent{{pascalCase name}} } from './index.js';
+
+const { args, argTypes, events, template } = getStorybookHelpers('fui-{{kebabCase name}}');
+
+export default {
+  title: 'Components/{{pascalCase name}}',
+  component: 'fui-{{kebabCase name}}',
+  args,
+  argTypes,
+  parameters: {
+    actions: {
+      handles: events,
+    },
+  },
+};
+
+
+type Story = StoryObj<Fluent{{pascalCase name}} & typeof args>;
+
+export const Default: Story = {
+  render: args => template(args),
+};

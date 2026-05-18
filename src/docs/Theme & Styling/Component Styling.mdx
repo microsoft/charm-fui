@@ -1,0 +1,107 @@
+# Component styling
+
+There are two features available to style components: custom properties and CSS parts.
+
+## Custom properties
+
+The theme uses CSS custom properties (variables) to define colors, typography, spacing, and other design system properties.
+
+Use of custom properties to express design tokens enables a common language with design teams. Another term that is sometimes used to refer to these values is tokens or design tokens.
+
+There are three levels of custom properties (tokens) in use:
+
+- Primitive tokens: These are the most basic tokens, such as colors and spacing units, that map directly to Fluent design tokens. They are used to build the other tokens. They define the core properties and values used consistently throughout a design.
+- Semantic tokens: These tokens represent design intent and provide a context-aware implementation of the primitive tokens. These tokens are used in the CSS reset to standardize native element styles as well as in the components.
+- Component-specific tokens: These are tokens that define the appearance of components, such as button or card. These primarily leverage the semantic tokens for their defaults but may also include additional properties.
+
+For the purposes of this documentation, we're focusing on the component-specific tokens.
+
+There are a few ways to customize the component-specific tokens: global, scoped, and local styles.
+
+### Global styles
+
+If your intent is to modify the appearance for _all_ instances of a component, you can redefine the custom properties in a global stylesheet.
+
+For example, to change the default background color of all buttons, you can redefine the `--button-bg-color` custom property:
+
+```css
+:root {
+  --button-bg-color: #0f6cbd;
+}
+```
+
+### Scoped styles
+
+You may also want to limit the scope of your custom properties to a specific area of your application. You can do this by defining the custom properties in a specific class or ID selector.
+
+For example, to change the background color of all buttons within a specific context, you can define the custom property within a class selector:
+
+```css
+.my-class {
+  --button-bg-color: #0f6cbd;
+}
+```
+
+```html
+<!-- Apply on a parent to cascade the value -->
+<div class="my-class">
+  <fui-button>Click me</fui-button>
+</div>
+
+<!-- Or use directly on the buttons -->
+<fui-button class="my-class">Click me</fui-button>
+```
+
+### Local styles
+
+If you want to modify the appearance of a specific instance of a component, you can use the `style` attribute on the component element.
+
+For example, to change the background color of a specific button, you can set the `style` attribute:
+
+```html
+<fui-button style="--button-bg-color: #0f6cbd;">Click me</fui-button>
+```
+
+> Consider this method an escape hatch and only use it sparingly. It's generally better to use global or scoped styles to maintain consistency across your application.
+
+## CSS parts
+
+The components use a [shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) to encapsulate their styles and behaviors. Whereas custom properties can pierce the shadow DOM (in other words, are inheritable from outside), other CSS selectors to target component internals have no affect.
+
+Instead, components expose parts that can be targeted with the [CSS part selector](https://developer.mozilla.org/en-US/docs/Web/CSS/::part), or `::part()`. CSS parts are a way that internal elements of a component are exposed to be styled. This is useful to style a specific part of a component, such as a button's prefix container or a card's header. CSS parts enable styling beyond what may be available through component-specific custom properties.
+
+> **Note**: Not all components expose parts. Refer to the component's documentation to see if parts are available for styling.
+
+To style a part, you can use the `::part()` pseudo-element selector in your CSS.
+
+For example, to style the prefix container of a button, you can use the `::part(start)` selector:
+
+```css
+fui-button::part(start) {
+  background-color: #0f6cbd;
+}
+```
+
+Notice that the `::part()` selector is used in conjunction with the component's tag name. This is because the part is scoped to the component.
+
+Alternatively, use it alongside a class or ID selector to scope the part styling:
+
+```css
+.my-class::part(start) {
+  background-color: #0f6cbd;
+}
+```
+
+```html
+<!-- Apply on a parent to cascade the value -->
+<div class="my-class">
+  <fui-button>Click me</fui-button>
+</div>
+
+<!-- Or use directly on the buttons -->
+<fui-button class="my-class">Click me</fui-button>
+```
+
+Parts are visible by inspecting the DOM of a rendered component, making it easy to identify the available parts and their names. The name is located in the `part` attribute of the element.
+
+Learn more about [why we use CSS parts](/?path=/docs/docs-getting-started-usage--docs) in the Usage documentation.

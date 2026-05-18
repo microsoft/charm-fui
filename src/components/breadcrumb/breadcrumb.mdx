@@ -1,0 +1,306 @@
+### Breadcrumb
+
+Breadcrumbs should be used as a navigational aid in your app or site. They indicate the current page location within a hierarchy and help the user understand where they are in relation to the rest of that hierarchy.
+
+<code-bubble>
+
+```html
+<fui-breadcrumb>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 1</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 2
+    <fui-icon name="warning" slot="start"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 3
+    <fui-icon name="warning" slot="end"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item active>item 4</fui-breadcrumb-item>
+</fui-breadcrumb>
+```
+
+```jsx
+import { FluentBreadcrumb, FluentBreadcrumbItem, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentBreadcrumb>
+      <FluentBreadcrumbItem href="https://www.bing.com/">item 1</FluentBreadcrumbItem>
+      <FluentBreadcrumbItem href="https://www.bing.com/">
+        item 2<FluentIcon name="warning" slot="start"></FluentIcon>
+      </FluentBreadcrumbItem>
+      <FluentBreadcrumbItem href="https://www.bing.com/">
+        item 3
+        <span slot="end">
+          <FluentIcon name="warning" slot="end"></FluentIcon>
+        </span>
+      </FluentBreadcrumbItem>
+    </FluentBreadcrumb>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+Breadcrumb can be rendered in three different sizes: `small`, `medium` and `large`. Default is `medium`.
+
+<code-bubble>
+
+```html
+<fui-breadcrumb size="small">
+  <fui-breadcrumb-item href="https://www.bing.com/">item 1</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 2
+    <fui-icon name="warning" slot="start"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 3
+    <fui-icon name="warning" slot="end"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/" active>item 4</fui-breadcrumb-item>
+</fui-breadcrumb>
+<br />
+<fui-breadcrumb size="medium">
+  <fui-breadcrumb-item href="https://www.bing.com/">item 1</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 2
+    <fui-icon name="warning" slot="start"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 3
+    <fui-icon name="warning" slot="end"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/" active>item 4</fui-breadcrumb-item>
+</fui-breadcrumb>
+<br />
+<fui-breadcrumb size="large">
+  <fui-breadcrumb-item href="https://www.bing.com/">item 1</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 2
+    <fui-icon name="warning" slot="start"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    item 3
+    <fui-icon name="warning" slot="end"></fui-icon>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/" active>item 4</fui-breadcrumb-item>
+</fui-breadcrumb>
+```
+
+```jsx
+import { FluentBreadcrumb, FluentBreadcrumbItem, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentBreadcrumb size="small">
+        <FluentBreadcrumbItem href="https://www.bing.com/">item 1</FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">
+          item 2
+          <FluentIcon name="warning" slot="start" />
+        </FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">
+          item 3
+          <FluentIcon name="warning" slot="end" />
+        </FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">item 4</FluentBreadcrumbItem>
+      </FluentBreadcrumb>
+      <br />
+      <FluentBreadcrumb size="medium">
+        <FluentBreadcrumbItem href="https://www.bing.com/">item 1</FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">
+          item 2
+          <FluentIcon name="warning" slot="start" />
+        </FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">
+          item 3
+          <FluentIcon name="warning" slot="end" />
+        </FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">item 4</FluentBreadcrumbItem>
+      </FluentBreadcrumb>
+      <br />
+      <FluentBreadcrumb size="large">
+        <FluentBreadcrumbItem href="https://www.bing.com/">item 1</FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">
+          item 2
+          <FluentIcon name="warning" slot="start" />
+        </FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">
+          item 3
+          <FluentIcon name="warning" slot="end" />
+        </FluentBreadcrumbItem>
+        <FluentBreadcrumbItem href="https://www.bing.com/">item 4</FluentBreadcrumbItem>
+      </FluentBreadcrumb>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Tooltip
+
+Breadcrumb items can have tooltips.
+
+<code-bubble>
+
+```html
+<fui-breadcrumb>
+  <fui-tooltip arrow content="Item 1 details">
+    <fui-breadcrumb-item href="https://www.bing.com/">item 1</fui-breadcrumb-item>
+  </fui-tooltip>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 2</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 3</fui-breadcrumb-item>
+</fui-breadcrumb>
+```
+
+```jsx
+import { FluentBreadcrumb, FluentBreadcrumbItem, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentBreadcrumb>
+      <FluentTooltip arrow content="Item 1 details">
+        <FluentBreadcrumbItem href="https://www.bing.com/">item 1</FluentBreadcrumbItem>
+      </FluentTooltip>
+      <FluentBreadcrumbItem href="https://www.bing.com/">item 2</FluentBreadcrumbItem>
+      <FluentBreadcrumbItem href="https://www.bing.com/">item 3</FluentBreadcrumbItem>
+    </FluentBreadcrumb>
+  );
+};
+```
+
+</code-bubble>
+
+### Long names
+
+Breadcrumb can surface overflowing text via tooltips.
+
+<code-bubble>
+
+```html
+<fui-breadcrumb>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 1</fui-breadcrumb-item>
+  <fui-tooltip
+    arrow
+    content="Item 2 is long. Don't think about what you want to be, but what you want to do."
+  >
+    <fui-breadcrumb-item
+      href="https://www.bing.com/"
+      style="--breadcrumb-item-control-width: 200px;"
+    >
+      Item 2 is long. Don't think about what you want to be, but what you want to do.
+    </fui-breadcrumb-item>
+  </fui-tooltip>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 3</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/" active>item 4</fui-breadcrumb-item>
+</fui-breadcrumb>
+```
+
+```jsx
+import { FluentBreadcrumb, FluentBreadcrumbItem, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentBreadcrumb size="small">
+      <FluentBreadcrumbItem href="https://www.bing.com/">item 1</FluentBreadcrumbItem>
+      <FluentTooltip
+        arrow
+        content="Item 2 is long. Don't think about what you want to be, but what you want to do."
+      >
+        <FluentBreadcrumbItem
+          href="https://www.bing.com/"
+          style="--breadcrumb-item-control-width: 200px;"
+        >
+          Item 2 is long. Don't think about what you want to be, but what you want to do.
+        </FluentBreadcrumbItem>
+      </FluentTooltip>
+      <FluentBreadcrumbItem href="https://www.bing.com/">item 3</FluentBreadcrumbItem>
+      <FluentBreadcrumbItem href="https://www.bing.com/" active>
+        item 4
+      </FluentBreadcrumbItem>
+    </FluentBreadcrumb>
+  );
+};
+```
+
+</code-bubble>
+
+### Overflow
+
+<code-bubble>
+
+```html
+<fui-breadcrumb>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 1</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 2</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">
+    <fui-menu placement="bottom-start" strategy="absolute">
+      <fui-button
+        slot="trigger"
+        appearance="subtle"
+        icon-only
+        type="button"
+        shape="rounded"
+        size="medium"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        id="dropdown-button-1"
+      >
+        <fui-icon name="more-horizontal" label="more options"></fui-icon>
+      </fui-button>
+      <fui-menu-item>Item 3</fui-menu-item>
+      <fui-menu-item>Item 4</fui-menu-item>
+      <fui-menu-item>Item 5</fui-menu-item>
+    </fui-menu>
+  </fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/">item 6</fui-breadcrumb-item>
+  <fui-breadcrumb-item href="https://www.bing.com/" active="" current="page">
+    item 7
+  </fui-breadcrumb-item>
+</fui-breadcrumb>
+```
+
+```jsx
+import {
+  FluentBreadcrumb,
+  FluentBreadcrumbItem,
+  FluentButton,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+} from '@charm-ux/fui/dist/react';
+
+<FluentBreadcrumb>
+  <FluentBreadcrumbItem href="https://www.bing.com/">item 1</FluentBreadcrumbItem>
+  <FluentBreadcrumbItem href="https://www.bing.com/">item 2</FluentBreadcrumbItem>
+  <FluentBreadcrumbItem href="https://www.bing.com/">
+    <FluentMenu placement="bottom-start">
+      <FluentButton
+        slot="trigger"
+        appearance="subtle"
+        icon-only
+        type="button"
+        shape="rounded"
+        size="medium"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        id="dropdown-button-1"
+      >
+        <FluentIcon name="more-horizontal" label="more options"></FluentIcon>
+      </FluentButton>
+      <FluentMenuItem>Item 3</FluentMenuItem>
+      <FluentMenuItem>Item 4</FluentMenuItem>
+      <FluentMenuItem>Item 5</FluentMenuItem>
+    </FluentMenu>
+  </FluentBreadcrumbItem>
+  <FluentBreadcrumbItem href="https://www.bing.com/">item 6</FluentBreadcrumbItem>
+  <FluentBreadcrumbItem href="https://www.bing.com/" active current="page">
+    item 7
+  </FluentBreadcrumbItem>
+</FluentBreadcrumb>;
+```
+
+</code-bubble>

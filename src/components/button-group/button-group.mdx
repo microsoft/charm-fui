@@ -1,0 +1,519 @@
+### Button Group
+
+Button groups can be used to group related buttons into sections.
+
+<code-bubble>
+
+```html
+<fui-button-group>
+  <fui-button>Left</fui-button>
+  <fui-button>Center</fui-button>
+  <fui-button>Right</fui-button>
+</fui-button-group>
+```
+
+```jsx
+import { FluentButton, FluentButtonGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButtonGroup>
+      <FluentButton>Left</FluentButton>
+      <FluentButton>Center</FluentButton>
+      <FluentButton>Right</FluentButton>
+    </FluentButtonGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Styles
+
+Button Group can reflect the `appearance` style of its Buttons: `primary`, `outline`, `subtle`, and `transparent`.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-column gap-md">
+  <fui-button-group>
+    <fui-button appearance="primary">Left</fui-button>
+    <fui-button appearance="primary">Center</fui-button>
+    <fui-button appearance="primary">Right</fui-button>
+  </fui-button-group>
+
+  <fui-button-group>
+    <fui-button appearance="outline">Left</fui-button>
+    <fui-button appearance="outline">Center</fui-button>
+    <fui-button appearance="outline">Right</fui-button>
+  </fui-button-group>
+
+  <fui-button-group>
+    <fui-button appearance="subtle">
+      <fui-icon slot="start" name="warning-shield"></fui-icon>
+      Left
+    </fui-button>
+    <fui-button appearance="subtle">
+      <fui-icon slot="start" name="warning-shield"></fui-icon>
+      Center
+    </fui-button>
+    <fui-button appearance="subtle">
+      <fui-icon slot="start" name="warning-shield"></fui-icon>
+      Right
+    </fui-button>
+  </fui-button-group>
+
+  <fui-button-group>
+    <fui-button appearance="transparent">Left</fui-button>
+    <fui-button appearance="transparent">Center</fui-button>
+    <fui-button appearance="transparent">Right</fui-button>
+  </fui-button-group>
+
+  <fui-button-group>
+    <fui-button
+      href="https://fluent2.microsoft.design/components/web/react/button/code"
+      target="_blank"
+    >
+      Left
+    </fui-button>
+    <fui-button
+      href="https://fluent2.microsoft.design/components/web/react/button/code"
+      target="_blank"
+    >
+      Center
+    </fui-button>
+    <fui-button
+      href="https://fluent2.microsoft.design/components/web/react/button/code"
+      target="_blank"
+    >
+      Right
+    </fui-button>
+  </fui-button-group>
+
+  <fui-button-group>
+    <fui-button>
+      <fui-icon name="warning-shield" label="Left"></fui-icon>
+    </fui-button>
+    <fui-button>
+      <fui-icon name="warning-shield" label="Center"></fui-icon>
+    </fui-button>
+    <fui-button>
+      <fui-icon name="warning-shield" label="Right"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+</div>
+```
+
+```jsx
+import { FluentButton, FluentButtonGroup, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex flex-column gap-md">
+      <FluentButtonGroup>
+        <FluentButton appearance="primary">Left</FluentButton>
+        <FluentButton appearance="primary">Center</FluentButton>
+        <FluentButton appearance="primary">Right</FluentButton>
+      </FluentButtonGroup>
+
+      <FluentButtonGroup>
+        <FluentButton appearance="outline">Left</FluentButton>
+        <FluentButton appearance="outline">Center</FluentButton>
+        <FluentButton appearance="outline">Right</FluentButton>
+      </FluentButtonGroup>
+
+      <FluentButtonGroup>
+        <FluentButton appearance="subtle">
+          <FluentIcon slot="start" name="warning-shield" />
+          Left
+        </FluentButton>
+        <FluentButton appearance="subtle">
+          <FluentIcon slot="start" name="warning-shield" />
+          Center
+        </FluentButton>
+        <FluentButton appearance="subtle">
+          <FluentIcon slot="start" name="warning-shield" />
+          Right
+        </FluentButton>
+      </FluentButtonGroup>
+
+      <FluentButtonGroup>
+        <FluentButton appearance="transparent">Left</FluentButton>
+        <FluentButton appearance="transparent">Center</FluentButton>
+        <FluentButton appearance="transparent">Right</FluentButton>
+      </FluentButtonGroup>
+
+      <FluentButtonGroup>
+        <FluentButton
+          href="https://fluent2.microsoft.design/components/web/react/button/code"
+          target="_blank"
+        >
+          Left
+        </FluentButton>
+        <FluentButton
+          href="https://fluent2.microsoft.design/components/web/react/button/code"
+          target="_blank"
+        >
+          Center
+        </FluentButton>
+        <FluentButton
+          href="https://fluent2.microsoft.design/components/web/react/button/code"
+          target="_blank"
+        >
+          Right
+        </FluentButton>
+      </FluentButtonGroup>
+
+      <FluentButtonGroup>
+        <FluentButton>
+          <FluentIcon name="warning-shield" label="Left" />
+        </FluentButton>
+        <FluentButton>
+          <FluentIcon name="warning-shield" label="Center" />
+        </FluentButton>
+        <FluentButton>
+          <FluentIcon name="warning-shield" label="Right" />
+        </FluentButton>
+      </FluentButtonGroup>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Menu
+
+Any member of a Button Group can contain a menu dropdown.
+
+<code-bubble>
+
+```html
+<fui-button-group>
+  <fui-button>Button</fui-button>
+  <fui-button>Button</fui-button>
+  <fui-menu>
+    <fui-button slot="trigger">
+      Dropdown
+      <fui-icon slot="end" name="chevron-down"></fui-icon>
+    </fui-button>
+    <fui-menu-item>Item 1</fui-menu-item>
+    <fui-menu-item>Item 2</fui-menu-item>
+    <fui-menu-item>Item 3</fui-menu-item>
+  </fui-menu>
+</fui-button-group>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButtonGroup>
+      <FluentButton>Button</FluentButton>
+      <FluentButton>Button</FluentButton>
+      <FluentMenu>
+        <FluentButton slot="trigger">
+          Dropdown
+          <FluentIcon slot="end" name="chevron-down" />
+        </FluentButton>
+        <FluentMenuItem>Item 1</FluentMenuItem>
+        <FluentMenuItem>Item 2</FluentMenuItem>
+        <FluentMenuItem>Item 3</FluentMenuItem>
+      </FluentMenu>
+    </FluentButtonGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Vertical
+
+Button Groups can be displayed vertically by setting the `vertical` attribute.
+
+<code-bubble>
+
+```html
+<fui-button-group vertical>
+  <fui-button>First</fui-button>
+  <fui-button>Inner</fui-button>
+  <fui-button>Inner</fui-button>
+  <fui-button>Last</fui-button>
+</fui-button-group>
+```
+
+```jsx
+import { FluentButton, FluentButtonGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButtonGroup vertical>
+      <FluentButton>First</FluentButton>
+      <FluentButton>Inner</FluentButton>
+      <FluentButton>Inner</FluentButton>
+      <FluentButton>Last</FluentButton>
+    </FluentButtonGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Split
+
+Button Groups can be displayed as a single button with sections by setting the `split` attribute.
+
+<code-bubble>
+
+```html
+<fui-button-group split>
+  <fui-button>First</fui-button>
+  <fui-button>Accept</fui-button>
+  <fui-menu>
+    <fui-button slot="trigger">
+      <fui-icon name="chevron-down" label="First" slot="start"></fui-icon>
+      Dropdown
+    </fui-button>
+    <fui-menu-item>Item 1</fui-menu-item>
+    <fui-menu-item>Item 2</fui-menu-item>
+    <fui-menu-item>Item 3</fui-menu-item>
+  </fui-menu>
+</fui-button-group>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButtonGroup split>
+      <FluentButton>First</FluentButton>
+      <FluentButton>Accept</FluentButton>
+      <FluentMenu>
+        <FluentButton slot="trigger">
+          <FluentIcon name="chevron-down" label="First" slot="start"></FluentIcon>Dropdown
+        </FluentButton>
+        <FluentMenuItem>Item 1</FluentMenuItem>
+        <FluentMenuItem>Item 2</FluentMenuItem>
+        <FluentMenuItem>Item 3</FluentMenuItem>
+      </FluentMenu>
+    </FluentButtonGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Select
+
+The select attribute can be used to create a button group that allows for single or multiple selections.
+
+<code-bubble>
+
+```html
+<style>
+  fui-button-group {
+    --button-pressed-bg-color: var(--button-active-bg-color);
+  }
+</style>
+<h4>Single Selection</h4>
+<fui-button-group select="single">
+  <fui-button>First</fui-button>
+  <fui-button>Inner</fui-button>
+  <fui-button>Last</fui-button>
+</fui-button-group>
+<h4>Multiple Selection</h4>
+<fui-button-group select="multiple">
+  <fui-button>First</fui-button>
+  <fui-button>Inner</fui-button>
+  <fui-button>Last</fui-button>
+</fui-button-group>
+```
+
+```jsx
+import { FluentButton, FluentButtonGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <h4>Single Selection</h4>
+      <FluentButtonGroup select="single">
+        <FluentButton>First</FluentButton>
+        <FluentButton>Inner</FluentButton>
+        <FluentButton>Last</FluentButton>
+      </FluentButtonGroup>
+
+      <h4>Multiple Selection</h4>
+      <FluentButtonGroup select="multiple">
+        <FluentButton>First</FluentButton>
+        <FluentButton>Inner</FluentButton>
+        <FluentButton>Last</FluentButton>
+      </FluentButtonGroup>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Toolbar
+
+Adding the toolbar attribute enhances button groups with keyboard navigation and the "toolbar" role.
+
+<code-bubble>
+
+```html
+<style>
+  fui-button-group {
+    --button-group-divider-height: 60%;
+    --button-group-divider-color: white;
+    --button-pressed-bg-color: var(--button-active-bg-color);
+    --button-pressed-border: var(--button-pressed-bg-color) var(--default-border-size)
+      var(--default-border-style);
+  }
+  fui-divider {
+    --divider-vertical-min-height: 20px;
+  }
+</style>
+<fui-button-group toolbar style="width: fit-content; --button-group-gap: 4px">
+  <fui-button-group split select="single">
+    <fui-button>
+      <fui-icon name="person" label="Person"></fui-icon>
+    </fui-button>
+    <fui-button><fui-icon name="more" label="More"></fui-icon></fui-button>
+    <fui-button><fui-icon name="dismiss" label="Dismiss"></fui-icon></fui-button>
+  </fui-button-group>
+  <fui-divider orientation="vertical"></fui-divider>
+  <fui-button-group split select="multiple">
+    <fui-button>
+      <fui-icon name="person" label="Person"></fui-icon>
+    </fui-button>
+    <fui-button>
+      <fui-icon name="more" label="More"></fui-icon>
+    </fui-button>
+    <fui-button>
+      <fui-icon name="dismiss" label="Dismiss"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+</fui-button-group>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentDivider,
+  FluentIcon,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButtonGroup
+      toolbar
+      style={{
+        width: 'fit-content',
+        '--button-group-gap': '4px',
+        '--button-group-divider-height': '60%',
+        '--button-group-divider-color': 'white',
+        '--button-pressed-bg-color': 'var(--button-active-bg-color)',
+        '--button-pressed-border':
+          'var(--button-pressed-bg-color) var(--default-border-size) var(--default-border-style)',
+      }}
+    >
+      <FluentButtonGroup split select="single">
+        <FluentButton>
+          <FluentIcon name="person" label="Person"></FluentIcon>
+        </FluentButton>
+        <FluentButton>
+          <FluentIcon name="more" label="More"></FluentIcon>
+        </FluentButton>
+        <FluentButton>
+          <FluentIcon name="dismiss" label="Dismiss"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentDivider
+        orientation="vertical"
+        style={{ '--divider-vertical-min-height': '20px' }}
+      ></FluentDivider>
+      <FluentButtonGroup split select="multiple">
+        <FluentButton>
+          <FluentIcon name="person" label="Person"></FluentIcon>
+        </FluentButton>
+        <FluentButton>
+          <FluentIcon name="more" label="More"></FluentIcon>
+        </FluentButton>
+        <FluentButton>
+          <FluentIcon name="dismiss" label="Dismiss"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+    </FluentButtonGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Overflow
+
+Button groups can be made responsive by wrapping them in a ButtonGroupOverflow component.
+
+<code-bubble>
+
+```html
+<fui-button-group>
+  <fui-button-group-overflow>
+    <fui-button-group>
+      <fui-button>Home</fui-button>
+      <fui-button>About</fui-button>
+      <fui-button>Contact</fui-button>
+    </fui-button-group>
+    <fui-button-group>
+      <fui-button>Account</fui-button>
+      <fui-button>Settings</fui-button>
+      <fui-button>Help</fui-button>
+    </fui-button-group>
+  </fui-button-group-overflow>
+</fui-button-group>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentButtonGroupOverflow,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButtonGroup>
+      <FluentButtonGroupOverflow>
+        <FluentButtonGroup>
+          <FluentButton>Home</FluentButton>
+          <FluentButton>About</FluentButton>
+          <FluentButton>Contact</FluentButton>
+        </FluentButtonGroup>
+        <FluentButtonGroup>
+          <FluentButton>Account</FluentButton>
+          <FluentButton>Settings</FluentButton>
+          <FluentButton>Help</FluentButton>
+        </FluentButtonGroup>
+      </FluentButtonGroupOverflow>
+    </FluentButtonGroup>
+  );
+};
+```
+
+</code-bubble>

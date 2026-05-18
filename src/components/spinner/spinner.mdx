@@ -1,0 +1,144 @@
+### Spinner
+
+Spinner alerts a user that content is being loaded or processed and they should wait for the activity to complete.
+
+<code-bubble>
+
+```html
+<fui-spinner></fui-spinner>
+```
+
+```jsx
+import { FluentSpinner } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSpinner></FluentSpinner>;
+};
+```
+
+</code-bubble>
+
+### Label position
+
+Spinner `label-position` can be specified. Default is `under`.
+
+<code-bubble>
+
+```html
+<fui-spinner>Label under (default)</fui-spinner>
+<br />
+<fui-spinner label-position="before">Label before</fui-spinner>
+<br />
+<fui-spinner label-position="after">Label after</fui-spinner>
+<br />
+<fui-spinner label-position="above">Label above</fui-spinner>
+```
+
+```jsx
+import { FluentSpinner } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentSpinner>Label under (default)</FluentSpinner>
+      <br />
+      <FluentSpinner labelPosition="before" label="Label before" />
+      <br />
+      <FluentSpinner labelPosition="after" label="Label after" />
+      <br />
+      <FluentSpinner labelPosition="above" label="Label above" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+Spinner can have a specified `size`. `Medium` is default.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-column align-start">
+  <fui-spinner label-position="after" size="extra-tiny">Extra tiny</fui-spinner>
+  <br />
+  <fui-spinner label-position="after" size="tiny">Tiny</fui-spinner>
+  <br />
+  <fui-spinner label-position="after" size="extra-small">Extra small</fui-spinner>
+  <br />
+  <fui-spinner label-position="after" size="small">Small</fui-spinner>
+  <br />
+  <fui-spinner label-position="after" size="medium">Medium</fui-spinner>
+  <br />
+  <fui-spinner label-position="after" size="large">Large</fui-spinner>
+  <br />
+  <fui-spinner label-position="after" size="extra-large">Extra large</fui-spinner>
+  <br />
+  <fui-spinner label-position="after" size="huge">Huge</fui-spinner>
+  <br />
+</div>
+```
+
+```jsx
+import { FluentSpinner } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div class="d-flex flex-column align-start">
+      <FluentSpinner labelPosition="after" size="extra-tiny" label="Extra tiny" />
+      <br />
+      <FluentSpinner labelPosition="after" size="tiny" label="Tiny" />
+      <br />
+      <FluentSpinner labelPosition="after" size="extra-small" label="Extra small" />
+      <br />
+      <FluentSpinner labelPosition="after" size="small" label="Small" />
+      <br />
+      <FluentSpinner labelPosition="after" size="medium" label="Medium" />
+      <br />
+      <FluentSpinner labelPosition="after" size="large" label="Large" />
+      <br />
+      <FluentSpinner labelPosition="after" size="extra-large" label="Extra large" />
+      <br />
+      <FluentSpinner labelPosition="after" size="huge" label="Huge" />
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+<code-bubble>
+
+```html
+<fui-spinner>default spinner</fui-spinner>
+<br />
+<div style="background-color: var(--brand-background-static);">
+  <br />
+  <fui-spinner appearance="inverted">inverted spinner</fui-spinner>
+  <br />
+</div>
+```
+
+```jsx
+import { FluentSpinner } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const invertedStyle = { backgroundColor: 'var(--brand-background-static)' };
+  return (
+    <>
+      <FluentSpinner label="Default spinner" />
+      <div style={invertedStyle}>
+        <br />
+        <FluentSpinner appearance="inverted" label="Inverted spinner" />
+        <br />
+      </div>
+    </>
+  );
+};
+```
+
+</code-bubble>

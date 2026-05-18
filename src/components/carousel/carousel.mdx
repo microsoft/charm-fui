@@ -1,0 +1,349 @@
+### Carousel
+
+A carousel is a container that displays a series of items in a rotating sequence, allowing users to navigate through content via controls or keyboard interaction. It's ideal for showcasing multiple items, images, or related content.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel heading="Carousel Example">
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-nav slot="nav"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel heading="Carousel Example">
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Chevron Positioning
+
+The carousel offers flexible chevron positioning with options: `grouped` (together at bottom), `edges` (left & right), `center` (centered), and `center-overlay` (overlaid on content).
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel heading="Grouped Chevrons" chevrons="grouped">
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-nav slot="nav"></fui-carousel-nav>
+</fui-carousel>
+<br />
+<br />
+<fui-carousel heading="Edge Chevrons" chevrons="edges">
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-nav slot="nav"></fui-carousel-nav>
+</fui-carousel>
+<br />
+<br />
+<fui-carousel heading="Centered Chevrons Overlay" chevrons="center-overlay">
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-nav slot="nav"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel heading="Grouped Chevrons" chevrons="grouped">
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" />
+      </FluentCarousel>
+      <br />
+      <br />
+      <FluentCarousel heading="Edge Chevrons" chevrons="edges">
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" />
+      </FluentCarousel>
+      <br />
+      <br />
+      <FluentCarousel heading="Centered Chevrons Overlay" chevrons="center-overlay">
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Autoplay
+
+Enable automatic rotation through carousel items with the `autoplay` attribute, specifying the interval in milliseconds. Use `loop` to continuously cycle through items.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel heading="Autoplay Carousel" autoplay="3000" loop>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-nav slot="nav"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel heading="Autoplay Carousel" autoplay={3000} loop>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Navigation Overlay
+
+Position navigation elements as an overlay on the carousel content using the `nav-overlay` attribute.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel heading="Navigation Overlay" nav-overlay chevrons="center">
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-nav slot="nav"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel heading="Navigation Overlay" navOverlay chevrons="center">
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Peek
+
+The `peek` attribute allows users to see a preview of the next item in the carousel, creating a visual cue for available content.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel heading="Peek Carousel" peek>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-nav slot="nav"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel heading="Peek Carousel" peek>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>

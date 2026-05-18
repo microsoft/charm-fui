@@ -1,0 +1,279 @@
+### PopOver
+
+A popover displays content on top of other content.
+
+<code-bubble>
+
+```html
+<fui-pop-over heading="Heading">
+  <fui-button slot="anchor">Click to show pop-over</fui-button>
+  Pop-over content.
+</fui-pop-over>
+```
+
+```jsx
+import { FluentButton, FluentPopOver } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentPopOver heading="Heading">
+      <FluentButton slot="anchor">Click to show pop-over</FluentButton>
+      Pop-over content.
+    </FluentPopOver>
+  );
+};
+```
+
+</code-bubble>
+
+### Hide arrow
+
+Use the `hide-arrow` attribute to hide the arrow pointing to the target.
+
+<code-bubble>
+
+```html
+<fui-pop-over heading="Heading" hide-arrow>
+  <fui-button slot="anchor">Click to show pop-over</fui-button>
+  Pop-over content.
+</fui-pop-over>
+```
+
+```jsx
+import { FluentButton, FluentPopOver } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentPopOver heading="Heading" hideArrow>
+      <FluentButton slot="anchor">Click to show pop-over</FluentButton>
+      Pop-over content.
+    </FluentPopOver>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+A pop over can have different appearances: `default`, `brand`, or `inverted`.
+
+<code-bubble>
+
+```html
+<fui-pop-over heading="Heading" appearance="brand">
+  <fui-button slot="anchor">Click to show brand appearance pop-over</fui-button>
+  Pop-over content.
+</fui-pop-over>
+
+<br />
+
+<fui-pop-over heading="Heading" appearance="inverted">
+  <fui-button slot="anchor">Click to show inverted appearance pop-over</fui-button>
+  Pop-over content.
+</fui-pop-over>
+```
+
+```jsx
+import { FluentButton, FluentPopOver } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentPopOver heading="Heading" appearance="brand">
+        <FluentButton slot="anchor">Click to show pop-over</FluentButton>
+        Pop-over content.
+      </FluentPopOver>
+
+      <br />
+
+      <FluentPopOver heading="Heading" appearance="inverted">
+        <FluentButton slot="anchor">Click to inverted pop-over</FluentButton>
+        Pop-over content.
+      </FluentPopOver>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Actions
+
+You can put focusable elements inside a pop over.
+
+<code-bubble>
+
+```html
+<fui-pop-over heading="Heading">
+  <fui-button slot="anchor">Click to show pop-over</fui-button>
+  This is a pop-over with actions.
+  <div>
+    <fui-button>Action 1</fui-button>
+    <fui-button>Action 2</fui-button>
+  </div>
+</fui-pop-over>
+```
+
+```jsx
+import { FluentButton, FluentPopOver } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentPopOver heading="Heading">
+      <FluentButton slot="anchor">Click to show pop-over</FluentButton>
+      Pop-over content.
+      <FluentButton>Action 1</FluentButton>
+      <FluentButton>Action 2</FluentButton>
+    </FluentPopOver>
+  );
+};
+```
+
+</code-bubble>
+
+### Nested
+
+Pop overs can be nested within each other. Too much nesting can result in extra accessibility considerations and are generally not a great user experience,
+
+<code-bubble>
+
+```html
+<fui-pop-over heading="Heading">
+  <fui-button slot="anchor">Click to show pop-over</fui-button>
+  This is a pop-over with actions.
+  <fui-pop-over heading="Heading" fixed-placement>
+    <fui-button slot="anchor">Click to show pop-over</fui-button>
+    This is a pop-over with actions.
+  </fui-pop-over>
+</fui-pop-over>
+```
+
+```jsx
+import { FluentButton, FluentPopOver } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentPopOver heading="Heading">
+      <FluentButton slot="anchor">Click to show pop-over</FluentButton>
+      This is a pop-over.
+      <FluentPopOver heading="Heading">
+        <FluentButton slot="anchor">Click to show pop-over</FluentButton>
+        This is a nested pop-over.
+      </FluentPopOver>
+    </FluentPopOver>
+  );
+};
+```
+
+</code-bubble>
+
+### Anchor to custom element
+
+By default, anchors are slotted into the pop over using the `anchor` slot. If your anchor needs to live outside of the pop over, you can pass the anchor's id to the `anchor` attribute. Alternatively, you can pass an element reference to the `anchor` property to achieve the same effect without using an id.
+
+<code-bubble>
+
+```html
+<fui-button id="external-anchor">Click to show pop-over</fui-button>
+<fui-pop-over heading="Heading" anchor="external-anchor">This is a pop-over.</fui-pop-over>
+```
+
+```jsx
+import { FluentButton, FluentPopOver } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentButton id="external-anchor">Click to show pop-over</FluentButton>
+      <FluentPopOver heading="Heading" anchor="external-anchor">
+        This is a pop-over.
+      </FluentPopOver>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Breaking out of containers
+
+By default, the callout is positioned using an absolute positioning strategy. However, if your anchor is fixed or exists within a container that has `overflow: auto|hidden`, the callout risks being clipped. To work around this, you can use a fixed positioning strategy by setting the strategy attribute to fixed.
+
+The fixed positioning strategy reduces jumpiness when the anchor is fixed and allows the callout to break out containers that clip. When using this strategy, it's important to note that the content will be positioned relative to its containing block, which is usually the viewport unless an ancestor uses a `transform`, `perspective`, or `filter`. [Refer to this page](https://developer.mozilla.org/en-US/docs/Web/CSS/position#fixed) for more details.
+
+In this example, you can see how the callout breaks out of the overflow container when it's fixed. The fixed positioning strategy tends to be less performant than absolute, and will cause jumpiness when scrolling on anchors that are not fixed, so avoid using it unnecessarily.
+
+<code-bubble>
+
+```html
+<div id="fixed-example">
+  <fui-pop-over fixed-placement heading="Pop over with `fixed-placement`">
+    <fui-button slot="anchor">Pop over with `fixed-placement`</fui-button>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+      laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+    </p>
+  </fui-pop-over>
+
+  <fui-pop-over heading="Pop over clipped">
+    <fui-button slot="anchor">Pop over clipped</fui-button>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+      laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+    </p>
+  </fui-pop-over>
+</div>
+
+<style>
+  #fixed-example {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    border: 2px dashed var(--default-border-color);
+    overflow: hidden;
+    position: relative;
+  }
+</style>
+```
+
+```jsx
+import { FluentButton, FluentPopOver } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: 'var(--spacing-lg)',
+        padding: 'var(--spacing-lg)',
+        border: '2px dashed var(--default-border-color)',
+        overflow: 'hidden',
+        position: 'relative',
+      }}
+    >
+      <FluentPopOver fixed-placement heading="Pop over with `fixed-placement`">
+        <FluentButton slot="anchor">Pop over with `fixed-placement`</FluentButton>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+        </p>
+      </FluentPopOver>
+
+      <FluentPopOver heading="Pop over clipped">
+        <FluentButton slot="anchor">Pop over clipped</FluentButton>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+        </p>
+      </FluentPopOver>
+    </div>
+  );
+};
+```
+
+</code-bubble>

@@ -1,0 +1,370 @@
+### Overflow
+
+The Overflow component enables users to create overflow experiences with any component. Overflow will detect and hide overflowing elements in DOM and manage the overflow state.
+
+<code-bubble>
+
+```html
+<fui-overflow>
+  <fui-button id="1">Item 1</fui-button>
+  <fui-button id="2">Item 2</fui-button>
+  <fui-button id="3">Item 3</fui-button>
+  <fui-button id="4">Item 4</fui-button>
+  <fui-button id="5">Item 5</fui-button>
+  <fui-button id="6">Item 6</fui-button>
+  <fui-button id="7">Item 7</fui-button>
+</fui-overflow>
+```
+
+```jsx
+import { FluentButton, FluentOverflow } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentOverflow>
+      <FluentButton id="1">Item 1</FluentButton>
+      <FluentButton id="2">Item 2</FluentButton>
+      <FluentButton id="3">Item 3</FluentButton>
+      <FluentButton id="4">Item 4</FluentButton>
+      <FluentButton id="5">Item 5</FluentButton>
+      <FluentButton id="6">Item 6</FluentButton>
+      <FluentButton id="7">Item 7</FluentButton>
+    </FluentOverflow>
+  );
+};
+```
+
+</code-bubble>
+
+### Reverse DOM Order
+
+To reverse the order of elements within an overflow container, set the `overflow-direction` attribute to `start` in the `overflow` tag.
+
+<code-bubble>
+
+```html
+<fui-overflow overflow-direction="start" menu-position="start">
+  <fui-button id="1">Item 1</fui-button>
+  <fui-button id="2">Item 2</fui-button>
+  <fui-button id="3">Item 3</fui-button>
+  <fui-button id="4">Item 4</fui-button>
+  <fui-button id="5">Item 5</fui-button>
+  <fui-button id="6">Item 6</fui-button>
+  <fui-button id="7">Item 7</fui-button>
+</fui-overflow>
+```
+
+```jsx
+import { FluentButton, FluentOverflow } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentOverflow overflowDirection="start" menuPosition="start">
+      <FluentButton id="1">Item 1</FluentButton>
+      <FluentButton id="2">Item 2</FluentButton>
+      <FluentButton id="3">Item 3</FluentButton>
+      <FluentButton id="4">Item 4</FluentButton>
+      <FluentButton id="5">Item 5</FluentButton>
+      <FluentButton id="6">Item 6</FluentButton>
+      <FluentButton id="7">Item 7</FluentButton>
+    </FluentOverflow>
+  );
+};
+```
+
+</code-bubble>
+
+### Minimum Visible
+
+To ensure a minimum number of visible items before the Overflow component starts hiding additional items, use the `min` attribute. Setting this attribute will define how many items must remain visible before overflowing begins. For example, setting `min="3"` will ensure that at least 4 items are always visible.
+
+<code-bubble>
+
+```html
+<fui-overflow min="3">
+  <fui-button id="1">Item 1</fui-button>
+  <fui-button id="2">Item 2</fui-button>
+  <fui-button id="3">Item 3</fui-button>
+  <fui-button id="4">Item 4</fui-button>
+  <fui-button id="5">Item 5</fui-button>
+  <fui-button id="6">Item 6</fui-button>
+  <fui-button id="7">Item 7</fui-button>
+</fui-overflow>
+```
+
+```jsx
+import { FluentButton, FluentOverflow } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentOverflow min="3">
+      <FluentButton id="1">Item 1</FluentButton>
+      <FluentButton id="2">Item 2</FluentButton>
+      <FluentButton id="3">Item 3</FluentButton>
+      <FluentButton id="4">Item 4</FluentButton>
+      <FluentButton id="5">Item 5</FluentButton>
+      <FluentButton id="6">Item 6</FluentButton>
+      <FluentButton id="7">Item 7</FluentButton>
+    </FluentOverflow>
+  );
+};
+```
+
+</code-bubble>
+
+### With Icon Button
+
+The icon-only button example shows how to use the `icon-only` attribute with buttons in the `fui-overflow` component. A visually hidden `span` provides accessible text, which will be displayed in the dropdown menu when the button is hidden, ensuring accessibility while displaying only icons in the overflow container.
+
+<code-bubble>
+
+```html
+<fui-overflow>
+  <fui-button id="1" icon-only>
+    <fui-icon name="circle"></fui-icon>
+    <span class="visually-hidden">Item 1</span>
+  </fui-button>
+  <fui-button id="2" icon-only>
+    <fui-icon name="person"></fui-icon>
+    <span class="visually-hidden">Item 2</span>
+  </fui-button>
+  <fui-button id="3" icon-only>
+    <fui-icon name="checkmark"></fui-icon>
+    <span class="visually-hidden">Item 3</span>
+  </fui-button>
+  <fui-button id="4" icon-only>
+    <fui-icon name="question"></fui-icon>
+    <span class="visually-hidden">Item 4</span>
+  </fui-button>
+  <fui-button id="5" icon-only>
+    <fui-icon name="warning-shield"></fui-icon>
+    <span class="visually-hidden">Item 5</span>
+  </fui-button>
+  <fui-button id="6" icon-only>
+    <fui-icon name="checkmark-circle"></fui-icon>
+    <span class="visually-hidden">Item 6</span>
+  </fui-button>
+  <fui-button id="7" icon-only>
+    <fui-icon name="error-circle"></fui-icon>
+    <span class="visually-hidden">Item 7</span>
+  </fui-button>
+</fui-overflow>
+```
+
+```jsx
+import { FluentButton, FluentIcon, FluentOverflow } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentOverflow>
+      <FluentButton id="1" iconOnly>
+        <FluentIcon name="circle" />
+        <span className="visually-hidden">Item 1</span>
+      </FluentButton>
+      <FluentButton id="2" iconOnly>
+        <FluentIcon name="person" />
+        <span className="visually-hidden">Item 2</span>
+      </FluentButton>
+      <FluentButton id="3" iconOnly>
+        <FluentIcon name="checkmark" />
+        <span className="visually-hidden">Item 3</span>
+      </FluentButton>
+      <FluentButton id="4" iconOnly>
+        <FluentIcon name="question" />
+        <span className="visually-hidden">Item 4</span>
+      </FluentButton>
+      <FluentButton id="5" iconOnly>
+        <FluentIcon name="warning-shield" />
+        <span className="visually-hidden">Item 5</span>
+      </FluentButton>
+      <FluentButton id="6" iconOnly>
+        <FluentIcon name="checkmark-circle" />
+        <span className="visually-hidden">Item 6</span>
+      </FluentButton>
+      <FluentButton id="7" iconOnly>
+        <FluentIcon name="error-circle" />
+        <span className="visually-hidden">Item 7</span>
+      </FluentButton>
+    </FluentOverflow>
+  );
+};
+```
+
+</code-bubble>
+
+### Start And End Slot
+
+The `overflow` component allows you to position buttons or content at the start and end of the overflow container using the `slot="start"` and `slot="end"` attributes. In this example, a search button is placed at the `start` of the overflow using the start slot, and a profile button with an icon is positioned at the end using the `end` slot. This is useful for adding actions or icons that need to remain visible at the edges of the container, regardless of other content.
+
+<code-bubble>
+
+```html
+<fui-overflow>
+  <fui-button slot="start">
+    <fui-icon name="search"></fui-icon>
+  </fui-button>
+  <fui-button id="1">Item 1</fui-button>
+  <fui-button id="2">Item 2</fui-button>
+  <fui-button id="3">Item 3</fui-button>
+  <fui-button id="4">Item 4</fui-button>
+  <fui-button id="5">Item 5</fui-button>
+  <fui-button id="6">Item 6</fui-button>
+  <fui-button id="7">Item 7</fui-button>
+  <fui-button slot="end" appearance="primary">
+    <fui-icon name="person"></fui-icon>
+    Profile
+  </fui-button>
+</fui-overflow>
+```
+
+```jsx
+import { FluentButton, FluentIcon, FluentOverflow } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentOverflow>
+      <FluentButton slot="start">
+        <FluentIcon name="search" />
+      </FluentButton>
+      <FluentButton id="1">Item 1</FluentButton>
+      <FluentButton id="2">Item 2</FluentButton>
+      <FluentButton id="3">Item 3</FluentButton>
+      <FluentButton id="4">Item 4</FluentButton>
+      <FluentButton id="5">Item 5</FluentButton>
+      <FluentButton id="6">Item 6</FluentButton>
+      <FluentButton id="7">Item 7</FluentButton>
+      <FluentButton slot="end" appearance="primary">
+        <FluentIcon name="person" />
+        Profile
+      </FluentButton>
+    </FluentOverflow>
+  );
+};
+```
+
+</code-bubble>
+
+### Menu Slot
+
+To customize the overflow menu, use the `menu` slot to override the default menu behavior. In this example, a custom trigger button and menu items are provided using the `fui-menu` and `fui-menu-item` components. This allows for full customization of the overflow dropdown content.
+
+<code-bubble>
+
+```html
+<fui-overflow>
+  <fui-button id="1">Item 1</fui-button>
+  <fui-button id="2">Item 2</fui-button>
+  <fui-button id="3">Item 3</fui-button>
+  <fui-button id="4">Item 4</fui-button>
+  <fui-button id="5">Item 5</fui-button>
+  <fui-button id="6">Item 6</fui-button>
+  <fui-button id="7">Item 7</fui-button>
+
+  <!-- Custom menu using menu slot -->
+  <fui-menu slot="menu">
+    <button slot="trigger">Custom Menu</button>
+    <fui-menu-item id="custom-1">Custom Item 1</fui-menu-item>
+    <fui-menu-item id="custom-2">Custom Item 2</fui-menu-item>
+    <fui-menu-item id="custom-3">Custom Item 3</fui-menu-item>
+  </fui-menu>
+</fui-overflow>
+```
+
+```jsx
+import { FluentButton, FluentMenu, FluentMenuItem, FluentOverflow } from '@charm-ux/fui/dist/react';
+
+export default function CustomMenuExample() {
+  return (
+    <FluentOverflow>
+      <FluentButton id="1">Item 1</FluentButton>
+      <FluentButton id="2">Item 2</FluentButton>
+      <FluentButton id="3">Item 3</FluentButton>
+      <FluentButton id="4">Item 4</FluentButton>
+      <FluentButton id="5">Item 5</FluentButton>
+      <FluentButton id="6">Item 6</FluentButton>
+      <FluentButton id="7">Item 7</FluentButton>
+
+      {/* Custom menu using menu slot */}
+      <FluentMenu slot="menu">
+        <button slot="trigger">Custom Menu</button>
+        <FluentMenuItem id="custom-1">Custom Item 1</FluentMenuItem>
+        <FluentMenuItem id="custom-2">Custom Item 2</FluentMenuItem>
+        <FluentMenuItem id="custom-3">Custom Item 3</FluentMenuItem>
+      </FluentMenu>
+    </FluentOverflow>
+  );
+}
+```
+
+</code-bubble>
+
+### Custom Trigger Content
+
+To customize the trigger content in the `overflow` component, use the `slot="trigger-content"` attribute. The example below demonstrates how to dynamically update the trigger content based on the number of overflowed items. In this case, the `span` inside the `trigger-content` slot is updated to show the number of items that overflow.
+
+<code-bubble>
+
+```html
+<fui-overflow id="custom-trigger">
+  <fui-button id="1">Item 1</fui-button>
+  <fui-button id="2">Item 2</fui-button>
+  <fui-button id="3">Item 3</fui-button>
+  <fui-button id="4">Item 4</fui-button>
+  <fui-button id="5">Item 5</fui-button>
+  <fui-button id="6">Item 6</fui-button>
+  <fui-button id="7">Item 7</fui-button>
+  <span
+    slot="trigger-content"
+    class="d-flex align-center justify-center font-base300"
+    style="white-space: nowrap"
+  >
+    + 0 items
+  </span>
+</fui-overflow>
+<script>
+  const customTriggerOverflow = document.querySelector('#custom-trigger');
+  const triggerText = customTriggerOverflow.querySelector('[slot="trigger-content"]');
+
+  customTriggerOverflow.addEventListener('overflow', event => {
+    const overflowingItems = event.detail.overflowedElements;
+    if (triggerText) {
+      triggerText.innerText = '+ ' + overflowingItems.length + ' items';
+    }
+  });
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentButton, FluentOverflow } from '@charm-ux/fui/dist/react';
+
+const itemIds = new Array(8).fill(0).map((_, i) => i.toString());
+
+export default function CustomTriggerContent() {
+  const [triggerText, setTriggerText] = useState('');
+
+  return (
+    <FluentOverflow
+      onOverflow={event => {
+        const overflowingItems = event.detail.overflowedElements;
+        setTriggerText('+ ' + overflowingItems.length + ' items');
+      }}
+    >
+      {itemIds.map(i => (
+        <FluentButton key={i} id={i}>
+          Item {i}
+        </FluentButton>
+      ))}
+      <span
+        slot="trigger-content"
+        className="d-flex align-center font-base300"
+        style={{ whiteSpace: 'nowrap' }}
+      >
+        {triggerText}
+      </span>
+    </FluentOverflow>
+  );
+}
+```
+
+</code-bubble>

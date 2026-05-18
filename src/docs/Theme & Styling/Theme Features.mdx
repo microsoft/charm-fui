@@ -1,0 +1,104 @@
+# Theme features
+
+The theme applied to the library components includes several features that you may choose to leverage to provide application-specific customizations, as well as keep your application consistent with the design system.
+
+## Basic theme usage
+
+To use the theme, you must include the theme stylesheet in your application. This provides the default theme values and styles for the components.
+
+```html
+<link rel="stylesheet" href="./node_modules/@charm-ux/fui/dist/themes/fluent/theme.css" />
+```
+
+## CSS reset and global styles
+
+You may optionally include our CSS reset that removes default browser styles and provides a baseline for styling components. Styles in the reset include [theme tokens as custom properties](#extensibility-through-custom-properties) for applicable properties on core native elements, such as `color`, `font-family`, and `border-radius`.
+
+Also present in the reset are global styles consistent with the design system, such as for headings and other typography elements, links, and form controls. This ensures that non-component elements (ex. an `h2`) have styling in sync with the components.
+
+The reset is inspired by [Bootstrap's Reboot](https://getbootstrap.com/docs/5.3/content/reboot/), which builds on Normalize.css, so if either of those are in use you may wish to test removing them, or include them prior to the theme.
+
+To include the reset, add the following link tag to your HTML _prior to_ the theme stylesheet:
+
+```html
+<link rel="stylesheet" href="./node_modules/@charm-ux/fui/dist/themes/fluent/reset.css" />
+```
+
+_You may need a slightly different path depending on your project setup or bundler capabilities._
+
+## Light and dark mode support
+
+A benefit of using the theme system is automatic light and dark mode support. This is offered both in response to user preference, as well as via classes.
+
+For basic support, include the `dark-theme` stylesheet. This includes a `prefers-color-scheme` media query that automatically switches between light and dark mode based on the user's system preference. This is a common feature in modern web applications and is supported in modern browsers.
+
+```html
+<link rel="stylesheet" href="./node_modules/@charm-ux/fui/dist/themes/fluent/dark-theme.css" />
+```
+
+For custom theme selection support, include the `selector-theme` stylesheet, which includes classes that can be set on the `html` element to force a specific mode. This can be useful for testing or for applications that offer a theme selector to override the user's system preference. You can include only this stylesheet or include both the `dark-theme` and `selector-theme` stylesheets.
+
+> **Note**: Use of `selector-theme` takes the place of the base theme, so you should not include the base theme if you are using the selector theme.
+
+```html
+<link rel="stylesheet" href="./node_modules/@charm-ux/fui/dist/themes/fluent/selector-theme.css" />
+```
+
+_For either method, you may need a slightly different path depending on your project setup or bundler capabilities._
+
+## Right-to-left support
+
+The theme, component styles, and token utilities include support for right-to-left (RTL) languages. This is achieved by using [CSS logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) such as `margin-block-start` which allows layout elements to be easily flipped for RTL languages.
+
+## Extensibility through custom properties
+
+The theme uses CSS custom properties (variables) to define colors, typography, spacing, and other design system properties.
+
+Use of custom properties to express design tokens enables a common language with design teams. Another term that is sometimes used to refer to these values is tokens or design tokens.
+
+Learn more about how to use custom properties and other features for [component styling](/?path=/docs/docs-theme-styling-component-styling--docs), or to [brand the theme](/?path=/docs/docs-theme-styling-branding-the-theme--docs).
+
+## Layout and token utility classes
+
+You may optionally include the `utility-classes` stylesheet to make available utility classes that can be used to apply spacing, typography, and other theme properties throughout your application. These utilities provide a way to keep layout and design elements consistent with the theme without needing to write custom CSS.
+
+Include the following link tag in your HTML to use the utility classes:
+
+```html
+<link rel="stylesheet" href="./node_modules/@charm-ux/fui/dist/themes/fluent/utility-classes.css" />
+```
+
+_You may need a slightly different path depending on your project setup or bundler capabilities._
+
+Utility classes are available for the following token values:
+
+- Border radius
+- Border widths
+- Background-colors (`bg-{color}-{variation}`)
+  - Sets the `background-color` property with the color associated to the class name and the `color` property is set to the appropriate contrasting foreground color to support accessible UIs
+- Foreground colors (`fg-{color}-{variation}`)
+- Border colors
+- Duration (`duration-{name}`)
+  - Sets the `transition-duration` property
+- Font families (`font-{name}`)
+- Font weights (`font-{name}`)
+- Line heights (`lh-{name}`)
+- Shadows (`shadow-{name}`)
+- Spacing for margin, padding, and gap
+- Transition function (`tf-{name}`)
+  - Sets the `transition-timing-function` property
+
+Also included are classes combining the semantic tokens for typography styles, such as for `subtitle2`. These set properties such as `font-size`, `font-weight`, and `line-height`.
+
+Additionally, there are layout tokens for basic display, visibility, and flexbox features:
+
+- Display (`d-{name}`)
+  - Inclusive of `block`, `inline`, `inline-block`, `inline-flex`, `flex`, `initial`, `none`
+- Visiblity
+  - Inclusive of `visible`, `invisible` (hidden)
+- `visually-hidden`
+  - Hides an element from view but keeps it accessible to screen readers and other assistive technologies
+- Flexbox (`flex-{name}`)
+  - Inclusive of `row`, `column`, `row-reverse`, `column-reverse`, `wrap`, `nowrap`, `justify-{name}`
+- Flexbox/grid alignment
+  - Inclusive of `align-{name}`, `justify-{name}`, `space-{name}`
