@@ -1,0 +1,61 @@
+<script type="module">
+  window.global = window;
+</script>
+<script>
+  (function () {
+    var ALL_THEMES = ['fluent-light', 'fluent-dark', 'teams-light', 'teams-dark', 'excel-light', 'excel-dark'];
+    var currentTheme = 'fluent-light';
+
+    function updateHtmlTheme(theme) {
+      if (!theme || ALL_THEMES.indexOf(theme) === -1) return;
+      currentTheme = theme;
+      ALL_THEMES.forEach(function (cls) {
+        document.documentElement.classList.remove(cls);
+      });
+      document.documentElement.classList.add(theme);
+    }
+
+    // Read the initial theme from the iframe URL (?globals=theme:fluent-dark)
+    function getThemeFromUrl() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var globals = params.get('globals') || '';
+        var match = globals.match(/theme:([^;]+)/);
+        return match ? match[1] : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Set initial theme from URL (preserves selection across page refresh)
+    updateHtmlTheme(getThemeFromUrl() || 'fluent-light');
+
+    // Listen for runtime theme changes and re-apply after navigation
+    function setupChannelListener() {
+      var channel = globalThis.__STORYBOOK_ADDONS_CHANNEL__;
+      if (channel) {
+        // Theme was switched by the user
+        channel.on('globalsUpdated', function (payload) {
+          var theme = payload && payload.globals && payload.globals.theme;
+          if (theme) updateHtmlTheme(theme);
+        });
+        channel.on('setGlobals', function (payload) {
+          var theme = payload && payload.globals && payload.globals.theme;
+          if (theme) updateHtmlTheme(theme);
+        });
+
+        // Re-apply theme after navigating between stories/docs pages
+        channel.on('storyRendered', function () {
+          updateHtmlTheme(currentTheme);
+        });
+        channel.on('docsRendered', function () {
+          updateHtmlTheme(currentTheme);
+        });
+      } else {
+        requestAnimationFrame(setupChannelListener);
+      }
+    }
+
+    setupChannelListener();
+  })();
+</script>

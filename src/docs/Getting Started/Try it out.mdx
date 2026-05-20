@@ -1,0 +1,33 @@
+# Try it out
+
+> **DRAFT DOCS**: These features are not yet available. This documentation is a work in progress and is subject to change.
+
+## Install from CDN with lazy loader
+
+> **Note:** The CDN option is only available for using the web components directly. For the React components, [install the package](/?path=/docs/docs-getting-started-installation--docs).
+
+Quickly test out the components by adding the following to install from the CDN with the included lazy loader.
+
+The CDN lazy loader only loads the components you use, and there is no need to import components individually.
+
+You'll need to include the component library as well as the theme package.
+
+```html
+<!-- Theme stylesheet -->
+<link rel="stylesheet" href="[URL].css" />
+
+<!-- Lazy loaded component package -->
+<script type="module" src="[URL]/lazy-loader.js"></script>
+```
+
+> For full package installation and Azure registry instructions, as well as starter templates, see the [installation guide](/?path=/docs/docs-getting-started-installation--docs).
+
+## Use the components
+
+To use the components, place the tag for the web component in your application. For example, to use the button component:
+
+```html
+<fui-button>My button</fui-button>
+```
+
+Review the individual component docs for additional attributes and features.

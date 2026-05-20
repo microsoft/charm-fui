@@ -1,0 +1,356 @@
+### Message Bar
+
+Communicates important information about the state of the entire application or surface. For example, the status of a page, panel, dialog or card. The information shouldn't require someone to take immediate action, but should persist until the user performs one of the required actions.
+
+<code-bubble>
+
+```html
+<fui-message-bar heading="Descriptive title" dismissible open>
+  Message providing information to the user with actionable insights.
+  <fui-button appearance="link" href="#">Link</fui-button>
+  <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+  <fui-button slot="action">Action</fui-button>
+  <fui-button slot="action">Action</fui-button>
+</fui-message-bar>
+```
+
+```jsx
+import { FluentButton, FluentIcon, FluentMessageBar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMessageBar heading="Descriptive title" dismissible open>
+      Message providing information to the user with actionable insights.
+      <FluentButton appearance="link" href="#">
+        Link
+      </FluentButton>
+      <FluentIcon slot="icon" name="info-filled" label="info" />
+      <FluentButton slot="action">Action</FluentButton>
+      <FluentButton slot="action">Action</FluentButton>
+    </FluentMessageBar>
+  );
+};
+```
+
+</code-bubble>
+
+### Intent
+
+The "Intent" example shows how the Message Bar component uses the intent property to convey different message types like info, warning, error, and success through distinct icons and styles. This helps users quickly understand the tone and purpose of the message. Message Bar components come built-in with preset intents that determine the design and aria live announcement, While it is recommended to use the preset intents, it's possible to configure the aria live politeness with the politeness prop.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-column gap-lg">
+  <fui-message-bar heading="Intent info" intent="info" open>
+    <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+    Message providing information to the user with actionable insights.
+  </fui-message-bar>
+  <fui-message-bar heading="Intent warning" intent="warning" open>
+    <fui-icon slot="icon" name="warning-filled" label="warning"></fui-icon>
+    Message providing information to the user with actionable insights.
+  </fui-message-bar>
+  <fui-message-bar heading="Intent error" intent="error" open>
+    <fui-icon slot="icon" name="dismiss-circle-filled" label="error"></fui-icon>
+    Message providing information to the user with actionable insights.
+  </fui-message-bar>
+  <fui-message-bar heading="Intent success" intent="success" open>
+    <fui-icon slot="icon" name="checkmark-circle-filled" label="success"></fui-icon>
+    Message providing information to the user with actionable insights.
+  </fui-message-bar>
+</div>
+```
+
+```jsx
+import { FluentIcon, FluentMessageBar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex flex-column gap-lg">
+      <FluentMessageBar heading="Intent info" intent="info" open>
+        <FluentIcon slot="icon" name="info-filled" label="info" />
+        Message providing information to the user with actionable insights.
+      </FluentMessageBar>
+      <FluentMessageBar heading="Intent warning" intent="warning" open>
+        <FluentIcon slot="icon" name="warning-filled" label="warning" />
+        Message providing information to the user with actionable insights.
+      </FluentMessageBar>
+      <FluentMessageBar heading="Intent error" intent="error" open>
+        <FluentIcon slot="icon" name="dismiss-circle-filled" label="error" />
+        Message providing information to the user with actionable insights.
+      </FluentMessageBar>
+      <FluentMessageBar heading="Intent success" intent="success" open>
+        <FluentIcon slot="icon" name="checkmark-circle-filled" label="success" />
+        Message providing information to the user with actionable insights.
+      </FluentMessageBar>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Shape
+
+The "Shape" example showcases how the Message Bar component can be styled with either rounded or square corners using the shape property, with rounded being the default. Rounded corners are typically suited for component-level message bars, while square corners are ideal for page or app-level message bars.
+
+<code-bubble>
+
+```html
+</style>
+<div class="d-flex flex-column gap-lg">
+  <fui-message-bar heading="Rounded shape" open>
+    This message has rounded shape.
+    <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+  </fui-message-bar>
+  <fui-message-bar heading="Square shape" open shape="square">
+    This message has square shape.
+    <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+  </fui-message-bar>
+</div>
+```
+
+```jsx
+import { FluentIcon, FluentMessageBar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex flex-column gap-lg">
+      <FluentMessageBar heading="Descriptive title" open>
+        This message has rounded shape.
+        <FluentIcon slot="icon" name="info-filled" label="info" />
+      </FluentMessageBar>
+      <FluentMessageBar heading="Descriptive title" open shape="square">
+        This message has square shape.
+        <FluentIcon slot="icon" name="info-filled" label="info" />
+      </FluentMessageBar>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Action
+
+The "Action" example demonstrates how the Message Bar component can include multiple actionable buttons using the `action` slot property. These actions provide users with interactive options directly related to the message content.
+
+<code-bubble>
+
+```html
+<fui-message-bar heading="Descriptive title" open>
+  Message providing information to the user with actionable insights.
+  <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+  <fui-button slot="action">Action</fui-button>
+  <fui-button slot="action">Action</fui-button>
+</fui-message-bar>
+```
+
+```jsx
+import { FluentButton, FluentIcon, FluentMessageBar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentMessageBar heading="Descriptive title" open>
+      Message providing information to the user with actionable insights.
+      <FluentIcon slot="icon" name="info-filled" label="info" />
+      <FluentButton slot="action">Action</FluentButton>
+      <FluentButton slot="action">Action</FluentButton>
+    </FluentMessageBar>
+  );
+};
+```
+
+</code-bubble>
+
+### Dismiss
+
+The "Dismiss" example shows how the Message Bar component can be made dismissible, allowing users to close the message with a close button. This feature provides a smooth transition effect when the message is dismissed.
+
+<code-bubble>
+
+```html
+<style>
+  #messageBar {
+    --message-bar-transition: opacity 0.4s ease;
+  }
+</style>
+<fui-button appearance="primary" class="mb-md" shows="messageBar">Add message</fui-button>
+<fui-message-bar id="messageBar" heading="Descriptive title" dismissible open>
+  Message providing information to the user with actionable insights.
+  <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+  <fui-button slot="action">Action</fui-button>
+  <fui-button slot="action">Action</fui-button>
+</fui-message-bar>
+```
+
+```jsx
+import { FluentButton, FluentIcon, FluentMessageBar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const styles = `
+    fui-message-bar {
+      --message-bar-transition: opacity 0.4s ease;
+    }
+  `;
+  return (
+    <>
+      <div>
+        <FluentButton appearance="primary" className="mb-md" shows="messageBar">
+          Add message
+        </FluentButton>
+        <FluentMessageBar id="messageBar" heading="Descriptive title" dismissible open>
+          Message providing information to the user with actionable insights.
+          <FluentIcon slot="icon" name="info-filled" label="info" />
+          <FluentButton slot="action">Action</FluentButton>
+          <FluentButton slot="action">Action</FluentButton>
+        </FluentMessageBar>
+      </div>
+      <style>{styles}</style>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Animation
+
+The "Animation" example demonstrates how the Message Bar component can be animated using CSS transitions and transforms. The example applies a fade-in and slide-down effect when the message appears. The `--message-bar-transition` CSS variable controls the opacity and transform animations, while `--message-bar-translate-y-start` and `--message-bar-translate-y-end` define the vertical movement. This ensures a smooth visual effect, enhancing the user experience by making the appearance and dismissal of messages feel more natural.
+
+<code-bubble>
+
+```html
+<style>
+  #mBar {
+    --message-bar-transition: opacity 0.4s ease, transform 0.3s ease;
+    --message-bar-translate-y-start: translateY(-20px);
+    --message-bar-translate-y-end: translateY(0);
+  }
+</style>
+<fui-button appearance="primary" class="mb-md" shows="mBar">Add message</fui-button>
+<fui-message-bar id="mBar" heading="Descriptive title" dismissible>
+  Message providing information to the user with actionable insights.
+  <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+  <fui-button slot="action">Action</fui-button>
+  <fui-button slot="action">Action</fui-button>
+</fui-message-bar>
+```
+
+```jsx
+import { FluentButton, FluentIcon, FluentMessageBar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const styles = `
+    fui-message-bar {
+      --message-bar-transition: opacity 0.4s ease, transform 0.3s ease;
+      --message-bar-translate-y-start: translateY(-20px);
+      --message-bar-translate-y-end: translateY(0);
+    }
+  `;
+  return (
+    <>
+      <div>
+        <FluentButton appearance="primary" className="mb-md" shows="message-bar">
+          Add message
+        </FluentButton>
+        <FluentMessageBar id="message-bar" heading="Descriptive title" dismissible>
+          Message providing information to the user with actionable insights.
+          <FluentIcon slot="icon" name="info-filled" label="info" />
+          <FluentButton slot="action">Action</FluentButton>
+          <FluentButton slot="action">Action</FluentButton>
+        </FluentMessageBar>
+      </div>
+      <style>{styles}</style>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Manual Layout
+
+The "Manual Layout" example shows how the layout of the Message Bar can be controlled using the `layout` prop, allowing you to choose between single-line or multi-line layouts. This gives you flexibility to manage the layout without relying on automatic reflow, which is helpful for applications with their own responsive design mechanisms.
+
+<code-bubble>
+
+```html
+<fui-switch label-position="end" id="switch" class="mb-md">
+  <div slot="label">Single line layout</div>
+</fui-switch>
+<fui-message-bar id="mb" heading="Descriptive title" open dismissible layout="single">
+  Message providing information to the user with actionable insights.
+  <fui-icon slot="icon" name="info-filled" label="info"></fui-icon>
+  <fui-button slot="action">Action</fui-button>
+  <fui-button slot="action">Action</fui-button>
+</fui-message-bar>
+<script type="module">
+  const messageBar = document.querySelector('#mb');
+  const switchComponent = document.querySelector('#switch');
+  const labelSlot = switchComponent.querySelector('div[slot="label"]');
+
+  switchComponent.addEventListener('change', event => {
+    if (switchComponent.checked) {
+      messageBar.setAttribute('layout', 'multi');
+      labelSlot.textContent = 'Multi line layout';
+    } else {
+      messageBar.setAttribute('layout', 'single');
+      labelSlot.textContent = 'Single line layout';
+    }
+  });
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import {
+  FluentButton,
+  FluentIcon,
+  FluentMessageBar,
+  FluentSwitch,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [layout, setLayout] = useState<'single' | 'multi'>('single');
+
+  const handleSwitchChange = (event: Event) => {
+    const target = event.target as HTMLInputElement;
+    const isChecked = target.checked;
+    setLayout(isChecked ? 'multi' : 'single');
+  };
+
+  return (
+    <>
+      <FluentSwitch
+        label-position="end"
+        className="mb-md"
+        checked={layout === 'multi'}
+        onChange={handleSwitchChange}
+      >
+        <div slot="label">
+          {layout === 'single' ? 'Single line layout' : 'Multi line layout'}
+        </div>
+      </FluentSwitch>
+      <FluentMessageBar
+        heading="Descriptive title"
+        dismissible
+        open
+        layout={layout}
+      >
+        Message providing information to the user with actionable insights.
+        <FluentIcon slot="icon" name="info-filled" label="info" />
+        <FluentButton slot="action">
+          Action
+        </FluentButton>
+        <FluentButton slot="action">
+          Action
+        </FluentButton>
+      </FluentMessageBar>
+    </>
+  );
+};
+
+```
+
+</code-bubble>

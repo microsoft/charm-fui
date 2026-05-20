@@ -1,0 +1,32 @@
+# Animations
+
+## Duration
+
+The following tokens are used to control the length of time an animation should execute for.
+
+| Token                   | Value |
+| ----------------------- | ----- |
+| `--duration-ultra-fast` | 50ms  |
+| `--duration-faster`     | 100ms |
+| `--duration-fast`       | 150ms |
+| `--duration-normal`     | 200ms |
+| `--duration-gentle`     | 250ms |
+| `--duration-slow`       | 300ms |
+| `--duration-slower`     | 400ms |
+| `--duration-ultra-slow` | 500ms |
+
+## Timing function
+
+The following tokens are used to define the timing function of animations. These are used to control the speed of an animation over time. They define how the intermediate states of the transition are calculated, allowing for more complex and visually appealing animations. The timing function determines the pace of the transition, whether it starts slowly and speeds up, starts quickly and slows down, or maintains a constant speed throughout.
+
+| Token                            | Value                          |
+| -------------------------------- | ------------------------------ |
+| --timing-function-accelerate-max | cubic-bezier(0.9, 0.1, 1, 0.2) |
+| --timing-function-accelerate-mid | cubic-bezier(1, 0, 1, 1)       |
+| --timing-function-accelerate-min | cubic-bezier(0.8, 0, 0.78, 1)  |
+| --timing-function-decelerate-max | cubic-bezier(0.1, 0.9, 0.2, 1) |
+| --timing-function-decelerate-mid | cubic-bezier(0, 0, 0, 1)       |
+| --timing-function-decelerate-min | cubic-bezier(0.33, 0, 0.1, 1)  |
+| --timing-function-easy-ease-max  | cubic-bezier(0.8, 0, 0.2, 1)   |
+| --timing-function-easy-ease      | cubic-bezier(0.33, 0, 0.67, 1) |
+| --timing-function-linear         | cubic-bezier(0, 0, 1, 1)       |

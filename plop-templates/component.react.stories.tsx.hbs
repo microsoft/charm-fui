@@ -1,0 +1,26 @@
+import React from 'react';
+import { Meta, StoryObj } from '@storybook/react';
+import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { Fluent{{pascalCase name}} } from '../../../react/index.js';
+
+const { args, reactArgTypes, events } = getStorybookHelpers('fui-{{kebabCase name}}');
+
+const meta: Meta<typeof Fluent{{pascalCase name}}> = {
+  title: '{{pascalCase name}}',
+  component: Fluent{{pascalCase name}},
+  args,
+  argTypes: reactArgTypes,
+  parameters: {
+    actions: {
+      handles: events,
+    },
+  }
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Fluent{{pascalCase name}} | typeof args>;
+
+export const Default: Story = {
+  render: args => <Fluent{{pascalCase name}} {...args}>{args['default-slot']}</Fluent{{pascalCase name}}>,
+};

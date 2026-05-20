@@ -1,0 +1,254 @@
+### Badge
+
+A badge is a small component typically used in user interfaces to convey additional information or status in a compact visual form.
+
+<code-bubble>
+
+```html
+<fui-badge></fui-badge>
+```
+
+```jsx
+import { FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentBadge />;
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+A badge can have a `ghost`, `filled`, `outline`, or `tint` appearance. The default is `filled`.
+<code-bubble>
+
+```html
+<fui-badge color="brand">filled</fui-badge>
+<fui-badge appearance="ghost" color="brand">ghost</fui-badge>
+<fui-badge appearance="outline" color="brand">outline</fui-badge>
+<fui-badge appearance="tint" color="brand">tint</fui-badge>
+```
+
+```jsx
+import { FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentBadge color="brand">filled</FluentBadge>
+      <FluentBadge appearance="ghost" color="brand">
+        ghost
+      </FluentBadge>
+      <FluentBadge appearance="outline" color="brand">
+        outline
+      </FluentBadge>
+      <FluentBadge appearance="tint" color="brand">
+        tint
+      </FluentBadge>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Sizes
+
+A badge supports `tiny`, `extra-small`, `small`, `medium`, `large`, and `extra-large` sizes. The default is `medium`.
+
+<code-bubble>
+
+```html
+<fui-badge size="tiny"></fui-badge>
+<fui-badge size="extra-small"></fui-badge>
+<fui-badge size="small"></fui-badge>
+<fui-badge size="medium"></fui-badge>
+<fui-badge size="large"></fui-badge>
+<fui-badge size="extra-large"></fui-badge>
+```
+
+```jsx
+import { FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentBadge size="tiny" />
+      <FluentBadge size="extra-small" />
+      <FluentBadge size="small" />
+      <FluentBadge size="medium" />
+      <FluentBadge size="large" />
+      <FluentBadge size="extra-large" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Shapes
+
+A badge can have `square`, `rounded` or `circular` shape. The default is `circular`.
+
+<code-bubble>
+
+```html
+<fui-badge shape="circular"></fui-badge>
+<fui-badge shape="square"></fui-badge>
+<fui-badge shape="rounded"></fui-badge>
+```
+
+```jsx
+import { FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentBadge shape="circular" />
+      <FluentBadge shape="square" />
+      <FluentBadge shape="rounded" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Color
+
+A badge can have different colors. The available colors are `brand`, `danger`, `important`, `informative`, `severe`, `subtle`, `success` or `warning`. The default is `brand`.
+
+<code-bubble>
+```html
+<fui-badge color="brand">brand</fui-badge>
+<fui-badge color="danger">danger</fui-badge>
+<fui-badge color="important">important</fui-badge>
+<fui-badge color="informative">informative</fui-badge>
+<fui-badge color="severe">severe</fui-badge>
+<fui-badge color="subtle">subtle</fui-badge>
+<fui-badge color="success">success</fui-badge>
+<fui-badge color="warning">warning</fui-badge>
+```
+
+```jsx
+import { FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentBadge color="brand">brand</FluentBadge>
+      <FluentBadge color="danger">danger</FluentBadge>
+      <FluentBadge color="important">important</FluentBadge>
+      <FluentBadge color="informative">informative</FluentBadge>
+      <FluentBadge color="severe">severe</FluentBadge>
+      <FluentBadge color="subtle">subtle</FluentBadge>
+      <FluentBadge color="success">success</FluentBadge>
+      <FluentBadge color="warning">warning</FluentBadge>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Icon
+
+A badge can display an icon. If the icon is meaningful, then either the icon must have a label or the parent control's label must include the information conveyed by the icon.
+
+<code-bubble>
+
+```html
+<fui-badge size="large">
+  <fui-icon name="user" label="user"></fui-icon>
+</fui-badge>
+```
+
+```jsx
+import { FluentBadge, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentBadge size="large">
+      <FluentIcon name="user" label="user" />
+    </FluentBadge>
+  );
+};
+```
+
+</code-bubble>
+
+### Presence In Office
+
+The status attribute supports `available`, `away`, `busy`, `do-not-disturb`, `offline`, `out-of-office`, `blocked` and `unknown` status. The default is `available`. `In-office` location availability is implied by the absence of the `out-of-office` property.
+
+<code-bubble>
+```html
+<fui-badge status="available"></fui-badge>
+<fui-badge status="away"></fui-badge>
+<fui-badge status="busy"></fui-badge>
+<fui-badge status="do-not-disturb"></fui-badge>
+<fui-badge status="offline"></fui-badge>
+<fui-badge status="out-of-office"></fui-badge>
+<fui-badge status="blocked"></fui-badge>
+<fui-badge status="unknown"></fui-badge>
+```
+
+```jsx
+import { FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentBadge status="available" />
+      <FluentBadge status="away" />
+      <FluentBadge status="busy" />
+      <FluentBadge status="do-not-disturb" />
+      <FluentBadge status="offline" />
+      <FluentBadge status="out-of-office" />
+      <FluentBadge status="blocked" />
+      <FluentBadge status="unknown" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Presence Out Of Office
+
+The status attribute supports `available`, `away`, `busy`, `do-not-disturb`, `offline`, `out-of-office`, `blocked` and `unknown` status. The default is `available`. `Out-of-office` status is determined by simply adding `out-of-office`.
+
+<code-bubble>
+
+```html
+<fui-badge status="available" out-of-office></fui-badge>
+<fui-badge status="away" out-of-office></fui-badge>
+<fui-badge status="busy" out-of-office></fui-badge>
+<fui-badge status="do-not-disturb" out-of-office></fui-badge>
+<fui-badge status="offline" out-of-office></fui-badge>
+<fui-badge status="out-of-office" out-of-office></fui-badge>
+<fui-badge status="blocked" out-of-office></fui-badge>
+<fui-badge status="unknown" out-of-office></fui-badge>
+```
+
+```jsx
+import { FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentBadge status="available" outOfOffice />
+      <FluentBadge status="away" outOfOffice />
+      <FluentBadge status="busy" outOfOffice />
+      <FluentBadge status="do-not-disturb" outOfOffice />
+      <FluentBadge status="offline" outOfOffice />
+      <FluentBadge status="out-of-office" outOfOffice />
+      <FluentBadge status="blocked" outOfOffice />
+      <FluentBadge status="unknown" outOfOffice />
+    </>
+  );
+};
+```
+
+</code-bubble>

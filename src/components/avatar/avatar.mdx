@@ -1,0 +1,617 @@
+### Avatar
+
+An Avatar is a graphical representation of the user, team, or entity. Avatar component can support images, icons, or letters, as well as various sizes and shapes.
+
+<code-bubble>
+
+```html
+<fui-avatar>
+  <fui-icon name="person" label="user"></fui-icon>
+</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAvatar>
+      <FluentIcon name="person" label="user" />
+    </FluentAvatar>
+  );
+};
+```
+
+</code-bubble>
+
+### Name
+
+The name is used to determine the initials displayed by the Avatar component. It is also read by screen readers.
+
+<code-bubble>
+
+```html
+<fui-avatar name="Ashley McCarthy" label="Ashley McCarthy"></fui-avatar>
+```
+
+```jsx
+import { FluentAvatar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentAvatar name="Ashley McCarthy" label="Ashley McCarthy" />;
+};
+```
+
+</code-bubble>
+
+### Image
+
+An avatar can display an image.
+
+<code-bubble>
+
+```html
+<fui-avatar
+  label="Katri Athokas"
+  image="https://fabricweb.azureedge.net/fabric-website/assets/images/avatar/KatriAthokas.jpg"
+></fui-avatar>
+```
+
+```jsx
+import { FluentAvatar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAvatar
+      label="Katri Athokas"
+      image="https://fabricweb.azureedge.net/fabric-website/assets/images/avatar/KatriAthokas.jpg"
+    />
+  );
+};
+```
+
+</code-bubble>
+
+### Icon
+
+An avatar can display an icon. The icon will only be shown when there is no image or initials available.
+
+<code-bubble>
+
+```html
+<fui-avatar>
+  <fui-icon name="person" label="user"></fui-icon>
+</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAvatar>
+      <FluentIcon name="person" label="user" />
+    </FluentAvatar>
+  );
+};
+```
+
+</code-bubble>
+
+### Badge
+
+An avatar can have a badge to indicate its presence status. See the Badge component for more info.
+
+<code-bubble>
+
+```html
+<fui-avatar name="Lydia Bauer" label="Lydia Bauer">
+  <fui-badge slot="status-indicator" size="extra-small" status="available"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Amanda Bullock" label="Amanda Bullock">
+  <fui-badge slot="status-indicator" size="extra-small" status="busy"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Henry Borden" label="Henry Borden">
+  <fui-badge slot="status-indicator" size="extra-small" status="out-of-office"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Robin Caruso" label="Robin Caruso">
+  <fui-badge slot="status-indicator" size="extra-small" status="away"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Tim Duncan">
+  label="Tim Duncan">
+  <fui-badge slot="status-indicator" size="extra-small" status="offline"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Cameron Everheart" label="Cameron Everheart">
+  <fui-badge slot="status-indicator" size="extra-small" status="do-not-disturb"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Wanda Howard" label="Wanda Howard">
+  <fui-badge slot="status-indicator" size="extra-small" status="blocked"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Mona Knight" label="Mona Knight">
+  <fui-badge
+    slot="status-indicator"
+    size="extra-small"
+    out-of-office
+    status="available"
+  ></fui-badge>
+</fui-avatar>
+<fui-avatar name="Allan Munger" label="Allan Munger">
+  <fui-badge slot="status-indicator" size="extra-small" out-of-office status="busy"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Erik Nash" label="Erik Nash">
+  <fui-badge
+    slot="status-indicator"
+    size="extra-small"
+    out-of-office
+    status="out-of-office"
+  ></fui-badge>
+</fui-avatar>
+<fui-avatar name="Daisy Patterson" label="Daisy Patterson">
+  <fui-badge slot="status-indicator" size="extra-small" out-of-office status="away"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Kevin Smith" label="Kevin Smith">
+  <fui-badge slot="status-indicator" size="extra-small" out-of-office status="offline"></fui-badge>
+</fui-avatar>
+<fui-avatar name="Elliot Williams" label="Elliot Williams">
+  <fui-badge
+    slot="status-indicator"
+    size="extra-small"
+    out-of-office
+    status="do-not-disturb"
+  ></fui-badge>
+</fui-avatar>
+<fui-avatar name="Wanda Howard" label="Wanda Howard">
+  <fui-badge slot="status-indicator" size="extra-small" out-of-office status="blocked"></fui-badge>
+</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar, FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentAvatar name="Lydia Bauer" label="Lydia Bauer">
+        <FluentBadge size="extra-small" slot="status-indicator" status="available" />
+      </FluentAvatar>
+      <FluentAvatar name="Amanda Bullock" label="Amanda Bullock">
+        <FluentBadge size="extra-small" slot="status-indicator" status="busy" />
+      </FluentAvatar>
+      <FluentAvatar name="Henry Borden" label="Henry Borden">
+        <FluentBadge size="extra-small" slot="status-indicator" status="out-of-office" />
+      </FluentAvatar>
+      <FluentAvatar name="Robin Caruso" label="Robin Caruso">
+        <FluentBadge size="extra-small" slot="status-indicator" status="away" />
+      </FluentAvatar>
+      <FluentAvatar name="Tim Duncan" label="Tim Duncan">
+        <FluentBadge size="extra-small" slot="status-indicator" status="offline" />
+      </FluentAvatar>
+      <FluentAvatar name="Cameron Everheart" label="Cameron Everheart">
+        <FluentBadge size="extra-small" slot="status-indicator" status="do-not-disturb" />
+      </FluentAvatar>
+      <FluentAvatar name="Wanda Howard" label="Wanda Howard">
+        <FluentBadge size="extra-small" slot="status-indicator" status="blocked" />
+      </FluentAvatar>
+      <FluentAvatar name="Mona Knight" label="Mona Knight">
+        <FluentBadge size="extra-small" slot="status-indicator" outOfOffice status="available" />
+      </FluentAvatar>
+      <FluentAvatar name="Allan Munger" label="Allan Munger">
+        <FluentBadge size="extra-small" slot="status-indicator" outOfOffice status="busy" />
+      </FluentAvatar>
+      <FluentAvatar name="Erik Nash" label="Erik Nash">
+        <FluentBadge
+          size="extra-small"
+          slot="status-indicator"
+          outOfOffice
+          status="out-of-office"
+        />
+      </FluentAvatar>
+      <FluentAvatar name="Daisy Patterson" label="Daisy Patterson">
+        <FluentBadge size="extra-small" slot="status-indicator" outOfOffice status="away" />
+      </FluentAvatar>
+      <FluentAvatar name="Kevin Smith" label="Kevin Smith">
+        <FluentBadge size="extra-small" slot="status-indicator" outOfOffice status="offline" />
+      </FluentAvatar>
+      <FluentAvatar name="Elliot Williams" label="Elliot Williams">
+        <FluentBadge
+          size="extra-small"
+          slot="status-indicator"
+          outOfOffice
+          status="do-not-disturb"
+        />
+      </FluentAvatar>
+      <FluentAvatar name="Wanda Howard" label="Wanda Howard">
+        <FluentBadge size="extra-small" slot="status-indicator" outOfOffice status="blocked" />
+      </FluentAvatar>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Badge Icon
+
+An avatar can have a custom icon inside the badge.
+
+<code-bubble>
+
+```html
+<fui-avatar name="John Doe" label="John Doe">
+  <fui-badge slot="status-indicator"><fui-icon name="warning"></fui-icon></fui-badge>
+</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAvatar name="John Doe" label="John Doe">
+      <FluentIcon name="warning" slot="status-indicator" />
+    </FluentAvatar>
+  );
+};
+```
+
+</code-bubble>
+
+### Shape: square
+
+An avatar can have a square shape.
+
+<code-bubble>
+
+```html
+<fui-avatar shape="square">
+  <fui-icon name="person" label="user"></fui-icon>
+</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAvatar shape="square">
+      <FluentIcon name="person" label="user" />
+    </FluentAvatar>
+  );
+};
+```
+
+</code-bubble>
+
+### Color: brand
+
+An avatar can use the brand color from the theme's palette.
+
+<code-bubble>
+
+```html
+<fui-avatar color="brand">
+  <fui-icon name="person" label="user"></fui-icon>
+</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAvatar color="brand">
+      <FluentIcon name="person" label="user" />
+    </FluentAvatar>
+  );
+};
+```
+
+</code-bubble>
+
+### Color: colorful
+
+An avatar can have the color be automatically picked based on the name prop.
+
+<code-bubble>
+
+```html
+<div class="d-flex gap-md">
+  <fui-avatar color="colorful" name="Kate Anderson" label="Kate Anderson"></fui-avatar>
+  <fui-avatar color="colorful" name="Evan Albright" label="Evan Albright"></fui-avatar>
+  <fui-avatar color="colorful" name="Charles Edsel" label="Charles Edsel"></fui-avatar>
+  <fui-avatar color="colorful" name="Will Helm" label="Will Helm"></fui-avatar>
+  <fui-avatar color="colorful" name="Matthew Knight" label="Matthew Knight"></fui-avatar>
+  <fui-avatar color="colorful" name="Amber Miller" label="Amber Miller"></fui-avatar>
+  <fui-avatar color="colorful" name="Dylan Phipps" label="Dylan Phipps"></fui-avatar>
+  <fui-avatar color="colorful" name="Robert Tyler" label="Robert Tyler"></fui-avatar>
+  <fui-avatar color="colorful" name="Kim Stark" label="Kim Stark"></fui-avatar>
+  <fui-avatar color="colorful" name="Eli Whitney" label="Eli Whitney"></fui-avatar>
+  <fui-avatar color="colorful" id-for-color="98">
+    <fui-icon name="person" label="user"></fui-icon>
+  </fui-avatar>
+  <fui-avatar color="colorful" id-for-color="Guest">
+    <fui-icon name="person" label="user"></fui-icon>
+  </fui-avatar>
+</div>
+```
+
+```jsx
+import { FluentAvatar, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentAvatar color="colorful" name="Kate Anderson" label="Kate Anderson" />
+      <FluentAvatar color="colorful" name="Evan Albright" label="Evan Albright" />
+      <FluentAvatar color="colorful" name="Charles Edsel" label="Charles Edsel" />
+      <FluentAvatar color="colorful" name="Will Helm" label="Will Helm" />
+      <FluentAvatar color="colorful" name="Matthew Knight" label="Matthew Knight" />
+      <FluentAvatar color="colorful" name="Amber Miller" label="Amber Miller" />
+      <FluentAvatar color="colorful" name="Dylan Phipps" label="Dylan Phipps" />
+      <FluentAvatar color="colorful" name="Robert Tyler" label="Robert Tyler" />
+      <FluentAvatar color="colorful" name="Kim Stark" label="Kim Stark" />
+      <FluentAvatar color="colorful" name="Eli Whitney" label="Eli Whitney" />
+      <FluentAvatar color="colorful" id-for-color="98">
+        <FluentIcon name="person" label="user" />
+      </FluentAvatar>
+      <FluentAvatar color="colorful" id-for-color="Guest">
+        <FluentIcon name="person" label="user" />
+      </FluentAvatar>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Color: named color
+
+An avatar can have a specific named color from the theme's color palette (e.g. `seafoam`, `grape`, or `pumpkin`).
+
+<code-bubble>
+
+```html
+<fui-avatar initials="DR" color="dark-red" label="user" name="darkRed avatar"></fui-avatar>
+<fui-avatar initials="CR" color="cranberry" label="user" name="cranberry avatar"></fui-avatar>
+<fui-avatar initials="RE" color="red" label="user" name="red avatar"></fui-avatar>
+<fui-avatar initials="PU" color="pumpkin" label="user" name="pumpkin avatar"></fui-avatar>
+<fui-avatar initials="PE" color="peach" label="user" name="peach avatar"></fui-avatar>
+<fui-avatar initials="MA" color="marigold" label="user" name="marigold avatar"></fui-avatar>
+<fui-avatar initials="GO" color="gold" label="user" name="gold avatar"></fui-avatar>
+<fui-avatar initials="BS" color="brass" label="user" name="brass avatar"></fui-avatar>
+<fui-avatar initials="BR" color="brown" label="user" name="brown avatar"></fui-avatar>
+<fui-avatar initials="FO" color="forest" label="user" name="forest avatar"></fui-avatar>
+<fui-avatar initials="SE" color="seafoam" label="user" name="seafoam avatar"></fui-avatar>
+<fui-avatar initials="DG" color="dark-green" label="user" name="darkGreen avatar"></fui-avatar>
+<fui-avatar initials="LT" color="light-teal" label="user" name="lightTeal avatar"></fui-avatar>
+<fui-avatar initials="TE" color="teal" label="user" name="teal avatar"></fui-avatar>
+<fui-avatar initials="ST" color="steel" label="user" name="steel avatar"></fui-avatar>
+<fui-avatar initials="BL" color="blue" label="user" name="blue avatar"></fui-avatar>
+<fui-avatar initials="RB" color="royal-blue" label="user" name="royalBlue avatar"></fui-avatar>
+<fui-avatar initials="CO" color="cornflower" label="user" name="cornflower avatar"></fui-avatar>
+<fui-avatar initials="NA" color="navy" label="user" name="navy avatar"></fui-avatar>
+<fui-avatar initials="LA" color="lavender" label="user" name="lavender avatar"></fui-avatar>
+<fui-avatar initials="PU" color="purple" label="user" name="purple avatar"></fui-avatar>
+<fui-avatar initials="GR" color="grape" label="user" name="grape avatar"></fui-avatar>
+<fui-avatar initials="LI" color="lilac" label="user" name="lilac avatar"></fui-avatar>
+<fui-avatar initials="PI" color="pink" label="user" name="pink avatar"></fui-avatar>
+<fui-avatar initials="MA" color="magenta" label="user" name="magenta avatar"></fui-avatar>
+<fui-avatar initials="PL" color="plum" label="user" name="plum avatar"></fui-avatar>
+<fui-avatar initials="BE" color="beige" label="user" name="beige avatar"></fui-avatar>
+<fui-avatar initials="MI" color="mink" label="user" name="mink avatar"></fui-avatar>
+<fui-avatar initials="PL" color="platinum" label="user" name="platinum avatar"></fui-avatar>
+<fui-avatar initials="AN" color="anchor" label="user" name="anchor avatar"></fui-avatar>
+```
+
+```jsx
+import { FluentAvatar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentAvatar initials="DR" label="user" color="dark-red" name="darkRed avatar" />
+      <FluentAvatar initials="CR" label="user" color="cranberry" name="cranberry avatar" />
+      <FluentAvatar initials="RE" label="user" color="red" name="red avatar" />
+      <FluentAvatar initials="PU" label="user" color="pumpkin" name="pumpkin avatar" />
+      <FluentAvatar initials="PE" label="user" color="peach" name="peach avatar" />
+      <FluentAvatar initials="MA" label="user" color="marigold" name="marigold avatar" />
+      <FluentAvatar initials="GO" label="user" color="gold" name="gold avatar" />
+      <FluentAvatar initials="BS" label="user" color="brass" name="brass avatar" />
+      <FluentAvatar initials="BR" label="user" color="brown" name="brown avatar" />
+      <FluentAvatar initials="FO" label="user" color="forest" name="forest avatar" />
+      <FluentAvatar initials="SE" label="user" color="seafoam" name="seafoam avatar" />
+      <FluentAvatar initials="DG" label="user" color="dark-green" name="darkGreen avatar" />
+      <FluentAvatar initials="LT" label="user" color="light-teal" name="lightTeal avatar" />
+      <FluentAvatar initials="TE" label="user" color="teal" name="teal avatar" />
+      <FluentAvatar initials="ST" label="user" color="steel" name="steel avatar" />
+      <FluentAvatar initials="BL" label="user" color="blue" name="blue avatar" />
+      <FluentAvatar initials="RB" label="user" color="royal-blue" name="royalBlue avatar" />
+      <FluentAvatar initials="CO" label="user" color="cornflower" name="cornflower avatar" />
+      <FluentAvatar initials="NA" label="user" color="navy" name="navy avatar" />
+      <FluentAvatar initials="LA" label="user" color="lavender" name="lavender avatar" />
+      <FluentAvatar initials="PU" label="user" color="purple" name="purple avatar" />
+      <FluentAvatar initials="GR" label="user" color="grape" name="grape avatar" />
+      <FluentAvatar initials="LI" label="user" color="lilac" name="lilac avatar" />
+      <FluentAvatar initials="PI" label="user" color="pink" name="pink avatar" />
+      <FluentAvatar initials="MA" label="user" color="magenta" name="magenta avatar" />
+      <FluentAvatar initials="PL" label="user" color="plum" name="plum avatar" />
+      <FluentAvatar initials="BE" label="user" color="beige" name="beige avatar" />
+      <FluentAvatar initials="MI" label="user" color="mink" name="mink avatar" />
+      <FluentAvatar initials="PL" label="user" color="platinum" name="platinum avatar" />
+      <FluentAvatar initials="AN" label="user" color="anchor" name="anchor avatar" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Active
+
+An avatar can communicate whether a user is currently active (for example, speaking or typing). Avatar supports `active`, `inactive`, and `unset`. The default is `unset`.
+
+<code-bubble>
+
+```html
+<fui-avatar active="active" active-appearance="ring" name="Anna Mercury">
+  <fui-badge slot="status-indicator" size="extra-small" status="away"></fui-badge>
+</fui-avatar>
+<fui-avatar active="inactive" name="Isaac Feldman" label="Isaac Feldman">
+  <fui-badge slot="status-indicator" size="extra-small" status="away"></fui-badge>
+</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar, FluentBadge } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentAvatar active="active" active-appearance="ring" name="Anna Mercury">
+        <FluentBadge size="extra-small" status="away" slot="status-indicator" />
+      </FluentAvatar>
+      <FluentAvatar active="inactive" name="Isaac Feldman" label="Isaac Feldman">
+        <FluentBadge size="extra-small" status="away" slot="status-indicator" />
+      </FluentAvatar>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Active Appearance
+
+An avatar can have different appearances when `active="active"`. Avatar supports `ring`, `shadow`, and `ring-shadow`. The default is `ring`.
+
+<code-bubble>
+
+```html
+<fui-avatar active="active" active-appearance="ring" name="Ring" label="user"></fui-avatar>
+<fui-avatar active="active" active-appearance="shadow" name="Shadow" label="user"></fui-avatar>
+<fui-avatar
+  active="active"
+  active-appearance="ring-shadow"
+  name="Ring Shadow"
+  label="user"
+></fui-avatar>
+```
+
+```jsx
+import { FluentAvatar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentAvatar active="active" activeAppearance="ring" name="Ring" label="user" />
+      <FluentAvatar active="active" activeAppearance="shadow" name="Shadow" label="user" />
+      <FluentAvatar
+        active="active"
+        activeAppearance="ring-shadow"
+        name="Ring Shadow"
+        label="user"
+      />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Initials: Custom Initials
+
+An avatar can display custom initials by setting the `initials` prop. It is generally recommended to use the `name` prop instead, as that will automatically determine the initials and display them.
+
+<code-bubble>
+
+```html
+<fui-avatar initials="CRF" label="user"></fui-avatar>
+```
+
+```jsx
+import { FluentAvatar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentAvatar initials="CRF" label="user" />;
+};
+```
+
+</code-bubble>
+
+### Size
+
+Avatar supports a range of sizes from 16 to 128. The default is 32.
+
+<code-bubble>
+
+```html
+<fui-avatar size="16" label="user">16</fui-avatar>
+<fui-avatar size="20" label="user">20</fui-avatar>
+<fui-avatar size="24" label="user">24</fui-avatar>
+<fui-avatar size="28" label="user">28</fui-avatar>
+<fui-avatar size="32" label="user">32</fui-avatar>
+<fui-avatar size="36" label="user">36</fui-avatar>
+<fui-avatar size="40" label="user">40</fui-avatar>
+<fui-avatar size="48" label="user">48</fui-avatar>
+<fui-avatar size="56" label="user">56</fui-avatar>
+<fui-avatar size="64" label="user">64</fui-avatar>
+<fui-avatar size="72" label="user">72</fui-avatar>
+<fui-avatar size="96" label="user">96</fui-avatar>
+<fui-avatar size="120" label="user">120</fui-avatar>
+<fui-avatar size="128" label="user">128</fui-avatar>
+```
+
+```jsx
+import { FluentAvatar } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentAvatar size="16" label="user">
+        16
+      </FluentAvatar>
+      <FluentAvatar size="20" label="user">
+        20
+      </FluentAvatar>
+      <FluentAvatar size="24" label="user">
+        24
+      </FluentAvatar>
+      <FluentAvatar size="28" label="user">
+        28
+      </FluentAvatar>
+      <FluentAvatar size="32" label="user">
+        32
+      </FluentAvatar>
+      <FluentAvatar size="36" label="user">
+        36
+      </FluentAvatar>
+      <FluentAvatar size="40" label="user">
+        40
+      </FluentAvatar>
+      <FluentAvatar size="48" label="user">
+        48
+      </FluentAvatar>
+      <FluentAvatar size="56" label="user">
+        56
+      </FluentAvatar>
+      <FluentAvatar size="64" label="user">
+        64
+      </FluentAvatar>
+      <FluentAvatar size="72" label="user">
+        72
+      </FluentAvatar>
+      <FluentAvatar size="96" label="user">
+        96
+      </FluentAvatar>
+      <FluentAvatar size="120" label="user">
+        120
+      </FluentAvatar>
+      <FluentAvatar size="128" label="user">
+        128
+      </FluentAvatar>
+    </>
+  );
+};
+```
+
+</code-bubble>

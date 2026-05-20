@@ -1,0 +1,59 @@
+# ButtonGroupOverflow
+
+The ButtonGroupOverflow component extends Overflow to work with nested button groups.
+
+## Slots
+
+- Start slot is used for static content before the collapsible content
+- Default slot is used for collapsible content
+- End slot is used for static content after the collapsible content
+
+## Examples
+
+<code-bubble>
+
+```html
+<fui-button-group>
+  <fui-button-group-overflow>
+    <fui-button-group>
+      <fui-button>Home</fui-button>
+      <fui-button>About</fui-button>
+      <fui-button>Contact</fui-button>
+    </fui-button-group>
+    <fui-button-group>
+      <fui-button>Account</fui-button>
+      <fui-button>Settings</fui-button>
+      <fui-button>Help</fui-button>
+    </fui-button-group>
+  </fui-button-group-overflow>
+</fui-button-group>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentButtonGroupOverflow,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButtonGroup>
+      <FluentButtonGroupOverflow>
+        <FluentButtonGroup>
+          <FluentButton>Home</FluentButton>
+          <FluentButton>About</FluentButton>
+          <FluentButton>Contact</FluentButton>
+        </FluentButtonGroup>
+        <FluentButtonGroup>
+          <FluentButton>Account</FluentButton>
+          <FluentButton>Settings</FluentButton>
+          <FluentButton>Help</FluentButton>
+        </FluentButtonGroup>
+      </FluentButtonGroupOverflow>
+    </FluentButtonGroup>
+  );
+};
+```
+
+</code-bubble>

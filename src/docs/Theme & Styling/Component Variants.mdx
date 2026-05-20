@@ -1,0 +1,83 @@
+# Component variants
+
+There are a few ways to customize the appearance and behavior of the components to create variants.
+
+The idea of variants is to produce customized versions of components that fit the context and requirements of your application. This can include changes to appearance, behavior, content, or all of these.
+
+Sometimes, variants can be easily generated through the provided visual attributes. Other times, your application may customize slot content. In more complex cases, you may require application-specific variants that wrap existing components or create new compositions.
+
+## Visual attributes
+
+Several components include an `appearance` attribute that allows selecting a built-in visual variant. This is a quick way to change the appearance of a component without needing to write custom CSS.
+
+> The appearance ties back to design system tokens as expressed through custom properties. Refer back to [component styling](/?path=/docs/docs-theme-styling-component-styling--docs) for more information on how to customize these tokens, or learn about [branding the theme](/?path=/docs/docs-theme-styling-branding-the-theme--docs).
+
+For example, the button component includes an `appearance` attribute that can be set to 'default', 'primary', 'outline', 'subtle', or 'transparent'.
+
+```html
+<fui-button>Default Button</fui-button>
+<fui-button appearance="primary">Primary Button</fui-button>
+<fui-button appearance="outline">Outline Button</fui-button>
+<fui-button appearance="subtle">Subtle Button</fui-button>
+<fui-button appearance="transparent">Transparent Button</fui-button>
+```
+
+Other components may include additional visual-related attributes, such as `size` or `color`.
+
+Some visual attributes also convey state, such as `disabled` or `checked`.
+
+## Slots and custom content
+
+Slots are used to define the content of a component. They are placeholders that allow you to insert content into the component's template.
+
+Most components include either named or default slots that allow you to provide custom content. This can be used to create variants that include text content or elements such as icons, images, or other components.
+
+For example, the button component includes slots for `start` and `end` content. You can use these slots to add icons or other elements to the button.
+
+```html
+<fui-button>
+  <fui-icon name="person" slot="start"></fui-icon>
+  Profile
+</fui-button>
+```
+
+Important to know is that slotted elements and content are not styled by the component beyond [inheritable CSS properties](https://web.dev/learn/css/inheritance/#which_properties_are_inherited_by_default). Native HTML elements will by default use global styles, and custom elements (like the `fui-icon` in the example above) may use their own scoped styles. You may need to apply custom styles to the slotted elements to ensure they fit the component's appearance.
+
+Consider taking advantage of [utility classes](/?path=/docs/docs-theme-styling-theme-features--docs) to apply consistent styles to slotted elements for non-inherited styles.
+
+## Application-specific variants
+
+In more complex cases, the requirements of your variant may lead to creating a new component that wraps existing components and creates a new composition. You may determine this is necessary if you find you need to repeatedly apply customizations, or if you need to add new functionality that is not available through the existing component.
+
+For example, you may require a profile menu that includes a specific icon, and outputs a dropdown menu. You could create a new component that wraps the composition of the button with icon and the menu components.
+
+While [Lit](https://lit.dev/) is used for the base library components and the following example, you can use any framework to create your custom components.
+
+```javascript
+import { html, LitElement } from 'lit';
+
+import '@charm-ux/fui/dist/components/button/index.js';
+import '@charm-ux/fui/dist/components/icon/index.js';
+import '@charm-ux/fui/dist/components/menu/index.js';
+import '@charm-ux/fui/dist/components/menu-item/index.js';
+
+export class ProfileMenu extends LitElement {
+  render() {
+    return html`
+      <fui-menu>
+        <fui-button slot="trigger">
+          <fui-icon name="person" slot="start"></fui-icon>
+          Profile
+        </fui-button>
+        <fui-menu-item>
+          <fui-menu-item href="/">Dashboard</fui-menu-item>
+          <fui-menu-item href="/account/">Account</fui-menu-item>
+          <fui-menu-item href="/settings/">Settings</fui-menu-item>
+        </fui-menu-item>
+      </fui-menu>
+    `;
+  }
+}
+
+customElements.define('profile-menu', ProfileMenu);
+```

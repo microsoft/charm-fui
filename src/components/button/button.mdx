@@ -1,0 +1,483 @@
+<div class="sb-unstyled">
+
+### Button
+
+A button triggers an action or event when activated.
+
+<code-bubble>
+
+```html
+<fui-button>Default</fui-button>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentButton>Default</FluentButton>;
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+- `default`: the button appears with the default style.
+- `primary`: emphasizes the button as a primary action.
+- `outline`: removes background styling.
+- `subtle`: minimizes emphasis to blend into the background until hovered or focused.
+- `transparent`: removes background and border styling.
+
+<code-bubble>
+
+```html
+<div style="d-flex gap-md">
+  <fui-button>Default</fui-button>
+  <fui-button appearance="primary">Primary</fui-button>
+  <fui-button appearance="outline">Outline</fui-button>
+  <fui-button appearance="subtle">Subtle</fui-button>
+  <fui-button appearance="transparent">Transparent</fui-button>
+  <br />
+  <fui-button appearance="link">Link</fui-button>
+  <fui-button appearance="subtle-link">Subtle Link</fui-button>
+</div>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex gap-md">
+      <FluentButton>Default</FluentButton>
+      <FluentButton appearance="primary">Primary</FluentButton>
+      <FluentButton appearance="outline">Outline</FluentButton>
+      <FluentButton appearance="subtle">Subtle</FluentButton>
+      <FluentButton appearance="transparent">Transparent</FluentButton>
+      <br />
+      <FluentButton appearance="link">Link</FluentButton>
+      <FluentButton appearance="subtle-link">Subtle Link</FluentButton>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Shape
+
+A button can be rounded, circular, or square.
+
+<code-bubble>
+
+```html
+<div style="d-flex gap-md">
+  <fui-button shape="rounded">Rounded</fui-button>
+  <fui-button shape="circular">Circular</fui-button>
+  <fui-button shape="square">Square</fui-button>
+</div>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex gap-md">
+      <FluentButton shape="rounded">Rounded</FluentButton>
+      <FluentButton shape="circular">Circular</FluentButton>
+      <FluentButton shape="square">Square</FluentButton>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Icon
+
+Button has an `icon-only` attribute that can set just the icon as the Button's content.
+
+<code-bubble>
+
+```html
+<fui-button icon-only>
+  <fui-icon name="person" label="user"></fui-icon>
+</fui-button>
+```
+
+```jsx
+import { FluentButton, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButton iconOnly>
+      <FluentIcon name="person" label="user" />
+    </FluentButton>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+A button supports small, medium and large size. Default size is medium.
+
+<code-bubble>
+
+```html
+<div style="d-flex gap-md">
+  <fui-button size="small">Small</fui-button>
+  <fui-button size="small">
+    Small with icon
+    <fui-icon slot="start" name="person"></fui-icon>
+  </fui-button>
+  <fui-button size="small" icon-only><fui-icon name="person" label="user"></fui-icon></fui-button>
+</div>
+<div style="d-flex gap-md">
+  <fui-button size="medium">Medium</fui-button>
+  <fui-button size="medium">
+    Medium with icon
+    <fui-icon slot="start" name="person"></fui-icon>
+  </fui-button>
+  <fui-button size="medium" icon-only><fui-icon name="person" label="user"></fui-icon></fui-button>
+</div>
+<div style="d-flex gap-md">
+  <fui-button size="large">Large</fui-button>
+  <fui-button size="large">
+    Large with icon
+    <fui-icon slot="start" name="person"></fui-icon>
+  </fui-button>
+  <fui-button size="large" icon-only><fui-icon name="person" label="user"></fui-icon></fui-button>
+</div>
+```
+
+```jsx
+import { FluentButton, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex gap-md">
+      <FluentButton size="small">Small</FluentButton>
+      <FluentButton size="small">
+        Small with icon <FluentIcon slot="start" name="person" />
+      </FluentButton>
+      <FluentButton size="small" iconOnly>
+        <FluentIcon name="person" label="user" />
+      </FluentButton>
+      <FluentButton size="medium">Medium</FluentButton>
+      <FluentButton size="medium">
+        Medium with icon <FluentIcon slot="start" name="person" />
+      </FluentButton>
+      <FluentButton size="medium" iconOnly>
+        <FluentIcon name="person" label="user" />
+      </FluentButton>
+      <FluentButton size="large">Large</FluentButton>
+      <FluentButton size="large">
+        Large with icon <FluentIcon slot="start" name="person" />
+      </FluentButton>
+      <FluentButton size="large" iconOnly>
+        <FluentIcon name="person" label="user" />
+      </FluentButton>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+A button can be set as `disabled`.
+
+<code-bubble>
+
+```html
+<fui-button disabled>Disabled</fui-button>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentButton disabled>Disabled</FluentButton>;
+};
+```
+
+</code-bubble>
+
+### Icon Position
+
+An icon can be positioned before or after text content within a button.
+<code-bubble>
+
+```html
+<div class="d-flex gap-lg">
+  <fui-button>
+    <fui-icon name="person" slot="start"></fui-icon>
+    Icon start
+  </fui-button>
+  <fui-button>
+    <fui-icon name="person" slot="end"></fui-icon>
+    Icon end
+  </fui-button>
+</div>
+```
+
+```jsx
+import { FluentButton, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex gap-lg">
+      <FluentButton>
+        <FluentIcon name="person" slot="start" />
+        Icon start
+      </FluentButton>
+      <FluentButton>
+        <FluentIcon name="person" slot="end" />
+        Icon end
+      </FluentButton>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Link
+
+A button can be rendered to appear as a standard HTML link, with default appearance being similar to default &lt;a&gt; appearance.
+
+<code-bubble>
+
+```html
+<fui-button href="https://www.microsoft.com">Link</fui-button>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentButton href="https://www.microsoft.com">Link</FluentButton>;
+};
+```
+
+</code-bubble>
+
+### Subtle Link
+
+A button can be rendered to appear as a link, but with subtle styling applied.
+
+<code-bubble>
+
+```html
+<fui-button href="https://www.microsoft.com" appearance="subtle">Subtle Link</fui-button>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentButton href="https://www.microsoft.com" appearance="subtle">
+      Link
+    </FluentButton>
+  );
+};
+```
+
+</code-bubble>
+
+### Link in Context
+
+When a button needs to be rendered within a text-driven context, an 'inline' option is available to insure it respects the natural flow of text.
+
+<code-bubble>
+
+```html
+<p>
+  This is an
+  <fui-button href="https://bing.com" inline>inline button link</fui-button>
+  used alongside other text.
+</p>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <p>
+      This is an{' '}
+      <FluentButton href="https://bing.com" inline>
+        inline button link
+      </FluentButton>{' '}
+      used alongside other text.
+    </p>
+  );
+};
+```
+
+</code-bubble>
+
+### Long Text
+
+Text wraps after it hits the max width of the component.
+
+<code-bubble>
+
+```html
+<div style="width: 300px;">
+  <fui-button>Long text wraps after it hits the max width of the component</fui-button>
+</div>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div style={{"width: 300px;"}}>
+      <FluentButton>Long text wraps after it hits the max width of the component</FluentButton>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Toggle Button
+
+A button can be used as a toggle button, which can be clicked on and off.
+
+<code-bubble>
+
+```html
+<div class="d-flex gap-md">
+  <fui-button toggle>Default</fui-button>
+  <fui-button toggle appearance="primary">Primary</fui-button>
+  <fui-button toggle appearance="outline">Outline</fui-button>
+  <fui-button toggle appearance="subtle">Subtle</fui-button>
+  <fui-button toggle appearance="transparent">Transparent</fui-button>
+</div>
+```
+
+```jsx
+import { FluentButton } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div class="d-flex gap-md">
+      <FluentButton toggle>Default</FluentButton>
+      <FluentButton toggle appearance="primary">
+        Primary
+      </FluentButton>
+      <FluentButton toggle appearance="outline">
+        Outline
+      </FluentButton>
+      <FluentButton toggle appearance="subtle">
+        Subtle
+      </FluentButton>
+      <FluentButton toggle appearance="transparent">
+        Transparent
+      </FluentButton>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Compound Button
+
+Add text to the `subtext` slot to create a "compound button". Since both primary and secondary textual contents are part of a compound button's name they should be kept concise.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-wrap gap-lg">
+  <fui-button>
+    Default Text
+    <span slot="subtext">Secondary content</span>
+  </fui-button>
+  <fui-button>
+    With icon
+    <span slot="subtext">Secondary content</span>
+    <fui-icon slot="start" name="search"></fui-icon>
+  </fui-button>
+  <fui-button appearance="primary">
+    Primary
+    <span slot="subtext">Secondary content</span>
+  </fui-button>
+  <fui-button appearance="primary">
+    Primary
+    <span slot="subtext">Secondary content</span>
+    <fui-icon slot="start" name="search"></fui-icon>
+  </fui-button>
+
+  <fui-button appearance="outline">
+    Outline
+    <span slot="subtext">Secondary content</span>
+  </fui-button>
+  <fui-button appearance="subtle">
+    Subtle
+    <span slot="subtext">Secondary content</span>
+  </fui-button>
+  <fui-button appearance="transparent">
+    Transparent
+    <span slot="subtext">Secondary content</span>
+  </fui-button>
+
+  <fui-button appearance="primary" disabled>
+    Primary
+    <span slot="subtext">Secondary content</span>
+  </fui-button>
+</div>
+```
+
+```jsx
+import { FluentButton, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex flex-wrap gap-lg">
+      <FluentButton>
+        Default Text<span slot="subtext">Secondary content</span>
+      </FluentButton>
+
+      <FluentButton>
+        With icon<span slot="subtext">Secondary content</span>
+        <FluentIcon slot="start" name="search" />
+      </FluentButton>
+
+      <FluentButton appearance="primary">
+        Primary<span slot="subtext">Secondary content</span>
+      </FluentButton>
+
+      <FluentButton appearance="primary">
+        Primary<span slot="subtext">Secondary content</span>
+        <FluentIcon slot="start" name="search" />
+      </FluentButton>
+      <FluentButton appearance="outline">
+        Outline<span slot="subtext">Secondary content</span>
+      </FluentButton>
+
+      <FluentButton appearance="subtle">
+        Suble<span slot="subtext">Secondary content</span>
+      </FluentButton>
+      <FluentButton appearance="transparent">
+        Transparent<span slot="subtext">Secondary content</span>
+      </FluentButton>
+      <FluentButton appearance="primary" disabled>
+        Primary<span slot="subtext">Secondary content</span>
+      </FluentButton>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+</div>

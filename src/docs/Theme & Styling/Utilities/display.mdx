@@ -1,0 +1,282 @@
+# Display utilities
+
+Display utilities provide quick access to commonly used display properties. These utilities can be used to control the visibility, display, and position of elements.
+
+## Display
+
+<code-bubble>
+
+```html
+<h4>.d-block</h4>
+<div>
+  <span class="d-block p-md b-thin">Content</span>
+</div>
+
+<h4>.d-inline</h4>
+<div>
+  <span class="d-inline p-md b-thin">Content</span>
+</div>
+
+<h4>.d-inline-block</h4>
+<div>
+  <span class="d-inline-block p-md b-thin">Content</span>
+</div>
+
+<h4>.d-inline-flex</h4>
+<div>
+  <span class="d-inline-flex p-md b-thin">Content</span>
+</div>
+
+<h4>.d-flex</h4>
+<div>
+  <span class="d-flex p-md b-thin">Content</span>
+</div>
+
+<h4>.d-initial</h4>
+<div>
+  <span class="d-initial p-md b-thin">Content</span>
+</div>
+
+<h4>.d-none</h4>
+<div>
+  <span class="d-none p-md b-thin">Content</span>
+</div>
+```
+
+</code-bubble>
+
+## Visibility
+
+<code-bubble>
+
+```html
+<h4>.visible</h4>
+<div>
+  <span class="visible p-md b-thin">Content</span>
+</div>
+
+<h4>.hidden</h4>
+<div>
+  <span class="hidden p-md b-thin">Content</span>
+</div>
+
+<h4>.visually-hidden</h4>
+<div>
+  <span class="visually-hidden p-md b-thin">Content</span>
+</div>
+
+<h4>.visually-hidden (with focusable content)</h4>
+<p>
+  Focusing on a
+  <code>.visually-hidden</code>
+  element will make it visible.
+</p>
+<div>
+  <button class="visually-hidden p-md b-thin">Content</button>
+</div>
+```
+
+</code-bubble>
+
+## Flex utilities
+
+With the `.d-flex` utility, you can quickly set an element to display as a flex container. The `.flex-row`, `.flex-column`, `.flex-row-reverse`, and `.flex-column-reverse` utilities can be used to control the direction of the flex container.
+
+<code-bubble>
+
+```html
+<h4>.flex-row</h4>
+<div class="d-flex gap-md flex-row p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.flex-row-reverse</h4>
+<div class="d-flex gap-md flex-row-reverse p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.flex-column</h4>
+<div class="d-flex gap-md flex-column p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.flex-column-reverse</h4>
+<div class="d-flex gap-md flex-column-reverse p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+```
+
+</code-bubble>
+
+### Flex spacing
+
+<code-bubble>
+
+```html
+<h4>.space-between</h4>
+<div class="d-flex space-between gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.space-around</h4>
+<div class="d-flex space-around gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.space-evenly</h4>
+<div class="d-flex space-evenly gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.justify-center</h4>
+<div class="d-flex justify-center gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.justify-start</h4>
+<div class="d-flex justify-start gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.justify-end</h4>
+<div class="d-flex justify-end gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+```
+
+</code-bubble>
+
+### Flex gap
+
+I additoon to flex spacing utilities, you can also use the `.gap-*` utilities to add space between flex items. _There is one for each of the spacing tokens._
+
+<code-bubble>
+
+```html
+<h4>.gap-xs</h4>
+<div class="d-flex gap-xs p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.gap-md</h4>
+<div class="d-flex gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.gap-xxxl</h4>
+<div class="d-flex gap-xxxl p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+```
+
+</code-bubble>
+
+### Flex alignment
+
+<code-bubble>
+
+```html
+<style>
+  .d-flex[class*='align-'] {
+    height: 200px;
+  }
+</style>
+<h4>.align-center</h4>
+<div class="d-flex align-center gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.align-start</h4>
+<div class="d-flex align-start gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.align-end</h4>
+<div class="d-flex align-end gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+
+<h4>.align-stretch</h4>
+<div class="d-flex align-stretch gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+```
+
+</code-bubble>
+
+## Flex space allocation
+
+To control the space allocation of flex items, you can use the `.flex-grow-*` and `.flex-shrink-*` utilities (values can be `0` or `1`). The `.flex-grow-1` utility will make an element grow to fill the available space, while the `.flex-shrink-0` utility will prevent an element from shrinking.
+
+<code-bubble>
+
+```html
+<h4>.flex-grow-1</h4>
+<div class="d-flex gap-md flex-row p-md b-thin">
+  <span class="flex-grow-1 p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+</div>
+```
+
+</code-bubble>
+
+## Wrapping content
+
+With the `.flex-wrap` utility, allow the fex content to wrap to a new line.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-wrap gap-md p-md b-thin">
+  <span class="p-md b-thin bg-brand-150">Item 1</span>
+  <span class="p-md b-thin bg-brand-150">Item 2</span>
+  <span class="p-md b-thin bg-brand-150">Item 3</span>
+  <span class="p-md b-thin bg-brand-150">Item 4</span>
+  <span class="p-md b-thin bg-brand-150">Item 5</span>
+  <span class="p-md b-thin bg-brand-150">Item 6</span>
+  <span class="p-md b-thin bg-brand-150">Item 7</span>
+  <span class="p-md b-thin bg-brand-150">Item 8</span>
+  <span class="p-md b-thin bg-brand-150">Item 9</span>
+  <span class="p-md b-thin bg-brand-150">Item 10</span>
+  <span class="p-md b-thin bg-brand-150">Item 11</span>
+  <span class="p-md b-thin bg-brand-150">Item 12</span>
+  <span class="p-md b-thin bg-brand-150">Item 13</span>
+</div>
+```
+
+</code-bubble>

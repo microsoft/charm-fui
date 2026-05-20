@@ -1,0 +1,6 @@
+import { project } from '../../project-config.js';
+import card from './card.js';
+
+export * from './card.js';
+
+project.scope.registerComponent(card);

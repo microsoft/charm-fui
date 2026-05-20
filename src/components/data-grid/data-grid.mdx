@@ -1,0 +1,2626 @@
+import * as DataGridStories from './data-grid.html.stories';
+
+<div class="sb-unstyled">
+
+# Data Grid
+
+The data grid is a robust way to display an information-rich collection of items. It provides powerful ways to aid a user in finding content with sorting, grouping and filtering. The data grid is a great way to handle large amounts of content, but poorly designed tables can be difficult to parse.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="default-example" label="Default Data Grid"></fui-data-grid>
+<script type="module">
+  const columns = [
+    {
+      field: 'field1',
+      content: 'Column 1',
+    },
+    {
+      field: 'field2',
+      content: 'Column 2',
+    },
+    {
+      field: 'field3',
+      content: 'Column 3',
+    },
+    {
+      field: 'field4',
+      content: 'Column 4',
+    },
+    {
+      field: 'field5',
+      content: 'Column 5',
+    },
+  ];
+
+  const rows = [
+    {
+      id: 1,
+      cells: {
+        field1: 'Row 1, Column 1',
+        field2: 'Row 1, Column 2',
+        field3: 'Row 1, Column 3',
+        field4: 'Row 1, Column 4',
+        field5: 'Row 1, Column 5',
+      },
+    },
+    {
+      id: 2,
+      cells: {
+        field1: 'Row 2, Column 1',
+        field2: 'Row 2, Column 2',
+        field3: 'Row 2, Column 3',
+        field4: 'Row 2, Column 4',
+        field5: 'Row 2, Column 5',
+      },
+    },
+    {
+      id: 3,
+      cells: {
+        field1: 'Row 3, Column 1',
+        field2: 'Row 3, Column 2',
+        field3: 'Row 3, Column 3',
+        field4: 'Row 3, Column 4',
+        field5: 'Row 3, Column 5',
+      },
+    },
+  ];
+
+  const dataGrid = document.querySelector('#default-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+const columns = [
+  {
+    field: 'field1',
+    content: 'Column 1',
+  },
+  {
+    field: 'field2',
+    content: 'Column 2',
+  },
+  {
+    field: 'field3',
+    content: 'Column 3',
+  },
+  {
+    field: 'field4',
+    content: 'Column 4',
+  },
+  {
+    field: 'field5',
+    content: 'Column 5',
+  },
+];
+
+const rows = [
+  {
+    id: 1,
+    cells: {
+      field1: 'Row 1, Column 1',
+      field2: 'Row 1, Column 2',
+      field3: 'Row 1, Column 3',
+      field4: 'Row 1, Column 4',
+      field5: 'Row 1, Column 5',
+    },
+  },
+  {
+    id: 2,
+    cells: {
+      field1: 'Row 2, Column 1',
+      field2: 'Row 2, Column 2',
+      field3: 'Row 2, Column 3',
+      field4: 'Row 2, Column 4',
+      field5: 'Row 2, Column 5',
+    },
+  },
+  {
+    id: 3,
+    cells: {
+      field1: 'Row 3, Column 1',
+      field2: 'Row 3, Column 2',
+      field3: 'Row 3, Column 3',
+      field4: 'Row 3, Column 4',
+      field5: 'Row 3, Column 5',
+    },
+  },
+];
+
+export default () => {
+  return <FluentDataGrid rows={rows} columns={columns} label="Default Data Grid"></FluentDataGrid>;
+};
+```
+
+</code-bubble>
+
+## Examples
+
+### Mapping data
+
+The example above proved a basic example of how to pass preformatted data to the data grid. This data grid looks similar, but provides an example of how to map your data to work within the data grid using a sample data array. The remainder of the examples will be using a similar process to mock data.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="map-example" label="Mapped Data Example"></fui-data-grid>
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#map-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  return (
+    <FluentDataGrid rows={rows} columns={columns} label="Mapped Data Example"></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Columns
+
+The `column` property will be used to define the column headers as well as configure the display and behavior of each column. Below is the interface of the configurations available when defining a column. See [Column Display](#column-display) for more information about display options.
+
+```ts
+export interface Column {
+  /** Unique field name for this column. */
+  field: string;
+  /** Column heading text. */
+  content: string;
+  sortable?: boolean;
+  display?: {
+    hideAt?: number;
+    width?: string;
+    minWidth?: string;
+    maxWidth?: string;
+    lineClamp?: number;
+    noWrap?: boolean;
+  };
+}
+```
+
+#### Rows
+
+Row data is primarily designed for displaying your row data. There are a number of features available when creating row data that will be discussed in more detail below, but one notable feature is that the row interface is _generic_. That is because each row can be assigned a generic data object under the `customData` property. This is every useful when row data is emitted and selected rows are retrieved from the component. This can save time and effort in looking up details that are not displayed in the data grid but will be in a details pane.
+
+```ts
+export interface Row<CustomData> {
+  /** Unique id for the row. */
+  id: string | number;
+  /** ID of the parent of this row. */
+  parentId?: string | number;
+  /** Cell content, keyed with the `field` prop of each Column. */
+  cells: Record<string, string>;
+  selected?: boolean;
+  disabled?: boolean;
+  expanded?: boolean;
+  /** When using lazy loading, use this to indicate this row has child rows that will be loaded later. */
+  hasLazyChildren?: boolean;
+  /** Custom data object attached to a row. */
+  customData?: CustomData;
+}
+```
+
+### Sortable columns
+
+Adding `sortable: true` to your column configuration will make a column sortable. This will make the column clickable and indicate whether it is sorting ascending or descending when clicked.
+
+When a column is sorted, it will emit an `sort` event with information about which column was sorted and if is was ascending or not in the event detail. You can also get and set these values using the `sort-by` and `sort-ascending` properties.
+
+```ts
+export interface SortBy {
+  sortBy: string;
+  isAscending: boolean;
+}
+```
+
+<code-bubble>
+
+```html
+<fui-data-grid id="sort-example" label="Sortable Columns Example"></fui-data-grid>
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+      sortable: true,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#sort-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+  dataGrid.sortBy = 'field1';
+
+  // Listen for "sort" event
+  dataGrid.addEventListener('sort', e => handleSort(e));
+
+  // replace with your sort logic
+  function handleSort(e) {
+    dataGrid.rows.sort((a, b) => {
+      const fieldA = a.cells[e.detail.sortBy];
+      const fieldB = b.cells[e.detail.sortBy];
+      const isAscending = e.detail.isAscending;
+
+      if (fieldA > fieldB) {
+        return isAscending ? 1 : -1;
+      }
+      if (fieldA < fieldB) {
+        return isAscending ? -1 : 1;
+      }
+      return 0;
+    });
+  }
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+    sortable: true,
+  };
+});
+const startingRows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  const [rows, setRows] = useState(startingRows);
+
+  const handleSort = e => {
+    setRows(
+      [...rows].sort((a, b) => {
+        const fieldA = a.cells[e.detail.sortBy];
+        const fieldB = b.cells[e.detail.sortBy];
+        const isAscending = e.detail.isAscending;
+
+        if (fieldA > fieldB) {
+          return isAscending ? 1 : -1;
+        }
+        if (fieldA < fieldB) {
+          return isAscending ? -1 : 1;
+        }
+        return 0;
+      })
+    );
+  };
+
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      sortBy="field1"
+      onHeSort={handleSort}
+      label="Sortable Columns Example"
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+> You may have noticed that clicking a column header does sort the data. Basic logic has been added to this example to do so. The data grid does not handle any sorting or filtering. It will emit events when actions occur and allow developers to take the appropriate actions.
+
+#### Sort accessibility
+
+To provide additional support to assistive technologies like screen readers, when a column is sorted, the column header will use the `aria-sort` attribute and with the value `ascending` or `descending` to indicate which direction it is sorted.
+
+### Selectable rows
+
+#### Multiselect
+
+Setting the `select` attribute to `multiple` will add checkboxes to each row as well as a "select all" checkbox to the table heading.
+
+<code-bubble>
+
+```html
+<fui-data-grid
+  id="multi-select-example"
+  select="multiple"
+  label="Multiselect Example"
+></fui-data-grid>
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#multi-select-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+    sortable: true,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      select="multiple"
+      label="Multiselect Example"
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+##### Select All
+
+The "select all" checkbox can be toggled by the user, but it can also be set programmatically using the `select-all` and `select-all-indeterminate` attributes. When this is selected, the grid will emit an `select-all-change` event and will subsequently select all rows currently displayed in the grid.
+
+> If you are using pagination, you will need to update your data to the appropriate selected state. Please see the [example below](#updating-the-state-of-quotselect-allquot-checkbox) for additional information on how this can be accomplished. Also note that `select-all` will be true if all rows that can be selected are, if there are disabled rows it will not consider their selected state when determining if all rows are selected or not.
+
+#### Single select
+
+Setting the `select` attribute to `single` will add radio buttons to each row. The user will be limited to a single selection at a time.
+
+<code-bubble>
+
+```html
+<fui-data-grid
+  id="single-select-example"
+  select="single"
+  label="Single-select Example"
+></fui-data-grid>
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#single-select-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+    sortable: true,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      select="single"
+      label="Single-select Example"
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+> If, for any reason, a row should not be selectable, add `disabled: true` to that row's definition.
+
+#### Select on row click
+
+By default, the grid will not select a row when it is clicked. This can be changed by adding the `select-on-click` attribute. It is recommended to not put clickable widgets in cells when using this feature.
+
+<code-bubble>
+
+```html
+<fui-data-grid
+  id="select-on-row-click-example"
+  select="single"
+  select-on-click
+  label="Select on row click example"
+></fui-data-grid>
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#select-on-row-click-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+    sortable: true,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      select="single"
+      select-on-click
+      label="Select on row click example"
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Select events
+
+Each time a row is toggled, it will emit a `row-select-change` event. With that event the [row data](#rows) will be added to the event detail.
+
+Whenever the "select all" option is toggled, it will emit a `select-all-change` event and the value (true/false) of the checkbox will be emitted in the event details.
+
+#### Selected rows
+
+A list of the selected rows can be retrieved using the `selectedRows` property and will return an array of any rows that are selected.
+
+<code-bubble>
+
+```html
+<fui-data-grid select="multiple" label="Selected Rows Example"></fui-data-grid>
+
+<script type="module">
+  const dataGrid = document.querySelector('fui-data-grid');
+  const selectedRows = dataGrid.selectedRows;
+</script>
+```
+
+</code-bubble>
+
+#### Bulk select options
+
+The "select all" feature works well for selecting all visible rows or for triggering a select all on the server, but there may be instances where a sub-set of records needs to be selected or specific actions need to be taken based on a bulk select option. By providing a list of `bulkSelectOptions` a user can trigger an event that will allow developers to handle various bulk actions. When an option is selected, an `bulk-select` event will be emitted and the name of the action that was specified in the option will be emitted in the event details.
+
+> It is not recommended at this time to use this feature when using expandable rows, as the amount of chevrons will be confusing to the user.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="bulk-example" select="multiple" label="Bulk Select Example"></fui-data-grid>
+
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 4 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+  const bulkSelectOptions = [
+    {
+      name: 'odd',
+      content: 'Select Odd Items',
+    },
+    {
+      name: 'even',
+      content: 'Select Even Items',
+    },
+    {
+      name: 'first-last',
+      content: 'Select First and Last Items',
+    },
+  ];
+
+  function handleBulkSelect(e) {
+    dataGrid.selectAll = false;
+
+    switch (e.detail) {
+      case 'odd':
+        rows.forEach((x, i) => (x.selected = i % 2 === 0));
+        break;
+      case 'even':
+        rows.forEach((x, i) => (x.selected = i % 2 !== 0));
+        break;
+      case 'first-last':
+        rows.forEach((x, i) => (x.selected = i === 0 || i === rows.length - 1));
+        break;
+      default:
+        break;
+    }
+
+    // Use spread operator to assign "new" array of rows. This will trigger an update.
+    dataGrid.rows = [...rows];
+  }
+
+  // Add data to component
+  const dataGrid = document.querySelector('#bulk-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+  dataGrid.bulkSelectOptions = bulkSelectOptions;
+
+  dataGrid.addEventListener('bulk-select', e => handleBulkSelect(e));
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+    selected: false,
+  };
+  return row;
+});
+const bulkSelectOptions = [
+  {
+    name: 'odd',
+    content: 'Select Odd Items',
+  },
+  {
+    name: 'even',
+    content: 'Select Even Items',
+  },
+  {
+    name: 'first-last',
+    content: 'Select First and Last Items',
+  },
+];
+
+function handleBulkSelect(e) {
+  e.target.selectAll = false;
+
+  switch (e.detail) {
+    case 'odd':
+      rows.forEach((x, i) => (x.selected = i % 2 === 0));
+      break;
+    case 'even':
+      rows.forEach((x, i) => (x.selected = i % 2 !== 0));
+      break;
+    case 'first-last':
+      rows.forEach((x, i) => (x.selected = i === 0 || i === rows.length - 1));
+      break;
+    default:
+      break;
+  }
+
+  // Use spread operator to assign "new" array of rows. This will trigger an update.
+  e.target.rows = [...rows];
+}
+
+export default () => {
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      select="multiple"
+      bulkSelectOptions={bulkSelectOptions}
+      onHeBulkSelect={handleBulkSelect}
+      label="Bulk Select Example"
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Selectable row accessibility
+
+In order to provide additional context to assistive technologies, the grid row will add the `aria-selected` attribute with the value `true` or `false` when a grid has selectable rows.
+
+### Expandable rows
+
+Child rows can be created by providing a `parentId` field that matches `id` of the parent row. Data grid component will emit a `row-expand` event when a row is expanded or collapsed. Items with child rows will start collapsed by default, you can use the `expanded` field on any parent row to set it to expanded on load (as row 2 does in the example below). Row IDs can be numbers or strings, just make sure they are all unique.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="tree-example" label="Data grid with expandable rows"></fui-data-grid>
+
+<script type="module">
+  const columns = [
+    {
+      field: 'field1',
+      content: 'Column 1',
+      sortable: true,
+      display: {
+        width: '40%',
+      },
+    },
+    {
+      field: 'field2',
+      content: 'Column 2',
+      sortable: true,
+      display: {
+        width: '30%',
+      },
+    },
+    {
+      field: 'field3',
+      content: 'Column 3',
+      sortable: true,
+      display: {
+        width: '30%',
+      },
+    },
+  ];
+
+  const rows = [
+    {
+      id: '1',
+      cells: {
+        field1: 'Row 1, Column 1',
+        field2: 'Row 1, Column 2',
+        field3: 'Row 1, Column 3',
+      },
+    },
+    {
+      id: '1-1',
+      parentId: '1',
+      cells: {
+        field1: 'Row 1-1, Column 1',
+        field2: 'Row 1-1, Column 2',
+        field3: 'Row 1-1, Column 3',
+      },
+    },
+    {
+      id: '1-2',
+      parentId: '1',
+      cells: {
+        field1: 'Row 1-2, Column 1',
+        field2: 'Row 1-2, Column 2',
+        field3: 'Row 1-2, Column 3',
+      },
+    },
+
+    {
+      id: '2',
+      expanded: true,
+      cells: {
+        field1: 'Row 2, Column 1',
+        field2: 'Row 2, Column 2',
+        field3: 'Row 2, Column 3',
+      },
+    },
+    {
+      id: '2-1',
+      parentId: '2',
+      cells: {
+        field1: 'Row 2-1, Column 1',
+        field2: 'Row 2-1, Column 2',
+        field3: 'Row 2-1, Column 3',
+      },
+    },
+    {
+      id: '2-1-1',
+      parentId: '2-1',
+      cells: {
+        field1: 'Row 2-1-1, Column 1',
+        field2: 'Row 2-1-1, Column 2',
+        field3: 'Row 2-1-1, Column 3',
+      },
+    },
+    {
+      id: '2-1-2',
+      parentId: '2-1',
+      cells: {
+        field1: 'Row 2-1-2, Column 1',
+        field2: 'Row 2-1-2, Column 2',
+        field3: 'Row 2-1-2, Column 3',
+      },
+    },
+    {
+      id: '2-2',
+      parentId: '2',
+      cells: {
+        field1: 'Row 2-2, Column 1',
+        field2: 'Row 2-2, Column 2',
+        field3: 'Row 2-2, Column 3',
+      },
+    },
+    {
+      id: '3',
+      cells: {
+        field1: 'Row 3, Column 1',
+        field2: 'Row 3, Column 2',
+        field3: 'Row 3, Column 3',
+      },
+    },
+  ];
+
+  const dataGrid = document.querySelector('#tree-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+const columns = [
+  {
+    field: 'field1',
+    content: 'Column 1',
+    sortable: true,
+    display: {
+      width: '40%',
+    },
+  },
+  {
+    field: 'field2',
+    content: 'Column 2',
+    sortable: true,
+    display: {
+      width: '30%',
+    },
+  },
+  {
+    field: 'field3',
+    content: 'Column 3',
+    sortable: true,
+    display: {
+      width: '30%',
+    },
+  },
+];
+
+const rows = [
+  {
+    id: '1',
+    cells: {
+      field1: 'Row 1, Column 1',
+      field2: 'Row 1, Column 2',
+      field3: 'Row 1, Column 3',
+    },
+  },
+  {
+    id: '1-1',
+    parentId: '1',
+    cells: {
+      field1: 'Row 1-1, Column 1',
+      field2: 'Row 1-1, Column 2',
+      field3: 'Row 1-1, Column 3',
+    },
+  },
+  {
+    id: '1-2',
+    parentId: '1',
+    cells: {
+      field1: 'Row 1-2, Column 1',
+      field2: 'Row 1-2, Column 2',
+      field3: 'Row 1-2, Column 3',
+    },
+  },
+
+  {
+    id: '2',
+    expanded: true,
+    cells: {
+      field1: 'Row 2, Column 1',
+      field2: 'Row 2, Column 2',
+      field3: 'Row 2, Column 3',
+    },
+  },
+  {
+    id: '2-1',
+    parentId: '2',
+    cells: {
+      field1: 'Row 2-1, Column 1',
+      field2: 'Row 2-1, Column 2',
+      field3: 'Row 2-1, Column 3',
+    },
+  },
+  {
+    id: '2-1-1',
+    parentId: '2-1',
+    cells: {
+      field1: 'Row 2-1-1, Column 1',
+      field2: 'Row 2-1-1, Column 2',
+      field3: 'Row 2-1-1, Column 3',
+    },
+  },
+  {
+    id: '2-1-2',
+    parentId: '2-1',
+    cells: {
+      field1: 'Row 2-1-2, Column 1',
+      field2: 'Row 2-1-2, Column 2',
+      field3: 'Row 2-1-2, Column 3',
+    },
+  },
+  {
+    id: '2-2',
+    parentId: '2',
+    cells: {
+      field1: 'Row 2-2, Column 1',
+      field2: 'Row 2-2, Column 2',
+      field3: 'Row 2-2, Column 3',
+    },
+  },
+  {
+    id: '3',
+    cells: {
+      field1: 'Row 3, Column 1',
+      field2: 'Row 3, Column 2',
+      field3: 'Row 3, Column 3',
+    },
+  },
+];
+
+export default () => {
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      label="Data grid with expandable rows"
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Lazy loading child rows
+
+Set the `lazy` attribute on the data grid to allow lazy loading. You will need to set `hasLazyChildren` property on any rows you want to be expandable, and when the expand button is clicked on them, it will run the function `loadChildren` and pass the parent row as an argument. This function should return a promise that resolves to an array of child rows. The row will remain in a loading state until the promise is resolved.
+
+> Note that using the `loadChildren` function will alter the `dataGrid.rows` property by removing any existing child rows and adding the new rows returned from the function (with a `parentId` set to the `id` of the parent row). If you want to keep the original rows, the `loadChildren` function also passes a parameter for `currentChildren` which is an array of the current child rows. You can use this to merge the new rows with the existing rows, or just return them to only load the rows the first time they are expanded (as this example does).
+
+<code-bubble>
+
+```html
+<fui-data-grid id="lazy-example" lazy label="Data grid with lazy loading" loading></fui-data-grid>
+
+<script type="module">
+  lazyExample();
+  async function lazyExample() {
+    const dataGrid = document.querySelector('#lazy-example');
+    dataGrid.columns = [
+      {
+        field: 'name',
+        content: 'Name',
+        display: {
+          width: '45%',
+        },
+      },
+      {
+        field: 'city',
+        content: 'City',
+        display: {
+          width: '30%',
+        },
+      },
+      {
+        field: 'phone',
+        content: 'Phone',
+      },
+    ];
+
+    // show 5 rows as loading
+    dataGrid.rows = [...new Array(5)];
+
+    // fetch data and turn off loading when done
+    dataGrid.rows = await fetch('https://randomuser.me/api/?results=5')
+      .then(response => response.json())
+      .then(data => {
+        dataGrid.loading = false;
+
+        return data.results.map((x, i) => {
+          return {
+            id: i,
+            hasLazyChildren: true,
+            cells: {
+              name: `${x.name.first} ${x.name.last}`,
+              city: x.location.city,
+              phone: x.phone,
+            },
+          };
+        });
+      });
+
+    // fetch children when user expands a lazy row
+    dataGrid.loadChildren = (parentRow, currentChildren) => {
+      // if we have already loaded children for this row, just return them
+      if (currentChildren?.length) {
+        return Promise.resolve(currentChildren);
+      }
+
+      // otherwise fetch results
+      return fetch(`https://randomuser.me/api/?results=3`)
+        .then(response => response.json())
+        .then(data => {
+          return data.results.map((x, i) => {
+            return {
+              id: `${parentRow.id}-${i}`,
+              cells: {
+                name: `${x.name.first} ${x.name.last}`,
+                city: x.location.city,
+                phone: x.phone,
+              },
+            };
+          });
+        });
+    };
+  }
+</script>
+```
+
+```jsx
+import { useEffect, useState } from 'react';
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+const columns = [
+  {
+    field: 'name',
+    content: 'Name',
+    display: {
+      width: '45%',
+    },
+  },
+  {
+    field: 'city',
+    content: 'City',
+    display: {
+      width: '30%',
+    },
+  },
+  {
+    field: 'phone',
+    content: 'Phone',
+  },
+];
+
+export default () => {
+  const [rows, setRows] = useState([...new Array(5)]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('https://randomuser.me/api/?results=5')
+      .then(response => response.json())
+      .then(data => {
+        setLoading(false);
+        setRows(
+          data.results.map((x, i) => {
+            return {
+              id: i,
+              hasLazyChildren: true,
+              cells: {
+                name: `${x.name.first} ${x.name.last}`,
+                city: x.location.city,
+                phone: x.phone,
+              },
+            };
+          })
+        );
+      });
+  }, []);
+
+  const loadChildren = (parentRow, currentChildren) => {
+    // if we have already loaded children for this row, just return them
+    if (currentChildren?.length) {
+      return Promise.resolve(currentChildren);
+    }
+
+    // otherwise fetch results
+    return fetch(`https://randomuser.me/api/?results=3`)
+      .then(response => response.json())
+      .then(data => {
+        return data.results.map((x, i) => {
+          return {
+            id: `${parentRow.id}-${i}`,
+            cells: {
+              name: `${x.name.first} ${x.name.last}`,
+              city: x.location.city,
+              phone: x.phone,
+            },
+          };
+        });
+      });
+  };
+
+  return (
+    <FluentDataGrid
+      label="Data grid with lazy loading"
+      columns={columns}
+      rows={rows}
+      loadChildren={loadChildren}
+      loading={loading}
+      lazy
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Expand on row click
+
+By default, expandable rows will not expand when the user clicks on the row. This can be changed by adding the `expand-on-click` attribute. It is recommended to not put clickable widgets in cells when using this feature.
+
+<code-bubble>
+
+```html
+<fui-data-grid
+  id="expand-on-click-example"
+  label="Data grid with expandable rows"
+  expand-on-click
+></fui-data-grid>
+
+<script type="module">
+  const columns = [
+    {
+      field: 'field1',
+      content: 'Column 1',
+      sortable: true,
+      display: {
+        width: '40%',
+      },
+    },
+    {
+      field: 'field2',
+      content: 'Column 2',
+      sortable: true,
+      display: {
+        width: '30%',
+      },
+    },
+    {
+      field: 'field3',
+      content: 'Column 3',
+      sortable: true,
+      display: {
+        width: '30%',
+      },
+    },
+  ];
+
+  const rows = [
+    {
+      id: '1',
+      cells: {
+        field1: 'Row 1, Column 1',
+        field2: 'Row 1, Column 2',
+        field3: 'Row 1, Column 3',
+      },
+    },
+    {
+      id: '1-1',
+      parentId: '1',
+      cells: {
+        field1: 'Row 1-1, Column 1',
+        field2: 'Row 1-1, Column 2',
+        field3: 'Row 1-1, Column 3',
+      },
+    },
+    {
+      id: '1-2',
+      parentId: '1',
+      cells: {
+        field1: 'Row 1-2, Column 1',
+        field2: 'Row 1-2, Column 2',
+        field3: 'Row 1-2, Column 3',
+      },
+    },
+
+    {
+      id: '2',
+      expanded: true,
+      cells: {
+        field1: 'Row 2, Column 1',
+        field2: 'Row 2, Column 2',
+        field3: 'Row 2, Column 3',
+      },
+    },
+    {
+      id: '2-1',
+      parentId: '2',
+      cells: {
+        field1: 'Row 2-1, Column 1',
+        field2: 'Row 2-1, Column 2',
+        field3: 'Row 2-1, Column 3',
+      },
+    },
+    {
+      id: '2-1-1',
+      parentId: '2-1',
+      cells: {
+        field1: 'Row 2-1-1, Column 1',
+        field2: 'Row 2-1-1, Column 2',
+        field3: 'Row 2-1-1, Column 3',
+      },
+    },
+    {
+      id: '2-1-2',
+      parentId: '2-1',
+      cells: {
+        field1: 'Row 2-1-2, Column 1',
+        field2: 'Row 2-1-2, Column 2',
+        field3: 'Row 2-1-2, Column 3',
+      },
+    },
+    {
+      id: '2-2',
+      parentId: '2',
+      cells: {
+        field1: 'Row 2-2, Column 1',
+        field2: 'Row 2-2, Column 2',
+        field3: 'Row 2-2, Column 3',
+      },
+    },
+    {
+      id: '3',
+      cells: {
+        field1: 'Row 3, Column 1',
+        field2: 'Row 3, Column 2',
+        field3: 'Row 3, Column 3',
+      },
+    },
+  ];
+
+  const dataGrid = document.querySelector('#expand-on-click-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+const columns = [
+  {
+    field: 'field1',
+    content: 'Column 1',
+    sortable: true,
+    display: {
+      width: '40%',
+    },
+  },
+  {
+    field: 'field2',
+    content: 'Column 2',
+    sortable: true,
+    display: {
+      width: '30%',
+    },
+  },
+  {
+    field: 'field3',
+    content: 'Column 3',
+    sortable: true,
+    display: {
+      width: '30%',
+    },
+  },
+];
+
+const rows = [
+  {
+    id: '1',
+    cells: {
+      field1: 'Row 1, Column 1',
+      field2: 'Row 1, Column 2',
+      field3: 'Row 1, Column 3',
+    },
+  },
+  {
+    id: '1-1',
+    parentId: '1',
+    cells: {
+      field1: 'Row 1-1, Column 1',
+      field2: 'Row 1-1, Column 2',
+      field3: 'Row 1-1, Column 3',
+    },
+  },
+  {
+    id: '1-2',
+    parentId: '1',
+    cells: {
+      field1: 'Row 1-2, Column 1',
+      field2: 'Row 1-2, Column 2',
+      field3: 'Row 1-2, Column 3',
+    },
+  },
+
+  {
+    id: '2',
+    expanded: true,
+    cells: {
+      field1: 'Row 2, Column 1',
+      field2: 'Row 2, Column 2',
+      field3: 'Row 2, Column 3',
+    },
+  },
+  {
+    id: '2-1',
+    parentId: '2',
+    cells: {
+      field1: 'Row 2-1, Column 1',
+      field2: 'Row 2-1, Column 2',
+      field3: 'Row 2-1, Column 3',
+    },
+  },
+  {
+    id: '2-1-1',
+    parentId: '2-1',
+    cells: {
+      field1: 'Row 2-1-1, Column 1',
+      field2: 'Row 2-1-1, Column 2',
+      field3: 'Row 2-1-1, Column 3',
+    },
+  },
+  {
+    id: '2-1-2',
+    parentId: '2-1',
+    cells: {
+      field1: 'Row 2-1-2, Column 1',
+      field2: 'Row 2-1-2, Column 2',
+      field3: 'Row 2-1-2, Column 3',
+    },
+  },
+  {
+    id: '2-2',
+    parentId: '2',
+    cells: {
+      field1: 'Row 2-2, Column 1',
+      field2: 'Row 2-2, Column 2',
+      field3: 'Row 2-2, Column 3',
+    },
+  },
+  {
+    id: '3',
+    cells: {
+      field1: 'Row 3, Column 1',
+      field2: 'Row 3, Column 2',
+      field3: 'Row 3, Column 3',
+    },
+  },
+];
+
+export default () => {
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      label="Data grid with expandable rows"
+      expand-on-click
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Expandable row accessibility
+
+In order to provide additional context to assistive technologies, when a grid has expandable rows, `aria-expanded` attribute will be added to expandable rows with the value `true` or `false`, and each row will have `aria-posinset` and `aria-setsize` attributes to indicate the position of the row in the set of rows. `aria-rowcount` will be used to tell the browser the full amount of rows on the screen (including collapsed ones), and `aria-rowindex` has the index of each row in the total rows. If lazy loading is used, `aria-rowcount` will be set to `-1`, which indicates the total number of rows is unknown, and `aria-rowindex` will be left off.
+
+### Loading
+
+Adding the `loading` attribute to the component will put it in a loading state to indicate to the user that new data is being loaded.
+
+If the data grid is already loaded with data, it will add the loading effect to the existing cells. If data has not been loaded yet, the component can be assigned empty arrays that match the dimensions of your data set to prevent large content shifts like in the example below.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="loading-example" loading label="Loading Example"></fui-data-grid>
+<script type="module">
+  // Add data to component
+  const dataGrid = document.querySelector('#loading-example');
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  dataGrid.columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  dataGrid.rows = [...new Array(10)];
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const rows = [...new Array(10)];
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+
+export default () => {
+  return (
+    <FluentDataGrid rows={rows} columns={columns} loading label="Loading Example"></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Loading accessibility
+
+When the data grid is loading, the `aria-busy` attribute will be set to `true` so the user will know new content is being loaded.
+
+### Support for HTML content
+
+Data grid has dynamic slots for each cell to allow slotting HTML content for displaying rich content such as tooltips, links, images, or other HTML elements.
+
+> Adding HTML content to a cell has the possibility of causing complex accessibility needs. Please read the section about [complex grid navigation scenarios](#complex-grid-navigation-scenarios) for guidance on the optimal cell design and how to handle more complex scenarios.
+
+#### Column header tooltips
+
+There may be instances where additional context is needed for a user to understand what data is being displayed. Dynamic slots are provided after each column to pass in tooltips or callouts. The naming convention uses the following pattern - `{field}-column-header`.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="tooltip-example" label="Tooltip Example">
+  <fui-pop-over slot="field1-column-header" heading="Field1 callout" fixed-placement>
+    <fui-button slot="anchor" appearance="link">
+      <fui-icon
+        label="More info"
+        style="font-size: 14px;"
+        url="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/info.svg"
+      ></fui-icon>
+    </fui-button>
+
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+      laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+    </p>
+  </fui-pop-over>
+  <fui-pop-over slot="field3-column-header" heading="Field3 callout" fixed-placement>
+    <fui-button slot="anchor" appearance="link">
+      <fui-icon
+        label="More info"
+        style="font-size: 14px;"
+        url="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/info.svg"
+      ></fui-icon>
+    </fui-button>
+
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+      laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+    </p>
+  </fui-pop-over>
+</fui-data-grid>
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#tooltip-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentButton, FluentDataGrid, FluentIcon, FluentPopOver } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  const sampleIcon = 'https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/info.svg';
+
+  return (
+    <FluentDataGrid rows={rows} columns={columns} label="Tooltip Example">
+      <FluentPopOver slot="field1-column-header" heading="Field1 callout" fixed-placement>
+        <FluentButton slot="anchor" appearance="link">
+          <FluentIcon url={sampleIcon} label="More info" style={{ fontSize: '14px' }}></FluentIcon>
+        </FluentButton>
+
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+        </p>
+      </FluentPopOver>
+      <FluentPopOver slot="field3-column-header" heading="Field3 callout" fixed-placement>
+        <FluentButton slot="anchor" appearance="link">
+          <FluentIcon url={sampleIcon} label="More info" style={{ fontSize: '14px' }}></FluentIcon>
+        </FluentButton>
+
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla lectus lectus, facilisis
+          laoreet justo in, hendrerit aliquam justo. Etiam tempus dolor vel orci condimentum.
+        </p>
+      </FluentPopOver>
+    </FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### HTML cell content
+
+Cell content may need to support content like formatted text or links. Each cell has its own dynamic slot whose name is a concatenation of the column name and row ID (ex - `fullName-1214`).
+
+> If content is added to both a slot and the `content` property, the slot content will be used.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="html-example" label="HTML Content Example">
+  <span slot="field1-1">
+    <fui-button appearance="link">Link Button 1</fui-button>
+    <br />
+    <small>Secondary string</small>
+  </span>
+  <span slot="field1-2">
+    <fui-button appearance="link">Link Button 2</fui-button>
+    <br />
+    <small>Secondary string</small>
+  </span>
+  <span slot="field1-3">
+    <fui-button appearance="link">Link Button 3</fui-button>
+    <br />
+    <small>Secondary string</small>
+  </span>
+  <span slot="field1-4">
+    <fui-button appearance="link">Link Button 4</fui-button>
+    <br />
+    <small>Secondary string</small>
+  </span>
+  <span slot="field1-5">
+    <fui-button appearance="link">Link Button 5</fui-button>
+    <br />
+    <small>Secondary string</small>
+  </span>
+</fui-data-grid>
+
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#html-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentButton, FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  return (
+    <FluentDataGrid rows={rows} columns={columns} label="HTML Content Example">
+      {rows.map(row => (
+        <span slot={`field1-${row.id}`} key={`field1-${row.id}`}>
+          <FluentButton appearance="link">Link Button {row.id}</FluentButton>
+          <br />
+          <small>Secondary string</small>
+        </span>
+      ))}
+    </FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### HTML content accessibility
+
+Slotting HTML content can potentially cause accessibility issues depending on what is slotted in. Elements that use arrow keys, for example, will conflict with data grid's ability to navigate between cells. Data grid uses some strategies to make it as accessible as possible depending on what you are putting in your cell. Please see [keyboard interaction](#keyboard-interaction) and [complex grid navigation](#complex-grid-navigation-scenarios) for more information.
+
+### Running actions on row click
+
+Data grid emits the event `row-invoke` when a row is clicked or Enter/Space is pushed when focused on it. The event contains the row data and the row id. You can use this event to run an action when a row is clicked. There are also some attributes to easily set some default actions for the row - `select-on-click` will have it select the row, and `expand-on-click` will have it expand (if both are set it will do select).
+
+<code-bubble>
+
+```html
+<fui-data-grid id="row-invoke-example" label="Row invoke example">
+  <fui-button slot="field5-1" appearance="link" data-row-id="1">Link button 1</fui-button>
+  <fui-button slot="field5-2" appearance="link" data-row-id="2">Link button 2</fui-button>
+  <fui-button slot="field5-3" appearance="link" data-row-id="3">Link button 3</fui-button>
+  <fui-button slot="field5-4" appearance="link" data-row-id="4">Link button 4</fui-button>
+  <fui-button slot="field5-5" appearance="link" data-row-id="5">Link button 5</fui-button>
+</fui-data-grid>
+
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column, index) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#row-invoke-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+
+  function runAction(rowId) {
+    alert(`You clicked Link button ${rowId}`);
+  }
+
+  // click event for the slotted buttons
+  dataGrid.querySelectorAll('fui-button').forEach(button => {
+    button.addEventListener('click', event => {
+      const rowId = event.target.slot.split('-')[1];
+      runAction(event.target.dataset.rowId);
+    });
+  });
+
+  // row-invoke event listener set to run the same action as the button if you click anywhere in the row it will invoke the button
+  dataGrid.addEventListener('row-invoke', event => {
+    console.log('Row invoke event', event.detail);
+    runAction(event.detail.id);
+  });
+</script>
+```
+
+```jsx
+import { FluentButton, FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  // action for the slotted buttons
+  function runAction(rowId) {
+    alert(`You clicked Link button ${rowId}`);
+  }
+
+  // row-invoke event listener set to run the same action as the button so if you click anywhere in the row it will invoke the button
+  const handleRowInvoke = event => {
+    console.log('Row invoke event', event.detail);
+    runAction(event.detail.id);
+  };
+
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      label="React Row Invoke Example"
+      onRowInvoke={handleRowInvoke}
+    >
+      {rows.map(row => (
+        <FluentButton
+          slot={`field5-${row.id}`}
+          key={`field5-${row.id}`}
+          appearance="link"
+          onClick={() => runAction(row.id)}
+        >
+          Link button {row.id}
+        </FluentButton>
+      ))}
+    </FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+### Adding controls
+
+There is a slot available to pass controls into the data-grid - `data-grid-controls` - You can access this and listen to event handlers as you normally would with components.
+
+<code-bubble>
+
+```html
+<fui-data-grid select="multiple" id="controls-example" label="Data Grid with controls example">
+  <div slot="data-grid-controls" class="table-commands">
+    <fui-button-group>
+      <fui-button appearance="subtle" class="add-button">
+        <fui-icon name="add" slot="start"></fui-icon>
+        New
+      </fui-button>
+      <fui-button appearance="subtle" class="edit-button" disabled>Edit</fui-button>
+      <fui-button appearance="subtle" class="save-button" disabled>Save</fui-button>
+    </fui-button-group>
+    <div style="flex-grow: 1;"></div>
+    <fui-search-box label="Search" label-position="start"></fui-search-box>
+  </div>
+</fui-data-grid>
+
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column, index) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#controls-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+
+  const addButton = document.querySelector('.add-button');
+  addButton.addEventListener('click', () => {
+    const x = dataGrid.rows.length + 1;
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column, index) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    dataGrid.rows = [...dataGrid.rows, row];
+  });
+
+  const searchBox = document.querySelector('[search-box]');
+  searchBox.addEventListener('search', () => {
+    const searchValue = searchBox.value.toLowerCase();
+    document.querySelectorAll('.search-slot').forEach(e => e.remove());
+    dataGrid.rows.forEach(({ id, cells }) => {
+      Object.keys(cells).forEach(key => {
+        if (cells[key].toLowerCase().includes(searchValue)) {
+          const div = document.createElement('div');
+          div.slot = `${key}-${id}`;
+          div.className = 'search-slot';
+          div.innerHTML += cells[key].replace(
+            new RegExp(searchValue, 'i'),
+            a => `<span class="highlight">${a}</span>`
+          );
+          dataGrid.append(div);
+        }
+      });
+    });
+  });
+  searchBox.addEventListener('clear', () => {
+    document.querySelectorAll('.search-slot').forEach(e => e.remove());
+  });
+
+  let editMode = false;
+  let selectedRows = [];
+
+  function updateEditMode() {
+    if (selectedRows.length) {
+      editButton.disabled = editMode;
+      saveButton.disabled = !editMode;
+    } else {
+      editButton.disabled = true;
+      saveButton.disabled = true;
+    }
+    document.querySelectorAll('.edit-slot').forEach(e => e.remove());
+    if (editMode) {
+      selectedRows.forEach(row => {
+        Object.keys(row.cells).forEach(key => {
+          const div = document.createElement('div');
+          div.slot = `${key}-${row.id}`;
+          div.className = 'edit-slot';
+          div.innerHTML += `<fui-input value="${row.cells[key]}"></fui-input>`;
+          dataGrid.append(div);
+        });
+      });
+    }
+  }
+
+  const editButton = document.querySelector('.edit-button');
+  editButton.addEventListener('click', () => {
+    editMode = !editMode;
+    updateEditMode();
+  });
+
+  const saveButton = document.querySelector('.save-button');
+  saveButton.addEventListener('click', () => {
+    editMode = !editMode;
+    const newRows = [...dataGrid.rows];
+    document.querySelectorAll('.edit-slot').forEach(slot => {
+      const slotName = slot.slot.split('-');
+      const input = slot.querySelector('[input]');
+      newRows[parseInt(slotName[1]) - 1].cells[slotName[0]] = input.value;
+    });
+    dataGrid.rows = newRows;
+    updateEditMode();
+  });
+
+  dataGrid.addEventListener('row-select-change', () => {
+    selectedRows = dataGrid.selectedRows;
+    updateEditMode();
+  });
+
+  dataGrid.addEventListener('select-all-change', () => {
+    selectedRows = dataGrid.selectedRows;
+    updateEditMode();
+  });
+</script>
+
+<style>
+  #controls-example .table-commands {
+    align-item: ceter;
+    display: flex;
+  }
+  #controls-example [search-box] {
+    width: 250px;
+  }
+  #controls-example [input]::part(input-control) {
+    max-width: 150px;
+  }
+  /*#controls-example [search-box]::part(input-label),
+  #controls-example [search-box]::part(form-control-help-text),*/
+  #controls-example [input]::part(input-label),
+  #controls-example [input]::part(form-control-help-text) {
+    display: none;
+  }
+  #controls-example .highlight {
+    background-color: yellow;
+    font-weight: bold;
+  }
+</style>
+```
+
+```jsx
+import {
+  FuiButton,
+  FuiButtonGroup,
+  FuiDataGrid,
+  FuiIcon
+  FuiInput,
+  FuiSearchBox,
+} from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+const initialRows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default function() {
+  const [dataRows, setDataRows] = useState(initialRows);
+  const [selectedRows, setSelectedRows] = useState([]);
+  const [editMode, setEditMode] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
+  const [editCells, setEditCells] = useState({});
+
+  const handleAddRow = () => {
+    const x = dataRows.length + 1;
+    setDataRows([
+      ...dataRows,
+      {
+        id: x,
+        cells: columns.reduce((cell, column) => {
+          cell[column.field] = `Row ${x}, ${column.content}`;
+          return cell;
+        }, {}),
+      },
+    ]);
+  };
+
+  const handleSearch = (value) => {
+    setSearchValue(value.toLowerCase());
+  };
+
+  const handleClearSearch = () => {
+    setSearchValue('');
+  };
+
+  const handleEdit = () => {
+    setEditMode(!editMode);
+    if (!editMode) {
+      // Entering edit mode: initialize editCells with selected row values
+      const cells = {};
+      selectedRows.forEach(row => {
+        cells[row.id] = { ...row.cells };
+      });
+      setEditCells(cells);
+    } else {
+      setEditCells({});
+    }
+  };
+
+  const handleSave = () => {
+    // Save edited cells back to dataRows
+    const newRows = dataRows.map(row => {
+      if (editCells[row.id]) {
+        return { ...row, cells: { ...editCells[row.id] } };
+      }
+      return row;
+    });
+    setDataRows(newRows);
+    setEditMode(false);
+    setEditCells({});
+  };
+
+  const handleInputChange = (rowId, field, value) => {
+    setEditCells(prev => ({
+      ...prev,
+      [rowId]: {
+        ...prev[rowId],
+        [field]: value,
+      },
+    }));
+  };
+
+  const handleRowSelect = (rows) => {
+    setSelectedRows(rows);
+  };
+
+  // Highlight search matches
+  const highlight = (text) => {
+    if (!searchValue) return text;
+    const regex = new RegExp(`(${searchValue})`, 'ig');
+    return text.replace(regex, '<span class="highlight">$1</span>');
+  };
+
+  // Render cells, with edit and search highlight logic
+  const renderCell = (row, field) => {
+    if (editMode && selectedRows.some(r => r.id === row.id)) {
+      return (
+        <FuiInput
+          value={editCells[row.id]?.[field] ?? row.cells[field]}
+          onInput={e => handleInputChange(row.id, field, e.target.value)}
+          style={{ maxWidth: 150 }}
+        />
+      );
+    }
+    const cellValue = row.cells[field];
+    return (
+      <span dangerouslySetInnerHTML={{ __html: highlight(cellValue) }} />
+    );
+  };
+
+  return (
+    <FuiDataGrid
+      rows={dataRows}
+      columns={columns}
+      id="controls-example"
+      label="Data Grid with controls example"
+      select="multiple"
+      onRowSelectChange={e => handleRowSelect(e.detail.selectedRows)}
+      onSelectAllChange={e => handleRowSelect(e.detail.selectedRows)}
+      renderCell={renderCell}
+    >
+      <div slot="data-grid-controls" className="table-commands" style={{ display: 'flex', alignItems: 'center' }}>
+        <FuiButtonGroup>
+          <FuiButton appearance="subtle" className="add-button" onClick={handleAddRow}>
+            <FuiIcon name="add" slot="start" />
+            New
+          </FuiButton>
+          <FuiButton appearance="subtle" className="edit-button" onClick={handleEdit} disabled={!selectedRows.length || editMode}>
+            Edit
+          </FuiButton>
+          <FuiButton appearance="subtle" className="save-button" onClick={handleSave} disabled={!editMode}>
+            Save
+          </FuiButton>
+        </FuiButtonGroup>
+        <div style={{ flexGrow: 1 }} />
+        <FuiSearchBox
+          value={searchValue}
+          onSearch={e => handleSearch(e.target.value)}
+          onClear={handleClearSearch}
+          style={{ width: 250 }}
+        />
+      </div>
+    </FuiDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+### Empty table message
+
+The data grid provides a slot named `no-records` where you can add an error message when the table has no rows. Using a slot allows developers to add standard HTML to the message to provide styled things like styled text, icons, and images, but also allow developers to provide different messages based on context.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="empty-example" label="Empty State Example">
+  <span slot="no-records">No values were returned.</span>
+</fui-data-grid>
+<script type="module">
+  // Helpers to set up 5 rows and 5 columns of dummy data
+  const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+    };
+  });
+  const rows = [];
+
+  // Add data to component
+  const dataGrid = document.querySelector('#empty-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = [];
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 5 rows and 5 columns of dummy data
+const demoData = Array.from({ length: 5 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+  };
+});
+const rows = [];
+
+export default () => {
+  return (
+    <FluentDataGrid rows={rows} columns={columns} label="Empty State Example">
+      <span slot="no-records">No values were returned.</span>
+    </FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+#### Empty table message accessibility
+
+The message has a wrapper with the `aria-live="polite"` attribute on it. Whenever a new message is shown, assistive technologies will alert the user of the new message.
+
+### Column display
+
+Some additional column configurations that have not been covered yet are for display purposes.
+
+#### `hideAt`
+
+Hides column at a specified table width (in pixels). The example below hides column 2 at `700px` and column 3 at `450px`.
+
+##### `hideAt` accessibility
+
+When columns are shown and hidden, the `aria-colcount` attribute will be updated to indicate there was a change in the number of columns.
+
+#### `width`
+
+Controls the default width of the column. Column 3 in the example below has the default width set to `300px`.
+
+#### `minWidth`
+
+Controls the minimum width of the column.
+
+#### `maxWidth`
+
+Controls the maximum width of the column.
+
+#### `lineClamp`
+
+Controls the maximum number of lines displayed in a cell. Additional lines will be hidden and will display an ellipsis (`...`) to indicate there is more content. A tooltip will be displayed when hovering over the cell to show the full content. If you are slotting content into the cell, it will use the `textContent` for the string in the tooltip. If a string is provided in cell data as well it will use that over the slotted content.
+
+The content of column 3 in row 2 in the example below has the `lineClamp` set to 3. As the table width is adjusted the column width will get narrower, but it will not shop more than 3 lines.
+
+#### `noWrap`
+
+Controls whether or not the content wraps to a new line when the columns condense. The first column in the example below has `noWrap` enabled.
+
+The first column in the example below has the `noWrap` property set to `true`, so as the table width is adjusted the content of the column will not wrap to a new line.
+
+<code-bubble>
+
+```html
+<fui-data-grid id="column-example" label="Column Configuration Example"></fui-data-grid>
+<script type="module">
+  const columns = [
+    {
+      field: 'field1',
+      content: 'Column 1',
+      display: {
+        noWrap: true,
+      },
+    },
+    {
+      field: 'field2',
+      content: 'Column 2',
+      display: {
+        hideAt: 700,
+      },
+    },
+    {
+      field: 'field3',
+      content: 'Column 3',
+      display: {
+        width: '300px',
+        lineClamp: 3,
+        hideAt: 450,
+      },
+    },
+    {
+      field: 'field4',
+      content: 'Column 4',
+    },
+    {
+      field: 'field5',
+      content: 'Column 5',
+    },
+  ];
+
+  const rows = [
+    {
+      id: 1,
+      cells: {
+        field1: 'Row 1, Column 1',
+        field2: 'Row 1, Column 2',
+        field3: 'Row 1, Column 3',
+        field4: 'Row 1, Column 4',
+        field5: 'Row 1, Column 5',
+      },
+    },
+    {
+      id: 2,
+      cells: {
+        field1: 'Row 2, Column 1',
+        field2: 'Row 2, Column 2',
+        field3:
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+        field4: 'Row 2, Column 4',
+        field5: 'Row 2, Column 5',
+      },
+    },
+    {
+      id: 3,
+      cells: {
+        field1: 'Row 3, Column 1',
+        field2: 'Row 3, Column 2',
+        field3: 'Row 3, Column 3',
+        field4: 'Row 3, Column 4',
+        field5: 'Row 3, Column 5',
+      },
+    },
+  ];
+
+  const dataGrid = document.querySelector('#column-example');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+const columns = [
+  {
+    field: 'field1',
+    content: 'Column 1',
+    display: {
+      noWrap: true,
+    },
+  },
+  {
+    field: 'field2',
+    content: 'Column 2',
+    display: {
+      hideAt: 700,
+    },
+  },
+  {
+    field: 'field3',
+    content: 'Column 3',
+    display: {
+      width: '300px',
+      lineClamp: 3,
+      hideAt: 450,
+    },
+  },
+  {
+    field: 'field4',
+    content: 'Column 4',
+  },
+  {
+    field: 'field5',
+    content: 'Column 5',
+  },
+];
+
+const rows = [
+  {
+    id: 1,
+    cells: {
+      field1: 'Row 1, Column 1',
+      field2: 'Row 1, Column 2',
+      field3: 'Row 1, Column 3',
+      field4: 'Row 1, Column 4',
+      field5: 'Row 1, Column 5',
+    },
+  },
+  {
+    id: 2,
+    cells: {
+      field1: 'Row 2, Column 1',
+      field2: 'Row 2, Column 2',
+      field3:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      field4: 'Row 2, Column 4',
+      field5: 'Row 2, Column 5',
+    },
+  },
+  {
+    id: 3,
+    cells: {
+      field1: 'Row 3, Column 1',
+      field2: 'Row 3, Column 2',
+      field3: 'Row 3, Column 3',
+      field4: 'Row 3, Column 4',
+      field5: 'Row 3, Column 5',
+    },
+  },
+];
+
+export default () => {
+  return (
+    <FluentDataGrid
+      rows={rows}
+      columns={columns}
+      label="Column Configuration Example"
+    ></FluentDataGrid>
+  );
+};
+```
+
+</code-bubble>
+
+### Fixed heading or column
+
+If you have a long data grid and would like the heading to follow the user down as the scroll, or if you have an especially wide data grid that requires horizontal scrolling, you can add use the attributes `fixed-heading` or `fixed-column` to fix the heading or the first column to the screen during scrolling.
+
+> The data grid includes some scrollbars if it is larger than it's container. If you want to handle overflow scrolling externally (say to have the whole body of the page scroll instead of just the table), use the `no-scroll` attribute. Make sure to include horizontal scrolling if needed for small screens.
+
+<code-bubble>
+
+```html
+<div id="fixed-example" style="height: 300px">
+  <fui-data-grid fixed-column fixed-heading label="Fixed Heading Example"></fui-data-grid>
+</div>
+
+<script type="module">
+  // Helpers to set up 10 rows and 10 columns of dummy data
+  const demoData = Array.from({ length: 10 }, (x, i) => i + 1);
+  const columns = demoData.map(x => {
+    return {
+      field: `field${x}`,
+      content: `Column ${x}`,
+      display: {
+        minWidth: '100px',
+      },
+    };
+  });
+  const rows = demoData.map(x => {
+    const row = {
+      id: x,
+      cells: columns.reduce((cell, column) => {
+        cell[column.field] = `Row ${x}, ${column.content}`;
+        return cell;
+      }, {}),
+    };
+    return row;
+  });
+
+  // Add data to component
+  const dataGrid = document.querySelector('#fixed-example fui-data-grid');
+  dataGrid.columns = columns;
+  dataGrid.rows = rows;
+</script>
+```
+
+```jsx
+import { FluentDataGrid } from '@charm-ux/fui/react';
+
+// Helpers to set up 10 rows and 10 columns of dummy data
+const demoData = Array.from({ length: 10 }, (x, i) => i + 1); // [1, 2, 3, 4, 5]
+const columns = demoData.map(x => {
+  return {
+    field: `field${x}`,
+    content: `Column ${x}`,
+    display: {
+      minWidth: '100px',
+    },
+  };
+});
+const rows = demoData.map(x => {
+  const row = {
+    id: x,
+    cells: columns.reduce((cell, column) => {
+      cell[column.field] = `Row ${x}, ${column.content}`;
+      return cell;
+    }, {}),
+  };
+  return row;
+});
+
+export default () => {
+  return (
+    <div style={{ height: '300px' }}>
+      <FluentDataGrid
+        rows={rows}
+        columns={columns}
+        fixedColumn
+        fixedHeading
+        label="Fixed Heading Example"
+      ></FluentDataGrid>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+## Accessibility
+
+The data grid comes pre-wired with a lot of accessibility features. Accessibility that is specific to each feature will be called out within the feature documentation. The standalone grid has been assigned the appropriate roles and attributes to make the content available to assistive technologies like screen readers.
+
+### Keyboard interaction
+
+The data grid is designed to be navigated with the keyboard. The following keyboard shortcuts are available:
+
+> NOTE: The following table includes descriptions of how keyboard commands move focus among cells and rows. If a cell contains a single focusable widget (excluding ones that use arrow keys), the cell is not focusable; the widget receives focus instead of the cell. So, when a keyboard command description says a command moves focus to a cell, the command may either focus the cell or a widget inside the cell.
+
+| Key           | Function                                                                                                                |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Right Arrow   | If a row is focused, focuses the first cell in the row.                                                                 |
+|               | If a cell is focused, moves one cell to the right.                                                                      |
+| Left Arrow    | If a row is focused, and it is expanded, collapses the current row.                                                     |
+|               | If a row is focused, and it is collapsed, moves to the parent row (if there is one).                                    |
+|               | If a cell in the first column is focused, focuses the row.                                                              |
+|               | If a cell in a different column is focused, moves focus one cell to the left.                                           |
+| Down Arrow    | Moves focus one row or one cell down, depending on whether a row or cell is currently focused.                          |
+|               | If focus is on the bottom row, focus does not move.                                                                     |
+| Up Arrow      | Moves focus one row or one cell up, depending on whether a row or cell is currently focused.                            |
+| Tab           | Moves focus to the next interactive widget in the current row.                                                          |
+|               | If there are no more interactive widgets in the current row, moves focus out of the data grid.                          |
+| Shift + Tab   | If a cell is focused, moves focus to the previous interactive widget in the current row.                                |
+|               | If a row is focused, moves focus out of the data grid.                                                                  |
+| Home          | If a row is focused, moves to the first row.                                                                            |
+|               | If a cell is focused, moves focus to the first cell in the row containing focus.                                        |
+| End           | If a row is focused, moves to the last row.                                                                             |
+|               | If a cell is focused, moves focus to the last cell in the row containing focus.                                         |
+| Ctrl + Home   | If a cell has focus, moves focus to the cell in the first row in the same column as the cell that had focus.            |
+| Ctrl + End    | If a cell has focus, moves focus to the cell in the last row in the same column as the cell that had focus.             |
+| Shift + Space | Toggles row selection on the row containing focus.                                                                      |
+| Enter         | If a row has focus, emits `row-invoke` and performs default action associated with row that has focus:                  |
+|               | - On data grids with selectable rows and `select-on-click` set to true, if a row is focused, toggles the row selection. |
+|               | - On data grids with expandable rows and `expand-on-click` set to true, toggles expand/collapse of row.                 |
+
+#### Complex grid navigation scenarios
+
+For assistive technology users, the quality of experience when navigating a grid heavily depends on both what a cell contains and on where keyboard focus is set. For example, if a cell contains a button and a grid navigation key places focus on the cell instead of the button, screen readers announce the button label but do not tell users a button is present.
+
+There are two optimal cell design and focus behavior combinations:
+
+1. A cell contains one widget whose operation does not require arrow keys and grid navigation keys set focus on that widget. Examples of such widgets include link, button, radio button (not radio group), or checkbox.
+1. A cell contains text or a single graphic and grid navigation keys set focus on the cell.
+
+While any combination of widgets, text, and graphics may be included in a single cell, grids that do not follow one of these two cell design and focus movement patterns add complexity for authors or users or both. The data grid will use some strategies for making other cell designs as accessible as possible, but the most widely accessible experiences are likely to come by applying the above two patterns.
+
+While navigation keys, such as arrow keys, are moving focus from cell to cell, they are not available to perform actions like operate a combobox or move an editing caret inside of a cell. The user may need keys that are used for grid navigation to operate elements inside a cell if a cell contains:
+
+1. Editable content.
+1. Multiple widgets.
+1. A widget that utilizes arrow keys in its interaction model, such as a radio group or slider.
+
+> If you have a custom widget that the data grid is not detecting as focusable, add the class `focusable` to it. If it needs navigation locking behaviors, add the class `uses-arrow-keys`.
+
+In these cases, the following keyboard shortcuts on a cell will be available to disable and restore grid navigation:
+
+| Key    | Function                                                                                                                    |
+| ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Enter  | Disables grid navigation and places focus on the first widget.                                                              |
+| F2     | Disables grid navigation and places focus on the first widget. A subsequent press of F2 restores grid navigation functions. |
+| Escape | Restores grid navigation.                                                                                                   |
+
+When grid navigation is disabled, the following changes occur to keyboard navigation behavior:
+
+| Key              | Function                                                                                                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Right/Down Arrow | If the cell contains multiple widgets that don't use arrow keys, moves focus to the next widget inside the cell. Otherwise, passes the key event to the focused widget.     |
+| Left/Up Arrow    | If the cell contains multiple widgets that don't use arrow keys, moves focus to the previous widget inside the cell. Otherwise, passes the key event to the focused widget. |
+| Tab              | Moves focus to the next widget in the grid, wrapping to the first widget if focus is on the last widget.                                                                    |
+| Shift + Tab      | Moves focus to the previous widget in the grid, wrapping to the last widget if focus is on the first widget.                                                                |
+
+## Table CSS Utility Classes
+
+There is a chance that the features provided in the data grid component are more than you need or it doesn't quite meet the requirements for a feature. If that's the case, check out the [table CSS utility classes](/enablers/utilities/table). These are designed to be implemented on a standard HTML table and will match the styles of the other tables and data grids throughout the application.
+
+</div>

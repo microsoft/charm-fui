@@ -1,0 +1,624 @@
+### Combobox
+
+Combobox combines a text field with a dropdown list, allowing users to select from a list of options or optionally enter a custom value.
+
+<code-bubble>
+
+```html
+<fui-combobox label="Default" placeholder="Choose an option">
+  <fui-combobox-option>Apple</fui-combobox-option>
+  <fui-combobox-option>Banana</fui-combobox-option>
+  <fui-combobox-option>Orange</fui-combobox-option>
+  <fui-combobox-option>Strawberry</fui-combobox-option>
+</fui-combobox>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCombobox label="Default" placeholder="Choose an option">
+      <FluentComboboxOption>Apple</FluentComboboxOption>
+      <FluentComboboxOption>Banana</FluentComboboxOption>
+      <FluentComboboxOption>Orange</FluentComboboxOption>
+      <FluentComboboxOption>Strawberry</FluentComboboxOption>
+    </FluentCombobox>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+A Combobox can have different appearances. The colors adjacent to the Combobox should have a sufficient contrast. Particularly, the color of Combobox with filled darker and lighter styles needs to provide greater than 3 to 1 contrast ratio against the immediate surrounding color to pass accessibility requirements.
+
+<code-bubble>
+
+```html
+<style>
+  .bg {
+    background-color: var(--neutral-background-inverted);
+    padding: 10px;
+  }
+</style>
+<fui-combobox appearance="outline" label="Outline" placeholder="Pick a color">
+  <fui-combobox-option>Red</fui-combobox-option>
+  <fui-combobox-option>Blue</fui-combobox-option>
+  <fui-combobox-option>Green</fui-combobox-option>
+</fui-combobox>
+<br />
+<br />
+<fui-combobox appearance="underline" label="Underline" placeholder="Select team">
+  <fui-combobox-option>Frontend</fui-combobox-option>
+  <fui-combobox-option>Backend</fui-combobox-option>
+  <fui-combobox-option>Design</fui-combobox-option>
+</fui-combobox>
+<br />
+<br />
+<div class="bg">
+  <fui-combobox appearance="filled-lighter" label="Filled lighter" placeholder="Choose difficulty">
+    <fui-combobox-option>Easy</fui-combobox-option>
+    <fui-combobox-option>Medium</fui-combobox-option>
+    <fui-combobox-option>Hard</fui-combobox-option>
+  </fui-combobox>
+</div>
+<div class="bg">
+  <fui-combobox appearance="filled-darker" label="Filled darker" placeholder="Select priority">
+    <fui-combobox-option>Low</fui-combobox-option>
+    <fui-combobox-option>Medium</fui-combobox-option>
+    <fui-combobox-option>High</fui-combobox-option>
+  </fui-combobox>
+</div>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+
+const styles = `
+  .bg {
+    background-color: var(--neutral-background-inverted);
+    padding: 10px;
+  }
+`;
+
+export default () => {
+  return (
+    <>
+      <style>{styles}</style>
+      <FluentCombobox appearance="outline" label="Outline" placeholder="Pick a color">
+        <FluentComboboxOption>Red</FluentComboboxOption>
+        <FluentComboboxOption>Blue</FluentComboboxOption>
+        <FluentComboboxOption>Green</FluentComboboxOption>
+      </FluentCombobox>
+      <br />
+      <br />
+      <FluentCombobox appearance="underline" label="Underline" placeholder="Select team">
+        <FluentComboboxOption>Frontend</FluentComboboxOption>
+        <FluentComboboxOption>Backend</FluentComboboxOption>
+        <FluentComboboxOption>Design</FluentComboboxOption>
+      </FluentCombobox>
+      <br />
+      <br />
+      <div className="bg">
+        <FluentCombobox
+          appearance="filled-lighter"
+          label="Filled lighter"
+          placeholder="Choose difficulty"
+        >
+          <FluentComboboxOption>Easy</FluentComboboxOption>
+          <FluentComboboxOption>Medium</FluentComboboxOption>
+          <FluentComboboxOption>Hard</FluentComboboxOption>
+        </FluentCombobox>
+      </div>
+      <div className="bg">
+        <FluentCombobox
+          appearance="filled-darker"
+          label="Filled darker"
+          placeholder="Select priority"
+        >
+          <FluentComboboxOption>Low</FluentComboboxOption>
+          <FluentComboboxOption>Medium</FluentComboboxOption>
+          <FluentComboboxOption>High</FluentComboboxOption>
+        </FluentCombobox>
+      </div>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+A Combobox can have different sizes.
+
+<code-bubble>
+
+```html
+<fui-combobox size="small" label="Small" placeholder="Pick an animal">
+  <fui-combobox-option>Dog</fui-combobox-option>
+  <fui-combobox-option>Cat</fui-combobox-option>
+  <fui-combobox-option>Bird</fui-combobox-option>
+</fui-combobox>
+<br />
+<br />
+<fui-combobox size="medium" label="Medium" placeholder="Select country">
+  <fui-combobox-option value="usa">United States</fui-combobox-option>
+  <fui-combobox-option>Canada</fui-combobox-option>
+  <fui-combobox-option>Mexico</fui-combobox-option>
+</fui-combobox>
+<br />
+<br />
+<fui-combobox size="large" label="Large" placeholder="Choose language">
+  <fui-combobox-option value="javascript">JavaScript</fui-combobox-option>
+  <fui-combobox-option value="python">Python</fui-combobox-option>
+  <fui-combobox-option value="rust">Rust</fui-combobox-option>
+  <fui-combobox-option value="typescript">TypeScript</fui-combobox-option>
+</fui-combobox>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentCombobox size="small" label="Small" placeholder="Pick an animal">
+        <FluentComboboxOption>Dog</FluentComboboxOption>
+        <FluentComboboxOption>Cat</FluentComboboxOption>
+        <FluentComboboxOption>Bird</FluentComboboxOption>
+      </FluentCombobox>
+      <br />
+      <br />
+      <FluentCombobox size="medium" label="Medium" placeholder="Select country">
+        <FluentComboboxOption value="usa">United States</FluentComboboxOption>
+        <FluentComboboxOption>Canada</FluentComboboxOption>
+        <FluentComboboxOption>Mexico</FluentComboboxOption>
+      </FluentCombobox>
+      <br />
+      <br />
+      <FluentCombobox size="large" label="Large" placeholder="Choose language">
+        <FluentComboboxOption value="javascript">JavaScript</FluentComboboxOption>
+        <FluentComboboxOption value="python">Python</FluentComboboxOption>
+        <FluentComboboxOption value="rust">Rust</FluentComboboxOption>
+        <FluentComboboxOption value="typescript">TypeScript</FluentComboboxOption>
+      </FluentCombobox>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+A Combobox can be `disabled`.
+
+<code-bubble>
+
+```html
+<fui-combobox label="Disabled" disabled placeholder="Choose an option">
+  <fui-combobox-option value="option-1">Option 1</fui-combobox-option>
+  <fui-combobox-option value="option-2">Option 2</fui-combobox-option>
+</fui-combobox>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCombobox label="Disabled" disabled placeholder="Choose an option">
+      <FluentComboboxOption value="option-1">Option 1</FluentComboboxOption>
+      <FluentComboboxOption value="option-2">Option 2</FluentComboboxOption>
+    </FluentCombobox>
+  );
+};
+```
+
+</code-bubble>
+
+### Clearable
+
+A Combobox can have a clearable button to clear the current selection.
+
+<code-bubble>
+
+```html
+<fui-combobox label="Clearable" clearable placeholder="Select a genre" value="action">
+  <fui-combobox-option value="action">Action</fui-combobox-option>
+  <fui-combobox-option value="comedy">Comedy</fui-combobox-option>
+  <fui-combobox-option value="drama">Drama</fui-combobox-option>
+</fui-combobox>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCombobox label="Clearable" clearable placeholder="Select a genre" value="action">
+      <FluentComboboxOption value="action">Action</FluentComboboxOption>
+      <FluentComboboxOption value="comedy">Comedy</FluentComboboxOption>
+      <FluentComboboxOption value="drama">Drama</FluentComboboxOption>
+    </FluentCombobox>
+  );
+};
+```
+
+</code-bubble>
+
+### Freeform
+
+A Combobox with `freeform` enabled allows users to enter their own value in addition to selecting from available options.
+
+<code-bubble>
+
+```html
+<fui-combobox label="Freeform" freeform placeholder="Type a city name or select from list">
+  <fui-combobox-option value="paris">Paris</fui-combobox-option>
+  <fui-combobox-option value="london">London</fui-combobox-option>
+  <fui-combobox-option value="tokyo">Tokyo</fui-combobox-option>
+  <fui-combobox-option value="sydney">Sydney</fui-combobox-option>
+  <fui-combobox-option value="dubai">Dubai</fui-combobox-option>
+</fui-combobox>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCombobox label="Freeform" freeform placeholder="Type a city name or select from list">
+      <FluentComboboxOption value="paris">Paris</FluentComboboxOption>
+      <FluentComboboxOption value="london">London</FluentComboboxOption>
+      <FluentComboboxOption value="tokyo">Tokyo</FluentComboboxOption>
+      <FluentComboboxOption value="sydney">Sydney</FluentComboboxOption>
+      <FluentComboboxOption value="dubai">Dubai</FluentComboboxOption>
+    </FluentCombobox>
+  );
+};
+```
+
+</code-bubble>
+
+### Multiple Selection
+
+A Combobox with `multiple` enabled allows users to select multiple options.
+
+<code-bubble>
+
+```html
+<fui-combobox label="Multiple Selection" multiple class="multiple-demo">
+  <fui-combobox-option>HTML</fui-combobox-option>
+  <fui-combobox-option>CSS</fui-combobox-option>
+  <fui-combobox-option>JavaScript</fui-combobox-option>
+  <fui-combobox-option>React</fui-combobox-option>
+  <fui-combobox-option>TypeScript</fui-combobox-option>
+  <fui-combobox-option>Node.js</fui-combobox-option>
+</fui-combobox>
+<p>
+  Selected:
+  <span class="selected-values"></span>
+</p>
+<script>
+  const combobox = document.querySelector('.multiple-demo');
+  const selectedValuesSpan = combobox.parentElement.querySelector('.selected-values');
+
+  const updateSelectedValues = () => {
+    const values = combobox.selectedOptions?.join(', ');
+    selectedValuesSpan.textContent = values || '(none)';
+  };
+
+  combobox.addEventListener('change', updateSelectedValues);
+  updateSelectedValues();
+</script>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+import React from 'react';
+
+export default () => {
+  const [selectedValues, setSelectedValues] = React.useState('');
+
+  const handleChange = event => {
+    const combobox = event.target;
+    const values = combobox.selectedOptions?.join(', ') || '';
+    setSelectedValues(values);
+  };
+
+  return (
+    <>
+      <FluentCombobox label="Multiple Selection" multiple onChange={handleChange}>
+        <FluentComboboxOption>HTML</FluentComboboxOption>
+        <FluentComboboxOption>CSS</FluentComboboxOption>
+        <FluentComboboxOption>JavaScript</FluentComboboxOption>
+        <FluentComboboxOption>React</FluentComboboxOption>
+        <FluentComboboxOption>TypeScript</FluentComboboxOption>
+        <FluentComboboxOption>Node.js</FluentComboboxOption>
+      </FluentCombobox>
+      <p>Selected: {selectedValues || '(none)'}</p>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### List Size
+
+The `list-size` property controls how many options are visible in the dropdown before scrolling is required.
+
+<code-bubble>
+
+```html
+<fui-combobox label="Small List (3 visible)" list-size="3">
+  <fui-combobox-option value="apple">Apple</fui-combobox-option>
+  <fui-combobox-option value="banana">Banana</fui-combobox-option>
+  <fui-combobox-option value="orange">Orange</fui-combobox-option>
+  <fui-combobox-option value="strawberry">Strawberry</fui-combobox-option>
+  <fui-combobox-option value="blueberry">Blueberry</fui-combobox-option>
+  <fui-combobox-option value="mango">Mango</fui-combobox-option>
+</fui-combobox>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCombobox label="Small List (3 visible)" listSize={3}>
+      <FluentComboboxOption value="apple">Apple</FluentComboboxOption>
+      <FluentComboboxOption value="banana">Banana</FluentComboboxOption>
+      <FluentComboboxOption value="orange">Orange</FluentComboboxOption>
+      <FluentComboboxOption value="strawberry">Strawberry</FluentComboboxOption>
+      <FluentComboboxOption value="blueberry">Blueberry</FluentComboboxOption>
+      <FluentComboboxOption value="mango">Mango</FluentComboboxOption>
+    </FluentCombobox>
+  );
+};
+```
+
+</code-bubble>
+
+### Complex Options
+
+Options can contain complex content like personas with avatars, and be organized into groups by department or category.
+
+<code-bubble>
+
+```html
+<style>
+  [persona]::part(persona-base) {
+    padding-block: 5px;
+  }
+</style>
+<fui-combobox label="Select a Team Member" placeholder="Choose a person">
+  <fui-combobox-option-group label="Product">
+    <fui-combobox-option value="allan">
+      <fui-persona size="small">
+        <fui-avatar name="Allan Munger" size="24"></fui-avatar>
+        <span slot="primary">Allan Munger</span>
+        <span slot="secondary">Product Manager</span>
+      </fui-persona>
+    </fui-combobox-option>
+  </fui-combobox-option-group>
+  <fui-combobox-option-group label="Design">
+    <fui-combobox-option value="carla">
+      <fui-persona size="small">
+        <fui-avatar name="Carla Paulson" size="24"></fui-avatar>
+        <span slot="primary">Carla Paulson</span>
+        <span slot="secondary">Design Lead</span>
+      </fui-persona>
+    </fui-combobox-option>
+    <fui-combobox-option value="elvia">
+      <fui-persona size="small">
+        <fui-avatar name="Elvia Atkins" size="24"></fui-avatar>
+        <span slot="primary">Elvia Atkins</span>
+        <span slot="secondary">UX Researcher</span>
+      </fui-persona>
+    </fui-combobox-option>
+  </fui-combobox-option-group>
+  <fui-combobox-option-group label="Engineering">
+    <fui-combobox-option value="cecil">
+      <fui-persona size="small">
+        <fui-avatar name="Cecil Folk" size="24"></fui-avatar>
+        <span slot="primary">Cecil Folk</span>
+        <span slot="secondary">Software Engineer</span>
+      </fui-persona>
+    </fui-combobox-option>
+    <fui-combobox-option value="grady">
+      <fui-persona size="small">
+        <fui-avatar name="Grady Archie" size="24"></fui-avatar>
+        <span slot="primary">Grady Archie</span>
+        <span slot="secondary">QA Engineer</span>
+      </fui-persona>
+    </fui-combobox-option>
+  </fui-combobox-option-group>
+</fui-combobox>
+```
+
+```jsx
+import {
+  FluentCombobox,
+  FluentComboboxOption,
+  FluentComboboxOptionGroup,
+  FluentPersona,
+  FluentAvatar,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCombobox label="Select a Team Member" placeholder="Choose a person">
+      <FluentComboboxOptionGroup label="Product">
+        <FluentComboboxOption value="allan">
+          <FluentPersona size="small">
+            <FluentAvatar name="Allan Munger" size={24} />
+            <span slot="primary">Allan Munger</span>
+            <span slot="secondary">Product Manager</span>
+          </FluentPersona>
+        </FluentComboboxOption>
+      </FluentComboboxOptionGroup>
+      <FluentComboboxOptionGroup label="Design">
+        <FluentComboboxOption value="carla">
+          <FluentPersona size="small">
+            <FluentAvatar name="Carla Paulson" size={24} />
+            <span slot="primary">Carla Paulson</span>
+            <span slot="secondary">Design Lead</span>
+          </FluentPersona>
+        </FluentComboboxOption>
+        <FluentComboboxOption value="elvia">
+          <FluentPersona size="small">
+            <FluentAvatar name="Elvia Atkins" size={24} />
+            <span slot="primary">Elvia Atkins</span>
+            <span slot="secondary">UX Researcher</span>
+          </FluentPersona>
+        </FluentComboboxOption>
+      </FluentComboboxOptionGroup>
+      <FluentComboboxOptionGroup label="Engineering">
+        <FluentComboboxOption value="cecil">
+          <FluentPersona size="small">
+            <FluentAvatar name="Cecil Folk" size={24} />
+            <span slot="primary">Cecil Folk</span>
+            <span slot="secondary">Software Engineer</span>
+          </FluentPersona>
+        </FluentComboboxOption>
+        <FluentComboboxOption value="grady">
+          <FluentPersona size="small">
+            <FluentAvatar name="Grady Archie" size={24} />
+            <span slot="primary">Grady Archie</span>
+            <span slot="secondary">QA Engineer</span>
+          </FluentPersona>
+        </FluentComboboxOption>
+      </FluentComboboxOptionGroup>
+    </FluentCombobox>
+  );
+};
+```
+
+</code-bubble>
+
+### Filtering
+
+A Combobox can filter options based on user input. The component emits a `filter` event with the current search text, allowing you to dynamically show or hide options.
+
+<code-bubble>
+
+```html
+<fui-combobox class="filter-demo" label="Best pet" placeholder="Select an animal">
+  <fui-combobox-option>Alligator</fui-combobox-option>
+  <fui-combobox-option>Bee</fui-combobox-option>
+  <fui-combobox-option>Bird</fui-combobox-option>
+  <fui-combobox-option disabled>Cheetah</fui-combobox-option>
+  <fui-combobox-option>Dog</fui-combobox-option>
+  <fui-combobox-option>Dolphin</fui-combobox-option>
+  <fui-combobox-option>Ferret</fui-combobox-option>
+  <fui-combobox-option>Firefly</fui-combobox-option>
+  <fui-combobox-option>Fish</fui-combobox-option>
+  <fui-combobox-option>Goat</fui-combobox-option>
+  <fui-combobox-option>Horse</fui-combobox-option>
+  <fui-combobox-option>Lion</fui-combobox-option>
+</fui-combobox>
+<script>
+  {
+    const combobox = document.querySelector('.filter-demo');
+    if (!combobox) return;
+    const options = Array.from(combobox.querySelectorAll('fui-combobox-option'));
+    let noOptionsMsg = null;
+
+    const handleFilter = event => {
+      const query = event.detail.searchText?.toLowerCase() || '';
+      let visibleCount = 0;
+
+      options.forEach(option => {
+        const text = option.textContent?.trim().toLowerCase() || '';
+        const matches = text.includes(query);
+
+        option.style.display = !query || matches ? '' : 'none';
+        if (!query || matches) visibleCount++;
+      });
+
+      const listbox = combobox.shadowRoot?.querySelector('.combobox-listbox');
+      if (listbox) {
+        const shouldShowMessage = visibleCount === 0 && query;
+        if (shouldShowMessage && !noOptionsMsg) {
+          noOptionsMsg = document.createElement('div');
+          noOptionsMsg.style.padding = '10px';
+          noOptionsMsg.style.textAlign = 'center';
+          noOptionsMsg.style.color = 'var(--neutral-foreground-3)';
+          noOptionsMsg.textContent = 'No animals match your search.';
+          listbox.appendChild(noOptionsMsg);
+        } else if (!shouldShowMessage && noOptionsMsg) {
+          noOptionsMsg.remove();
+          noOptionsMsg = null;
+        }
+      }
+    };
+
+    combobox.addEventListener('filter', handleFilter);
+  }
+</script>
+```
+
+```jsx
+import { FluentCombobox, FluentComboboxOption } from '@charm-ux/fui/dist/react';
+import React from 'react';
+
+export default () => {
+  const [visibleOptions, setVisibleOptions] = React.useState([
+    'Alligator',
+    'Bee',
+    'Bird',
+    'Cheetah',
+    'Dog',
+    'Dolphin',
+    'Ferret',
+    'Firefly',
+    'Fish',
+    'Goat',
+    'Horse',
+    'Lion',
+  ]);
+
+  const allOptions = [
+    'Alligator',
+    'Bee',
+    'Bird',
+    'Cheetah',
+    'Dog',
+    'Dolphin',
+    'Ferret',
+    'Firefly',
+    'Fish',
+    'Goat',
+    'Horse',
+    'Lion',
+  ];
+
+  const handleFilter = event => {
+    const query = event.detail.searchText?.toLowerCase() || '';
+
+    if (!query) {
+      setVisibleOptions(allOptions);
+    } else {
+      const filtered = allOptions.filter(option => option.toLowerCase().includes(query));
+      setVisibleOptions(filtered);
+    }
+  };
+
+  return (
+    <FluentCombobox label="Best pet" placeholder="Select an animal" onComboboxFilter={handleFilter}>
+      {visibleOptions.map(option => (
+        <FluentComboboxOption key={option} disabled={option === 'Cheetah'}>
+          {option}
+        </FluentComboboxOption>
+      ))}
+    </FluentCombobox>
+  );
+};
+```
+
+</code-bubble>

@@ -1,0 +1,155 @@
+### Switch
+
+Switch mimics a physical switch that can be turned on or off.
+
+<code-bubble>
+
+```html
+<fui-switch label="Switch"></fui-switch>
+```
+
+```jsx
+import { FluentSwitch } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSwitch label="Switch" />;
+};
+```
+
+</code-bubble>
+
+### Checked
+
+Switch allows for a `checked` attribute to control the checked state of it.
+
+<code-bubble>
+
+```html
+<fui-switch label="Checked Switch" checked></fui-switch>
+```
+
+```jsx
+import { FluentSwitch } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSwitch label="Checked Switch" checked />;
+};
+```
+
+</code-bubble>
+
+### Checked and Unchecked Messages
+
+Switch has slots allowing for a checked and/or unchecked message or element to be slotted.
+
+<code-bubble>
+
+```html
+<fui-switch label="Switch">
+  <span slot="checked-message">On</span>
+  <span slot="unchecked-message">Off</span>
+</fui-switch>
+```
+
+```jsx
+import { FluentSwitch } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentSwitch label="Switch with Messages">
+      <span slot="checked-message">On</span>
+      <span slot="unchecked-message">Off</span>
+    </FluentSwitch>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+Switch can be disabled with the `disabled` attribute.
+
+<code-bubble>
+
+```html
+<fui-switch label="Disabled Switch" disabled></fui-switch>
+```
+
+```jsx
+import { FluentSwitch } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSwitch label="Disabled Switch" disabled />;
+};
+```
+
+</code-bubble>
+
+### Label
+
+Switch allows for a `label` attribute to show a label element.
+
+<code-bubble>
+
+```html
+<fui-switch label="Switch"></fui-switch>
+```
+
+```jsx
+import { FluentSwitch } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSwitch label="Switch" />;
+};
+```
+
+</code-bubble>
+
+### Label Position
+
+The label associated with the Switch can be aligned at the `start`, `end`, or `top` of the Switch. The label will wrap if it is very long.
+
+<code-bubble>
+
+```html
+<fui-switch label="Start Label Switch" label-position="start"></fui-switch>
+<fui-switch label="End Label Switch" label-position="end"></fui-switch>
+<fui-switch label="Top Label Switch" label-position="top"></fui-switch>
+```
+
+```jsx
+import { FluentSwitch } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentSwitch label="Start Label" labelPosition="start" />
+      <FluentSwitch label="End Label" labelPosition="end" />
+      <FluentSwitch label="Top Label" labelPosition="top" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Required
+
+Switch can be required with the `required` attribute.
+
+<code-bubble>
+
+```html
+<fui-switch label="Required Switch" label-position="end" required></fui-switch>
+```
+
+```jsx
+import { FluentSwitch } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSwitch label="Required Switch" label-position="end" required />;
+};
+```
+
+</code-bubble>

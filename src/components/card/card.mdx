@@ -1,0 +1,590 @@
+### Card
+
+A card is a container that holds information and actions related to a single concept or object, like a document or a contact.
+
+<code-bubble>
+
+```html
+<fui-card>
+  <fui-persona slot="media-start">
+    <span slot="primary">
+      <b>Kevin Sturgis</b>
+      mentioned you
+    </span>
+    <span slot="secondary">5h ago · About us - Overview</span>
+    <fui-avatar
+      name="Lydia Bauer"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    ></fui-avatar>
+  </fui-persona>
+  <img
+    slot="media"
+    style="margin: 0 -12px; max-width: unset"
+    src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/doc_template.png"
+    alt="About Us Chapter 1"
+  />
+  <div slot="footer" class="d-flex align-center gap-md">
+    <fui-button>
+      <fui-icon name="arrow-reply" slot="start"></fui-icon>
+      Reply
+    </fui-button>
+    <fui-button>
+      <fui-icon name="share" slot="start"></fui-icon>
+      Share
+    </fui-button>
+  </div>
+</fui-card>
+```
+
+```jsx
+import {
+  FluentAvatar,
+  FluentButton,
+  FluentCard,
+  FluentIcon,
+  FluentPersona,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCard>
+      <FluentPersona slot="media-start">
+        <span slot="primary">
+          <b>Kevin Sturgis</b> mentioned you
+        </span>
+        <span slot="secondary">5h ago · About us - Overview</span>
+        <FluentAvatar
+          name="Lydia Bauer"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+      </FluentPersona>
+      <img
+        slot="media"
+        style={{ margin: '0 -12px', maxWidth: 'unset' }}
+        src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/doc_template.png"
+        alt="About Us Chapter 1"
+      />
+      <div slot="footer" className="d-flex align-center gap-md">
+        <FluentButton>
+          <FluentIcon name="arrow-reply" slot="start" />
+          Reply
+        </FluentButton>
+        <FluentButton>
+          <FluentIcon name="share" slot="start" />
+          Share
+        </FluentButton>
+      </div>
+    </FluentCard>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+The `Card` component offers three size options: `small`, `medium`, and `large`. The primary difference between these sizes is the spacing of the content within the card. Each size adjusts the internal padding and layout to accommodate different amounts of content while maintaining a consistent design across various card dimensions.
+
+<code-bubble>
+
+```html
+<fui-card size="small" style="max-width: 300px;">
+  <div slot="media">
+    <img
+      class="br-md"
+      width="32px"
+      height="32px"
+      src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo.svg"
+      alt="image1 alt text"
+    />
+    <img
+      class="br-md"
+      width="32px"
+      height="32px"
+      src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo2.svg"
+      alt="image2 alt text"
+    />
+  </div>
+  <div slot="heading">Alert in Teams when a new document is uploaded in channel</div>
+  <div slot="subheading">By Microsoft</div>
+  <div slot="footer" class="d-flex align-center space-between">
+    <span class="font-base300">Automated</span>
+    <span class="font-base300">3290</span>
+  </div>
+</fui-card>
+<br />
+<br />
+<fui-card size="small" style="max-width: 300px;">
+  <div slot="media">
+    <img
+      class="br-md"
+      width="32px"
+      height="32px"
+      src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo.svg"
+      alt="image1 alt text"
+    />
+    <img
+      class="br-md"
+      width="32px"
+      height="32px"
+      src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo2.svg"
+      alt="image2 alt text"
+    />
+  </div>
+  <div slot="heading">Alert in Teams when a new document is uploaded in channel</div>
+  <div slot="subheading">By Microsoft</div>
+  <div slot="footer" class="d-flex align-center space-between">
+    <span class="font-base300">Automated</span>
+    <span class="font-base300">3290</span>
+  </div>
+</fui-card>
+<br />
+<br />
+<fui-card size="small" style="max-width: 300px;">
+  <div slot="media">
+    <img
+      class="br-md"
+      width="32px"
+      height="32px"
+      src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo.svg"
+      alt="image1 alt text"
+    />
+    <img
+      class="br-md"
+      width="32px"
+      height="32px"
+      src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo2.svg"
+      alt="image2 alt text"
+    />
+  </div>
+  <div slot="heading">Alert in Teams when a new document is uploaded in channel</div>
+  <div slot="subheading">By Microsoft</div>
+  <div slot="footer" class="d-flex align-center space-between">
+    <span class="font-base300">Automated</span>
+    <span class="font-base300">3290</span>
+  </div>
+</fui-card>
+```
+
+```jsx
+import { FluentCard } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentCard size="small" style={{ maxWidth: '300px' }}>
+        <div slot="media">
+          <img
+            className="br-md"
+            width="32px"
+            height="32px"
+            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo.svg"
+            alt="image1 alt text"
+          />
+          <img
+            className="br-md"
+            width="32px"
+            height="32px"
+            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo2.svg"
+            alt="image2 alt text"
+          />
+        </div>
+        <div slot="heading">Alert in Teams when a new document is uploaded in channel</div>
+        <div slot="subheading">By Microsoft</div>
+        <div slot="footer" className="d-flex align-center space-between">
+          <span className="font-base300">Automated</span>
+          <span className="font-base300">3290</span>
+        </div>
+      </FluentCard>
+      <br />
+      <br />
+      <FluentCard size="medium" style={{ maxWidth: '300px' }}>
+        <div slot="media">
+          <img
+            className="br-md"
+            width="32px"
+            height="32px"
+            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo.svg"
+            alt="image1 alt text"
+          />
+          <img
+            className="br-md"
+            width="32px"
+            height="32px"
+            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo2.svg"
+            alt="image2 alt text"
+          />
+        </div>
+        <div slot="heading">Alert in Teams when a new document is uploaded in channel</div>
+        <div slot="subheading">By Microsoft</div>
+        <div slot="footer" className="d-flex align-center space-between">
+          <span className="font-base300">Automated</span>
+          <span className="font-base300">3290</span>
+        </div>
+      </FluentCard>
+      <br />
+      <br />
+      <FluentCard size="large" style={{ maxWidth: '300px' }}>
+        <div slot="media">
+          <img
+            className="br-md"
+            width="32px"
+            height="32px"
+            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo.svg"
+            alt="image1 alt text"
+          />
+          <img
+            className="br-md"
+            width="32px"
+            height="32px"
+            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo2.svg"
+            alt="image2 alt text"
+          />
+        </div>
+        <div slot="heading">Alert in Teams when a new document is uploaded in channel</div>
+        <div slot="subheading">By Microsoft</div>
+        <div slot="footer" className="d-flex align-center space-between">
+          <span className="font-base300">Automated</span>
+          <span className="font-base300">3290</span>
+        </div>
+      </FluentCard>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+The Card component offers four appearances: `filled`, `filled-alternative`, `outline` and `subtle`.
+
+<code-bubble>
+
+```html
+<fui-card appearance="filled" style="width: 360px;">
+  <div slot="media-start">
+    <div class="d-flex align-center">
+      <img
+        class="me-md br-md"
+        width="44px"
+        height="44px"
+        src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+        alt="image alt text"
+      />
+      <div>
+        <div class="font-base300 font-semi-bold">App Name</div>
+        <div class="font-base200 fg-neutral-38">Developer</div>
+      </div>
+      <fui-button appearance="transparent" icon-only class="ml-auto">
+        <fui-icon name="more-horizontal"></fui-icon>
+      </fui-button>
+    </div>
+  </div>
+  <div class="font-base300">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus neque
+    ut eaque.
+  </div>
+</fui-card>
+<br />
+<br />
+<fui-card appearance="filled-alternative" style="width: 360px;">
+  <div slot="media-start">
+    <div class="d-flex align-center">
+      <img
+        class="me-md br-md"
+        width="44px"
+        height="44px"
+        src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+        alt="image alt text"
+      />
+      <div>
+        <div class="font-base300 font-semi-bold">App Name</div>
+        <div class="font-base200 fg-neutral-38">Developer</div>
+      </div>
+      <fui-button appearance="transparent" icon-only class="ml-auto">
+        <fui-icon name="more-horizontal"></fui-icon>
+      </fui-button>
+    </div>
+  </div>
+  <div class="font-base300">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus neque
+    ut eaque.
+  </div>
+</fui-card>
+<br />
+<br />
+<fui-card appearance="outline" style="width: 360px;">
+  <div slot="media-start">
+    <div class="d-flex align-center">
+      <img
+        class="me-md br-md"
+        width="44px"
+        height="44px"
+        src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+        alt="image alt text"
+      />
+      <div>
+        <div class="font-base300 font-semi-bold">App Name</div>
+        <div class="font-base200 fg-neutral-38">Developer</div>
+      </div>
+      <fui-button appearance="transparent" icon-only class="ml-auto">
+        <fui-icon name="more-horizontal"></fui-icon>
+      </fui-button>
+    </div>
+  </div>
+  <div class="font-base300">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus neque
+    ut eaque.
+  </div>
+</fui-card>
+<br />
+<br />
+<fui-card appearance="subtle" style="width: 360px;">
+  <div slot="media-start">
+    <div class="d-flex align-center">
+      <img
+        class="me-md br-md"
+        width="44px"
+        height="44px"
+        src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+        alt="image alt text"
+      />
+      <div>
+        <div class="font-base300 font-semi-bold">App Name</div>
+        <div class="font-base200 fg-neutral-38">Developer</div>
+      </div>
+      <fui-button appearance="transparent" icon-only class="ml-auto">
+        <fui-icon name="more-horizontal"></fui-icon>
+      </fui-button>
+    </div>
+  </div>
+  <div class="font-base300">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus neque
+    ut eaque.
+  </div>
+</fui-card>
+```
+
+```jsx
+import { FluentButton, FluentCard, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentCard appearance="filled" style={{ width: '360px' }}>
+        <div slot="media-start">
+          <div className="d-flex align-center">
+            <img
+              className="me-md br-md"
+              width="44px"
+              height="44px"
+              src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+              alt="image alt text"
+            />
+            <div>
+              <div className="font-base300 font-semi-bold">App Name</div>
+              <div className="font-base200 fg-neutral-38">Developer</div>
+            </div>
+            <FluentButton appearance="transparent" icon-only className="ml-auto">
+              <FluentIcon name="more-horizontal" />
+            </FluentButton>
+          </div>
+        </div>
+        <div className="font-base300">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus
+          neque ut eaque.
+        </div>
+      </FluentCard>
+      <br />
+      <br />
+      <FluentCard appearance="filled-alternative" style={{ width: '360px' }}>
+        <div slot="media-start">
+          <div className="d-flex align-center">
+            <img
+              className="me-md br-md"
+              width="44px"
+              height="44px"
+              src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+              alt="image alt text"
+            />
+            <div>
+              <div className="font-base300 font-semi-bold">App Name</div>
+              <div className="font-base200 fg-neutral-38">Developer</div>
+            </div>
+            <FluentButton appearance="transparent" icon-only className="ml-auto">
+              <FluentIcon name="more-horizontal" />
+            </FluentButton>
+          </div>
+        </div>
+        <div className="font-base300">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus
+          neque ut eaque.
+        </div>
+      </FluentCard>
+      <br />
+      <br />
+      <FluentCard appearance="outline" style={{ width: '360px' }}>
+        <div slot="media-start">
+          <div className="d-flex align-center">
+            <img
+              className="me-md br-md"
+              width="44px"
+              height="44px"
+              src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+              alt="image alt text"
+            />
+            <div>
+              <div className="font-base300 font-semi-bold">App Name</div>
+              <div className="font-base200 fg-neutral-38">Developer</div>
+            </div>
+            <FluentButton appearance="transparent" icon-only className="ml-auto">
+              <FluentIcon name="more-horizontal" />
+            </FluentButton>
+          </div>
+        </div>
+        <div className="font-base300">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus
+          neque ut eaque.
+        </div>
+      </FluentCard>
+      <br />
+      <br />
+      <FluentCard appearance="subtle" style={{ width: '360px' }}>
+        <div slot="media-start">
+          <div className="d-flex align-center">
+            <img
+              className="me-md br-md"
+              width="44px"
+              height="44px"
+              src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+              alt="image alt text"
+            />
+            <div>
+              <div className="font-base300 font-semi-bold">App Name</div>
+              <div className="font-base200 fg-neutral-38">Developer</div>
+            </div>
+            <FluentButton appearance="transparent" icon-only className="ml-auto">
+              <FluentIcon name="more-horizontal" />
+            </FluentButton>
+          </div>
+        </div>
+        <div className="font-base300">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi quis, accusamus
+          neque ut eaque.
+        </div>
+      </FluentCard>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Template
+
+Cards can be combined with other components to create rich, dynamic elements that enhance the content of a page.
+
+<code-bubble>
+
+```html
+<fui-card style="width: 280px;">
+  <div slot="media">
+    <fui-badge shape="rounded" appearance="tint" color="danger" style="--badge-border-radius: 4px;">
+      Red
+    </fui-badge>
+    <fui-badge
+      shape="rounded"
+      appearance="tint"
+      color="success"
+      style="--badge-border-radius: 4px;"
+    >
+      Green
+    </fui-badge>
+    <fui-badge shape="rounded" appearance="tint" color="brand" style="--badge-border-radius: 4px;">
+      Blue
+    </fui-badge>
+  </div>
+  <div>
+    <fui-checkbox>
+      <div class="fg-neutral-0 mb-xs font-base300 font-semi-bold">Task title</div>
+      <div class="font-base200 fg-neutral-2">
+        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes
+        toffee sugar plum.
+      </div>
+    </fui-checkbox>
+    <fui-checkbox>
+      <div class="fg-neutral-0 mb-xs font-base300 font-semi-bold">Task title</div>
+      <div class="font-base200 fg-neutral-2">
+        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes
+        toffee sugar plum.
+      </div>
+    </fui-checkbox>
+  </div>
+  <div slot="footer" class="d-flex align-center gap-md">
+    <fui-icon name="attach"></fui-icon>
+    <fui-icon name="checkmark-circle"></fui-icon>
+    <fui-icon name="comment"></fui-icon>
+  </div>
+</fui-card>
+```
+
+```jsx
+import { FluentBadge, FluentCard, FluentCheckbox, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentCard style={{ width: '280px' }}>
+      <div slot="media">
+        <FluentBadge
+          shape="rounded"
+          appearance="tint"
+          color="danger"
+          style={{ '--badge-border-radius': '4px' }}
+        >
+          Red
+        </FluentBadge>
+        <FluentBadge
+          shape="rounded"
+          appearance="tint"
+          color="success"
+          style={{ '--badge-border-radius': '4px' }}
+        >
+          Green
+        </FluentBadge>
+        <FluentBadge
+          shape="rounded"
+          appearance="tint"
+          color="brand"
+          style={{ '--badge-border-radius': '4px' }}
+        >
+          Blue
+        </FluentBadge>
+      </div>
+      <div>
+        <FluentCheckbox>
+          <div className="fg-neutral-0 mb-xs font-base300 font-semi-bold">Task title</div>
+          <div className="font-base200 fg-neutral-2">
+            Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry
+            jujubes toffee sugar plum.
+          </div>
+        </FluentCheckbox>
+        <FluentCheckbox>
+          <div className="fg-neutral-0 mb-xs font-base300 font-semi-bold">Task title</div>
+          <div className="font-base200 fg-neutral-2">
+            Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry
+            jujubes toffee sugar plum.
+          </div>
+        </FluentCheckbox>
+      </div>
+      <div slot="footer" className="d-flex align-center gap-md">
+        <FluentIcon name="attach" />
+        <FluentIcon name="checkmark-circle" />
+        <FluentIcon name="comment" />
+      </div>
+    </FluentCard>
+  );
+};
+```
+
+</code-bubble>

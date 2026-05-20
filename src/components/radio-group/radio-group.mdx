@@ -1,0 +1,238 @@
+### Radio Group
+
+A radio group is a set of radio buttons, which can have no more than one button selected at a time.
+
+<code-bubble>
+
+```html
+<fui-radio-group label="Favorite Fruit">
+  <fui-radio value="apple">Apple</fui-radio>
+  <fui-radio value="pear">Pear</fui-radio>
+  <fui-radio value="banana">Banana</fui-radio>
+  <fui-radio value="orange">Orange</fui-radio>
+</fui-radio-group>
+```
+
+```jsx
+import { FluentRadio, FluentRadioGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentRadioGroup label="Favorite Fruit">
+      <FluentRadio value="apple">Apple</FluentRadio>
+      <FluentRadio value="pear">Pear</FluentRadio>
+      <FluentRadio value="banana">Banana</FluentRadio>
+      <FluentRadio value="orange">Orange</FluentRadio>
+    </FluentRadioGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Layout: horizontal
+
+The `horizontal` layout places each radio item in a row, with labels after the radio indicator.
+
+<code-bubble>
+
+```html
+<fui-radio-group label="Favorite Fruit" layout="horizontal">
+  <fui-radio value="apple">Apple</fui-radio>
+  <fui-radio value="pear">Pear</fui-radio>
+  <fui-radio value="banana">Banana</fui-radio>
+  <fui-radio value="orange">Orange</fui-radio>
+</fui-radio-group>
+```
+
+```jsx
+import { FluentRadio, FluentRadioGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentRadioGroup label="Favorite Fruit" layout="horizontal">
+      <FluentRadio value="apple">Apple</FluentRadio>
+      <FluentRadio value="pear">Pear</FluentRadio>
+      <FluentRadio value="banana">Banana</FluentRadio>
+      <FluentRadio value="orange">Orange</FluentRadio>
+    </FluentRadioGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Layout: horizontal-stacked
+
+The `horizontal-stacked` layout places each radio item in a row, with labels underneath the radio indicator.
+
+<code-bubble>
+
+```html
+<fui-radio-group label="Favorite Fruit" layout="horizontal-stacked">
+  <fui-radio value="apple">Apple</fui-radio>
+  <fui-radio value="pear">Pear</fui-radio>
+  <fui-radio value="banana">Banana</fui-radio>
+  <fui-radio value="orange">Orange</fui-radio>
+</fui-radio-group>
+```
+
+```jsx
+import { FluentRadio, FluentRadioGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentRadioGroup label="Favorite Fruit" layout="horizontal-stacked">
+      <FluentRadio value="apple">Apple</FluentRadio>
+      <FluentRadio value="pear">Pear</FluentRadio>
+      <FluentRadio value="banana">Banana</FluentRadio>
+      <FluentRadio value="orange">Orange</FluentRadio>
+    </FluentRadioGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Setting a default value
+
+To select a default value, set the item's `value` attribute on the radio group.
+
+<code-bubble>
+
+```html
+<fui-radio-group label="Favorite Fruit" value="pear">
+  <fui-radio value="apple">Apple</fui-radio>
+  <fui-radio value="pear">Pear</fui-radio>
+  <fui-radio value="banana">Banana</fui-radio>
+  <fui-radio value="orange">Orange</fui-radio>
+</fui-radio-group>
+```
+
+```jsx
+import { FluentRadio, FluentRadioGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentRadioGroup label="Favorite Fruit" value="pear">
+      <FluentRadio value="apple">Apple</FluentRadio>
+      <FluentRadio value="pear">Pear</FluentRadio>
+      <FluentRadio value="banana">Banana</FluentRadio>
+      <FluentRadio value="orange">Orange</FluentRadio>
+    </FluentRadioGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Controlled value
+
+The value of the radio group can be updated by setting the `value` attribute.
+
+<code-bubble>
+
+```html
+<div id="value-example">
+  <fui-radio-group label="Favorite Fruit">
+    <fui-radio value="apple">Apple</fui-radio>
+    <fui-radio value="pear">Pear</fui-radio>
+    <fui-radio value="banana">Banana</fui-radio>
+    <fui-radio value="orange">Orange</fui-radio>
+  </fui-radio-group>
+  <fui-button>Clear selection</fui-button>
+</div>
+<script type="module">
+  const container = document.getElementById('value-example');
+  const button = container.querySelector('[button]');
+  const radioGroup = container.querySelector('[radio-group]');
+  button.addEventListener('click', () => (radioGroup.value = ''));
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentButton, FluentRadio, FluentRadioGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [value, setValue] = useState('');
+
+  return (
+    <>
+      <FluentRadioGroup label="Favorite Fruit" value={value}>
+        <FluentRadio value="apple" label="Apple" />
+        <FluentRadio value="pear" label="Pear" />
+        <FluentRadio value="banana" label="Banana" />
+        <FluentRadio value="orange" label="Orange" />
+      </FluentRadioGroup>
+      <FluentButton onClick={() => setValue('')}>Clear selection</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Required
+
+Use the `required` prop to indicate that one of the radio items must be selected.
+
+<code-bubble>
+
+```html
+<fui-radio-group label="Favorite Fruit" required>
+  <fui-radio value="birds">Birds</fui-radio>
+  <fui-radio value="cats">Cats</fui-radio>
+  <fui-radio value="dogs">Dogs</fui-radio>
+</fui-radio-group>
+```
+
+```jsx
+import { FluentRadio, FluentRadioGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentRadioGroup label="Favorite Fruit" required>
+      <FluentRadio value="birds">Birds</FluentRadio>
+      <FluentRadio value="cats">Cats</FluentRadio>
+      <FluentRadio value="dogs">Dogs</FluentRadio>
+    </FluentRadioGroup>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled item
+
+Radio items can be disabled individually using the `disabled` prop on a particular item.
+
+<code-bubble>
+
+```html
+<fui-radio-group label="Favorite Fruit">
+  <fui-radio value="apple">Apple</fui-radio>
+  <fui-radio value="pear">Pear</fui-radio>
+  <fui-radio value="banana" disabled>Banana</fui-radio>
+  <fui-radio value="orange">Orange</fui-radio>
+</fui-radio-group>
+```
+
+```jsx
+import { FluentRadio, FluentRadioGroup } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentRadioGroup label="Favorite Fruit">
+      <FluentRadio value="apple">Apple</FluentRadio>
+      <FluentRadio value="pear">Pear</FluentRadio>
+      <FluentRadio value="banana" disabled>
+        Banana
+      </FluentRadio>
+      <FluentRadio value="orange">Orange</FluentRadio>
+    </FluentRadioGroup>
+  );
+};
+```
+
+</code-bubble>

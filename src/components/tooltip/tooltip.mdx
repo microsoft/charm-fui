@@ -1,0 +1,168 @@
+### Tooltip
+
+Tooltip displays informative text when users hover over, focus on, or tap an element.
+
+<code-bubble>
+
+```html
+<fui-tooltip content="This is a tooltip!"><fui-button>Button</fui-button></fui-tooltip>
+```
+
+```jsx
+import { FluentButton, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTooltip content="This is a tooltip!">
+      <FluentButton>Button</FluentButton>
+    </FluentTooltip>
+  );
+};
+```
+
+</code-bubble>
+
+### External anchor
+
+When the anchor element is separate from the popup, provide its ID or a reference to the anchor element with the `anchor` property.
+
+<code-bubble>
+
+```html
+<fui-tooltip content="This is a tooltip!" anchor="button1"></fui-tooltip>
+<fui-button id="button1">Button</fui-button>
+```
+
+```jsx
+import { useRef } from 'react';
+import { FluentButton, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const buttonRef = useRef(null);
+  return (
+    <>
+      <FluentTooltip content="This is a tooltip!" anchor={buttonRef.current} />
+      <FluentButton ref={buttonRef}>Button</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Positioning
+
+The tooltip's position can be specified with the `placement` property.
+
+<code-bubble>
+
+```html
+<fui-tooltip content="This is a tooltip!" placement="top">
+  <fui-button>Button</fui-button>
+</fui-tooltip>
+```
+
+```jsx
+import { FluentButton, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTooltip content="This is a tooltip!" placement="top">
+      <FluentButton>Button</FluentButton>
+    </FluentTooltip>
+  );
+};
+```
+
+</code-bubble>
+
+### Displaying an arrow
+
+By default, the tooltip does not have an arrow. To display an arrow, set the `arrow` attribute.
+
+<code-bubble>
+
+```html
+<fui-tooltip content="This is a tooltip!" arrow><fui-button>Button</fui-button></fui-tooltip>
+```
+
+```jsx
+import { FluentButton, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTooltip content="This is a tooltip!" arrow>
+      <FluentButton>Button</FluentButton>
+    </FluentTooltip>
+  );
+};
+```
+
+</code-bubble>
+
+### Inverted appearance
+
+The `appearance` property can be set to `inverted` to use the theme's inverted colors.
+
+<code-bubble>
+
+```html
+<fui-tooltip content="This is a tooltip!" appearance="inverted">
+  <fui-button>Button</fui-button>
+</fui-tooltip>
+```
+
+```jsx
+import { FluentButton, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTooltip content="This is a tooltip!" appearance="inverted">
+      <FluentButton>Button</FluentButton>
+    </FluentTooltip>
+  );
+};
+```
+
+</code-bubble>
+
+### Icon tooltips
+
+Tooltips can be used with icons.
+
+<code-bubble>
+  
+```html
+<div id="icon-demo-div" class="font-base">
+  <label>This is an icon with a Tooltip to show extra information</label>
+  <fui-tooltip arrow content="Content must never contain focusable elements." placement="top-start">
+    <fui-icon name="info" tabindex="0"></fui-icon>
+  </fui-tooltip>
+</div>
+<style>
+  #icon-demo-div {
+    background-color: var(--neutral-background1);
+  }
+</style>
+```
+
+```jsx
+import { FluentIcon, FluentTooltip } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <label>This is an icon with a Tooltip to show extra information</label>
+      <FluentTooltip
+        arrow
+        content="Content must never contain focusable elements."
+        placement="top-start"
+      >
+        <FluentIcon name="info" tabindex="0"></FluentIcon>
+      </FluentTooltip>
+    </>
+  );
+};
+```
+
+</code-bubble>
