@@ -16,3 +16,7 @@ storybook-static*
 pnpm-lock.yaml
 public
 token-helpers.js
+
+# Microsoft OSPO template files — content is dictated by the official template
+# and must not be reformatted (https://github.com/microsoft/repo-templates)
+SECURITY.md
