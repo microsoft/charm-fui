@@ -1,0 +1,310 @@
+### Select
+
+Select allows one option to be selected from multiple options. The Select component is a wrapper around the native &lt;select&gt; element.
+
+<code-bubble>
+
+```html
+<fui-select label="Options">
+  <option value="1">Option One</option>
+  <option value="2">Option Two</option>
+  <option value="3">Option Three</option>
+</fui-select>
+```
+
+```jsx
+import { FluentSelect } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentSelect label="Options">
+      <option value="1">Option One</option>
+      <option value="2">Option Two</option>
+      <option value="3">Option Three</option>
+    </FluentSelect>
+  );
+};
+```
+
+</code-bubble>
+
+### Placeholder
+
+Select can have a placeholder. The placeholder is displayed when no option is selected.
+
+<code-bubble>
+
+```html
+<fui-select label="Placeholder" placeholder="Select an option">
+  <option value="1">Option One</option>
+  <option value="2">Option Two</option>
+  <option value="3">Option Three</option>
+</fui-select>
+```
+
+```jsx
+import { FluentSelect } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentSelect label="Placeholder" placeholder="Select an option">
+      <option value="1">Option One</option>
+      <option value="2">Option Two</option>
+      <option value="3">Option Three</option>
+    </FluentSelect>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+Select can have different appearances. The colors adjacent to the input should have a sufficient contrast. Particularly, the color of input with filled darker and lighter styles needs to provide greater than than 3:1 contrast ratio against the immediate surrounding color to pass accessibility requirements.
+
+<code-bubble>
+
+```html
+<div>
+  <fui-select appearance="outline" label="Outline">
+    <option value="1">Option One</option>
+    <option value="2">Option Two</option>
+    <option value="3">Option Three</option>
+  </fui-select>
+
+  <br />
+
+  <fui-select appearance="underline" label="Underline">
+    <option value="1">Option One</option>
+    <option value="2">Option Two</option>
+    <option value="3">Option Three</option>
+  </fui-select>
+
+  <br />
+
+  <fui-select appearance="filled-lighter" label="Filled Lighter">
+    <option value="1">Option One</option>
+    <option value="2">Option Two</option>
+    <option value="3">Option Three</option>
+  </fui-select>
+
+  <br />
+
+  <fui-select appearance="filled-darker" label="Filled Darker">
+    <option value="1">Option One</option>
+    <option value="2">Option Two</option>
+    <option value="3">Option Three</option>
+  </fui-select>
+</div>
+```
+
+```jsx
+import { FluentSelect } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div>
+      <FluentSelect appearance="outline" label="Outline">
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+
+      <br />
+
+      <FluentSelect appearance="underline" label="Underline">
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+
+      <br />
+
+      <FluentSelect appearance="filled-lighter" label="Filled Lighter">
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+
+      <br />
+
+      <FluentSelect appearance="filled-darker" label="Filled Darker">
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+A Select can be disabled through the `disabled` attribute.
+
+<code-bubble>
+
+```html
+<fui-select label="Options" disabled>
+  <option value="1">Option One</option>
+  <option value="2">Option Two</option>
+  <option value="3">Option Three</option>
+</fui-select>
+```
+
+```jsx
+import { FluentSelect } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentSelect label="Options" disabled>
+      <option value="1">Option One</option>
+      <option value="2">Option Two</option>
+      <option value="3">Option Three</option>
+    </FluentSelect>
+  );
+};
+```
+
+</code-bubble>
+
+### Setting values using `selected` attribute
+
+The value of the Select can be set by adding the `selected` attribute on an option.
+
+<code-bubble>
+
+```html
+<fui-select label="Controlled value">
+  <option value="1">Option One</option>
+  <option value="2" selected>Option Two</option>
+  <option value="3">Option Three</option>
+</fui-select>
+```
+
+```jsx
+import { FluentSelect } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentSelect label="Controlled value">
+      <option value="1">Option One</option>
+      <option value="2" selected>
+        Option Two
+      </option>
+      <option value="3">Option Three</option>
+    </FluentSelect>
+  );
+};
+```
+
+</code-bubble>
+
+### Initial value
+
+The value of a Select can be set programmatically by using the `value` attribute.
+
+<code-bubble>
+
+```html
+<div class="controlled-example">
+  <fui-select label="Initial value" value="2">
+    <option value="1">Option One</option>
+    <option value="2">Option Two</option>
+    <option value="3">Option Three</option>
+  </fui-select>
+  <br />
+  <fui-button class="controlled-button">Update selection to "Option Three"</fui-button>
+</div>
+<script>
+  const container = document.querySelector('.controlled-example');
+  const select = container.querySelector('fui-select');
+  const button = container.querySelector('.controlled-button');
+  button.addEventListener('click', e => {
+    select.value = '3';
+  });
+</script>
+```
+
+```jsx
+import React from 'react';
+import { FluentButton, FluentSelect } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [value, setValue] = React.useState(2);
+  return (
+    <>
+      <FluentSelect label="Initial value" value={value}>
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+      <br />
+
+      <FluentButton onClick={() => setValue(3)}>Update selection to "Option Three"</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+A Select's size can be set to `small`, `medium` (default), or `large`.
+
+<code-bubble>
+
+```html
+<fui-select label="Small" select-size="small">
+  <option value="1">Option One</option>
+  <option value="2">Option Two</option>
+  <option value="3">Option Three</option>
+</fui-select>
+
+<br />
+
+<fui-select label="Medium" select-size="medium">
+  <option value="1">Option One</option>
+  <option value="2">Option Two</option>
+  <option value="3">Option Three</option>
+</fui-select>
+
+<br />
+
+<fui-select label="Large" select-size="large">
+  <option value="1">Option One</option>
+  <option value="2">Option Two</option>
+  <option value="3">Option Three</option>
+</fui-select>
+```
+
+```jsx
+import { FluentSelect } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentSelect label="Small" selectSize="small">
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+      <FluentSelect label="Medium" selectSize="medium">
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+      <FluentSelect label="Large" selectSize="large">
+        <option value="1">Option One</option>
+        <option value="2">Option Two</option>
+        <option value="3">Option Three</option>
+      </FluentSelect>
+    </>
+  );
+};
+```
+
+</code-bubble>

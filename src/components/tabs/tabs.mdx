@@ -1,0 +1,301 @@
+### Tabs
+
+Tabs provides single selection from tabs. When a tab is selected, the application displays content associated with the selected tab and hides other content.
+
+<code-bubble>
+
+```html
+<fui-tabs>
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+  <fui-tab>Tab Three</fui-tab>
+  <fui-tab-panel>Panel One</fui-tab-panel>
+  <fui-tab-panel>Panel Two</fui-tab-panel>
+  <fui-tab-panel>Panel Three</fui-tab-panel>
+</fui-tabs>
+```
+
+```jsx
+import { FluentTab, FluentTabPanel, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTabs>
+      <FluentTab>Tab One</FluentTab>
+      <FluentTab>Tab Two</FluentTab>
+      <FluentTab>Tab Three</FluentTab>
+      <FluentTabPanel>Panel One</FluentTabPanel>
+      <FluentTabPanel>Panel Two</FluentTabPanel>
+      <FluentTabPanel>Panel Three</FluentTabPanel>
+    </FluentTabs>
+  );
+};
+```
+
+</code-bubble>
+
+### Vertical
+
+Tabs can be orientated vertically with the `layout` attribute of `vertical`. The default is `horizontal` as shown in other examples.
+
+<code-bubble>
+
+```html
+<fui-tabs layout="vertical">
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+  <fui-tab>Tab Three</fui-tab>
+  <fui-tab-panel>Panel One</fui-tab-panel>
+  <fui-tab-panel>Panel Two</fui-tab-panel>
+  <fui-tab-panel>Panel Three</fui-tab-panel>
+</fui-tabs>
+```
+
+```jsx
+import { FluentTab, FluentTabPanel, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTabs layout="vertical">
+      <FluentTab>Tab One</FluentTab>
+      <FluentTab>Tab Two</FluentTab>
+      <FluentTab>Tab Three</FluentTab>
+      <FluentTabPanel>Panel One</FluentTabPanel>
+      <FluentTabPanel>Panel Two</FluentTabPanel>
+      <FluentTabPanel>Panel Three</FluentTabPanel>
+    </FluentTabs>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+The `appearance` of Tabs can be `subtle` or `transparent` with the default being `transparent`.
+
+<code-bubble>
+
+```html
+<fui-tabs appearance="subtle">
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+  <fui-tab-panel>Panel One</fui-tab-panel>
+  <fui-tab-panel>Panel Two</fui-tab-panel>
+</fui-tabs>
+<br />
+<fui-tabs appearance="transparent">
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+  <fui-tab-panel>Panel One</fui-tab-panel>
+  <fui-tab-panel>Panel Two</fui-tab-panel>
+</fui-tabs>
+```
+
+```jsx
+import { FluentTab, FluentTabPanel, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentTabs appearance="subtle">
+        <FluentTab>Tab One</FluentTab>
+        <FluentTab>Tab Two</FluentTab>
+        <FluentTabPanel>Panel One</FluentTabPanel>
+        <FluentTabPanel>Panel Two</FluentTabPanel>
+      </FluentTabs>
+      <br />
+      <FluentTabs appearance="transparent">
+        <FluentTab>Tab One</FluentTab>
+        <FluentTab>Tab Two</FluentTab>
+        <FluentTabPanel>Panel One</FluentTabPanel>
+        <FluentTabPanel>Panel Two</FluentTabPanel>
+      </FluentTabs>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+Tabs can be disabled with the `disabled` attribute on the Tab component.
+
+<code-bubble>
+
+```html
+<fui-tabs>
+  <fui-tab disabled>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+</fui-tabs>
+```
+
+```jsx
+import { FluentTab, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTabs>
+      <FluentTab disabled>Tab One</FluentTab>
+      <FluentTab>Tab Two</FluentTab>
+    </FluentTabs>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+Tab sizes can be changed with the `size` attribute, with `medium` as the default.
+
+<code-bubble>
+
+```html
+<fui-tabs size="small">
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+</fui-tabs>
+<br />
+<fui-tabs size="medium">
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+</fui-tabs>
+<br />
+<fui-tabs size="large">
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+</fui-tabs>
+```
+
+```jsx
+import { FluentTab, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentTabs size="small">
+        <FluentTab>Tab One</FluentTab>
+        <FluentTab>Tab Two</FluentTab>
+      </FluentTabs>
+      <br />
+      <FluentTabs size="medium">
+        <FluentTab>Tab One</FluentTab>
+        <FluentTab>Tab Two</FluentTab>
+      </FluentTabs>
+      <br />
+      <FluentTabs size="large">
+        <FluentTab>Tab One</FluentTab>
+        <FluentTab>Tab Two</FluentTab>
+      </FluentTabs>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### With Icon
+
+A tab has a `start` slot to display an icon before the tab content.
+
+<code-bubble>
+
+```html
+<fui-tabs>
+  <fui-tab>
+    <fui-icon slot="start" name="star-filled"></fui-icon>
+    Tab One
+  </fui-tab>
+  <fui-tab>
+    Tab Two
+    <fui-icon slot="start" name="star-filled"></fui-icon>
+  </fui-tab>
+</fui-tabs>
+```
+
+```jsx
+import { FluentIcon, FluentTab, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTabs>
+      <FluentTab>
+        Tab One
+        <FluentIcon slot="start" name="star-filled" />
+      </FluentTab>
+      <FluentTab>
+        Tab Two
+        <FluentIcon slot="start" name="star-filled" />
+      </FluentTab>
+    </FluentTabs>
+  );
+};
+```
+
+</code-bubble>
+
+### Icon Only
+
+A tab can have the `start` slot filled with an icon and no additional content.
+
+<code-bubble>
+
+```html
+<fui-tabs>
+  <fui-tab>
+    <fui-icon slot="start" name="star-filled" label="tab one"></fui-icon>
+  </fui-tab>
+  <fui-tab>
+    <fui-icon slot="start" name="star-filled" label="tab two"></fui-icon>
+  </fui-tab>
+</fui-tabs>
+```
+
+```jsx
+import { FluentIcon, FluentTab, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTabs>
+      <FluentTab>
+        <FluentIcon slot="start" name="star-filled" label="tab one" />
+      </FluentTab>
+      <FluentTab>
+        <FluentIcon slot="start" name="star-filled" label="tab two" />
+      </FluentTab>
+    </FluentTabs>
+  );
+};
+```
+
+</code-bubble>
+
+### Disable Animation
+
+The animation of the active indicator can be disabled with `disable-animation`.
+
+<code-bubble>
+
+```html
+<fui-tabs disable-animation>
+  <fui-tab>Tab One</fui-tab>
+  <fui-tab>Tab Two</fui-tab>
+</fui-tabs>
+```
+
+```jsx
+import { FluentTab, FluentTabs } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTabs disableAnimation>
+      <FluentTab>Tab One</FluentTab>
+      <FluentTab>Tab Two</FluentTab>
+    </FluentTabs>
+  );
+};
+```
+
+</code-bubble>

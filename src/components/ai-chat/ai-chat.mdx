@@ -1,0 +1,1559 @@
+# AI Chat
+
+The AI Chat component is a chat window that allows users to ask questions and receive responses. It can be used with any backend service that can provide responses to user input.
+
+<code-bubble>
+
+```html
+<fui-ai-chat></fui-ai-chat>
+```
+
+```jsx
+import { FluentAiChat } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentAiChat />;
+};
+```
+
+</code-bubble>
+
+## Input
+
+### Handling user input
+
+When a user types a question into the input box, the component will emit an `ai-chat-input` event. this event will have a payload with the type `AiChatInput`.
+
+```
+interface AiChatInput {
+  value: string;
+  promptId?: string;
+  isSuggestion?: boolean;
+}
+```
+
+The `value` is the text the user added in the input box, the `promptId` is used to identify each prompt for later reference, if needed, and `isSuggestion` indicates whether the input was from the user or from one of the suggested responses.
+
+<code-bubble>
+
+```html
+<fui-ai-chat id="user-input" label="user input example chat window"></ai-chat>
+<script type="module">
+  const component = document.getElementById('user-input');
+
+  component.addEventListener('ai-chat-input', e => {
+    alert(JSON.stringify(e.detail, null, 2));
+  });
+</script>
+```
+
+```jsx
+import { FluentAiChat } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const handleInput = e => {
+    alert(JSON.stringify(e.detail, null, 2));
+  };
+
+  return <FluentAiChat onAiChatInput={handleInput} label="user input example chat window" />;
+};
+```
+
+</code-bubble>
+
+### Footer slot
+
+The `input-footer-actions` slot can be used to add more action buttons in the footer.
+
+<code-bubble>
+
+```html
+<fui-ai-chat>
+  <fui-button icon-only slot="input-footer-actions">
+    <fui-icon name="apps" label="apps"></fui-icon>
+  </fui-button>
+</fui-ai-chat>
+```
+
+```jsx
+import { FluentAiChat, FluentButton, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAiChat>
+      <FluentButton iconOnly slot="input-footer-actions">
+        <FluentIcon name="apps" label="apps" />
+      </FluentButton>
+    </FluentAiChat>
+  );
+};
+```
+
+</code-bubble>
+
+### Add Text
+
+The `addText` method can be used to add input text without submitting it and sets the focus on the chat input.
+
+<code-bubble>
+
+```html
+<div id="add-text-example">
+  <fui-ai-chat id="add-text-example" label="Add text in input chat window"></fui-ai-chat>
+  <br />
+  <fui-divider></fui-divider>
+  <br />
+  <fui-button class="add-text-button">Add text</fui-button>
+</div>
+
+<script type="module">
+  const container = document.getElementById('add-text-example');
+  const component = container.querySelector('[ai-chat]');
+  const button = container.querySelector('.add-text-button');
+  button.addEventListener('click', () => component.addText('Hello world!'));
+</script>
+```
+
+```jsx
+import { useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement, FluentButton, FluentDivider} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+
+    const handleClick = () => {
+        aiChatRef.current!.addText('Hello world!');
+    };
+
+  return (
+    <>
+      <FluentAiChat ref={aiChatRef} label="Add text in input chat window" />
+      <br/>
+      <FluentDivider/>
+      <br/>
+      <FluentButton onClick={handleClick}>Add text</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Restricting input length
+
+The `maxlength` attribute can be used to prevent user input form going over a specified limit.
+
+Use the `allow-input-over-maxlength` attribute to allow typing while the limit is exceeded.
+
+<code-bubble>
+
+```html
+<fui-ai-chat label="maxlength example chat window" maxlength="10"></fui-ai-chat>
+```
+
+```jsx
+import { FluentAiChat } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentAiChat maxlength={10} label="maxlength example chat window" />;
+};
+```
+
+</code-bubble>
+
+### Error Message
+
+The `error-message` can be controlled by developers.
+
+<code-bubble>
+
+```html
+<fui-ai-chat
+  id="error-message-example"
+  label="error message example chat-window"
+  error-message="Message providing info to the customer about what went wrong."
+></fui-ai-chat>
+<script>
+  const component = document.getElementById('error-message-example');
+  component.addEventListener('input', e => {
+    if (e.target.input.value.length > 0) {
+      e.target.errorMessage = undefined;
+    } else {
+      e.target.errorMessage = 'Message providing info to the customer about what went wrong.';
+    }
+  });
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentAiChat } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [errorMessage, setErrorMessage] = useState('Message providing info to the customer about what went wrong.');
+
+  const handleInput = (e: Event) => {
+    const target = e.target;
+    if (target!.input!.value.length > 0) {
+      setErrorMessage('');
+    } else {
+      setErrorMessage('Message providing info to the customer about what went wrong.');
+    }
+  };
+
+  return (
+    <FluentAiChat onInput={handleInput} errorMessage={errorMessage}/>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled Input
+
+The `disable-input` attribute can be used to disable the input and submission button so that users are not able to add input to the chat window.
+
+<code-bubble>
+
+```html
+<fui-ai-chat label="disable input example chat window" disable-input></fui-ai-chat>
+```
+
+```jsx
+import { FluentAiChat } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentAiChat label="disable input example chat window" disableInput />;
+};
+```
+
+</code-bubble>
+
+## Response
+
+Responses to the users can range from simple text to complex user interfaces. In order to accommodate that, the component's `response` property accepts a configurable object to meet your needs.
+
+```
+interface AiChatResponse {
+  value?: string;
+  hideFeedback?: boolean;
+  hideAiDisclaimer?: boolean;
+  hideHeader?: boolean;
+  actions?: Action[] | null;
+  references?: AiChatReference[];
+  suggestions?: string[];
+  count?: number;
+}
+```
+
+### Response content
+
+The `value` property can be used to create simple responses.
+
+<code-bubble>
+
+```html
+<fui-ai-chat
+  id="response-content-example"
+  label="response content example chat window"
+></fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('response-content-example');
+  component.addResponse({
+    value:
+      'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+  });
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+    const sampletResponse = {
+        value: 'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+    };
+
+    useEffect(() => {
+        aiChatRef.current!.addResponse(sampletResponse);
+    }, [aiChatRef]);
+
+  return (
+    <FluentAiChat ref={aiChatRef} label="response content example chat window" />
+  );
+};
+```
+
+</code-bubble>
+
+### Response heading icon slot
+
+The `response-heading-icon` slot can be used to replace the response heading icon with a custom SVG.
+
+<code-bubble>
+
+```html
+<fui-ai-chat id="response-heading-icon-slot-example">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 2048 2048"
+    width="18"
+    slot="response-heading-icon"
+  >
+    <path
+      d="M743 569q-45 53-102 128T525 861t-117 184-102 189-72 180-28 156q0 38 10 71l-1 5q-4 0-6-2-51-64-90-138t-65-154-40-163-14-165q0-100 20-200t59-195 96-180 130-154q4-4 15-5t15-2q31 0 67 15t76 39 78 54 74 60 64 59 49 47l1 4-1 3zM305 295h1-1zm1437 0h1-1zm-30-7q5 0 15 1t16 6q73 69 130 154t96 179 59 195 20 201q0 82-13 165t-40 162-66 154-90 139q-2 2-6 2l-1-5q10-33 10-71 0-69-27-155t-72-180-102-190-117-184-117-164-102-129l-1-3 1-1 1-2q19-19 48-47t65-58 73-61 77-54 75-39 68-15zM487 156l2-5Q614 76 746 38t278-38q146 0 277 37t256 113l2 5-5 1q-31-7-68-7-56 0-116 13t-121 36-117 49-106 55l-2 1-2-1q-48-27-105-54t-117-49-120-36-116-14q-18 0-36 1t-36 7l-5-1zM350 1795v-1 1zm677-972q37 28 86 70t106 96 115 114 116 126 107 131 89 128 60 120 22 106q0 23-7 43t-23 38q-21 21-48 41t-52 37q-128 86-274 130t-300 45q-154 0-300-44t-274-131q-25-17-52-37t-48-41q-16-17-23-37t-7-44q0-48 22-105t60-120 88-129 107-131 116-126 116-114 105-95 87-71l3-2 3 2z"
+    />
+  </svg>
+</fui-ai-chat>
+<script type="module">
+  const component = document.getElementById('response-heading-icon-slot-example');
+  component.addResponse({
+    value: 'First response!',
+  });
+  component.addResponse({
+    value: 'Second response!',
+  });
+</script>
+```
+
+```jsx
+import { FluentAiChat, FluentButton, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentAiChat>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 2048 2048"
+        width="18"
+        slot="response-heading-icon"
+      >
+        <path d="M743 569q-45 53-102 128T525 861t-117 184-102 189-72 180-28 156q0 38 10 71l-1 5q-4 0-6-2-51-64-90-138t-65-154-40-163-14-165q0-100 20-200t59-195 96-180 130-154q4-4 15-5t15-2q31 0 67 15t76 39 78 54 74 60 64 59 49 47l1 4-1 3zM305 295h1-1zm1437 0h1-1zm-30-7q5 0 15 1t16 6q73 69 130 154t96 179 59 195 20 201q0 82-13 165t-40 162-66 154-90 139q-2 2-6 2l-1-5q10-33 10-71 0-69-27-155t-72-180-102-190-117-184-117-164-102-129l-1-3 1-1 1-2q19-19 48-47t65-58 73-61 77-54 75-39 68-15zM487 156l2-5Q614 76 746 38t278-38q146 0 277 37t256 113l2 5-5 1q-31-7-68-7-56 0-116 13t-121 36-117 49-106 55l-2 1-2-1q-48-27-105-54t-117-49-120-36-116-14q-18 0-36 1t-36 7l-5-1zM350 1795v-1 1zm677-972q37 28 86 70t106 96 115 114 116 126 107 131 89 128 60 120 22 106q0 23-7 43t-23 38q-21 21-48 41t-52 37q-128 86-274 130t-300 45q-154 0-300-44t-274-131q-25-17-52-37t-48-41q-16-17-23-37t-7-44q0-48 22-105t60-120 88-129 107-131 116-126 116-114 105-95 87-71l3-2 3 2z" />
+      </svg>
+    </FluentAiChat>
+  );
+};
+```
+
+</code-bubble>
+
+### Slotting content for specific prompt
+
+Prompt IDs are used to distinguish prompts from each other. They use used to create unique references for things like dynamic slots within each of the prompts. They follow a consistent pattern - inputs from users are `input-{input prompt number}` and responses are `response-{response prompt number}`. The current input and prompt numbers can be retrieved from the component using the `inputCount` and `responseCount` properties.
+
+Some instances require complex user interfaces as part of the response. In order to accomplish this, each response has a unique "prompt ID" which is used to create a dynamic slot to target the appropriate prompt.
+
+To add content to the prompt body, you can target the `{prompt Id}-body` slot.
+
+Following the same pattern as above, slots have been created for the AI disclaimer message and feedback components. If you need to override the content of either of those areas you can use the `{prompt ID}-ai-message` and `{prompt ID}-feedback` slots respectively.
+
+<code-bubble>
+
+```html
+<fui-ai-chat id="slotted-content-example" label="slotted content example chat window">
+  <div slot="response-1-body">
+    <p>
+      Mona said that Summit Center project is set to start pre-construction planning and site
+      preparation for the new arena in Atlanta April 2023. The project is set to go into the
+      following year.
+    </p>
+
+    <p>Summit Center Estimated Timeline:</p>
+    <ul>
+      <li>April-June: Pre-construction planning and site preparation</li>
+      <li>July-September: Construction begins</li>
+      <li>October-December: structural work</li>
+      <li>January - April (Next Year): Completion of finishes and fixtures</li>
+      <li>
+        May - August (Next Year): Commissioning and testing of systems, final site work, and
+        obtaining final approvals for the arena.
+      </li>
+    </ul>
+  </div>
+</fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('slotted-content-example');
+  component.addResponse({});
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat , FluentAiChatElement} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+
+    useEffect(() => {
+        aiChatRef.current!.addResponse({});
+    }, [aiChatRef]);
+
+  return (
+   <>
+      <FluentAiChat
+        ref={aiChatRef}
+        label="response content example chat window"
+      >
+        <div slot="response-1-body">
+          <p>
+            Mona said that Summit Center project is set to start
+            pre-construction planning and site preparation for the new arena in
+            Atlanta April 2023. The project is set to go into the following
+            year.
+          </p>
+
+          <p>Summit Center Estimated Timeline:</p>
+          <ul>
+            <li>April-June: Pre-construction planning and site preparation</li>
+            <li>July-September: Construction begins</li>
+            <li>October-December: structural work</li>
+            <li>
+              January - April (Next Year): Completion of finishes and fixtures
+            </li>
+            <li>
+              May - August (Next Year): Commissioning and testing of systems,
+              final site work, and obtaining final approvals for the arena.
+            </li>
+          </ul>
+        </div>
+      </FluentAiChat>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Feedback
+
+When a user clicks on any of the feedback buttons, the component will emit a `ai-chat-feedback` event which will contain details about the feedback value and which response received the feedback using the `PromptId`.
+
+```
+interface AiChatFeedback {
+  value: string;
+  promptId: string;
+}
+```
+
+<code-bubble>
+
+```html
+<fui-ai-chat id="feedback-example" label="feedback example chat window"></fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('feedback-example');
+  component.addResponse({
+    value:
+      'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+  });
+
+  component.addEventListener('ai-chat-feedback', e => {
+    if (e.detail.value === undefined) {
+      alert('No feedback provided');
+    } else {
+      alert(JSON.stringify(e.detail, null, 2));
+    }
+  });
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement } from '@charm-ux/fui/dist/react';
+
+export default function ChatComponent() {
+  const aiChatRef = useRef<FluentAiChatElement | null>(null);
+
+  const sampleResponse = {
+    value: 'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+  };
+
+  useEffect(() => {
+    if (aiChatRef.current) {
+      aiChatRef.current.addResponse(sampleResponse);
+    }
+  }, []);
+
+  const handleFeedback = (e: CustomEvent<{ value: string; promptId: string }>) => {
+    if (e.detail.value === undefined) {
+      alert("No feedback provided");
+    } else {
+      alert(JSON.stringify(e.detail, null, 2));
+    }
+  };
+
+  return (
+    <FluentAiChat
+      ref={aiChatRef}
+      label="feedback example chat window"
+      onAiChatFeedback={handleFeedback}
+    />
+  );
+}
+```
+
+</code-bubble>
+
+### Hide elements
+
+There are two pieces of content that are added by default - the "AI-generated content may be incorrect" disclaimer message and the feedback controls.
+
+The disclaimer message can be removed by setting the `hideAiDisclaimer` property to `true` and the feedback control can be hidden by setting the `hideFeedback` property to `true`.
+
+<code-bubble>
+
+```html
+<fui-ai-chat id="hide-elements-example" label="hide elements example chat window"></fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('hide-elements-example');
+  component.addResponse({
+    value:
+      'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+    hideAiDisclaimer: true,
+    hideFeedback: true,
+  });
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+    const sampletResponse = {
+        value:'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+        hideAiDisclaimer: true,
+        hideFeedback: true,
+    };
+
+    useEffect(() => {
+        aiChatRef.current!.addResponse(sampletResponse);
+    }, [aiChatRef]);
+
+  return (
+    <FluentAiChat ref={aiChatRef} label="hide elements example chat window" />
+  );
+};
+```
+
+</code-bubble>
+
+### Actions
+
+A response can be provided a list of Actions which will generate a list of buttons a user can press to trigger a specific action. When clicked, the component will emit the `Action` data with a populated `promptId` so developers will know what insight was clicked.
+
+```ts
+interface Action {
+  id?: number;
+  data?: string;
+  content?: string;
+  promptId?: string;
+}
+```
+
+<code-bubble>
+
+```html
+<fui-ai-chat
+  id="actions-example"
+  label="actionable insights elements example chat window"
+></fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('actions-example');
+  component.addResponse({
+    value:
+      'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+    actions: [
+      {
+        type: 0,
+        data: 'This provides context for Action 1',
+        content: 'Action 1',
+      },
+      {
+        type: 1,
+        data: 'This provides context for Action 2',
+        content: 'Action 2',
+      },
+    ],
+  });
+
+  component.addEventListener('ai-chat-action', e => {
+    alert(JSON.stringify(e.detail, null, 2));
+  });
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat , FluentAiChatElement} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+    const sampletResponse = {
+        value:'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+        actions: [
+          {
+            id: 0,
+            data: 'This provides context for Thing 1',
+            content: 'Do Thing 1',
+          },
+          {
+            id: 1,
+            data: 'This provides context for Thing 2',
+            content: 'Do Thing 2',
+          },
+        ],
+    };
+
+    const handleAction = e => {
+      alert(`You clicked "${e.detail.content}" from "${e.detail.promptId}"!`);
+    };
+
+    useEffect(() => {
+        aiChatRef.current!.addResponse(sampletResponse);
+    }, [aiChatRef]);
+
+  return (
+    <FluentAiChat
+      ref={aiChatRef}
+      label="insights example chat window"
+      onAiChatAction={handleAction}
+    />
+  );
+};
+```
+
+</code-bubble>
+
+### Slotted actions
+
+If a response requires a more complex actions, custom content can be slotted in using a dynamic slot - `{prompt Id}-actions`.
+
+<code-bubble>
+
+```html
+<fui-ai-chat
+  id="slotted-actions-example"
+  label="slotted actionable insights elements example chat window"
+>
+  <fui-button slot="response-1-actions">
+    <fui-icon name="copy" slot="start"></fui-icon>
+    Copy
+  </fui-button>
+</fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('slotted-actions-example');
+  component.addResponse({
+    value:
+      'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+  });
+
+  component.addEventListener('ai-chat-action', e => {
+    alert(JSON.stringify(e.detail, null, 2));
+  });
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement, FluentButton, FluentIcon} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+    const sampletResponse = {
+        value:'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+    };
+
+    const handleAction = e => {
+      alert(`You clicked "${e.detail.content}" from "${e.detail.promptId}"!`);
+    };
+
+    useEffect(() => {
+        aiChatRef.current!.addResponse(sampletResponse);
+    }, [aiChatRef]);
+
+  return (
+      <FluentAiChat
+        ref={aiChatRef}
+        label="insights example chat window"
+        onAiChatAction={handleAction}
+      >
+        <FluentButton slot="response-1-actions">
+          <FluentIcon name="copy" slot="start"/>
+          Copy
+        </FluentButton>
+      </FluentAiChat>
+  );
+};
+```
+
+</code-bubble>
+
+### Suggestions
+
+Suggestions are a list of suggested responses that will be displayed above the user input. Suggestions can be set on the `response` object when a response is being generated, but they can also be set using the `suggestions` property for refreshing without needing to create a new response.
+
+When a user clicks a suggestion, that will be submitted as user input and a `fui-ai-chat-input` event will be emitted and the `isSuggestion` property will be `true`.
+
+<code-bubble>
+
+```html
+<div id="suggestions-example">
+  <fui-ai-chat label="suggestion example chat window"></fui-ai-chat>
+  <br />
+  <fui-divider></fui-divider>
+  <br />
+  <fui-button class="add-response">Add response</fui-button>
+  <fui-button class="add-input">Add input</fui-button>
+</div>
+
+<script type="module">
+  const container = document.getElementById('suggestions-example');
+  const component = container.querySelector('[ai-chat]');
+  const button = container.querySelector('.add-response');
+  button.addEventListener('click', () => {
+    component.addResponse({
+      value:
+        'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+      suggestions: [
+        'Catch me up on the meeting I missed this morning',
+        'How do I write a Contoso project brief?',
+        'What are the OKRs this quarter?',
+      ],
+    });
+  });
+
+  const buttonInput = container.querySelector('.add-input');
+  buttonInput.addEventListener('click', () => {
+    component.addInput({
+      value: 'Catch me up on the meeting I missed this morning.',
+    });
+  });
+</script>
+```
+
+```jsx
+import { useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement, FluentButton , FluentDivider} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+
+    const handleAddResponseClick = () => {
+        aiChatRef.current!.addResponse({
+            value: 'Mona said that Summit Center project is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023. The project is set to go into the following year.',
+            suggestions: ['Catch me up on the meeting I missed this morning', 'How do I write a Contoso project brief?', 'What are the OKRs this quarter?'],
+        });
+    };
+
+    const handleAddInputClick = () => {
+        aiChatRef.current!.addInput({
+            value: 'Catch me up on the meeting I missed this morning.',
+        });
+    };
+
+  return (
+    <>
+        <FluentAiChat ref={aiChatRef} label="suggestion example chat window" />
+        <br/>
+        <FluentDivider/>
+        <br/>
+        <FluentButton onClick={handleAddResponseClick}>Add response</FluentButton>
+        <FluentButton onClick={handleAddInputClick}>Add input</FluentButton>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Prompt guide
+
+Add the `prompt-guide` attribute to show the book icon that will emit the `ai-chat-prompt-guide` event when clicked. This event can be used to show a dialog with a prompt library.
+
+<code-bubble>
+
+```html
+<div id="prompt-guide-example">
+  <fui-ai-chat label="prompt guide example chat window" prompt-guide></fui-ai-chat>
+
+  <fui-dialog heading="More prompts to try" class="prompt-guide-dialog">
+    <div class="cards">
+      <fui-card appearance="filled">
+        <div slot="media" class="d-flex align-center gap-sm font-base400">
+          <fui-icon
+            class="card-icon"
+            url="https://api.iconify.design/fluent:edit-line-horizontal-3-24-regular.svg"
+          ></fui-icon>
+          <span class="font-semi-bold">Multi-step example</span>
+        </div>
+        <p class="font-base300">
+          I need to write a proposal about X, can you create an outline? Now, please draft the first
+          section and...
+        </p>
+      </fui-card>
+
+      <fui-card appearance="filled">
+        <div slot="media" class="d-flex align-center gap-sm font-base400">
+          <fui-icon
+            class="card-icon"
+            url="https://api.iconify.design/fluent:edit-line-horizontal-3-24-regular.svg"
+          ></fui-icon>
+          <span class="font-semi-bold">Understand the document</span>
+        </div>
+        <p class="font-base300">
+          Please summarize the key takeaways from the document, with the following points in mind:
+        </p>
+      </fui-card>
+
+      <fui-card appearance="filled">
+        <div slot="media" class="d-flex align-center gap-sm font-base400">
+          <fui-icon
+            class="card-icon"
+            url="https://api.iconify.design/fluent:edit-line-horizontal-3-24-regular.svg"
+          ></fui-icon>
+          <span class="font-semi-bold">Generate 5 ideas</span>
+        </div>
+        <p class="font-base300">
+          Write an article for my team on the importance of showing up to meetings on time.
+        </p>
+      </fui-card>
+
+      <fui-card appearance="filled">
+        <div slot="media" class="d-flex align-center gap-sm font-base400">
+          <fui-icon
+            class="card-icon"
+            url="https://api.iconify.design/fluent:edit-line-horizontal-3-24-regular.svg"
+          ></fui-icon>
+          <span class="font-semi-bold">Brainstorm ideas</span>
+        </div>
+        <p class="font-base300">
+          Write a 2 page article about the importance of wellbeing in English, word limit 200
+          characters.
+        </p>
+      </fui-card>
+    </div>
+
+    <fui-button slot="footer" appearance="link" href="http://bing.com" target="_blank">
+      Go to AI Chat Lab
+      <fui-icon name="open-in-new-window" slot="end"></fui-icon>
+    </fui-button>
+  </fui-dialog>
+</div>
+
+<style>
+  #prompt-guide-example .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--spacing-md);
+    place-items: center;
+    align-items: stretch;
+  }
+</style>
+
+<script type="module">
+  const container = document.getElementById('prompt-guide-example');
+  const component = container.querySelector('[ai-chat]');
+  const dialog = container.querySelector('.prompt-guide-dialog');
+  component.addEventListener('ai-chat-prompt-guide', () => dialog.show());
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import {
+  FluentAiChat,
+  FluentButton,
+  FluentCard,
+  FluentDialog,
+  FluentIcon,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [promptLibraryOpen, setPromptLibraryOpen] = useState(false);
+  const styles = `
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 1fr;
+      gap: var(--spacing-md);
+      place-items: center;
+      align-items: stretch;
+    }
+  `;
+
+  // Define card titles and content
+  const cardsData = [
+    {
+      title: 'Multi-step example',
+      content:
+        'I need to write a proposal about X, can you create an outline? Now, please draft the first section and...',
+    },
+    {
+      title: 'Understand the document',
+      content:
+        'Please summarize the key takeaways from the document, with the following points in mind:',
+    },
+    {
+      title: 'Generate 5 ideas',
+      content: 'Write an article for my team on the importance of showing up to meetings on time.',
+    },
+    {
+      title: 'Brainstorm ideas',
+      content:
+        'Write a 2-page article about the importance of wellbeing in English, word limit 200 characters.',
+    },
+  ];
+
+  return (
+    <>
+      <FluentAiChat
+        label="prompt guide example chat window"
+        promptGuide
+        onAiChatPromptGuide={() => setPromptLibraryOpen(true)}
+      />
+      <FluentDialog
+        heading="More prompts to try"
+        open={promptLibraryOpen}
+        onDialogHide={() => setPromptLibraryOpen(false)}
+      >
+        <div className="cards">
+          {cardsData.map((card, index) => (
+            <FluentCard key={index} appearance="filled">
+              <div slot="media" className="d-flex align-center gap-sm font-base400">
+                <FluentIcon
+                  className="card-icon"
+                  url="https://api.iconify.design/fluent:edit-line-horizontal-3-24-regular.svg"
+                ></FluentIcon>
+                <span className="font-semi-bold">{card.title}</span>
+              </div>
+              <p className="font-base300">{card.content}</p>
+            </FluentCard>
+          ))}
+        </div>
+        <FluentButton slot="footer" appearance="subtle" href="http://bing.com" target="_blank">
+          Go to AI Chat Lab
+        </FluentButton>
+      </FluentDialog>
+      <style>{styles}</style>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Prompt starter
+
+The prompt starter can be used to achieve the zero prompt experience. The prompt button is a button with `help-text`.
+
+To add content to the prompt body, you can target the `{prompt Id}-body` slot. Some instances require complex user interfaces as part of the response. In order to accomplish this, each response has a unique prompt ID which is used to create a dynamic slot to target the appropriate prompt.
+
+<code-bubble>
+
+```html
+<div id="prompt-starter-example">
+  <fui-ai-chat label="prompt starter example chat window">
+    <div slot="response-1-body">
+      <p>
+        Hi Kat,
+        <br />
+        Ready to explore? Select one of the suggestions below to get started...
+      </p>
+
+      <div class="prompt-buttons">
+        <fui-button class="prompt">
+          Summarize
+          <span slot="subtext">Review key points in file</span>
+          <fui-icon slot="start" name="person"></fui-icon>
+        </fui-button>
+
+        <fui-button class="prompt">
+          Create
+          <span slot="subtext">Write more about...</span>
+          <fui-icon slot="start" name="person"></fui-icon>
+        </fui-button>
+
+        <fui-button class="prompt">
+          Ask
+          <span slot="subtext">Tell me about my day</span>
+          <fui-icon slot="start" name="person"></fui-icon>
+        </fui-button>
+      </div>
+    </div>
+  </fui-ai-chat>
+</div>
+
+<style>
+  #prompt-starter-example .prompt-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  #prompt-starter-example .prompt {
+    flex-grow: 1;
+    --button-icon-size: var(--font-size-base500);
+    --button-subtext-font-size: var(--font-size-base300);
+  }
+</style>
+
+<script type="module">
+  const container = document.getElementById('prompt-starter-example');
+  const component = container.querySelector('[ai-chat]');
+  const buttons = container.querySelectorAll('.prompt');
+  component.addResponse({
+    hideAiDisclaimer: true,
+    hideFeedback: true,
+  });
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      component.addText(button.querySelector('[slot="subtext"]').innerText);
+    });
+  });
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement, FluentButton, FluentIcon} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const styles = `
+    .prompt-buttons {
+      display: flex;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
+
+    .prompt-buttons fui-button::part(button-control) {
+      justify-content: flex-start;
+      padding: var(--button-padding-y, 4px) var(--spacing-sm, 4px);
+    }
+
+    .prompt {
+      flex-grow: 1;
+      --button-icon-size: var(--font-size-base500);
+      --button-subtext-font-size: var(--font-size-base300);
+    }
+`;
+
+  const aiChatRef = useRef<FluentAiChatElement>(null);
+
+  const sampletResponse = {
+    hideAiDisclaimer: true,
+    hideFeedback: true,
+  };
+
+  const handlePromptClick = (e) => {
+    aiChatRef.current!.addText(e.target.querySelector('[slot="subtext"]').innerText);
+  };
+
+  useEffect(() => {
+    aiChatRef.current!.addResponse(sampletResponse);
+  }, [aiChatRef]);
+
+  return (
+    <>
+      <FluentAiChat ref={aiChatRef} label="prompt starter example chat window">
+        <div slot="response-1-body">
+          <p>
+            Hi Kat, <br /> Ready to explore? Select one of the suggestions below
+            to get started...
+          </p>
+
+          <div className="prompt-buttons">
+            <FluentButton
+              className="prompt"
+              onClick={(e) => handlePromptClick(e)}
+            >
+              Summarize
+              <span slot="subtext">Review key points in file</span>
+              <FluentIcon slot="start" name="person"/>
+            </FluentButton>
+
+            <FluentButton
+              className="prompt"
+              onClick={(e) => handlePromptClick(e)}
+            >
+              Create
+              <span slot="subtext">Write more about...</span>
+              <FluentIcon slot="start" name="person"/>
+            </FluentButton>
+
+            <FluentButton
+              className="prompt"
+              onClick={(e) => handlePromptClick(e)}
+            >
+              Ask
+              <span slot="subtext">Tell me about my day</span>
+              <FluentIcon slot="start" name="person"/>
+            </FluentButton>
+          </div>
+        </div>
+      </FluentAiChat>
+      <style>{styles}</style>
+    </>
+  );
+};
+
+```
+
+</code-bubble>
+
+### Response count
+
+The response count helps readers understand the available and remaining responses.
+
+Developers should specify the maximum number of responses with the `max-response-count` attribute and the `count` attribute in each `AiChatResponse` object to make the response count indicator show up in the chat message.
+
+Optionally, developers may specify the `hide-response-count-until-remaining` attribute to hide the response count until only the specified number of responses remain.
+
+Alternatively, the `[promptId]-response-count-message` slot can be used to customize the whole response count indicator.
+
+<code-bubble>
+
+```html
+<fui-ai-chat
+  id="conversation-limiter-example"
+  label="response count example chat window"
+  max-response-count="5"
+></fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('conversation-limiter-example');
+  component.addEventListener('ai-chat-input', e => {
+    if (component.responseCount > component.maxResponseCount - 1) {
+      return;
+    }
+    component.addResponse({
+      count: component.responseCount + 1,
+      value: 'Sample response with response count limiter.',
+    });
+  });
+</script>
+```
+
+```jsx
+import { useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement} from '@charm-ux/fui/dist/react';
+
+export default () => {
+    const aiChatRef = useRef<FluentAiChatElement>(null);
+
+    const handleInput = () => {
+        if (aiChatRef.current!.responseCount > aiChatRef.current!.maxResponseCount - 1) {
+            return;
+        }
+        aiChatRef.current!.addResponse({
+            count: aiChatRef.responseCount + 1,
+            value: 'Sample response with response count limiter.',
+        });
+    };
+
+  return (
+    <FluentAiChat
+      ref={aiChatRef}
+      label="response count example chat window"
+      onAiChatInput={handleInput}
+      maxResponseCount={5}
+    />
+  );
+};
+```
+
+</code-bubble>
+
+### Citation and references
+
+A response can accept a list of references. Use references and citations to:
+
+- Ground the output so that it is more accurate
+- Provide ways to verify the information in the output and dig into the original source when needed
+- Reflect that the model took into account a file or person that the user has attached to the prompt
+- Give users the option to remove unrelated sources and rerun the prompt
+
+References can then be cited in the body text using the markdown footnote notion (`[^1]`). Each of the citations will correspond the order of the item in the list (citation 1 will correspond with the first reference).
+
+```ts
+interface AiChatReference {
+  title: string;
+  excerpt?: string;
+  linkURL?: string;
+  linkText?: string;
+  primaryText?: string;
+  secondaryText?: string;
+  tertiaryText?: string;
+  graphicURL?: string;
+  name?: string;
+}
+```
+
+<code-bubble>
+
+```html
+<fui-ai-chat id="citations-example" label="citation example chat window"></fui-ai-chat>
+
+<script type="module">
+  const aiChat = document.getElementById('citations-example');
+  aiChat.addResponse({
+    value:
+      'Team is exploring expanding their renewable energy business. [^1] Mona shared the Q4 planning timeline. [^2]',
+    references: [
+      {
+        title: '2023 project planning',
+        primaryText: 'primary',
+        secondaryText: 'secondary',
+        tertiaryText: 'tertiary',
+        excerpt:
+          '“...Summit Center is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023…”',
+        graphicURL:
+          'https://res-1.cdn.office.net/files/fabric-cdn-prod_20221209.001/assets/item-types/16/docx.svg',
+        name: 'DOCX file type',
+      },
+
+      {
+        title: '2024 project planning',
+        primaryText: 'primary',
+        secondaryText: 'secondary',
+        tertiaryText: 'tertiary',
+        excerpt:
+          '“...Summit Center is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023…”',
+        graphicURL:
+          'https://res-1.cdn.office.net/files/fabric-cdn-prod_20221209.001/assets/item-types/24/xlsx.svg',
+        name: 'XLSX file type',
+      },
+    ],
+  });
+</script>
+```
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { FluentAiChat, FluentAiChatElement} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const aiChatRef = useRef<FluentAiChatElement>(null);
+
+  useEffect(() => {
+    aiChatRef.current!.addResponse({
+      value:
+        'Team is exploring expanding their renewable energy business. [^1] Mona shared the Q4 planning timeline. [^2]',
+      references: [
+        {
+          title: '2023 project planning',
+          primaryText: 'primary',
+          secondaryText: 'secondary',
+          tertiaryText: 'tertiary',
+          excerpt:
+            '“...Summit Center is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023…”',
+          graphicURL:
+            'https://res-1.cdn.office.net/files/fabric-cdn-prod_20221209.001/assets/item-types/16/docx.svg',
+          name: 'DOCX file type',
+        },
+
+        {
+          title: '2024 project planning',
+          primaryText: 'primary',
+          secondaryText: 'secondary',
+          tertiaryText: 'tertiary',
+          excerpt:
+            '“...Summit Center is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023…”',
+          graphicURL:
+            'https://res-1.cdn.office.net/files/fabric-cdn-prod_20221209.001/assets/item-types/24/xlsx.svg',
+          name: 'XLSX file type',
+        },
+      ],
+    });
+  }, [aiChatRef]);
+
+  return (
+      <FluentAiChat ref={aiChatRef} label="Add text in input chat window" />
+  );
+};
+```
+
+</code-bubble>
+
+## Loading
+
+You can put the component in a loading state using the `loading` attribute. This will provide the user with a loading message as well as prevent them from submitting additional input. Use the `loading-progress-text` slot to customize the progress text. Use the `loading-content` slot to customize the content of the loading state.
+
+<code-bubble>
+
+```html
+<fui-ai-chat id="loading-example" label="loading example chat window"></fui-ai-chat>
+
+<script type="module">
+  const component = document.getElementById('loading-example');
+
+  component.addEventListener('ai-chat-input', e => {
+    component.loadingLabel = 'OK...';
+    component.loading = true;
+
+    // Label updates in sequence
+    const labels = [
+      { time: 0, text: 'OK...' },
+      { time: 3000, text: 'OK... I’ll summarize what you missed this morning...' },
+      { time: 6000, text: 'Generating the summary...' },
+    ];
+
+    labels.forEach(label => {
+      setTimeout(() => (component.loadingLabel = label.text), label.time);
+    });
+
+    setTimeout(() => {
+      component.loading = false;
+    }, 8_000);
+  });
+
+  component.addEventListener('ai-chat-cancel', e => {
+    component.loading = false;
+  });
+
+  component.addEventListener('ai-chat-regenerate', e => {
+    component.loading = true;
+    setTimeout(() => {
+      component.loading = false;
+    }, 8_000);
+  });
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentAiChat } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [loading, setLoading] = useState(false);
+  const [loadingLabel, setLoadingLabel] = useState('OK...');
+
+  const handleInput = () => {
+    setLoading(true);
+
+    // Label updates in sequence
+    const labels = [
+      { time: 0, text: 'OK...' },
+      {
+        time: 3000,
+        text: 'OK... I’ll summarize what you missed this morning...',
+      },
+      { time: 6000, text: 'Generating the summary...' },
+    ];
+
+    labels.forEach(label => {
+      setTimeout(() => setLoadingLabel(label.text), label.time);
+    });
+
+    setTimeout(() => {
+      setLoading(false);
+    }, 8_000);
+  };
+
+  const handleCancel = () => {
+    setLoading(false);
+  };
+
+  return (
+    <FluentAiChat
+      label="Loading input chat window"
+      loading={loading}
+      loadingLabel={loadingLabel}
+      onAiChatInput={handleInput}
+      onAiChatCancel={handleCancel}
+      onAiChatRegenerate={handleInput}
+    />
+  );
+};
+```
+
+</code-bubble>
+
+## Transcript
+
+Transcripts for a conversation can be imported and exported from the component. Use the `save-transcript` attribute to persist conversations in sessionStorage and restore it when the component is reloaded.
+
+Inputs and responses will be captured in the transcript, but slotted content will not. That content will need to be manually restored.
+
+<code-bubble>
+
+```html
+<!-- A height is set on the aiChat's wrapper to demonstrate the overflow scrolling feature. The aiChat stretch over 100% height of its wrapper by design.  -->
+<div style="height:600px;">
+  <fui-ai-chat id="transcript-example" label="transcript example chat window"></fui-ai-chat>
+</div>
+
+<script type="module">
+  const aiChat = document.getElementById('transcript-example');
+  aiChat.transcript = [
+    {
+      id: 'response-1',
+      timestamp: '5/31/2023, 9:47:59 AM',
+      response: {
+        value: 'How Can I help you today?',
+      },
+    },
+    {
+      id: 'input-1',
+      timestamp: '5/31/2023, 9:48:03 AM',
+      response: {
+        value:
+          'Stop. Who would cross the Bridge of Death must answer me these questions three, ere the other side he see.',
+      },
+    },
+    {
+      id: 'response-2',
+      timestamp: '5/31/2023, 9:48:04 AM',
+      response: {
+        value: 'Ask me the questions, bridge keeper. I am not afraid.',
+      },
+    },
+    {
+      id: 'input-2',
+      timestamp: '5/31/2023, 9:48:09 AM',
+      response: { value: 'What… is your name?' },
+    },
+    {
+      id: 'response-3',
+      timestamp: '5/31/2023, 9:48:10 AM',
+      response: {
+        value: 'My name is Sir Lancelot of Camelot.',
+      },
+    },
+    {
+      id: 'input-3',
+      timestamp: '5/31/2023, 9:48:13 AM',
+      response: { value: 'What… is your quest?' },
+    },
+    {
+      id: 'response-4',
+      timestamp: '5/31/2023, 9:48:15 AM',
+      response: {
+        value: 'To seek the Holy Grail.',
+      },
+    },
+    {
+      id: 'input-4',
+      timestamp: '5/31/2023, 9:48:18 AM',
+      response: { value: 'What… is your favourite colour?' },
+    },
+    {
+      id: 'response-5',
+      timestamp: '5/31/2023, 9:48:15 AM',
+      response: {
+        value: 'Blue.',
+      },
+    },
+    {
+      id: 'input-5',
+      timestamp: '5/31/2023, 9:48:18 AM',
+      response: { value: 'Go on. Off you go.' },
+    },
+    {
+      id: 'response-6',
+      timestamp: '5/31/2023, 9:48:15 AM',
+      response: {
+        value: 'Oh, thank you. Thank you very much.',
+      },
+    },
+  ];
+</script>
+```
+
+```jsx
+import { FluentAiChat } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const transcript = [
+    {
+      id: 'response-1',
+      timestamp: '5/31/2023, 9:47:59 AM',
+      response: {
+        value: 'How Can I help you today?',
+      },
+    },
+    {
+      id: 'input-1',
+      timestamp: '5/31/2023, 9:48:03 AM',
+      response: {
+        value:
+          'Stop. Who would cross the Bridge of Death must answer me these questions three, ere the other side he see.',
+      },
+    },
+    {
+      id: 'response-2',
+      timestamp: '5/31/2023, 9:48:04 AM',
+      response: {
+        value: 'Ask me the questions, bridge keeper. I am not afraid.',
+      },
+    },
+    {
+      id: 'input-2',
+      timestamp: '5/31/2023, 9:48:09 AM',
+      response: { value: 'What… is your name?' },
+    },
+    {
+      id: 'response-3',
+      timestamp: '5/31/2023, 9:48:10 AM',
+      response: {
+        value: 'My name is Sir Lancelot of Camelot.',
+      },
+    },
+    {
+      id: 'input-3',
+      timestamp: '5/31/2023, 9:48:13 AM',
+      response: { value: 'What… is your quest?' },
+    },
+    {
+      id: 'response-4',
+      timestamp: '5/31/2023, 9:48:15 AM',
+      response: {
+        value: 'To seek the Holy Grail.',
+      },
+    },
+    {
+      id: 'input-4',
+      timestamp: '5/31/2023, 9:48:18 AM',
+      response: { value: 'What… is your favourite colour?' },
+    },
+    {
+      id: 'response-5',
+      timestamp: '5/31/2023, 9:48:15 AM',
+      response: {
+        value: 'Blue.',
+      },
+    },
+    {
+      id: 'input-5',
+      timestamp: '5/31/2023, 9:48:18 AM',
+      response: { value: 'Go on. Off you go.' },
+    },
+    {
+      id: 'response-6',
+      timestamp: '5/31/2023, 9:48:15 AM',
+      response: {
+        value: 'Oh, thank you. Thank you very much.',
+      },
+    },
+  ];
+
+  return (
+    <div style={{ height: '600px' }}>
+      {/* A height is set on the ai chat's wrapper to demonstrate the overflow scrolling feature. The
+      ai chat stretch over 100% height of its wrapper by design. */}
+      <FluentAiChat transcript={transcript} label="transcript example chat window" />
+    </div>
+  );
+};
+```
+
+</code-bubble>

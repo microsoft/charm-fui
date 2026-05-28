@@ -1,0 +1,429 @@
+### Carousel Navigation
+
+Carousel Navigation provides independent controls for navigating through carousel items. It supports multiple navigation types tailored to different use cases and contexts.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="pips"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" navType="pips" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Navigation Types
+
+The carousel navigation supports multiple types: `pips` (default), `pips-large`, `pips-compact`, `thumbnails`, `number`, `letter`, `buttons`, and `select`.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-item>Content Five</fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="pips-large"></fui-carousel-nav>
+</fui-carousel>
+<br />
+<br />
+<fui-carousel>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-item>Content Five</fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="number"></fui-carousel-nav>
+</fui-carousel>
+<br />
+<br />
+<fui-carousel>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-item>Content Five</fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="letter"></fui-carousel-nav>
+</fui-carousel>
+<br />
+<br />
+<fui-carousel>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-item>Content Five</fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="buttons"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselItem>Content Five</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" navType="pips-large" />
+      </FluentCarousel>
+      <br />
+      <br />
+      <FluentCarousel>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselItem>Content Five</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" navType="number" />
+      </FluentCarousel>
+      <br />
+      <br />
+      <FluentCarousel>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselItem>Content Five</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" navType="letter" />
+      </FluentCarousel>
+      <br />
+      <br />
+      <FluentCarousel>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselItem>Content Five</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" navType="buttons" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Thumbnails
+
+The `thumbnails` navigation type displays thumbnail images from carousel items, allowing users to preview content before navigating. Include images in carousel items using the `thumbnail` slot.
+
+<code-bubble>
+
+```html
+<style>
+  .carousel-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel>
+  <fui-carousel-item>
+    <img
+      src="https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/sea-full-img.jpg"
+      alt="Full Image 1"
+    />
+    <img
+      src="https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/sea-swatch.jpg"
+      alt="Thumbnail 1"
+      slot="thumbnail"
+    />
+  </fui-carousel-item>
+  <fui-carousel-item>
+    <img
+      src="https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/bridge-full-img.jpg"
+      alt="Full Image 2"
+    />
+    <img
+      src="https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/bridge-swatch.jpg"
+      alt="Thumbnail 2"
+      slot="thumbnail"
+    />
+  </fui-carousel-item>
+  <fui-carousel-item>
+    <img
+      src="https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/park-full-img.jpg"
+      alt="Full Image 3"
+    />
+    <img
+      src="https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/park-swatch.jpg"
+      alt="Thumbnail 3"
+      slot="thumbnail"
+    />
+  </fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="thumbnails"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const images = [
+    {
+      src: 'https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/sea-full-img.jpg',
+      thumb:
+        'https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/sea-swatch.jpg',
+    },
+    {
+      src: 'https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/bridge-full-img.jpg',
+      thumb:
+        'https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/bridge-swatch.jpg',
+    },
+    {
+      src: 'https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/park-full-img.jpg',
+      thumb:
+        'https://fabricweb.azureedge.net/fabric-website/assets/images/swatch-picker/park-swatch.jpg',
+    },
+  ];
+
+  return (
+    <>
+      <style>{`
+        .carousel-img {
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel>
+        {images.map((image, index) => (
+          <FluentCarouselItem key={index}>
+            <img className="carousel-img" src={image.src} alt={`Full Image ${index + 1}`} />
+            <img src={image.thumb} alt={`Thumbnail ${index + 1}`} slot="thumbnail" />
+          </FluentCarouselItem>
+        ))}
+        <FluentCarouselNav slot="nav" navType="thumbnails" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Compact Mode
+
+Use `pips-compact` for carousels with many items, displaying only active and adjacent pips to save space.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-item>Content Five</fui-carousel-item>
+  <fui-carousel-item>Content Six</fui-carousel-item>
+  <fui-carousel-item>Content Seven</fui-carousel-item>
+  <fui-carousel-item>Content Eight</fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="pips-compact"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel>
+        {Array.from({ length: 8 }, (_, i) => (
+          <FluentCarouselItem key={i}>Content {i + 1}</FluentCarouselItem>
+        ))}
+        <FluentCarouselNav slot="nav" navType="pips-compact" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Select Navigation
+
+The `select` navigation type uses an input field with dropdown, ideal when space is limited or for precise navigation to specific slides.
+
+<code-bubble>
+
+```html
+<style>
+  [carousel-item] {
+    display: flex;
+    background-color: var(--brand-background2);
+    border: 1px solid var(--brand-background);
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+  }
+  fui-carousel {
+    background-color: var(--neutral-background4);
+    padding: var(--spacing-lg);
+  }
+</style>
+<fui-carousel>
+  <fui-carousel-item>Content One</fui-carousel-item>
+  <fui-carousel-item>Content Two</fui-carousel-item>
+  <fui-carousel-item>Content Three</fui-carousel-item>
+  <fui-carousel-item>Content Four</fui-carousel-item>
+  <fui-carousel-item>Content Five</fui-carousel-item>
+  <fui-carousel-nav slot="nav" nav-type="select"></fui-carousel-nav>
+</fui-carousel>
+```
+
+```jsx
+import { FluentCarousel, FluentCarouselItem, FluentCarouselNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <style>{`
+        [carousel-item] {
+          display: flex;
+          background-color: var(--brand-background2);
+          border: 1px solid var(--brand-background);
+          align-items: center;
+          justify-content: center;
+          height: 200px;
+        }
+        fui-carousel {
+          background-color: var(--neutral-background4);
+          padding: var(--spacing-lg);
+        }
+      `}</style>
+      <FluentCarousel>
+        <FluentCarouselItem>Content One</FluentCarouselItem>
+        <FluentCarouselItem>Content Two</FluentCarouselItem>
+        <FluentCarouselItem>Content Three</FluentCarouselItem>
+        <FluentCarouselItem>Content Four</FluentCarouselItem>
+        <FluentCarouselItem>Content Five</FluentCarouselItem>
+        <FluentCarouselNav slot="nav" navType="select" />
+      </FluentCarousel>
+    </>
+  );
+};
+```
+
+</code-bubble>

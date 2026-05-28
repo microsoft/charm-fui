@@ -1,0 +1,845 @@
+# Fluent semantic tokens
+
+<code-bubble>
+
+```html
+<table>
+  <thead>
+    <tr>
+      <th>React Token</th>
+      <th>Variable Name</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>colorNeutralForeground1</td>
+      <td>--neutral-foreground1</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground1)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground1Hover</td>
+      <td>--neutral-foreground1hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground1hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground1Pressed</td>
+      <td>--neutral-foreground1pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground1pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground1Selected</td>
+      <td>--neutral-foreground1selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground1selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2</td>
+      <td>--neutral-foreground2</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2Hover</td>
+      <td>--neutral-foreground2hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2Pressed</td>
+      <td>--neutral-foreground2pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2Selected</td>
+      <td>--neutral-foreground2selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2BrandHover</td>
+      <td>--neutral-foreground2brand-hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2brand-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2BrandPressed</td>
+      <td>--neutral-foreground2brand-pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2brand-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2BrandSelected</td>
+      <td>--neutral-foreground2brand-selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2brand-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground3</td>
+      <td>--neutral-foreground3</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground3)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground3Hover</td>
+      <td>--neutral-foreground3hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground3hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground3Pressed</td>
+      <td>--neutral-foreground3pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground3pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground3Selected</td>
+      <td>--neutral-foreground3selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground3selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground3BrandHover</td>
+      <td>--neutral-foreground3brand-hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground3brand-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground3BrandPressed</td>
+      <td>--neutral-foreground3brand-pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground3brand-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground3BrandSelected</td>
+      <td>--neutral-foreground3brand-selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground3brand-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground4</td>
+      <td>--neutral-foreground4</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground4)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundDisabled</td>
+      <td>--neutral-foreground-disabled</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-disabled)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedDisabled</td>
+      <td>--neutral-foreground-inverted-disabled</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted-disabled)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundLink</td>
+      <td>--brand-foreground-link</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-link)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundLinkHover</td>
+      <td>--brand-foreground-link-hover</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-link-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundLinkPressed</td>
+      <td>--brand-foreground-link-pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-link-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundLinkSelected</td>
+      <td>--brand-foreground-link-selected</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-link-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2Link</td>
+      <td>--neutral-foreground2link</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2link)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2LinkHover</td>
+      <td>--neutral-foreground2link-hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2link-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2LinkPressed</td>
+      <td>--neutral-foreground2link-pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2link-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground2LinkSelected</td>
+      <td>--neutral-foreground2link-selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground2link-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandForeground1</td>
+      <td>--compound-brand-foreground1</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-foreground1)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandForeground1Hover</td>
+      <td>--compound-brand-foreground1hover</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-foreground1hover)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandForeground1Pressed</td>
+      <td>--compound-brand-foreground1pressed</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-foreground1pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForeground1</td>
+      <td>--brand-foreground1</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground1)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForeground2</td>
+      <td>--brand-foreground2</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground2)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForeground2Hover</td>
+      <td>--brand-foreground2hover</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground2hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForeground2Pressed</td>
+      <td>--brand-foreground2pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground2pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForeground1Static</td>
+      <td>--neutral-foreground1static</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground1static)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundStaticInverted</td>
+      <td>--neutral-foreground-static-inverted</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-static-inverted)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInverted</td>
+      <td>--neutral-foreground-inverted</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedHover</td>
+      <td>--neutral-foreground-inverted-hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedPressed</td>
+      <td>--neutral-foreground-inverted-pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedSelected</td>
+      <td>--neutral-foreground-inverted-selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInverted2</td>
+      <td>--neutral-foreground-inverted2</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted2)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundOnBrand</td>
+      <td>--neutral-foreground-on-brand</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-on-brand)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedLink</td>
+      <td>--neutral-foreground-inverted-link</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted-link)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedLinkHover</td>
+      <td>--neutral-foreground-inverted-link-hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-foreground-inverted-link-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedLinkPressed</td>
+      <td>--neutral-foreground-inverted-link-pressed</td>
+      <td
+        class="p-xl"
+        style="background-color: var(--neutral-foreground-inverted-link-pressed)"
+      ></td>
+    </tr>
+    <tr>
+      <td>colorNeutralForegroundInvertedLinkSelected</td>
+      <td>--neutral-foreground-inverted-link-selected</td>
+      <td
+        class="p-xl"
+        style="background-color: var(--neutral-foreground-inverted-link-selected)"
+      ></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundInverted</td>
+      <td>--brand-foreground-inverted</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-inverted)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundInvertedHover</td>
+      <td>--brand-foreground-inverted-hover</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-inverted-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundInvertedPressed</td>
+      <td>--brand-foreground-inverted-pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-inverted-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundOnLight</td>
+      <td>--brand-foreground-on-light</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-on-light)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundOnLightHover</td>
+      <td>--brand-foreground-on-light-hover</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-on-light-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundOnLightPressed</td>
+      <td>--brand-foreground-on-light-pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-on-light-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandForegroundOnLightSelected</td>
+      <td>--brand-foreground-on-light-selected</td>
+      <td class="p-xl" style="background-color: var(--brand-foreground-on-light-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground1</td>
+      <td>--neutral-background1</td>
+      <td class="p-xl" style="background-color: var(--neutral-background1)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground1Hover</td>
+      <td>--neutral-background1hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-background1hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground1Pressed</td>
+      <td>--neutral-background1pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-background1pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground1Selected</td>
+      <td>--neutral-background1selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-background1selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground2</td>
+      <td>--neutral-background2</td>
+      <td class="p-xl" style="background-color: var(--neutral-background2)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground2Hover</td>
+      <td>--neutral-background2hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-background2hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground2Pressed</td>
+      <td>--neutral-background2pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-background2pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground2Selected</td>
+      <td>--neutral-background2selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-background2selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground3</td>
+      <td>--neutral-background3</td>
+      <td class="p-xl" style="background-color: var(--neutral-background3)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground3Hover</td>
+      <td>--neutral-background3hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-background3hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground3Pressed</td>
+      <td>--neutral-background3pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-background3pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground3Selected</td>
+      <td>--neutral-background3selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-background3selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground4</td>
+      <td>--neutral-background4</td>
+      <td class="p-xl" style="background-color: var(--neutral-background4)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground4Hover</td>
+      <td>--neutral-background4hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-background4hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground4Pressed</td>
+      <td>--neutral-background4pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-background4pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground4Selected</td>
+      <td>--neutral-background4selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-background4selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground5</td>
+      <td>--neutral-background5</td>
+      <td class="p-xl" style="background-color: var(--neutral-background5)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground5Hover</td>
+      <td>--neutral-background5hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-background5hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground5Pressed</td>
+      <td>--neutral-background5pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-background5pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground5Selected</td>
+      <td>--neutral-background5selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-background5selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackground6</td>
+      <td>--neutral-background6</td>
+      <td class="p-xl" style="background-color: var(--neutral-background6)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackgroundInverted</td>
+      <td>--neutral-background-inverted</td>
+      <td class="p-xl" style="background-color: var(--neutral-background-inverted)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackgroundStatic</td>
+      <td>--neutral-background-static</td>
+      <td class="p-xl" style="background-color: var(--neutral-background-static)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackgroundAlpha</td>
+      <td>--neutral-background-alpha</td>
+      <td class="p-xl" style="background-color: var(--neutral-background-alpha)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackgroundAlpha2</td>
+      <td>--neutral-background-alpha2</td>
+      <td class="p-xl" style="background-color: var(--neutral-background-alpha2)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackground</td>
+      <td>--subtle-background</td>
+      <td class="p-xl" style="background-color: var(--subtle-background)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundHover</td>
+      <td>--subtle-background-hover</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundPressed</td>
+      <td>--subtle-background-pressed</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundSelected</td>
+      <td>--subtle-background-selected</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundLightAlphaHover</td>
+      <td>--subtle-background-light-alpha-hover</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-light-alpha-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundLightAlphaPressed</td>
+      <td>--subtle-background-light-alpha-pressed</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-light-alpha-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundLightAlphaSelected</td>
+      <td>--subtle-background-light-alpha-selected</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-light-alpha-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundInverted</td>
+      <td>--subtle-background-inverted</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-inverted)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundInvertedHover</td>
+      <td>--subtle-background-inverted-hover</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-inverted-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundInvertedPressed</td>
+      <td>--subtle-background-inverted-pressed</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-inverted-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorSubtleBackgroundInvertedSelected</td>
+      <td>--subtle-background-inverted-selected</td>
+      <td class="p-xl" style="background-color: var(--subtle-background-inverted-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorTransparentBackground</td>
+      <td>--transparent-background</td>
+      <td class="p-xl" style="background-color: var(--transparent-background)"></td>
+    </tr>
+    <tr>
+      <td>colorTransparentBackgroundHover</td>
+      <td>--transparent-background-hover</td>
+      <td class="p-xl" style="background-color: var(--transparent-background-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorTransparentBackgroundPressed</td>
+      <td>--transparent-background-pressed</td>
+      <td class="p-xl" style="background-color: var(--transparent-background-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorTransparentBackgroundSelected</td>
+      <td>--transparent-background-selected</td>
+      <td class="p-xl" style="background-color: var(--transparent-background-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackgroundDisabled</td>
+      <td>--neutral-background-disabled</td>
+      <td class="p-xl" style="background-color: var(--neutral-background-disabled)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralBackgroundInvertedDisabled</td>
+      <td>--neutral-background-inverted-disabled</td>
+      <td class="p-xl" style="background-color: var(--neutral-background-inverted-disabled)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStencil1</td>
+      <td>--neutral-stencil1</td>
+      <td class="p-xl" style="background-color: var(--neutral-stencil1)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStencil2</td>
+      <td>--neutral-stencil2</td>
+      <td class="p-xl" style="background-color: var(--neutral-stencil2)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStencil1Alpha</td>
+      <td>--neutral-stencil1alpha</td>
+      <td class="p-xl" style="background-color: var(--neutral-stencil1alpha)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStencil2Alpha</td>
+      <td>--neutral-stencil2alpha</td>
+      <td class="p-xl" style="background-color: var(--neutral-stencil2alpha)"></td>
+    </tr>
+    <tr>
+      <td>colorBackgroundOverlay</td>
+      <td>--background-overlay</td>
+      <td class="p-xl" style="background-color: var(--background-overlay)"></td>
+    </tr>
+    <tr>
+      <td>colorScrollbarOverlay</td>
+      <td>--scrollbar-overlay</td>
+      <td class="p-xl" style="background-color: var(--scrollbar-overlay)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackground</td>
+      <td>--brand-background</td>
+      <td class="p-xl" style="background-color: var(--brand-background)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundHover</td>
+      <td>--brand-background-hover</td>
+      <td class="p-xl" style="background-color: var(--brand-background-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundPressed</td>
+      <td>--brand-background-pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-background-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundSelected</td>
+      <td>--brand-background-selected</td>
+      <td class="p-xl" style="background-color: var(--brand-background-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandBackground</td>
+      <td>--compound-brand-background</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-background)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandBackgroundHover</td>
+      <td>--compound-brand-background-hover</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-background-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandBackgroundPressed</td>
+      <td>--compound-brand-background-pressed</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-background-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundStatic</td>
+      <td>--brand-background-static</td>
+      <td class="p-xl" style="background-color: var(--brand-background-static)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackground2</td>
+      <td>--brand-background2</td>
+      <td class="p-xl" style="background-color: var(--brand-background2)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackground2Hover</td>
+      <td>--brand-background2hover</td>
+      <td class="p-xl" style="background-color: var(--brand-background2hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackground2Pressed</td>
+      <td>--brand-background2pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-background2pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundInverted</td>
+      <td>--brand-background-inverted</td>
+      <td class="p-xl" style="background-color: var(--brand-background-inverted)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundInvertedHover</td>
+      <td>--brand-background-inverted-hover</td>
+      <td class="p-xl" style="background-color: var(--brand-background-inverted-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundInvertedPressed</td>
+      <td>--brand-background-inverted-pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-background-inverted-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandBackgroundInvertedSelected</td>
+      <td>--brand-background-inverted-selected</td>
+      <td class="p-xl" style="background-color: var(--brand-background-inverted-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeAccessible</td>
+      <td>--neutral-stroke-accessible</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-accessible)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeAccessibleHover</td>
+      <td>--neutral-stroke-accessible-hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-accessible-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeAccessiblePressed</td>
+      <td>--neutral-stroke-accessible-pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-accessible-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeAccessibleSelected</td>
+      <td>--neutral-stroke-accessible-selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-accessible-selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStroke1</td>
+      <td>--neutral-stroke1</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke1)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStroke1Hover</td>
+      <td>--neutral-stroke1hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke1hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStroke1Pressed</td>
+      <td>--neutral-stroke1pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke1pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStroke1Selected</td>
+      <td>--neutral-stroke1selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke1selected)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStroke2</td>
+      <td>--neutral-stroke2</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke2)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStroke3</td>
+      <td>--neutral-stroke3</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke3)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeSubtle</td>
+      <td>--neutral-stroke-subtle</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-subtle)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeOnBrand</td>
+      <td>--neutral-stroke-on-brand</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-on-brand)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeOnBrand2</td>
+      <td>--neutral-stroke-on-brand2</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-on-brand2)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeOnBrand2Hover</td>
+      <td>--neutral-stroke-on-brand2hover</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-on-brand2hover)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeOnBrand2Pressed</td>
+      <td>--neutral-stroke-on-brand2pressed</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-on-brand2pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeOnBrand2Selected</td>
+      <td>--neutral-stroke-on-brand2selected</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-on-brand2selected)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandStroke1</td>
+      <td>--brand-stroke1</td>
+      <td class="p-xl" style="background-color: var(--brand-stroke1)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandStroke2</td>
+      <td>--brand-stroke2</td>
+      <td class="p-xl" style="background-color: var(--brand-stroke2)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandStroke2Hover</td>
+      <td>--brand-stroke2hover</td>
+      <td class="p-xl" style="background-color: var(--brand-stroke2hover)"></td>
+    </tr>
+    <tr>
+      <td>colorBrandStroke2Pressed</td>
+      <td>--brand-stroke2pressed</td>
+      <td class="p-xl" style="background-color: var(--brand-stroke2pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandStroke</td>
+      <td>--compound-brand-stroke</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-stroke)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandStrokeHover</td>
+      <td>--compound-brand-stroke-hover</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-stroke-hover)"></td>
+    </tr>
+    <tr>
+      <td>colorCompoundBrandStrokePressed</td>
+      <td>--compound-brand-stroke-pressed</td>
+      <td class="p-xl" style="background-color: var(--compound-brand-stroke-pressed)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeDisabled</td>
+      <td>--neutral-stroke-disabled</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-disabled)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeInvertedDisabled</td>
+      <td>--neutral-stroke-inverted-disabled</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-inverted-disabled)"></td>
+    </tr>
+    <tr>
+      <td>colorTransparentStroke</td>
+      <td>--transparent-stroke</td>
+      <td class="p-xl" style="background-color: var(--transparent-stroke)"></td>
+    </tr>
+    <tr>
+      <td>colorTransparentStrokeInteractive</td>
+      <td>--transparent-stroke-interactive</td>
+      <td class="p-xl" style="background-color: var(--transparent-stroke-interactive)"></td>
+    </tr>
+    <tr>
+      <td>colorTransparentStrokeDisabled</td>
+      <td>--transparent-stroke-disabled</td>
+      <td class="p-xl" style="background-color: var(--transparent-stroke-disabled)"></td>
+    </tr>
+    <tr>
+      <td>colorNeutralStrokeAlpha</td>
+      <td>--neutral-stroke-alpha</td>
+      <td class="p-xl" style="background-color: var(--neutral-stroke-alpha)"></td>
+    </tr>
+    <tr>
+      <td>colorStrokeFocus1</td>
+      <td>--stroke-focus1</td>
+      <td class="p-xl" style="background-color: var(--stroke-focus1)"></td>
+    </tr>
+    <tr>
+      <td>colorStrokeFocus2</td>
+      <td>--stroke-focus2</td>
+      <td class="p-xl" style="background-color: var(--stroke-focus2)"></td>
+    </tr>
+    <tr>
+      <td>colorDangerBackground1</td>
+      <td>--danger-background1</td>
+      <td class="p-xl" style="background-color: var(--danger-background1)"></td>
+    </tr>
+    <tr>
+      <td>colorDangerForeground1</td>
+      <td>--danger-foreground1</td>
+      <td class="p-xl" style="background-color: var(--danger-foreground1)"></td>
+    </tr>
+    <tr>
+      <td>colorDangerBackground2</td>
+      <td>--danger-background2</td>
+      <td class="p-xl" style="background-color: var(--danger-background2)"></td>
+    </tr>
+    <tr>
+      <td>colorDangerForeground2</td>
+      <td>--danger-foreground2</td>
+      <td class="p-xl" style="background-color: var(--danger-foreground2)"></td>
+    </tr>
+    <tr>
+      <td>colorSevereBackground1</td>
+      <td>--severe-background1</td>
+      <td class="p-xl" style="background-color: var(--severe-background1)"></td>
+    </tr>
+    <tr>
+      <td>colorSevereBackground2</td>
+      <td>--severe-background2</td>
+      <td class="p-xl" style="background-color: var(--severe-background2)"></td>
+    </tr>
+    <tr>
+      <td>colorSevereForeground1</td>
+      <td>--severe-foreground1</td>
+      <td class="p-xl" style="background-color: var(--severe-foreground1)"></td>
+    </tr>
+    <tr>
+      <td>colorSuccessBackground1</td>
+      <td>--success-background1</td>
+      <td class="p-xl" style="background-color: var(--success-background1)"></td>
+    </tr>
+    <tr>
+      <td>colorSuccessForeground1</td>
+      <td>--success-foreground1</td>
+      <td class="p-xl" style="background-color: var(--success-foreground1)"></td>
+    </tr>
+    <tr>
+      <td>colorSuccessBackground2</td>
+      <td>--success-background2</td>
+      <td class="p-xl" style="background-color: var(--success-background2)"></td>
+    </tr>
+    <tr>
+      <td>colorSuccessForeground2</td>
+      <td>--success-foreground2</td>
+      <td class="p-xl" style="background-color: var(--success-foreground2)"></td>
+    </tr>
+    <tr>
+      <td>colorWarningBackground1</td>
+      <td>--warning-background1</td>
+      <td class="p-xl" style="background-color: var(--warning-background1)"></td>
+    </tr>
+    <tr>
+      <td>colorWarningForeground1</td>
+      <td>--warning-foreground1</td>
+      <td class="p-xl" style="background-color: var(--warning-foreground1)"></td>
+    </tr>
+    <tr>
+      <td>colorWarningBackground2</td>
+      <td>--warning-background2</td>
+      <td class="p-xl" style="background-color: var(--warning-background2)"></td>
+    </tr>
+    <tr>
+      <td>colorWarningForeground2</td>
+      <td>--warning-foreground2</td>
+      <td class="p-xl" style="background-color: var(--warning-foreground2)"></td>
+    </tr>
+  </tbody>
+</table>
+```
+
+</code-bubble>

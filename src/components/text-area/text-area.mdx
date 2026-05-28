@@ -1,0 +1,173 @@
+### Textarea
+
+Textarea allows the user to enter and edit multiline text.
+
+<code-bubble>
+
+```html
+<fui-text-area label="Default Textarea"></fui-text-area>
+```
+
+```jsx
+import { FluentTextArea } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentTextArea label="Default Textarea" />;
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+The Textarea component offers appearance styles such as `outline`, `filled-darker`, and `filled-lighter`, each providing distinct visual presentations.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-column gap-md">
+  <fui-text-area label="Textarea with Outline appearance" appearance="outline"></fui-text-area>
+  <div class="bg-neutral-0 p-md">
+    <fui-text-area
+      label="Textarea with Filled Darker appearance"
+      appearance="filled-darker"
+    ></fui-text-area>
+  </div>
+  <div class="bg-neutral-0 p-md">
+    <fui-text-area
+      label="Textarea with Filled Lighter appearance"
+      appearance="filled-lighter"
+    ></fui-text-area>
+  </div>
+</div>
+```
+
+```jsx
+import { FluentTextArea } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex flex-column gap-md">
+      <FluentTextArea label="Textarea with Outline appearance" appearance="outline" />;
+      <div className="bg-neutral-0 p-md">
+        <FluentTextArea label="Textarea with Filled Darker appearance" appearance="filled-darker" />
+        ;
+      </div>
+      <div className="bg-neutral-0 p-md">
+        <FluentTextArea
+          label="Textarea with Filled Lighter appearance"
+          appearance="filled-lighter"
+        />
+        ;
+      </div>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+The Textarea component can be disabled, preventing user interaction.
+
+<code-bubble>
+
+```html
+<fui-text-area label="Disabled" disabled></fui-text-area>
+```
+
+```jsx
+import { FluentTextArea } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentTextArea label="Disabled" disabled />;
+};
+```
+
+</code-bubble>
+
+### Placeholder
+
+The Textarea component displays a placeholder text, guiding the user to type into the field.
+
+<code-bubble>
+
+```html
+<fui-text-area label="Textarea with placeholder" placeholder="type here..."></fui-text-area>
+```
+
+```jsx
+import { FluentTextArea } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentTextArea label="Textarea with placeholder" placeholder="type here..." />;
+};
+```
+
+</code-bubble>
+
+### Resize
+
+The Textarea component demonstrates different resize options, including `none`, `vertical`, `horizontal`, and `both` directions.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-column gap-md">
+  <fui-text-area label='Textarea with resize set to "none"' resize="none"></fui-text-area>
+  <fui-text-area label='Textarea with resize set to "vertical"' resize="vertical"></fui-text-area>
+  <fui-text-area
+    label='Textarea with resize set to "horizontal"'
+    resize="horizontal"
+  ></fui-text-area>
+  <fui-text-area label='Textarea with resize set to "both"' resize="both"></fui-text-area>
+</div>
+```
+
+```jsx
+import { FluentTextArea } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex flex-column gap-md">
+      <FluentTextArea label='Textarea with resize set to "none"' resize="none" />;
+      <FluentTextArea label='Textarea with resize set to "vertical"' resize="vertical" />;
+      <FluentTextArea label='Textarea with resize set to "horizontal"' resize="horizontal" />;
+      <FluentTextArea label='Textarea with resize set to "both"' resize="both" />;
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+The Textarea component is shown in `small`, `medium`, and `large` sizes to fit various use cases.
+
+<code-bubble>
+
+```html
+<div class="d-flex flex-column gap-md">
+  <fui-text-area label="Small Textarea" size="small"></fui-text-area>
+  <fui-text-area label="Medium Textarea" size="medium"></fui-text-area>
+  <fui-text-area label="Large Textarea" size="large"></fui-text-area>
+</div>
+```
+
+```jsx
+import { FluentTextArea } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex flex-column gap-md">
+      <FluentTextArea label="Small Textarea" size="small" />;
+      <FluentTextArea label="Medium Textarea" size="medium" />;
+      <FluentTextArea label="Large Textarea" size="large" />;
+    </div>
+  );
+};
+```
+
+</code-bubble>

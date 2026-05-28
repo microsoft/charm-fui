@@ -1,0 +1,5 @@
+import { html } from '@open-wc/testing';
+import './index.js';
+import { Fluent{{pascalCase name}}Tests } from './{{kebabCase name}}.test-harness.js';
+
+new Fluent{{pascalCase name}}Tests().runTests(config => html`<fui-{{kebabCase name}} ${config}></fui-{{kebabCase name}}>`);

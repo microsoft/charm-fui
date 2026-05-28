@@ -1,0 +1,306 @@
+# Chain of Thought
+
+The Chain of Thought component provides a clear, collapsible interface that surfaces a model's intermediate reasoning steps and data sources. It enables a structured, step‑by‑step view of the system’s thought process.
+
+<div className="sb-unstyled">
+
+<code-bubble>
+
+```html
+<fui-button-group>
+  <fui-button id="btnaddactivity">Add Activity</fui-button>
+  <fui-button id="btnaddall">Add All (switch to completed view)</fui-button>
+  <fui-button id="btnreset">Reset</fui-button>
+</fui-button-group>
+<br />
+<br />
+<fui-chain-of-thought
+  header-text="Beginning research"
+  current-step="Starting to pull together relevant sources"
+>
+  <fui-chain-of-thought-item header-text="Beginning research" active>
+    Starting to pull together relevant sources
+  </fui-chain-of-thought-item>
+</fui-chain-of-thought>
+
+<script>
+  Promise.all([
+    customElements.whenDefined('fui-chain-of-thought'),
+    customElements.whenDefined('fui-button'),
+  ]).then(() => {
+    const container = document.querySelector('fui-chain-of-thought');
+    const btnAddActivity = document.getElementById('btnaddactivity');
+    const btnAddAll = document.getElementById('btnaddall');
+    const btnReset = document.getElementById('btnreset');
+    let activityIndex = 0;
+    const activities = [
+      {
+        headerText:
+          'Investigating the "Researcher agent" role and its potential applications in Microsoft 365 Copilot',
+        content:
+          'It seems like "Researcher agent" is a new position in M365 Copilot, potentially acting as a virtual employee with advanced reasoning skills related to data and analytics.',
+      },
+      {
+        headerText: 'Looking for "Researcher agent" details',
+        content:
+          'It looks like the "Researcher agent" could indeed be a tool specific to research tasks within the M365 Copilot. I\'ll investigate further using targeted keywords.',
+      },
+      {
+        headerText: 'Exploring promising article',
+        content:
+          'Looking into a web search result about Microsoft 365 Copilot, which might be an article discussing new additions to its features, including Researcher and Analyst bots.',
+      },
+      {
+        headerText: 'Trying alternative search methods',
+        content:
+          'Exploring options to search on Google or Bing directly, or looking for another way to gather the information needed.',
+      },
+      {
+        headerText: 'Exploring new reasoning agents',
+        content:
+          'Describing "Researcher" and "Analyst" agents in M365 Copilot, including their roles in multi-step research tasks and advanced data analysis, with potential connections to OpenAI\'s models.',
+      },
+      {
+        headerText: 'Planning report structure',
+        content:
+          'Outlining how to structure a report on the "Researcher" agent, incorporating capabilities, use cases, integration with M365, and productivity impact, while aligning with clear formatting guidelines.',
+      },
+    ];
+
+    const initialHeaderText = 'Beginning research';
+    const initialCurrentStep = 'Starting to pull together relevant sources';
+
+    function updateButtonStates() {
+      if (activityIndex >= activities.length) {
+        btnAddActivity.setAttribute('disabled', '');
+        btnAddAll.setAttribute('disabled', '');
+      } else {
+        btnAddActivity.removeAttribute('disabled');
+        btnAddAll.removeAttribute('disabled');
+      }
+
+      if (activityIndex === 0) {
+        btnReset.setAttribute('disabled', '');
+      } else {
+        btnReset.removeAttribute('disabled');
+      }
+    }
+
+    function finishChain() {
+      const activeItems = container.querySelectorAll('fui-chain-of-thought-item[active]');
+      activeItems.forEach(item => item.removeAttribute('active'));
+      container.setAttribute('progress-state', 'finished');
+      container.setAttribute('expanded', '');
+      container.setAttribute('header-text', 'Reasoned for 12 minutes');
+      updateButtonStates();
+    }
+
+    function addActivity() {
+      if (activityIndex < activities.length) {
+        const activity = activities[activityIndex];
+        const newItem = document.createElement('fui-chain-of-thought-item');
+        newItem.setAttribute('header-text', activity.headerText);
+
+        const activeItems = container.querySelectorAll('fui-chain-of-thought-item[active]');
+        activeItems.forEach(item => item.removeAttribute('active'));
+
+        newItem.textContent = activity.content;
+        newItem.setAttribute('active', '');
+        container.appendChild(newItem);
+
+        container.setAttribute('header-text', activity.headerText);
+        container.setAttribute('current-step', activity.content);
+
+        activityIndex++;
+
+        if (activityIndex === activities.length) {
+          finishChain();
+        } else {
+          updateButtonStates();
+        }
+      }
+    }
+
+    function addAllActivities() {
+      while (activityIndex < activities.length) {
+        const activity = activities[activityIndex];
+        const newItem = document.createElement('fui-chain-of-thought-item');
+        newItem.setAttribute('header-text', activity.headerText);
+        newItem.textContent = activity.content;
+        container.appendChild(newItem);
+        activityIndex++;
+      }
+
+      finishChain();
+    }
+
+    function reset() {
+      const allItems = container.querySelectorAll('fui-chain-of-thought-item');
+      for (let i = 1; i < allItems.length; i++) {
+        allItems[i].remove();
+      }
+
+      activityIndex = 0;
+      container.removeAttribute('progress-state');
+      container.removeAttribute('expanded');
+
+      container.setAttribute('header-text', initialHeaderText);
+      container.setAttribute('current-step', initialCurrentStep);
+
+      const firstItem = container.querySelector('fui-chain-of-thought-item:nth-of-type(1)');
+      if (firstItem) {
+        firstItem.setAttribute('active', '');
+      }
+
+      updateButtonStates();
+    }
+
+    btnAddActivity?.addEventListener('click', addActivity);
+    btnAddAll?.addEventListener('click', addAllActivities);
+    btnReset?.addEventListener('click', reset);
+
+    updateButtonStates();
+  });
+</script>
+```
+
+```jsx
+import {
+  FluentChainOfThought,
+  FluentChainOfThoughtItem,
+  FluentButton,
+  FluentButtonGroup,
+} from '@charm-ux/fui/dist/react';
+import { useState } from 'react';
+
+export default () => {
+  const [activityIndex, setActivityIndex] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const [progressState, setProgressState] = useState('loading');
+  const [headerText, setHeaderText] = useState('Beginning research');
+  const [currentStep, setCurrentStep] = useState('Starting to pull together relevant sources');
+  const [items, setItems] = useState([
+    {
+      headerText: 'Beginning research',
+      content: 'Starting to pull together relevant sources',
+      active: true,
+    },
+  ]);
+
+  const activities = [
+    {
+      headerText:
+        'Investigating the "Researcher agent" role and its potential applications in Microsoft 365 Copilot',
+      content:
+        'It seems like "Researcher agent" is a new position in M365 Copilot, potentially acting as a virtual employee with advanced reasoning skills related to data and analytics.',
+    },
+    {
+      headerText: 'Looking for "Researcher agent" details',
+      content:
+        'It looks like the "Researcher agent" could indeed be a tool specific to research tasks within the M365 Copilot. I\'ll investigate further using targeted keywords.',
+    },
+    {
+      headerText: 'Exploring promising article',
+      content:
+        'Looking into a web search result about Microsoft 365 Copilot, which might be an article discussing new additions to its features, including Researcher and Analyst bots.',
+    },
+    {
+      headerText: 'Trying alternative search methods',
+      content:
+        'Exploring options to search on Google or Bing directly, or looking for another way to gather the information needed.',
+    },
+    {
+      headerText: 'Exploring new reasoning agents',
+      content:
+        'Describing "Researcher" and "Analyst" agents in M365 Copilot, including their roles in multi-step research tasks and advanced data analysis, with potential connections to OpenAI\'s models.',
+    },
+    {
+      headerText: 'Planning report structure',
+      content:
+        'Outlining how to structure a report on the "Researcher" agent, incorporating capabilities, use cases, integration with M365, and productivity impact, while aligning with clear formatting guidelines.',
+    },
+  ];
+
+  const addActivity = () => {
+    if (activityIndex < activities.length) {
+      const activity = activities[activityIndex];
+      const newIndex = activityIndex + 1;
+      setActivityIndex(newIndex);
+      setItems(prev => {
+        const updated = prev.map(item => ({ ...item, active: false }));
+        updated.push({ ...activity, active: true });
+        return updated;
+      });
+      setHeaderText(activity.headerText);
+      setCurrentStep(activity.content);
+
+      if (newIndex === activities.length) {
+        setProgressState('finished');
+        setExpanded(true);
+        setHeaderText('Reasoned for 12 minutes');
+      }
+    }
+  };
+
+  const addAllActivities = () => {
+    const newItems = items.map(item => ({ ...item, active: false }));
+    for (let i = activityIndex; i < activities.length; i++) {
+      newItems.push({ ...activities[i], active: false });
+    }
+    setActivityIndex(activities.length);
+    setItems(newItems);
+    setProgressState('finished');
+    setExpanded(true);
+    setHeaderText('Reasoned for 12 minutes');
+  };
+
+  const reset = () => {
+    setActivityIndex(0);
+    setItems([
+      {
+        headerText: 'Beginning research',
+        content: 'Starting to pull together relevant sources',
+        active: true,
+      },
+    ]);
+    setProgressState('loading');
+    setExpanded(false);
+    setHeaderText('Beginning research');
+    setCurrentStep('Starting to pull together relevant sources');
+  };
+
+  return (
+    <>
+      <FluentButtonGroup>
+        <FluentButton onClick={addActivity} disabled={activityIndex >= activities.length}>
+          Add Activity
+        </FluentButton>
+        <FluentButton onClick={addAllActivities} disabled={activityIndex >= activities.length}>
+          Add All (switch to completed view)
+        </FluentButton>
+        <FluentButton onClick={reset} disabled={activityIndex === 0}>
+          Reset
+        </FluentButton>
+      </FluentButtonGroup>
+      <br />
+      <br />
+      <FluentChainOfThought
+        headerText={headerText}
+        currentStep={currentStep}
+        expanded={expanded}
+        progressState={progressState}
+      >
+        {items.map((item, idx) => (
+          <FluentChainOfThoughtItem key={idx} headerText={item.headerText} active={item.active}>
+            {item.content}
+          </FluentChainOfThoughtItem>
+        ))}
+      </FluentChainOfThought>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+</div>

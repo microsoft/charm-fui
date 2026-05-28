@@ -1,0 +1,145 @@
+# Divider
+
+A divider separates sections of content to create visual rhythm and hierarchy. Use dividers along with spacing and headers to organize content in your layout.
+
+### Default
+
+<code-bubble>
+
+```html
+<fui-divider></fui-divider>
+```
+
+```jsx
+import { FluentDivider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentDivider />;
+};
+```
+
+</code-bubble>
+
+### Text
+
+A divider can have text content within it.
+
+<code-bubble>
+
+```html
+<fui-divider>Text</fui-divider>
+```
+
+```jsx
+import { FluentDivider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentDivider>Text</FluentDivider>;
+};
+```
+
+</code-bubble>
+
+### Vertical
+
+A divider can vertically separate two pieces of content.
+
+<code-bubble>
+
+```html
+<fui-divider orientation="vertical">Vertical Text</fui-divider>
+```
+
+```jsx
+import { FluentDivider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentDivider orientation="vertical"></FluentDivider>;
+};
+```
+
+</code-bubble>
+
+### Inset
+
+A divider can have its line inset from the edges of the container.
+
+<code-bubble>
+
+```html
+<fui-divider inset>Text</fui-divider>
+```
+
+```jsx
+import { FluentDivider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentDivider inset></FluentDivider>;
+};
+```
+
+</code-bubble>
+
+### Align Content
+
+The label associated with the divider can be aligned at the `start`, `center`, or `end` of the divider line. Default is `center`.
+
+<code-bubble>
+
+```html
+<fui-divider align-content="start">Text at start</fui-divider>
+<br />
+<fui-divider align-content="end">Text at end</fui-divider>
+```
+
+```jsx
+import { FluentDivider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDivider align-content="start"></FluentDivider>
+      <br />
+      <FluentDivider align-content="end"></FluentDivider>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+A divider has four options for appearance, `default`, `subtle`, `brand`, `strong`.
+
+<code-bubble>
+
+```html
+<fui-divider>Default</fui-divider>
+<br />
+<fui-divider appearance="subtle">Subtle</fui-divider>
+<br />
+<fui-divider appearance="brand">Brand</fui-divider>
+<br />
+<fui-divider appearance="strong">Strong</fui-divider>
+```
+
+```jsx
+import { FluentDivider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentDivider>Default</FluentDivider>
+      <br />
+      <FluentDivider appearance="subtle">Subtle</FluentDivider>
+      <br />
+      <FluentDivider appearance="brand">Brand</FluentDivider>
+      <br />
+      <FluentDivider appearance="strong">Strong</FluentDivider>
+    </>
+  );
+};
+```
+
+</code-bubble>

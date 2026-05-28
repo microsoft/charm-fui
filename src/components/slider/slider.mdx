@@ -1,0 +1,189 @@
+### Slider
+
+Slider represents an input that allows user to choose a value from within a specific range.
+
+<code-bubble>
+
+```html
+<fui-slider label="Default"></fui-slider>
+```
+
+```jsx
+import { FluentSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSlider label="Default" />;
+};
+```
+
+</code-bubble>
+
+### Vertical
+
+By default, the slider will render horizontally. To create a vertical slider, set the `orientation` attribute to `vertical`.
+
+<code-bubble>
+
+```html
+<fui-slider label="Vertical" orientation="vertical"></fui-slider>
+```
+
+```jsx
+import { FluentSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSlider label="Vertical" orientation="vertical" />;
+};
+```
+
+</code-bubble>
+
+### Size
+
+A slider comes in both medium and small size. Medium is the default.
+
+<code-bubble>
+
+```html
+<fui-slider label="Small" size="small"></fui-slider>
+```
+
+```jsx
+import { FluentSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSlider label="Small" size="small" />;
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+A disabled slider will not change or fire events on click or keyboard press.
+
+<code-bubble>
+
+```html
+<fui-slider label="Disabled" disabled></fui-slider>
+```
+
+```jsx
+import { FluentSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentSlider label="Disabled" disabled />;
+};
+```
+
+</code-bubble>
+
+### Value
+
+The value of the slider can be updated using the `value` attribute.
+
+<code-bubble>
+
+```html
+<div class="controlled-example">
+  <fui-slider label="Controlled" value="5"></fui-slider>
+  <fui-button class="controlled">Update value to "8"</fui-button>
+  <div>
+    <script>
+      let container = document.querySelector('.controlled-example');
+      container.querySelector('.controlled').addEventListener('click', e => {
+        container.querySelector('fui-slider').value = 8;
+      });
+    </script>
+  </div>
+</div>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentButton, FluentSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [value, setValue] = useState(5);
+
+  return (
+    <>
+      <FluentSlider label="Controlled" value={value} />
+      <FluentButton onClick={() => setValue(8)} />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Range
+
+You can defined the range of the slider by using the `min` and `max` attribute. You can use the `start` and `end` slot to display the min and max values.
+
+<code-bubble>
+
+```html
+<fui-slider label="Range" min="0" max="100">
+  <span slot="start">0</span>
+  <span slot="end">100</span>
+  `
+</fui-slider>
+```
+
+```jsx
+import { FluentSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentSlider label="Range" min="0" max="100">
+      <span slot="start">0</span>
+      <span slot="end">100</span>`
+    </FluentSlider>
+  );
+};
+```
+
+</code-bubble>
+
+### Steps
+
+You can define the `step` attribute of a slider so that the value will always be a mutiple of that step. Alternatively, you can put each step in `option` inside the slider to supply the steps in a datalist.
+
+<code-bubble>
+
+```html
+<fui-slider label="Slider with steps" min="0" max="12" step="3"></fui-slider>
+
+<br />
+
+<fui-slider label="Slider with steps" min="0" max="12">
+  <option value="0"></option>
+  <option value="3"></option>
+  <option value="6"></option>
+  <option value="9"></option>
+  <option value="12"></option>
+</fui-slider>
+```
+
+```jsx
+import { FluentSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentSlider label="Slider with steps" min="0" max="12" step="3" />
+
+      <br />
+      <FluentSlider label="Slider with steps" min="0" max="12">
+        <option value="3"></option>
+        <option value="6"></option>
+        <option value="9"></option>
+        <option value="12"></option>
+      </FluentSlider>
+    </>
+  );
+};
+```
+
+</code-bubble>

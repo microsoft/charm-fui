@@ -1,0 +1,169 @@
+# Feedback Buttons
+
+Feedback Buttons is a control to provide positive or negative feedback.
+
+<code-bubble>
+
+```html
+<fui-feedback-buttons></fui-feedback-buttons>
+```
+
+```jsx
+import { FluentFeedbackButtons } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentFeedbackButtons></FluentFeedbackButtons>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+## Initial value
+
+The `value` can be set to "like" or "dislike".
+
+<code-bubble>
+
+```html
+<fui-feedback-buttons value="like"></fui-feedback-buttons>
+```
+
+```jsx
+import { FluentFeedbackButtons } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentFeedbackButtons value="like"></FluentFeedbackButtons>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+## Disabled
+
+The feedback buttons can be disabled to prevent user interaction.
+
+<code-bubble>
+
+```html
+<fui-feedback-buttons disabled value="like"></fui-feedback-buttons>
+```
+
+```jsx
+import { FluentFeedbackButtons } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentFeedbackButtons disabled></FluentFeedbackButtons>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+## Custom tooltip
+
+Custom tooltip content can be provided using the `dislike-tooltip-content` or `like-tooltip-content` slots.
+
+<code-bubble>
+
+```html
+<fui-feedback-buttons>
+  <div slot="dislike-tooltip-content">Dislike, Feedback already provided</div>
+</fui-feedback-buttons>
+```
+
+```jsx
+import { FluentFeedbackButtons } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentFeedbackButtons>
+        <div slot="dislike-tooltip-content">Dislike, Feedback already provided</div>
+      </FluentFeedbackButtons>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+## With dialog
+
+Listen to the `feedback-buttons-change` event to open dialogs or panels when value is changed.
+
+<code-bubble>
+
+```html
+<div class="feedback-buttons-with-dialog">
+  <fui-feedback-buttons value="like"></fui-feedback-buttons>
+  <fui-dialog class="dialog-positive" heading="Hey thanks for the feedback">
+    You are happy.
+  </fui-dialog>
+  <fui-dialog class="dialog-negative" heading="Hey thanks for the feedback">
+    You are not happy.
+  </fui-dialog>
+</div>
+
+<script type="module">
+  const container = document.querySelector('.feedback-buttons-with-dialog');
+  const positive = container.querySelector('.dialog-positive');
+  const negative = container.querySelector('.dialog-negative');
+  const feedbackButtons = container.querySelector('fui-feedback-buttons');
+  if (feedbackButtons) {
+    feedbackButtons.addEventListener('feedback-buttons-change', ({ target }) => {
+      if (target.value === 'like') {
+        positive.show();
+      } else {
+        negative.show();
+      }
+    });
+  }
+</script>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentDialog, FluentFeedbackButtons } from '@charm-ux/fui/dist/react';
+
+export default function FeedbackComponent() {
+  const [positiveOpen, setPositiveOpen] = useState(false);
+  const [negativeOpen, setNegativeOpen] = useState(false);
+
+  const handleChange = e => {
+    if (e.target.value === 'like') {
+      setPositiveOpen(true);
+    } else {
+      setNegativeOpen(true);
+    }
+  };
+
+  return (
+    <div>
+      <FluentFeedbackButtons onFeedbackButtonsChange={handleChange} />
+
+      <FluentDialog open={positiveOpen} onDialogHide={() => setPositiveOpen(false)}>
+        <span slot="heading">Thanks for the feedback</span>
+        You gave positive feedback.
+      </FluentDialog>
+
+      <FluentDialog open={negativeOpen} onDialogHide={() => setNegativeOpen(false)}>
+        <span slot="heading">Thanks for the feedback</span>
+        You gave negative feedback.
+      </FluentDialog>
+    </div>
+  );
+}
+```
+
+</code-bubble>

@@ -1,0 +1,1025 @@
+# Tree Item
+
+The Tree Item component represents a single node in a tree structure. It supports nesting, selection, expansion/collapse states, and keyboard navigation within a tree hierarchy.
+
+<code-bubble>
+
+```html
+<fui-tree>
+  <fui-tree-item>
+    Parent Item
+    <fui-tree-item>Child Item 1</fui-tree-item>
+    <fui-tree-item>Child Item 2</fui-tree-item>
+  </fui-tree-item>
+  <fui-tree-item>Tree Item</fui-tree-item>
+</fui-tree>
+```
+
+```jsx
+import React from 'react';
+import { FluentTree, FluentTreeItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTree>
+      <FluentTreeItem>
+        Parent Item
+        <FluentTreeItem>Child Item 1</FluentTreeItem>
+        <FluentTreeItem>Child Item 2</FluentTreeItem>
+      </FluentTreeItem>
+      <FluentTreeItem>Tree Item</FluentTreeItem>
+    </FluentTree>
+  );
+};
+```
+
+</code-bubble>
+
+## Open State
+
+Tree items with children can be expanded or collapsed using the `open` attribute.
+
+<code-bubble>
+
+```html
+<fui-tree>
+  <fui-tree-item open>
+    Parent Item (Open)
+    <fui-tree-item>Child Item 1</fui-tree-item>
+    <fui-tree-item>Child Item 2</fui-tree-item>
+  </fui-tree-item>
+</fui-tree>
+```
+
+```jsx
+import React from 'react';
+import { FluentTree, FluentTreeItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTree>
+      <FluentTreeItem open>
+        Parent Item (Open)
+        <FluentTreeItem>Child Item 1</FluentTreeItem>
+        <FluentTreeItem>Child Item 2</FluentTreeItem>
+      </FluentTreeItem>
+    </FluentTree>
+  );
+};
+```
+
+</code-bubble>
+
+## With Icons
+
+Tree items can include icons to provide visual context and improve recognition.
+
+<code-bubble>
+
+```html
+<fui-tree>
+  <fui-tree-item>
+    <svg
+      slot="before"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+    >
+      <path
+        d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+        fill="currentColor"
+      />
+    </svg>
+    Before icon
+    <fui-tree-item>
+      <svg
+        slot="before"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+          fill="currentColor"
+        />
+      </svg>
+      File
+    </fui-tree-item>
+  </fui-tree-item>
+  <fui-tree-item>
+    <svg
+      slot="before"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+    >
+      <path
+        d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+        fill="currentColor"
+      />
+    </svg>
+    After icons
+    <svg
+      slot="after"
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+    >
+      <path
+        d="M10 13C10.5523 13 11 12.5523 11 12C11 11.4477 10.5523 11 10 11C9.44771 11 9 11.4477 9 12C9 12.5523 9.44771 13 10 13ZM6 6H7V5C7 3.34315 8.34315 2 10 2C11.6569 2 13 3.34315 13 5V6H14C15.6569 6 17 7.34315 17 9V15C17 16.6569 15.6569 18 14 18H6C4.34315 18 3 16.6569 3 15V9C3 7.34315 4.34315 6 6 6ZM10 3C8.89543 3 8 3.89543 8 5V6H12V5C12 3.89543 11.1046 3 10 3ZM16 9C16 7.89543 15.1046 7 14 7H6C4.89543 7 4 7.89543 4 9V15C4 16.1046 4.89543 17 6 17H14C15.1046 17 16 16.1046 16 15V9Z"
+        fill="currentColor"
+      />
+    </svg>
+    <svg
+      slot="after"
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+    >
+      <path
+        d="M4.5 3C3.67157 3 3 3.67157 3 4.5V10.5C3 11.3284 3.67157 12 4.5 12H6V13H4.5C3.11929 13 2 11.8807 2 10.5V4.5C2 3.11929 3.11929 2 4.5 2H10.5C11.8807 2 13 3.11929 13 4.5V10.5C13 11.8807 11.8807 13 10.5 13H9V12H10.5C11.3284 12 12 11.3284 12 10.5V4.5C12 3.67157 11.3284 3 10.5 3H4.5ZM9.5 7H11V8H9.5C8.67157 8 8 8.67157 8 9.5V15.5C8 16.3284 8.67157 17 9.5 17H15.5C16.3284 17 17 16.3284 17 15.5V9.5C17 8.67157 16.3284 8 15.5 8H14V7H15.5C16.8807 7 18 8.11929 18 9.5V15.5C18 16.8807 16.8807 18 15.5 18H9.5C8.11929 18 7 16.8807 7 15.5V9.5C7 8.11929 8.11929 7 9.5 7Z"
+        fill="currentColor"
+      />
+    </svg>
+    <fui-tree-item>
+      <svg
+        slot="before"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+          fill="currentColor"
+        />
+      </svg>
+      Child
+    </fui-tree-item>
+  </fui-tree-item>
+  <fui-tree-item>
+    <svg
+      slot="before"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+    >
+      <path
+        d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+        fill="currentColor"
+      />
+    </svg>
+    End icons
+    <svg
+      slot="end"
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4.28338 2.9799C4.1341 1.93492 4.94496 1 6.00054 1C7.05613 1 7.86698 1.93492 7.7177 2.9799L7.14196 7.01005C7.06082 7.57808 6.57434 8 6.00054 8C5.42675 8 4.94027 7.57808 4.85912 7.01005L4.28338 2.9799ZM6.72775 2.83848C6.79097 2.39594 6.44758 2 6.00054 2C5.55351 2 5.21011 2.39594 5.27333 2.83848L5.84907 6.86863C5.85984 6.94401 5.9244 7 6.00054 7C6.07669 7 6.14125 6.94401 6.15201 6.86863L6.72775 2.83848ZM6.00049 11C6.55277 11 7.00049 10.5523 7.00049 10C7.00049 9.44771 6.55277 9 6.00049 9C5.4482 9 5.00049 9.44771 5.00049 10C5.00049 10.5523 5.4482 11 6.00049 11Z"
+        fill="#D13438"
+      />
+    </svg>
+    <span
+      slot="end"
+      style="display:inline-flex;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;background:#D13438;color:#fff;border-radius:999px;font:600 10px/1 var(--font-family-base, sans-serif);letter-spacing:.25px;"
+      aria-label="1 alert"
+      role="status"
+    >
+      1
+    </span>
+    <fui-tree-item>
+      <svg
+        slot="before"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+          fill="currentColor"
+        />
+      </svg>
+      Child
+    </fui-tree-item>
+  </fui-tree-item>
+</fui-tree>
+```
+
+```jsx
+import React from 'react';
+import { FluentTree, FluentTreeItem, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTree>
+      <FluentTreeItem>
+        <span slot="before">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        Before icon
+        <FluentTreeItem>
+          <span slot="before">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          File
+        </FluentTreeItem>
+      </FluentTreeItem>
+      <FluentTreeItem>
+        <span slot="before">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        After icons
+        <span slot="after">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <path
+              d="M10 13C10.5523 13 11 12.5523 11 12C11 11.4477 10.5523 11 10 11C9.44771 11 9 11.4477 9 12C9 12.5523 9.44771 13 10 13ZM6 6H7V5C7 3.34315 8.34315 2 10 2C11.6569 2 13 3.34315 13 5V6H14C15.6569 6 17 7.34315 17 9V15C17 16.6569 15.6569 18 14 18H6C4.34315 18 3 16.6569 3 15V9C3 7.34315 4.34315 6 6 6ZM10 3C8.89543 3 8 3.89543 8 5V6H12V5C12 3.89543 11.1046 3 10 3ZM16 9C16 7.89543 15.1046 7 14 7H6C4.89543 7 4 7.89543 4 9V15C4 16.1046 4.89543 17 6 17H14C15.1046 17 16 16.1046 16 15V9Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span slot="after">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <path
+              d="M4.5 3C3.67157 3 3 3.67157 3 4.5V10.5C3 11.3284 3.67157 12 4.5 12H6V13H4.5C3.11929 13 2 11.8807 2 10.5V4.5C2 3.11929 3.11929 2 4.5 2H10.5C11.8807 2 13 3.11929 13 4.5V10.5C13 11.8807 11.8807 13 10.5 13H9V12H10.5C11.3284 12 12 11.3284 12 10.5V4.5C12 3.67157 11.3284 3 10.5 3H4.5ZM9.5 7H11V8H9.5C8.67157 8 8 8.67157 8 9.5V15.5C8 16.3284 8.67157 17 9.5 17H15.5C16.3284 17 17 16.3284 17 15.5V9.5C17 8.67157 16.3284 8 15.5 8H14V7H15.5C16.8807 7 18 8.11929 18 9.5V15.5C18 16.8807 16.8807 18 15.5 18H9.5C8.11929 18 7 16.8807 7 15.5V9.5C7 8.11929 8.11929 7 9.5 7Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <FluentTreeItem>
+          <span slot="before">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          Child
+        </FluentTreeItem>
+      </FluentTreeItem>
+      <FluentTreeItem>
+        <span slot="before">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        End icons
+        <span slot="end" aria-hidden="true">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+          >
+            <path
+              d="M4.28338 2.9799C4.1341 1.93492 4.94496 1 6.00054 1C7.05613 1 7.86698 1.93492 7.7177 2.9799L7.14196 7.01005C7.06082 7.57808 6.57434 8 6.00054 8C5.42675 8 4.94027 7.57808 4.85912 7.01005L4.28338 2.9799ZM6.72775 2.83848C6.79097 2.39594 6.44758 2 6.00054 2C5.55351 2 5.21011 2.39594 5.27333 2.83848L5.84907 6.86863C5.85984 6.94401 5.9244 7 6.00054 7C6.07669 7 6.14125 6.94401 6.15201 6.86863L6.72775 2.83848ZM6.00049 11C6.55277 11 7.00049 10.5523 7.00049 10C7.00049 9.44771 6.55277 9 6.00049 9C5.4482 9 5.00049 9.44771 5.00049 10C5.00049 10.5523 5.4482 11 6.00049 11Z"
+              fill="#D13438"
+            />
+          </svg>
+        </span>
+        <span
+          slot="end"
+          style={{
+            display: 'inline-flex',
+            minWidth: '16px',
+            height: '16px',
+            padding: '0 4px',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: '#D13438',
+            color: '#fff',
+            borderRadius: '999px',
+            font: '600 10px/1 var(--font-family-base, sans-serif)',
+            letterSpacing: '.25px',
+          }}
+          aria-label="1 alert"
+          role="status"
+        >
+          1
+        </span>
+        <FluentTreeItem>
+          <span slot="before">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          Child
+        </FluentTreeItem>
+      </FluentTreeItem>
+    </FluentTree>
+  );
+};
+```
+
+</code-bubble>
+
+## Nested Structure
+
+Tree items can be nested to multiple levels to represent complex hierarchies.
+
+<code-bubble>
+
+```html
+<fui-tree>
+  <fui-tree-item open>
+    <svg
+      slot="before"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+    >
+      <path
+        d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+        fill="currentColor"
+      />
+    </svg>
+    Documents
+    <fui-tree-item>
+      <svg
+        slot="before"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+          fill="currentColor"
+        />
+      </svg>
+      Resume.pdf
+    </fui-tree-item>
+    <fui-tree-item open>
+      <svg
+        slot="before"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+          fill="currentColor"
+        />
+      </svg>
+      Projects
+      <fui-tree-item open>
+        <svg
+          slot="before"
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+        >
+          <path
+            d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+            fill="currentColor"
+          />
+        </svg>
+        2025
+        <fui-tree-item slot="tree-item" open>
+          <svg
+            slot="before"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+              fill="currentColor"
+            />
+          </svg>
+          Q3
+          <fui-tree-item>
+            <svg
+              slot="before"
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+                fill="currentColor"
+              />
+            </svg>
+            Q3-Report.pdf
+          </fui-tree-item>
+        </fui-tree-item>
+      </fui-tree-item>
+    </fui-tree-item>
+  </fui-tree-item>
+  <fui-tree-item>
+    <svg
+      slot="before"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+    >
+      <path
+        d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+        fill="currentColor"
+      />
+    </svg>
+    Pictures
+  </fui-tree-item>
+</fui-tree>
+```
+
+```jsx
+import React from 'react';
+import { FluentTree, FluentTreeItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTree>
+      <FluentTreeItem open>
+        <span slot="before">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        Documents
+        <FluentTreeItem>
+          <span slot="before">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          Resume.pdf
+        </FluentTreeItem>
+        <FluentTreeItem open>
+          <span slot="before">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          Projects
+          {/* Level 3: 2025 */}
+          <FluentTreeItem open>
+            <span slot="before">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            2025
+            {/* Level 4: Q3 */}
+            <FluentTreeItem slot="tree-item" open>
+              <span slot="before">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+              Q3
+              {/* Level 5: file */}
+              <FluentTreeItem>
+                <span slot="before">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <path
+                      d="M5 1C3.89543 1 3 1.89543 3 3V13C3 14.1046 3.89543 15 5 15H11C12.1046 15 13 14.1046 13 13V5.41421C13 5.01639 12.842 4.63486 12.5607 4.35355L9.64645 1.43934C9.36514 1.15804 8.98361 1 8.58579 1H5ZM4 3C4 2.44772 4.44772 2 5 2H8V4.5C8 5.32843 8.67157 6 9.5 6H12V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V3ZM11.7929 5H9.5C9.22386 5 9 4.77614 9 4.5V2.20711L11.7929 5Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+                Q3-Report.pdf
+              </FluentTreeItem>
+            </FluentTreeItem>
+          </FluentTreeItem>
+        </FluentTreeItem>
+      </FluentTreeItem>
+      <FluentTreeItem>
+        <span slot="before">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M2 4.5V6H5.58579C5.71839 6 5.84557 5.94732 5.93934 5.85355L7.29289 4.5L5.93934 3.14645C5.84557 3.05268 5.71839 3 5.58579 3H3.5C2.67157 3 2 3.67157 2 4.5ZM1 4.5C1 3.11929 2.11929 2 3.5 2H5.58579C5.98361 2 6.36514 2.15804 6.64645 2.43934L8.20711 4H12.5C13.8807 4 15 5.11929 15 6.5V11.5C15 12.8807 13.8807 14 12.5 14H3.5C2.11929 14 1 12.8807 1 11.5V4.5ZM2 7V11.5C2 12.3284 2.67157 13 3.5 13H12.5C13.3284 13 14 12.3284 14 11.5V6.5C14 5.67157 13.3284 5 12.5 5H8.20711L6.64645 6.56066C6.36514 6.84197 5.98361 7 5.58579 7H2Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        Pictures
+      </FluentTreeItem>
+    </FluentTree>
+  );
+};
+```
+
+</code-bubble>
+
+## Persona
+
+Tree items can include avatars and subtext to represent people or user accounts.
+
+<code-bubble>
+
+```html
+<div style="width: 332px; padding: 8px;">
+  <div style="display:grid; gap: 12px;">
+    <h4 style="margin:0;">Medium</h4>
+    <fui-tree>
+      <fui-tree-item layout="persona" open>
+        <fui-avatar
+          slot="before"
+          initials="AJ"
+          color="colorful"
+          name="Alex Johnson"
+          label="user"
+        ></fui-avatar>
+        Alex Johnson
+        <span slot="subtext">Software Engineer</span>
+        <fui-tree-item layout="persona">
+          <fui-avatar
+            slot="before"
+            initials="JS"
+            color="colorful"
+            name="Jordan Smith"
+            label="user"
+          ></fui-avatar>
+          Jordan Smith
+          <span slot="subtext">Product Manager</span>
+        </fui-tree-item>
+        <fui-tree-item layout="persona">
+          <fui-avatar
+            slot="before"
+            initials="PP"
+            color="colorful"
+            name="Priya Patel"
+            label="user"
+          ></fui-avatar>
+          Priya Patel
+        </fui-tree-item>
+      </fui-tree-item>
+    </fui-tree>
+
+    <h4 style="margin:0;">Small</h4>
+    <fui-tree size="small">
+      <fui-tree-item layout="persona" open>
+        <fui-avatar
+          slot="before"
+          initials="CL"
+          color="colorful"
+          name="Casey Li"
+          label="user"
+        ></fui-avatar>
+        Casey Li
+        <span slot="subtext">UX Designer</span>
+        <fui-tree-item layout="persona">
+          <fui-avatar
+            slot="before"
+            initials="JS"
+            color="colorful"
+            name="Jordan Smith"
+            label="user"
+          ></fui-avatar>
+          Jordan Smith
+          <span slot="subtext">Product Manager</span>
+        </fui-tree-item>
+        <fui-tree-item layout="persona">
+          <fui-avatar
+            slot="before"
+            initials="PP"
+            color="colorful"
+            name="Priya Patel"
+            label="user"
+          ></fui-avatar>
+          Priya Patel
+        </fui-tree-item>
+      </fui-tree-item>
+    </fui-tree>
+
+    <h4 style="margin:0;">Unread</h4>
+    <fui-tree>
+      <fui-tree-item layout="persona" tertiary-text="00:00 AM" unread>
+        <fui-avatar
+          slot="before"
+          initials="MJ"
+          color="colorful"
+          name="Maria Johnson"
+          label="user"
+        ></fui-avatar>
+        Maria Johnson
+        <span slot="subtext">Team Lead</span>
+        <svg
+          slot="end"
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4.28338 2.9799C4.1341 1.93492 4.94496 1 6.00054 1C7.05613 1 7.86698 1.93492 7.7177 2.9799L7.14196 7.01005C7.06082 7.57808 6.57434 8 6.00054 8C5.42675 8 4.94027 7.57808 4.85912 7.01005L4.28338 2.9799ZM6.72775 2.83848C6.79097 2.39594 6.44758 2 6.00054 2C5.55351 2 5.21011 2.39594 5.27333 2.83848L5.84907 6.86863C5.85984 6.94401 5.9244 7 6.00054 7C6.07669 7 6.14125 6.94401 6.15201 6.86863L6.72775 2.83848ZM6.00049 11C6.55277 11 7.00049 10.5523 7.00049 10C7.00049 9.44771 6.55277 9 6.00049 9C5.4482 9 5.00049 9.44771 5.00049 10C5.00049 10.5523 5.4482 11 6.00049 11Z"
+            fill="#D13438"
+          />
+        </svg>
+        <span
+          slot="end"
+          style="display:inline-flex;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;background:#D13438;color:#fff;border-radius:999px;font:600 10px/1 var(--font-family-base, sans-serif);letter-spacing:.25px;"
+          aria-label="1 alert"
+          role="status"
+        >
+          1
+        </span>
+      </fui-tree-item>
+    </fui-tree>
+  </div>
+</div>
+```
+
+```jsx
+import React from 'react';
+<div style="width: 332px; padding: 8px;">
+  <div style={{ display: 'grid', gap: '12px' }}>
+    <h4 style={{ margin: 0 }}>Medium</h4>
+    <FluentTree>
+      <FluentTreeItem layout="persona" open>
+        <FluentAvatar
+          slot="before"
+          initials="AJ"
+          color="colorful"
+          name="Alex Johnson"
+          label="user"
+        />
+        Alex Johnson
+        <span slot="subtext">Software Engineer</span>
+        <FluentTreeItem layout="persona">
+          <FluentAvatar
+            slot="before"
+            initials="JS"
+            color="colorful"
+            name="Jordan Smith"
+            label="user"
+          />
+          Jordan Smith
+          <span slot="subtext">Product Manager</span>
+        </FluentTreeItem>
+        <FluentTreeItem layout="persona">
+          <FluentAvatar
+            slot="before"
+            initials="PP"
+            color="colorful"
+            name="Priya Patel"
+            label="user"
+          />
+          Priya Patel
+        </FluentTreeItem>
+      </FluentTreeItem>
+    </FluentTree>
+
+    <h4 style={{ margin: 0 }}>Small</h4>
+    <FluentTree size="small">
+      <FluentTreeItem layout="persona" open>
+        <FluentAvatar slot="before" initials="CL" color="colorful" name="Casey Li" label="user" />
+        Casey Li
+        <span slot="subtext">UX Designer</span>
+        <FluentTreeItem layout="persona">
+          <FluentAvatar
+            slot="before"
+            initials="JS"
+            color="colorful"
+            name="Jordan Smith"
+            label="user"
+          />
+          Jordan Smith
+          <span slot="subtext">Product Manager</span>
+        </FluentTreeItem>
+        <FluentTreeItem layout="persona">
+          <FluentAvatar
+            slot="before"
+            initials="PP"
+            color="colorful"
+            name="Priya Patel"
+            label="user"
+          />
+          Priya Patel
+        </FluentTreeItem>
+      </FluentTreeItem>
+    </FluentTree>
+  </div>
+</div>;
+```
+
+</code-bubble>
+
+## Lazy loading
+
+Use the `lazy` attribute to defer loading an item's children until it is expanded. When a lazy item is expanded and not already loading, the component:
+
+- Sets `loading` to true and adds `aria-busy="true"` on the container
+- Emits a non-cancelable, bubbling, composed `tree-item-lazy-load` event with `detail: { item }`
+- Replaces the chevron with an inline `<fui-spinner>` until content arrives
+
+Listen for `tree-item-lazy-load` and append children to the item's `tree-item` slot asynchronously. The spinner hides automatically on the next `slotchange` when content is present.
+
+<code-bubble>
+
+```html
+<fui-tree>
+  <fui-tree-item id="inbox" lazy>Inbox</fui-tree-item>
+</fui-tree>
+<script type="module">
+  const createLazyLoadHandler = ({ removeAttributeWhenDone, childCount, delay }) => {
+    const inFlight = new WeakSet();
+
+    return e => {
+      const item = e.detail.item;
+      if (inFlight.has(item)) return;
+      inFlight.add(item);
+
+      // Always ensure item is collapsed while loading
+      item.removeAttribute('open');
+
+      // Clear existing children if reloading
+      const existing = item.querySelectorAll(':scope > [slot="tree-item"]');
+      existing.forEach(n => n.remove());
+
+      // Simulate network delay
+      const timer = setTimeout(() => {
+        try {
+          // Create the specified number of children
+          for (let i = 0; i < (childCount || 1); i++) {
+            const child = document.createElement('fui-tree-item');
+            child.setAttribute('slot', 'tree-item');
+            child.textContent = `Loaded Child ${(childCount ?? 1) > 1 ? i + 1 : ''}`;
+            item.append(child);
+          }
+
+          // Remove lazy attribute if specified
+          if (removeAttributeWhenDone) {
+            item.removeAttribute('lazy');
+          }
+
+          // Always expand after loading is complete
+          item.setAttribute('open', '');
+        } catch (error) {
+          console.error('Error loading lazy tree items:', error);
+        } finally {
+          inFlight.delete(item);
+        }
+      }, delay || 1000);
+
+      // Allow cleanup if component is destroyed
+      return () => clearTimeout(timer);
+    };
+  };
+  const item = document.getElementById('inbox');
+  item.addEventListener('tree-item-lazy-load', e =>
+    createLazyLoadHandler({
+      childCount: 2,
+    })(e)
+  );
+</script>
+```
+
+```jsx
+import React from 'react';
+import { FluentTree, FluentTreeItem } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const useLazyTreeItemLoader = (options: { removeAttributeWhenDone?: boolean; childCount?: number; delay?: number }) => {
+    const { removeAttributeWhenDone, childCount = 1, delay = 1000 } = options;
+    const treeRef = React.useRef<HTMLElement>(null);
+    const itemRef = React.useRef<HTMLElement>(null);
+    const [children, setChildren] = React.useState<React.ReactNode[]>([]);
+    const [isLazy, setIsLazy] = React.useState(true);
+    const [isOpen, setIsOpen] = React.useState(false);
+
+    React.useEffect(() => {
+      const tree = treeRef.current;
+      const item = itemRef.current;
+      if (!tree || !item) return;
+
+      const inFlight = new WeakSet<HTMLElement>();
+
+      const handleLazyLoad = (e: Event) => {
+        const { item: eventItem } = (e as CustomEvent<{ item: HTMLElement }>).detail;
+        if (eventItem !== item || inFlight.has(eventItem)) return;
+
+        try {
+          inFlight.add(eventItem);
+
+          // Collapse while loading
+          setIsOpen(false);
+          setChildren([]);
+
+          const timer = setTimeout(() => {
+            try {
+              // Create children using React state
+              const newChildren = Array.from({ length: childCount }, (_, i) => (
+                <FluentTreeItem key={i} slot="tree-item">
+                  Loaded Child {childCount > 1 ? i + 1 : ''}
+                </FluentTreeItem>
+              ));
+
+              setChildren(newChildren);
+
+              // Remove lazy attribute if specified
+              if (removeAttributeWhenDone) {
+                setIsLazy(false);
+              }
+
+              // Expand after loading
+              setIsOpen(true);
+            } catch (error) {
+              console.error('Error creating lazy tree items:', error);
+            } finally {
+              inFlight.delete(eventItem);
+            }
+          }, delay);
+
+          return () => clearTimeout(timer);
+        } catch (error) {
+          console.error('Error handling lazy load event:', error);
+          inFlight.delete(eventItem);
+        }
+      };
+
+      tree.addEventListener('tree-item-lazy-load', handleLazyLoad as EventListener);
+      return () => tree.removeEventListener('tree-item-lazy-load', handleLazyLoad as EventListener);
+    }, [removeAttributeWhenDone, childCount, delay]);
+
+    return { treeRef, itemRef, children, isLazy, isOpen };
+  };
+
+
+  const { treeRef, itemRef, children, isLazy, isOpen } = useLazyTreeItemLoader({
+    childCount: 2,
+  });
+
+  return (
+    <FluentTree ref={treeRef}>
+      <FluentTreeItem ref={itemRef} lazy={isLazy} open={isOpen}>
+        Lazy Item (expand to load)
+        {children}
+      </FluentTreeItem>
+    </FluentTree>
+  );
+};
+```
+
+</code-bubble>
+
+To disable the lazy behavior after the first load, remove the `lazy` attribute when your content is appended:
+
+```js
+item.removeAttribute('lazy');
+```
+
+Accessibility: while loading, the item sets `aria-busy="true"` on the container and the spinner is hidden from assistive technology. Keyboard interactions (Enter/Space/Arrow keys) continue to open the item and trigger the same lazy behavior as clicking.

@@ -1,0 +1,197 @@
+### Tag
+
+Tag provides a visual representation of an attribute, person, or asset.
+
+<code-bubble>
+
+```html
+<fui-tag>Default</fui-tag>
+```
+
+```jsx
+import { FluentTag } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentTag>Default</FluentTag>;
+};
+```
+
+</code-bubble>
+
+### Start slot
+
+A tag can have an icon or avatar in its `start` slot.
+
+<code-bubble>
+
+```html
+<div class="d-flex gap-s-nudge">
+  <fui-tag>
+    Avatar
+    <fui-avatar slot="start" shape="square" name="Lydia Bauer">
+      <fui-badge slot="status-indicator" status="available"></fui-badge>
+    </fui-avatar>
+  </fui-tag>
+  <fui-tag>
+    Icon
+    <fui-icon slot="start" name="person"></fui-icon>
+  </fui-tag>
+</div>
+```
+
+```jsx
+import { FluentAvatar, FluentBadge, FluentIcon, FluentTag } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div className="d-flex gap-s-nudge">
+      <FluentTag>
+        Avatar
+        <FluentAvatar slot="start" shape="square" name="Lydia Bauer">
+          <FluentBadge slot="status-indicator" size="extra-small" status="available" />
+        </FluentAvatar>
+      </FluentTag>
+      <FluentTag>
+        Icon
+        <FluentIcon slot="start" name="person" />
+      </FluentTag>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+A tag supports `medium` (default), `small` and `extra-small` size.
+
+<code-bubble>
+
+```html
+<fui-tag size="extra-small">Extra Small</fui-tag>
+<fui-tag size="small">Small</fui-tag>
+<fui-tag size="medium">Medium</fui-tag>
+```
+
+```jsx
+import { FluentTag } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentTag size="extra-small">Extra Small</FluentTag>
+      <FluentTag size="small">Small</FluentTag>
+      <FluentTag size="medium">Medium</FluentTag>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Dismissible
+
+A tag can have a dismiss icon and become focusable.
+
+<code-bubble>
+
+```html
+<fui-tag dismissible>Dismissible</fui-tag>
+<fui-tag dismissible>
+  Custom
+  <fui-icon slot="dismiss-icon" name="close"></fui-icon>
+</fui-tag>
+```
+
+```jsx
+import { FluentIcon, FluentTag } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentTag dismissible>Dismissible</FluentTag>
+
+      <FluentTag dismissible>
+        Custom <FluentIcon slot="dismiss-icon" name="close" />
+      </FluentTag>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Shape
+
+A tag can be `rounded` or `circular`.
+
+<code-bubble>
+
+```html
+<fui-tag shape="rounded">Rounded</fui-tag>
+<fui-tag shape="circular">Circular</fui-tag>
+```
+
+```jsx
+import { FluentTag } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentTag shape="rounded">Rounded</FluentTag>
+      <FluentTag shape="circular">circular</FluentTag>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+A tag can have a `filled`(default), `outline` or `brand` appearance.
+
+<code-bubble>
+
+```html
+<fui-tag appearance="brand">Brand</fui-tag>
+<fui-tag appearance="outline">Outline</fui-tag>
+<fui-tag appearance="filled">Filled</fui-tag>
+```
+
+```jsx
+import { FluentTag } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentTag appearance="brand">Brand</FluentTag>
+      <FluentTag appearance="outline">Outline</FluentTag>
+      <FluentTag appearance="filled">Filled</FluentTag>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+A tag can be disabled by the `disabled` attribute.
+
+<code-bubble>
+
+```html
+<fui-tag disabled>Disabled</fui-tag>
+```
+
+```jsx
+import { FluentTag } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentTag disabled>Disabled</FluentTag>;
+};
+```
+
+</code-bubble>

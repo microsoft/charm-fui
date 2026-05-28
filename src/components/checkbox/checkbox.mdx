@@ -1,0 +1,214 @@
+# Checkbox
+
+Checkboxes give people a way to select one or more items from a group, or switch between two mutually exclusive options (such as accepting terms and conditions or signing up for e-mail notifications). Checkboxes usually require a confirmation step (such as save or apply) before the change takes effect.
+
+### Default
+
+<code-bubble>
+```html
+
+    <fui-checkbox>Checkbox</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox>Checkbox</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>
+
+### Checked
+
+A checkbox can be initially checked using the `checked` property.
+
+<code-bubble>
+```html
+
+    <fui-checkbox checked>Checkbox checked</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox checked>Checkbox checked</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>
+
+### Mixed
+
+A checkbox can be initially mixed (also known as indeterminate) using the `indeterminate` property.
+
+<code-bubble>
+```html
+
+    <fui-checkbox indeterminate checked>Checkbox mixed</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox indeterminate checked>Checkbox mixed</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>
+
+### Disabled
+
+A checkbox can be disabled.
+
+<code-bubble>
+```html
+
+    <fui-checkbox disabled checked>Checkbox disabled</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox disabled checked>Checkbox disabled</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>
+
+### Large
+
+A checkbox can be large in size.
+
+<code-bubble>
+```html
+
+    <fui-checkbox size="large">Checkbox large</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox size="large">Checkbox large</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>
+
+### Label position
+
+The label can be positioned before the checkbox, as opposed to the default after.
+
+<code-bubble>
+```html
+
+    <fui-checkbox label-position="before">Checkbox label before</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox label-position="before">Checkbox label before</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>
+
+### Label Wrapping
+
+The label can be placed before the checkbox.
+
+<code-bubble>
+```html
+    <div style="width: 200px;">
+        <fui-checkbox>Here is an example of a checkbox with a long label and it starts to wrap to a second line.</fui-checkbox>
+    </div>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return (
+            <div style="width: 200px;">
+                <FluentCheckbox>Here is an example of a checkbox with a long label and it starts to wrap to a second line.</FluentCheckbox>
+            </div>
+         );
+     };
+
+````
+
+</code-bubble>
+
+### Required
+
+When a checkbox is marked as `required`, its label also gets the required styling.
+
+<code-bubble>
+```html
+
+    <fui-checkbox required>Checkbox required</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox required>Checkbox required</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>
+
+### Circular
+
+A checkbox can have a circular shape.
+_Usage warning_: Unless you are designing a tasks experience, we strongly discourage using this styling variant, as it can be confused with a Radio element.
+
+<code-bubble>
+```html
+
+    <fui-checkbox shape="circular">Checkbox circular</fui-checkbox>
+
+````
+
+```jsx
+
+import { FluentCheckbox } from '@charm-ux/fui/dist/react';
+
+    export default () => {
+         return <FluentCheckbox shape="circular">Checkbox</FluentCheckbox>;
+     };
+
+````
+
+</code-bubble>

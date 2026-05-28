@@ -1,0 +1,119 @@
+### Radio
+
+Radio allows users to select a single option from a list of options and is designed to be used in a Radio Group.
+
+<code-bubble>
+
+```html
+<fui-radio>Banana</fui-radio>
+```
+
+```jsx
+import { FluentRadio } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentRadio>Banana</FluentRadio>;
+};
+```
+
+</code-bubble>
+
+### Label subtext
+
+Radio's label supports any formatted text. In this example, smaller text is below the main label text.
+
+<code-bubble>
+
+```html
+<style>
+  .subtext {
+    font-size: var(--font-size-base200);
+    color: var(--neutral-foreground3);
+  }
+</style>
+<fui-radio>
+  Banana
+  <br />
+  <div>
+    <fui-icon name="warning"></fui-icon>
+    <span class="subtext">This is an example subtext of the first option</span>
+  </div>
+</fui-radio>
+<fui-radio>
+  Pear
+  <br />
+  <div>
+    <span class="subtext">This is some more example subtext</span>
+  </div>
+</fui-radio>
+```
+
+```jsx
+import { FluentIcon, FluentRadio } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const subtextStyle = {
+    fontSize: 'var(--font-size-base200)',
+    color: 'var(--neutral-foreground3)',
+  };
+  return (
+    <>
+      <FluentRadio>
+        Banana
+        <br />
+        <div>
+          <FluentIcon name="warning" />
+          <span style={subtextStyle}>This is an example subtext of the first option</span>
+        </div>
+      </FluentRadio>
+      <FluentRadio>
+        Pear
+        <br />
+        <div style={subtextStyle}>This is some more example subtext</div>
+      </FluentRadio>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Checked
+
+A Radio button can be set as `checked`.
+
+<code-bubble>
+
+```html
+<fui-radio checked>Checked radio</fui-radio>
+```
+
+```jsx
+import { FluentRadio } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentRadio checked>Checked radio</FluentRadio>;
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+A Radio button can be set as `disabled`.
+
+<code-bubble>
+
+```html
+<fui-radio disabled>Disabled radio</fui-radio>
+```
+
+```jsx
+import { FluentRadio } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentRadio disabled>Disabled radio</FluentRadio>;
+};
+```
+
+</code-bubble>

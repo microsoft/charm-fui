@@ -1,0 +1,315 @@
+# Disclosure
+
+The disclosure component is used for creating expandable and collapsible sections in a web page or application.
+
+## Default
+
+Add disclosure heading and trigger to the `trigger` slot. The content region is set to the default slot.
+
+<code-bubble>
+
+```html
+<fui-disclosure>
+  <h3 slot="trigger"><fui-button>Heading</fui-button></h3>
+  Content region
+</fui-disclosure>
+```
+
+```jsx
+import { FluentButton, FluentDisclosure } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentDisclosure>
+      <h3 slot="trigger">
+        <FluentButton>Heading</FluentButton>
+      </h3>
+      Content region
+    </FluentDisclosure>
+  );
+};
+```
+
+</code-bubble>
+
+## Open
+
+The content region is expanded by setting the `open` attribute in the `<fui-disclosure>` element
+
+<code-bubble>
+
+```html
+<fui-disclosure open>
+  <h3 slot="trigger"><button>Heading</button></h3>
+  Content region
+</fui-disclosure>
+```
+
+```jsx
+import { FluentButton, FluentDisclosure } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentDisclosure open>
+      <h3 slot="trigger">
+        <FluentButton>Heading</FluentButton>
+      </h3>
+      Content region
+    </FluentDisclosure>
+  );
+};
+```
+
+</code-bubble>
+
+## Open direction
+
+By default, the content region expands upwards. To modify the expansion direction to downwards, add the `content-below` attribute to the `<fui-disclosure>` element.
+
+<code-bubble>
+
+```html
+<fui-disclosure content-below>
+  <h3 slot="trigger"><button>Heading</button></h3>
+  Content region
+</fui-disclosure>
+```
+
+```jsx
+import { FluentButton, FluentDisclosure } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentDisclosure contentBelow>
+      <h3 slot="trigger">
+        <FluentButton>Heading</FluentButton>
+      </h3>
+      Content region
+    </FluentDisclosure>
+  );
+};
+```
+
+</code-bubble>
+
+## Preview Mode
+
+The disclosure component can show a preview of the content when closed by setting the `--disclosure-closed-max-height` CSS custom property to a value other than `0px` (the default).
+
+<code-bubble>
+
+```html
+<style>
+  .disclosure-preview-wrapper {
+    max-width: 600px;
+    --disclosure-closed-max-height: 4rem;
+    --disclosure-gap: 8px;
+  }
+  .disclosure-button::part(button-control),
+  .disclosure-button::part(button-control):hover,
+  .disclosure-button::part(button-control):focus {
+    color: var(--body-fg-color);
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  fui-disclosure[open] .chevron {
+    transform: rotate(-180deg);
+  }
+</style>
+<div class="disclosure-preview-wrapper">
+  <fui-disclosure id="disclosure-preview">
+    <h3 slot="trigger">
+      <fui-button class="disclosure-button">
+        <fui-icon slot="start" class="chevron" name="chevron-down"></fui-icon>
+        <span class="button-text-preview">Show More</span>
+      </fui-button>
+    </h3>
+    This is a disclosure with --disclosure-closed-max-height set to a non-zero value. When closed,
+    only a few lines of this text will be shown due to the max-height constraint. When open, all of
+    the content will become visible. You can use this to create collapsible previews for long
+    sections of content without hiding them entirely. Lorem ipsum dolor sit amet, consectetur
+    adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+    minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+  </fui-disclosure>
+  <script>
+    const component = document.querySelector('#disclosure-preview');
+    component.addEventListener('disclosure-show', () => {
+      const buttonText = document.querySelector('.button-text-preview');
+      if (buttonText) buttonText.textContent = 'Show Less';
+    });
+    component.addEventListener('disclosure-hide', () => {
+      const buttonText = document.querySelector('.button-text-preview');
+      if (buttonText) buttonText.textContent = 'Show More';
+    });
+  </script>
+</div>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentButton, FluentDisclosure, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <style>{`
+      :root {
+        --disclosure-closed-max-height: 4rem;
+        --disclosure-gap: 8px;
+      }
+
+      .disclosure-button::part(button-control),
+      .disclosure-button::part(button-control):hover,
+      .disclosure-button::part(button-control):focus {
+        color: var(--body-fg-color);
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      fui-disclosure[open] .chevron {
+        transform: rotate(-180deg);
+      }
+      `}</style>
+      <div style={{ maxWidth: '600px' }}>
+        <FluentDisclosure
+          onDisclosureHide={() => setIsOpen(false)}
+          onDisclosureShow={() => setIsOpen(true)}
+        >
+          <h3 slot="trigger">
+            <FluentButton className="disclosure-button">
+              <FluentIcon slot="start" className="chevron" name="chevron-down" />
+              <span>{isOpen ? 'Show Less' : 'Show More'}</span>
+            </FluentButton>
+          </h3>
+          This is a disclosure with --disclosure-closed-max-height set to a non-zero value. When
+          closed, only a few lines of this text will be shown due to the max-height constraint. When
+          open, all of the content will become visible. You can use this to create collapsible
+          previews for long sections of content without hiding them entirely. Lorem ipsum dolor sit
+          amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+          magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat.
+        </FluentDisclosure>
+      </div>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+## Transition
+
+The disclosure component supports smooth open/close animations using CSS transitions. Enable animations by setting the `--disclosure-show-transition` and/or `--disclosure-hide-transition` custom CSS properties.
+
+<code-bubble>
+
+```html
+<style>
+  .disclosure-preview-animate-wrapper {
+    max-width: 600px;
+    --disclosure-closed-max-height: 4rem;
+    --disclosure-opened-max-height: 16rem;
+    --disclosure-gap: 8px;
+    --disclosure-show-transition: max-height 0.5s ease-in-out;
+    --disclosure-hide-transition: max-height 0.5s ease-in-out;
+  }
+  .disclosure-button::part(button-control),
+  .disclosure-button::part(button-control):hover,
+  .disclosure-button::part(button-control):focus {
+    color: var(--body-fg-color);
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  fui-disclosure[open] .chevron {
+    transform: rotate(-180deg);
+  }
+</style>
+<div class="disclosure-preview-animate-wrapper">
+  <fui-disclosure id="disclosure-preview-animate" @disclosure-show="">
+    <h3 slot="trigger">
+      <fui-button class="disclosure-button">
+        <fui-icon slot="start" class="chevron" name="chevron-down"></fui-icon>
+        <span class="button-text-preview-animate">Show More</span>
+      </fui-button>
+    </h3>
+    This is a disclosure with --disclosure-closed-max-height set to a non-zero value. When closed,
+    only a few lines of this text will be shown due to the max-height constraint. When open, all of
+    the content will become visible. You can use this to create collapsible previews for long
+    sections of content without hiding them entirely. Lorem ipsum dolor sit amet, consectetur
+    adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+    minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+  </fui-disclosure>
+  <script>
+    const component = document.querySelector('#disclosure-preview-animate');
+    component.addEventListener('disclosure-show', () => {
+      const buttonText = document.querySelector('.button-text-preview-animate');
+      if (buttonText) buttonText.textContent = 'Show Less';
+    });
+    component.addEventListener('disclosure-hide', () => {
+      const buttonText = document.querySelector('.button-text-preview-animate');
+      if (buttonText) buttonText.textContent = 'Show More';
+    });
+  </script>
+</div>
+```
+
+```jsx
+import { useState } from 'react';
+import { FluentButton, FluentDisclosure, FluentIcon } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <style>{`
+      :root {
+        --disclosure-closed-max-height: 4rem;
+        --disclosure-opened-max-height: 16rem;
+        --disclosure-gap: 8px;
+        --disclosure-show-transition: max-height 0.5s ease-in-out;
+        --disclosure-hide-transition: max-height 0.5s ease-in-out;
+      }
+
+      .disclosure-button::part(button-control),
+      .disclosure-button::part(button-control):hover,
+      .disclosure-button::part(button-control):focus {
+        color: var(--body-fg-color);
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      fui-disclosure[open] .chevron {
+        transform: rotate(-180deg);
+      }
+      `}</style>
+      <div style={{ maxWidth: '600px' }}>
+        <FluentDisclosure
+          onDisclosureHide={() => setIsOpen(false)}
+          onDisclosureShow={() => setIsOpen(true)}
+        >
+          <h3 slot="trigger">
+            <FluentButton className="disclosure-button">
+              <FluentIcon slot="start" className="chevron" name="chevron-down" />
+              <span>{isOpen ? 'Show Less' : 'Show More'}</span>
+            </FluentButton>
+          </h3>
+          This is a disclosure with --disclosure-closed-max-height set to a non-zero value. When
+          closed, only a few lines of this text will be shown due to the max-height constraint. When
+          open, all of the content will become visible. You can use this to create collapsible
+          previews for long sections of content without hiding them entirely. Lorem ipsum dolor sit
+          amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+          magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat.
+        </FluentDisclosure>
+      </div>
+    </>
+  );
+};
+```
+
+</code-bubble>

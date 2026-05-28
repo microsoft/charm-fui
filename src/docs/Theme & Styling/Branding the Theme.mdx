@@ -1,0 +1,183 @@
+# Branding the theme
+
+The component library theme is driven by design tokens expressed through CSS custom properties.
+
+This enables you to modify the theme to match your brand's colors, typography, and other design properties.
+
+There are two options for branding the theme:
+
+- Simple: Re-define the custom properties in your application's CSS, best for minimal adjustments such as primary colors.
+- Advanced: Extend the theme with a new theme file, best for more extensive changes such as to typography or spacing.
+
+## Option 1: Re-defining custom properties
+
+The simplest way to brand the theme is to re-define the custom properties in your application's CSS.
+
+First, include the theme stylesheet in your application. This will provide the default theme values.
+
+```html
+<link rel="stylesheet" href="./node_modules/@charm-ux/fui/dist/themes/fluent/theme.css" />
+```
+
+Next, in a custom stylesheet, override the custom properties with your brand's values. Include your custom stylesheet after the theme stylesheet.
+
+```css
+:root {
+  --color-brand-80: #0f6cbd;
+}
+```
+
+> **Note**: If your intent is to modify specific component styles, review [Usage](/?path=/docs/docs-getting-started-usage--docs) for how to modify custom properties for individual components.
+
+### Redefining colors
+
+For colors, the theme generator described in [option 2](#option-2-extending-the-theme) auto-generates alt versions of the colors for use as foreground colors with appropriate contrast. If you redefine colors, you may need to also redefine the corresponding alt versions.
+
+```css
+:root {
+  --color-brand-80: #0f6cbd;
+  --color-brand-80-alt: white;
+}
+```
+
+Additionally, if you are including the `dark-mode` or `selector-theme` stylesheets (described in [theme features]()) you may need to redefine colors for dark mode. The `dark-mode` values are modified via the `prefers-color-scheme` media query, and the `selector-theme` values are modified within theme classes.
+
+Use of the theme generator simplifies these adjustments.
+
+To manually account for light and dark modes, you can define the colors for each mode and utility class:
+
+```css
+/* Default (light / no-preference) */
+:is(:root, :host) {
+  --body-bg-color: var(--color-neutral-100);
+}
+
+/* 
+Adjust if using `dark-mode` stylesheet
+OS setting "dark" */
+@media (prefers-color-scheme: dark) {
+  :is(:root, :host) {
+    --body-bg-color: var(--color-neutral-16);
+  }
+}
+
+/* 
+Adjust if using `selector-theme` stylesheet
+Custom theme selector for "light" */
+.fluent-light {
+  --body-bg-color: var(--color-neutral-100);
+}
+
+/* 
+Adjust if using `selector-theme` stylesheet
+Custom theme selector for "dark" */
+.fluent-dark {
+  --body-bg-color: var(--color-neutral-16);
+}
+```
+
+## Option 2: Extending the theme
+
+Most applications don't need to extend the theme. This is an advanced option for applications that require extensive customization. If you are unsure if this is the right option for your application, start a thread on [GitHub Discussions](https://github.com/microsoft/charm-fui/discussions) for guidance.
+
+The [theme generator](https://www.npmjs.com/package/@charm-ux/theming) allows you to define new custom properties and leverage the existing theme's properties. This is useful for changes to typography, spacing, or other design properties. It also enables you to define more custom aspects, such as additional utility classes.
+
+If opting for this option, you may no longer include any stylesheets from the `@charm-ux/fui` package, unless you opt out of generating them. Instead, generate a new theme stylesheet that includes the base theme and your customizations, and optionally the reset, dark mode, selector, and utility classes stylesheets.
+
+This option requires including an additional package for the theme generator:
+
+```bash
+npm install -D @charm-ux/theming
+```
+
+### Using the theme generator
+
+After you install the package, create a file where you can run the `generateTheme()` method.
+
+```ts
+// scripts/make-theme.js
+import { generateTheme } from '../index.js';
+
+generateTheme({
+  /* Add your options here */
+});
+```
+
+Now you can execute the theme generator with your npm build scripts or include it as a module in another build file.
+
+```json
+{
+  "name": "your-project",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc && npm run make-theme",
+    "make-theme": "node scripts/make-theme.js"
+  }
+}
+```
+
+### Basic brand color overrides
+
+Here is an example of a simple theme file that allows using most of the styles provided in the base theme, and simply overriding the brand color palette.
+
+```ts
+import { ThemeConfiguration } from '@charm-ux/theming';
+import { fluentThemeConfig } from '../node_modules/@charm-ux/fui/dist/themes/fluent/theme-config.js';
+
+const myThemeConfig: ThemeConfiguration = {
+  ...structuredClone(fluentThemeConfig),
+
+  /* Customize output path of theme file */
+  outDir: 'dist/themes/myTheme',
+
+  /** Skips the generation of the alpha color token for each color in the color palette */
+  // skipAlphaColorGeneration: true,
+
+  /** Skips the generation of the alternate color for each color in the color palette */
+  // skipAltColorGeneration: true,
+
+  /** Skips the generation of the CSS utility classes */
+  // skipCssUtilityGeneration: true,
+
+  /** Skips the generation of the helper functions file */
+  // skipHelpers: true,
+
+  /** Skips the generation of the reset file */
+  // skipReset: true,
+
+  /** Skips the generation of the non-selector themes */
+  // skipNonSelectorThemes: true,
+
+  /* Customize selector theme classes, if using */
+  // lightThemeSelector: '.myTheme-light',
+  // darkThemeSelector: '.myTheme-dark',
+};
+
+// Levels inherited from base Fluent theme
+// If extending from a different theme, you may need to adjust these values
+myThemeConfig.tokens!.primitives!.color!.brand = {
+  // Darkest value
+  10: '#03160A',
+  20: '#052912',
+  30: '#094624',
+  40: '#0A5325',
+  50: '#0C5F32',
+  60: '#0F703B',
+  70: '#0F7937',
+  // Primary brand color
+  80: '#107C41',
+  90: '#218D51',
+  100: '#10893C',
+  110: '#1F954A',
+  120: '#37A660',
+  130: '#55B17E',
+  140: '#60BD82',
+  150: '#A0D8B9',
+  // Lightest value
+  160: '#CAEAD8',
+};
+
+export { myThemeConfig };
+```
+
+For complete theme options, review the [@charm-ux/theming documentation](https://www.npmjs.com/package/@charm-ux/theming).

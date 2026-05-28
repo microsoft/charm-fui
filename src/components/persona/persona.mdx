@@ -1,0 +1,380 @@
+### Persona
+
+A Persona is a visual representation of a person or status that showcases an Avatar, PresenceBadge, or an Avatar with a PresenceBadge.
+
+<code-bubble>
+
+```html
+<fui-persona>
+  <fui-avatar
+    name="Kevin Sturgis"
+    image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+  >
+    <span slot="status-indicator">
+      <fui-badge size="extra-small" status="available"></fui-badge>
+    </span>
+  </fui-avatar>
+  <span slot="primary">Kevin Sturgis</span>
+  <span slot="secondary">Available</span>
+</fui-persona>
+```
+
+```jsx
+import { FluentAvatar, FluentPersona } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentPersona>
+      <FluentAvatar
+        name="Kevin Sturgis"
+        image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+      />
+      <span slot="primary">Kevin Sturgis</span>
+      <span slot="secondary">Available</span>
+    </FluentPersona>
+  );
+};
+```
+
+</code-bubble>
+
+### Text alignment
+
+A Persona supports two text alignments, `start` and `center`. The default is `start`.
+
+<code-bubble>
+
+```html
+<div class="d-flex gap-lg">
+  <fui-persona>
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge size="extra-small" status="available" slot="status-indicator"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+    <span slot="tertiary">Software Engineer</span>
+    <span slot="quaternary">Microsoft</span>
+  </fui-persona>
+  <fui-persona text-alignment="center">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge size="extra-small" status="available" slot="status-indicator"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+    <span slot="tertiary">Software Engineer</span>
+    <span slot="quaternary">Microsoft</span>
+  </fui-persona>
+</div>
+```
+
+```jsx
+import { FluentAvatar, FluentBadge, FluentPersona } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div class="d-flex gap-lg">
+      <FluentPersona>
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge size="extra-small" status="available" slot="status-indicator" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+        <span slot="tertiary">Software Engineer</span>
+        <span slot="quaternary">Microsoft</span>
+      </FluentPersona>
+      <FluentPersona textAlignment="center">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+        <span slot="tertiary">Software Engineer</span>
+        <span slot="quaternary">Microsoft</span>
+      </FluentPersona>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Text position
+
+Persona supports three text positions, `after`, `before`, and `below`. The default is `after`.
+
+<code-bubble>
+
+```html
+<div class="d-flex gap-lg">
+  <fui-persona>
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="extra-small" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+  <fui-persona text-position="below">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="extra-small" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+  <fui-persona text-position="before">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="extra-small" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+</div>
+```
+
+```jsx
+import { FluentAvatar, FluentBadge, FluentPersona } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div class="d-flex gap-lg">
+      <FluentPersona>
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="extra-small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona textPosition="below">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="extra-small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona textPosition="before">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="extra-small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### status size
+
+<code-bubble>
+
+```html
+<fui-persona>
+  <fui-badge size="extra-small" status="available"></fui-badge>
+  <span slot="primary">Kevin Sturgis</span>
+  <span slot="secondary">Available</span>
+</fui-persona>
+<fui-persona>
+  <fui-badge size="small" status="available"></fui-badge>
+  <span slot="primary">Kevin Sturgis</span>
+  <span slot="secondary">Available</span>
+</fui-persona>
+<fui-persona>
+  <fui-badge size="medium" status="available"></fui-badge>
+  <span slot="primary">Kevin Sturgis</span>
+  <span slot="secondary">Available</span>
+</fui-persona>
+<fui-persona>
+  <fui-badge size="large" status="available"></fui-badge>
+  <span slot="primary">Kevin Sturgis</span>
+  <span slot="secondary">Available</span>
+</fui-persona>
+<fui-persona>
+  <fui-badge size="extra-large" status="available"></fui-badge>
+  <span slot="primary">Kevin Sturgis</span>
+  <span slot="secondary">Available</span>
+</fui-persona>
+```
+
+```jsx
+import { FluentBadge, FluentPersona } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentPersona>
+        <FluentBadge size="extra-small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona>
+        <FluentBadge size="small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona>
+        <FluentBadge size="medium" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona>
+        <FluentBadge size="large" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona>
+        <FluentBadge size="extra-large" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Avatar size
+
+<code-bubble>
+
+```html
+<div style="d-flex gap-lg">
+  <fui-persona size="small">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="extra-small" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+
+  <fui-persona size="medium">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="extra-small" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+
+  <fui-persona size="large">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="extra-small" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+
+  <fui-persona size="extra-large">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="small" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+
+  <fui-persona size="huge">
+    <fui-avatar
+      name="Kevin Sturgis"
+      image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+    >
+      <fui-badge slot="status-indicator" size="medium" status="available"></fui-badge>
+    </fui-avatar>
+    <span slot="primary">Kevin Sturgis</span>
+    <span slot="secondary">Available</span>
+  </fui-persona>
+</div>
+```
+
+```jsx
+import { FluentAvatar, FluentBadge, FluentPersona } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div style="d-flex gap-lg">
+      <FluentPersona size="small">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="extra-small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona size="medium">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="extra-small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona size="large">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="extra-small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona size="extra-large">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="small" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+      <FluentPersona size="huge">
+        <FluentAvatar
+          name="Kevin Sturgis"
+          image="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-react-assets/persona-male.png"
+        />
+        <FluentBadge slot="status-indicator" size="medium" status="available" />
+        <span slot="primary">Kevin Sturgis</span>
+        <span slot="secondary">Available</span>
+      </FluentPersona>
+    </div>
+  );
+};
+```
+
+</code-bubble>

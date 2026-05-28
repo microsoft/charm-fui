@@ -1,0 +1,245 @@
+### Input
+
+Input allows the user to enter and edit text.
+
+<code-bubble>
+
+```html
+<fui-input label="Sample input"></fui-input>
+```
+
+```jsx
+import { FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentInput label="Sample input" />;
+};
+```
+
+</code-bubble>
+
+### Appearance
+
+An input can have different appearance set to `outline`, `underline`, `filled-lighter`, or `filled-darker`. The default is `outline`.
+
+<code-bubble>
+
+```html
+<fui-input label="Outline appearance" appearance="outline"></fui-input>
+<br />
+<fui-input label="Underline appearance" appearance="underline"></fui-input>
+<br />
+<fui-input label="Filled lighter appearance" appearance="filled-lighter"></fui-input>
+<br />
+<fui-input label="Filled darker appearance" appearance="filled-darker"></fui-input>
+```
+
+```jsx
+import { FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentInput label="Outline appearance" appearance="outline" />
+      <br />
+      <FluentInput label="Underline appearance" appearance="underline" />
+      <br />
+      <FluentInput label="Filled lighter appearance" appearance="filledLighter" />
+      <br />
+      <FluentInput label="Filled darker appearance" appearance="filledDarker" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Size
+
+An input can have different sizes.
+
+<code-bubble>
+
+```html
+<fui-input size="small" label="Small input"></fui-input>
+<br />
+<fui-input size="medium" label="Medium input"></fui-input>
+<br />
+<fui-input size="large" label="Large input"></fui-input>
+```
+
+```jsx
+import { FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentInput size="small" label="Small input" />
+      <br />
+      <FluentInput size="medium" label="Medium input" />
+      <br />
+      <FluentInput size="large" label="Large input" />
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Content before or after
+
+An input can have elements such as an icon or a button before or after the entered text. These elements are displayed inside the input border.
+
+<code-bubble>
+
+```html
+<fui-input label="Content Before">
+  <fui-icon slot="start" name="person"></fui-icon>
+</fui-input>
+<br />
+<fui-input label="Content After">
+  <fui-icon slot="end" name="person"></fui-icon>
+</fui-input>
+<br />
+<fui-input label="Content before and after">
+  <fui-icon slot="start" name="person"></fui-icon>
+  <fui-icon slot="end" name="person"></fui-icon>
+</fui-input>
+```
+
+```jsx
+import { FluentIcon, FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentInput label="Content before">
+        <FluentIcon slot="start" name="person" />
+      </FluentInput>
+      <br />
+      <FluentInput label="Content after">
+        <FluentIcon slot="end" name="person" />
+      </FluentInput>
+      <br />
+      <FluentInput label="Content before and after">
+        <FluentIcon slot="start" name="person" />
+        <FluentIcon slot="end" name="person" />
+      </FluentInput>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+An input can be disabled.
+
+<code-bubble>
+
+```html
+<fui-input label="Disabled input" disabled></fui-input>
+```
+
+```jsx
+import { FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentInput label="Disabled input" disabled />;
+};
+```
+
+</code-bubble>
+
+### Placeholder
+
+An input can have placeholder text. If using the placeholder as a label (which is not recommended for usability), be sure to provide an aria-label for screen reader users.
+
+<code-bubble>
+
+```html
+<fui-input label="Sample input" placeholder="This is a placeholder"></fui-input>
+```
+
+```jsx
+import { FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return <FluentInput label="Sample input" placeholder="This is a placeholder" />;
+};
+```
+
+</code-bubble>
+
+### Inline
+
+An input can be rendered inline with text.
+
+<code-bubble>
+
+```html
+<p>
+  This paragraph has
+  <fui-input
+    hide-label
+    label="Test"
+    aria-label="inline"
+    style="display: inline-block; width: auto;"
+  ></fui-input>
+  sentences.
+</p>
+```
+
+```jsx
+import { FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <p>
+      This paragraph has{' '}
+      <FluentInput
+        hide-label
+        label="Test"
+        aria-label="inline"
+        style="display: inline-block; width: auto;"
+      />{' '}
+      sentences.
+    </p>
+  );
+};
+```
+
+</code-bubble>
+
+### Type
+
+An input can have a custom text-based type such as `email`, `url`, or `password` based on the type of value the user should enter.
+
+<code-bubble>
+
+```html
+<fui-input label="Email input" type="email"></fui-input>
+<br />
+<fui-input label="URL input" type="url"></fui-input>
+<br />
+<fui-input label="Password input" type="password"></fui-input>
+```
+
+```jsx
+import { FluentInput } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <FluentInput label="Email input" type="email" />
+      <br />
+      <FluentInput label="URL input" type="url" />
+      <br />
+      <FluentInput label="Password input" type="password" />
+    </>
+  );
+};
+```
+
+</code-bubble>

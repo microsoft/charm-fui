@@ -1,0 +1,903 @@
+### Toolbar
+
+A Toolbar is a container for grouping a set of controls, often action controls (e.g. buttons) or input controls
+
+#### Default Toolbar with overflow
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-toolbar>
+  <fui-button-group-overflow>
+    <fui-button-group>
+      <fui-button icon-only appearance="subtle" aria-label="square">
+        <fui-icon name="square"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="circle">
+        <fui-icon name="circle"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark">
+        <fui-icon name="checkmark"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark-circle">
+        <fui-icon name="checkmark-circle"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button icon-only appearance="subtle" aria-label="search">
+        <fui-icon name="search"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="like">
+        <fui-icon name="like"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="dislike">
+        <fui-icon name="dislike"></fui-icon>
+      </fui-button>
+      <fui-menu>
+        <fui-button slot="trigger">Menu</fui-button>
+        <fui-menu-item>Item 1</fui-menu-item>
+        <fui-menu-item>Item 2</fui-menu-item>
+        <fui-menu-item>Item 3</fui-menu-item>
+      </fui-menu>
+      <fui-button icon-only appearance="subtle" aria-label="dismiss">
+        <fui-icon name="dismiss"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="person" icon-only appearance="subtle">
+        <fui-icon name="person"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="rocket" icon-only appearance="subtle">
+        <fui-icon name="rocket"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="prompt" icon-only appearance="subtle">
+        <fui-icon name="prompt"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="info" icon-only appearance="subtle">
+        <fui-icon name="info"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="error-circle" icon-only appearance="subtle">
+        <fui-icon name="error-circle"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="question" icon-only appearance="subtle">
+        <fui-icon name="question"></fui-icon>
+      </fui-button>
+  </fui-button-group-overflow>
+  <fui-button icon-only appearance="subtle" slot="content" aria-label="sparkle">
+    <fui-icon name="sparkle"></fui-icon>
+  </fui-button>
+</fui-toolbar>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentButtonGroupOverflow,
+  FluentDivider,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+  FluentToolbar,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentToolbar>
+      <FluentButtonGroupOverflow>
+        <FluentButtonGroup>
+          <FluentButton icon-only appearance="subtle" aria-label="square">
+            <FluentIcon name="square"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="circle">
+            <FluentIcon name="circle"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="checkmark">
+            <FluentIcon name="checkmark"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="checkmark-circle">
+            <FluentIcon name="checkmark-circle"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+        <FluentDivider orientation="vertical"></FluentDivider>
+        <FluentButtonGroup>
+          <FluentButton icon-only appearance="subtle" aria-label="search">
+            <FluentIcon name="search"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="like">
+            <FluentIcon name="like"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="dislike">
+            <FluentIcon name="dislike"></FluentIcon>
+          </FluentButton>
+          <FluentMenu>
+            <FluentButton slot="trigger">Menu</FluentButton>
+            <FluentMenuItem>Item 1</FluentMenuItem>
+            <FluentMenuItem>Item 2</FluentMenuItem>
+            <FluentMenuItem>Item 3</FluentMenuItem>
+          </FluentMenu>
+          <FluentButton icon-only appearance="subtle" aria-label="dismiss">
+            <FluentIcon name="dismiss"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+        <FluentDivider></FluentDivider>
+        <FluentButtonGroup>
+          <FluentButton iconOnly appearance="subtle" aria-label="person">
+            <FluentIcon name="person"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="rocket">
+            <FluentIcon name="rocket"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="prompt">
+            <FluentIcon name="prompt"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="info">
+            <FluentIcon name="info"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+        <FluentDivider></FluentDivider>
+        <FluentButtonGroup>
+          <FluentButton iconOnly appearance="subtle" aria-label="error-circle">
+            <FluentIcon name="error-circle"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="question">
+            <FluentIcon name="question"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+      </FluentButtonGroupOverflow>
+      <FluentButton icon-only appearance="subtle" slot="content" aria-label="sparkle">
+        <FluentIcon name="sparkle"></FluentIcon>
+      </FluentButton>
+    </FluentToolbar>
+  );
+};
+```
+
+</code-bubble>
+
+#### Toolbar sizes
+
+The toolbar is has a size attribute that can be set to `small`, `medium`, or `large`. The default size is `medium`.
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<h4>Small Toolbar</h4>
+<fui-toolbar size="small">
+  <fui-button-group-overflow>
+    <fui-button-group>
+      <fui-button icon-only appearance="subtle" aria-label="square">
+        <fui-icon name="square"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="circle">
+        <fui-icon name="circle"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark">
+        <fui-icon name="checkmark"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark-circle">
+        <fui-icon name="checkmark-circle"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button icon-only appearance="subtle" aria-label="search">
+        <fui-icon name="search"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="like">
+        <fui-icon name="like"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="dislike">
+        <fui-icon name="dislike"></fui-icon>
+      </fui-button>
+      <fui-menu>
+        <fui-button slot="trigger">Menu</fui-button>
+        <fui-menu-item>Item 1</fui-menu-item>
+        <fui-menu-item>Item 2</fui-menu-item>
+        <fui-menu-item>Item 3</fui-menu-item>
+      </fui-menu>
+      <fui-button icon-only appearance="subtle" aria-label="dismiss">
+        <fui-icon name="dismiss"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="person" icon-only appearance="subtle">
+        <fui-icon name="person"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="rocket" icon-only appearance="subtle">
+        <fui-icon name="rocket"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="prompt" icon-only appearance="subtle">
+        <fui-icon name="prompt"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="info" icon-only appearance="subtle">
+        <fui-icon name="info"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="error-circle" icon-only appearance="subtle">
+        <fui-icon name="error-circle"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="question" icon-only appearance="subtle">
+        <fui-icon name="question"></fui-icon>
+      </fui-button>
+  </fui-button-group-overflow>
+  <fui-button icon-only appearance="subtle" slot="content" aria-label="sparkle">
+    <fui-icon name="sparkle"></fui-icon>
+  </fui-button>
+</fui-toolbar>
+<h4>Large Toolbar</h4>
+<fui-toolbar size="large">
+  <fui-button-group-overflow>
+    <fui-button-group>
+      <fui-button icon-only appearance="subtle" aria-label="square">
+        <fui-icon name="square"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="circle">
+        <fui-icon name="circle"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark">
+        <fui-icon name="checkmark"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark-circle">
+        <fui-icon name="checkmark-circle"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button icon-only appearance="subtle" aria-label="search">
+        <fui-icon name="search"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="like">
+        <fui-icon name="like"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="dislike">
+        <fui-icon name="dislike"></fui-icon>
+      </fui-button>
+      <fui-menu>
+        <fui-button slot="trigger">Menu</fui-button>
+        <fui-menu-item>Item 1</fui-menu-item>
+        <fui-menu-item>Item 2</fui-menu-item>
+        <fui-menu-item>Item 3</fui-menu-item>
+      </fui-menu>
+      <fui-button icon-only appearance="subtle" aria-label="dismiss">
+        <fui-icon name="dismiss"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="person" icon-only appearance="subtle">
+        <fui-icon name="person"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="rocket" icon-only appearance="subtle">
+        <fui-icon name="rocket"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="prompt" icon-only appearance="subtle">
+        <fui-icon name="prompt"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="info" icon-only appearance="subtle">
+        <fui-icon name="info"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="error-circle" icon-only appearance="subtle">
+        <fui-icon name="error-circle"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="question" icon-only appearance="subtle">
+        <fui-icon name="question"></fui-icon>
+      </fui-button>
+  </fui-button-group-overflow>
+  <fui-button icon-only appearance="subtle" slot="content" aria-label="sparkle">
+    <fui-icon name="sparkle"></fui-icon>
+  </fui-button>
+</fui-toolbar>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentButtonGroupOverflow,
+  FluentDivider,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+  FluentToolbar,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <>
+      <h4>Small Toolbar</h4>
+      <FluentToolbar size="small">
+        <FluentButtonGroupOverflow>
+          <FluentButtonGroup>
+            <FluentButton icon-only appearance="subtle" aria-label="square">
+              <FluentIcon name="square"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="circle">
+              <FluentIcon name="circle"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="checkmark">
+              <FluentIcon name="checkmark"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="checkmark-circle">
+              <FluentIcon name="checkmark-circle"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+          <FluentDivider orientation="vertical"></FluentDivider>
+          <FluentButtonGroup>
+            <FluentButton icon-only appearance="subtle" aria-label="search">
+              <FluentIcon name="search"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="like">
+              <FluentIcon name="like"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="dislike">
+              <FluentIcon name="dislike"></FluentIcon>
+            </FluentButton>
+            <FluentMenu>
+              <FluentButton slot="trigger">Menu</FluentButton>
+              <FluentMenuItem>Item 1</FluentMenuItem>
+              <FluentMenuItem>Item 2</FluentMenuItem>
+              <FluentMenuItem>Item 3</FluentMenuItem>
+            </FluentMenu>
+            <FluentButton icon-only appearance="subtle" aria-label="dismiss">
+              <FluentIcon name="dismiss"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+          <FluentDivider></FluentDivider>
+          <FluentButtonGroup>
+            <FluentButton iconOnly appearance="subtle" aria-label="person">
+              <FluentIcon name="person"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="rocket">
+              <FluentIcon name="rocket"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="prompt">
+              <FluentIcon name="prompt"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="info">
+              <FluentIcon name="info"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+          <FluentDivider></FluentDivider>
+          <FluentButtonGroup>
+            <FluentButton iconOnly appearance="subtle" aria-label="error-circle">
+              <FluentIcon name="error-circle"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="question">
+              <FluentIcon name="question"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+        </FluentButtonGroupOverflow>
+        <FluentButton icon-only appearance="subtle" slot="content" aria-label="sparkle">
+          <FluentIcon name="sparkle"></FluentIcon>
+        </FluentButton>
+      </FluentToolbar>
+      <h4>Large Toolbar</h4>
+      <FluentToolbar size="large">
+        <FluentButtonGroupOverflow>
+          <FluentButtonGroup>
+            <FluentButton icon-only appearance="subtle" aria-label="square">
+              <FluentIcon name="square"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="circle">
+              <FluentIcon name="circle"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="checkmark">
+              <FluentIcon name="checkmark"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="checkmark-circle">
+              <FluentIcon name="checkmark-circle"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+          <FluentDivider orientation="vertical"></FluentDivider>
+          <FluentButtonGroup>
+            <FluentButton icon-only appearance="subtle" aria-label="search">
+              <FluentIcon name="search"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="like">
+              <FluentIcon name="like"></FluentIcon>
+            </FluentButton>
+            <FluentButton icon-only appearance="subtle" aria-label="dislike">
+              <FluentIcon name="dislike"></FluentIcon>
+            </FluentButton>
+            <FluentMenu>
+              <FluentButton slot="trigger">Menu</FluentButton>
+              <FluentMenuItem>Item 1</FluentMenuItem>
+              <FluentMenuItem>Item 2</FluentMenuItem>
+              <FluentMenuItem>Item 3</FluentMenuItem>
+            </FluentMenu>
+            <FluentButton icon-only appearance="subtle" aria-label="dismiss">
+              <FluentIcon name="dismiss"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+          <FluentDivider></FluentDivider>
+          <FluentButtonGroup>
+            <FluentButton iconOnly appearance="subtle" aria-label="person">
+              <FluentIcon name="person"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="rocket">
+              <FluentIcon name="rocket"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="prompt">
+              <FluentIcon name="prompt"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="info">
+              <FluentIcon name="info"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+          <FluentDivider></FluentDivider>
+          <FluentButtonGroup>
+            <FluentButton iconOnly appearance="subtle" aria-label="error-circle">
+              <FluentIcon name="error-circle"></FluentIcon>
+            </FluentButton>
+            <FluentButton iconOnly appearance="subtle" aria-label="question">
+              <FluentIcon name="question"></FluentIcon>
+            </FluentButton>
+          </FluentButtonGroup>
+        </FluentButtonGroupOverflow>
+        <FluentButton icon-only appearance="subtle" slot="content" aria-label="sparkle">
+          <FluentIcon name="sparkle"></FluentIcon>
+        </FluentButton>
+      </FluentToolbar>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+#### Vertical Toolbar
+
+Add the vertical attribute to the toolbar to make it vertical.
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-toolbar vertical>
+  <fui-button-group>
+    <fui-button icon-only appearance="subtle" aria-label="square">
+      <fui-icon name="square"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="circle">
+      <fui-icon name="circle"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="checkmark">
+      <fui-icon name="checkmark"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="checkmark-circle">
+      <fui-icon name="checkmark-circle"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+  <fui-divider ></fui-divider>
+  <fui-button-group>
+    <fui-button icon-only appearance="subtle" aria-label="search">
+      <fui-icon name="search"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="like">
+      <fui-icon name="like"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="dislike">
+      <fui-icon name="dislike"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="dismiss">
+      <fui-icon name="dismiss"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+    <fui-divider ></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="person" icon-only appearance="subtle">
+        <fui-icon name="person"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="rocket" icon-only appearance="subtle">
+        <fui-icon name="rocket"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="prompt" icon-only appearance="subtle">
+        <fui-icon name="prompt"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="info" icon-only appearance="subtle">
+        <fui-icon name="info"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider ></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="error-circle" icon-only appearance="subtle">
+        <fui-icon name="error-circle"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="question" icon-only appearance="subtle">
+        <fui-icon name="question"></fui-icon>
+      </fui-button>
+  <fui-button icon-only appearance="subtle" slot="content" aria-label="sparkle">
+    <fui-icon name="sparkle"></fui-icon>
+  </fui-button>
+</fui-toolbar>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentDivider,
+  FluentIcon,
+  FluentToolbar,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentToolbar vertical>
+      <FluentButtonGroup>
+        <FluentButton icon-only appearance="subtle" aria-label="square">
+          <FluentIcon name="square"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="circle">
+          <FluentIcon name="circle"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="checkmark">
+          <FluentIcon name="checkmark"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="checkmark-circle">
+          <FluentIcon name="checkmark-circle"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentDivider></FluentDivider>
+      <FluentButtonGroup>
+        <FluentButton icon-only appearance="subtle" aria-label="search">
+          <FluentIcon name="search"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="like">
+          <FluentIcon name="like"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="dislike">
+          <FluentIcon name="dislike"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="dismiss">
+          <FluentIcon name="dismiss"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentDivider></FluentDivider>
+      <FluentButtonGroup>
+        <FluentButton iconOnly appearance="subtle" aria-label="person">
+          <FluentIcon name="person"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="rocket">
+          <FluentIcon name="rocket"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="prompt">
+          <FluentIcon name="prompt"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="info">
+          <FluentIcon name="info"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentDivider></FluentDivider>
+      <FluentButtonGroup>
+        <FluentButton iconOnly appearance="subtle" aria-label="error-circle">
+          <FluentIcon name="error-circle"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="question">
+          <FluentIcon name="question"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentButton icon-only appearance="subtle" slot="content" aria-label="sparkle">
+        <FluentIcon name="sparkle"></FluentIcon>
+      </FluentButton>
+    </FluentToolbar>
+  );
+};
+```
+
+</code-bubble>
+
+#### Toolbar with select single and multiple on child button groups
+
+Child button groups can be set to highlight single or multiple selections.
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-toolbar>
+  <fui-button-group-overflow>
+    <fui-button-group select="single">
+      <fui-button icon-only appearance="subtle" aria-label="square">
+        <fui-icon name="square"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="circle">
+        <fui-icon name="circle"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark">
+        <fui-icon name="checkmark"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="checkmark-circle">
+        <fui-icon name="checkmark-circle"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group select="multiple">
+      <fui-button icon-only appearance="subtle" aria-label="search">
+        <fui-icon name="search"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="like">
+        <fui-icon name="like"></fui-icon>
+      </fui-button>
+      <fui-button icon-only appearance="subtle" aria-label="dislike">
+        <fui-icon name="dislike"></fui-icon>
+      </fui-button>
+      <fui-menu>
+        <fui-button slot="trigger">Menu</fui-button>
+        <fui-menu-item>Item 1</fui-menu-item>
+        <fui-menu-item>Item 2</fui-menu-item>
+        <fui-menu-item>Item 3</fui-menu-item>
+      </fui-menu>
+      <fui-button icon-only appearance="subtle" aria-label="dismiss">
+        <fui-icon name="dismiss"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="person" icon-only appearance="subtle">
+        <fui-icon name="person"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="rocket" icon-only appearance="subtle">
+        <fui-icon name="rocket"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="prompt" icon-only appearance="subtle">
+        <fui-icon name="prompt"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="info" icon-only appearance="subtle">
+        <fui-icon name="info"></fui-icon>
+      </fui-button>
+    </fui-button-group>
+    <fui-divider orientation="vertical"></fui-divider>
+    <fui-button-group>
+      <fui-button aria-label="error-circle" icon-only appearance="subtle">
+        <fui-icon name="error-circle"></fui-icon>
+      </fui-button>
+      <fui-button aria-label="question" icon-only appearance="subtle">
+        <fui-icon name="question"></fui-icon>
+      </fui-button>
+  </fui-button-group-overflow>
+  <fui-button icon-only appearance="subtle" slot="content" aria-label="sparkle">
+    <fui-icon name="sparkle"></fui-icon>
+  </fui-button>
+</fui-toolbar>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentButtonGroupOverflow,
+  FluentDivider,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+  FluentToolbar,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentToolbar>
+      <FluentButtonGroupOverflow>
+        <FluentButtonGroup select="single">
+          <FluentButton icon-only appearance="subtle" aria-label="square">
+            <FluentIcon name="square"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="circle">
+            <FluentIcon name="circle"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="checkmark">
+            <FluentIcon name="checkmark"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="checkmark-circle">
+            <FluentIcon name="checkmark-circle"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+        <FluentDivider orientation="vertical"></FluentDivider>
+        <FluentButtonGroup select="multiple">
+          <FluentButton icon-only appearance="subtle" aria-label="search">
+            <FluentIcon name="search"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="like">
+            <FluentIcon name="like"></FluentIcon>
+          </FluentButton>
+          <FluentButton icon-only appearance="subtle" aria-label="dislike">
+            <FluentIcon name="dislike"></FluentIcon>
+          </FluentButton>
+          <FluentMenu>
+            <FluentButton slot="trigger">Menu</FluentButton>
+            <FluentMenuItem>Item 1</FluentMenuItem>
+            <FluentMenuItem>Item 2</FluentMenuItem>
+            <FluentMenuItem>Item 3</FluentMenuItem>
+          </FluentMenu>
+          <FluentButton icon-only appearance="subtle" aria-label="dismiss">
+            <FluentIcon name="dismiss"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+        <FluentDivider></FluentDivider>
+        <FluentButtonGroup>
+          <FluentButton iconOnly appearance="subtle" aria-label="person">
+            <FluentIcon name="person"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="rocket">
+            <FluentIcon name="rocket"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="prompt">
+            <FluentIcon name="prompt"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="info">
+            <FluentIcon name="info"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+        <FluentDivider></FluentDivider>
+        <FluentButtonGroup>
+          <FluentButton iconOnly appearance="subtle" aria-label="error-circle">
+            <FluentIcon name="error-circle"></FluentIcon>
+          </FluentButton>
+          <FluentButton iconOnly appearance="subtle" aria-label="question">
+            <FluentIcon name="question"></FluentIcon>
+          </FluentButton>
+        </FluentButtonGroup>
+      </FluentButtonGroupOverflow>
+      <FluentButton icon-only appearance="subtle" slot="content" aria-label="sparkle">
+        <FluentIcon name="sparkle"></FluentIcon>
+      </FluentButton>
+    </FluentToolbar>
+  );
+};
+```
+
+</code-bubble>
+
+#### Floating Toolbar
+
+Add the floating attribute for a toolbar that can be positioned relative to an anchor element, such as a button.
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-toolbar floating>
+  <fui-button slot="anchor">Click here</fui-button>
+  <fui-button-group>
+    <fui-button icon-only appearance="subtle" aria-label="square">
+      <fui-icon name="square"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="circle">
+      <fui-icon name="circle"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="checkmark">
+      <fui-icon name="checkmark"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="checkmark-circle">
+      <fui-icon name="checkmark-circle"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+  <fui-divider orientation="vertical"></fui-divider>
+  <fui-button-group>
+    <fui-button icon-only appearance="subtle" aria-label="search">
+      <fui-icon name="search"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="like">
+      <fui-icon name="like"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="dislike">
+      <fui-icon name="dislike"></fui-icon>
+    </fui-button>
+    <fui-button icon-only appearance="subtle" aria-label="dismiss">
+      <fui-icon name="dismiss"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+  <fui-divider orientation="vertical"></fui-divider>
+  <fui-button-group>
+    <fui-button aria-label="person" icon-only appearance="subtle">
+      <fui-icon name="person"></fui-icon>
+    </fui-button>
+    <fui-button aria-label="rocket" icon-only appearance="subtle">
+      <fui-icon name="rocket"></fui-icon>
+    </fui-button>
+    <fui-button aria-label="prompt" icon-only appearance="subtle">
+      <fui-icon name="prompt"></fui-icon>
+    </fui-button>
+    <fui-button aria-label="info" icon-only appearance="subtle">
+      <fui-icon name="info"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+  <fui-divider orientation="vertical"></fui-divider>
+  <fui-button-group>
+    <fui-button aria-label="error-circle" icon-only appearance="subtle">
+      <fui-icon name="error-circle"></fui-icon>
+    </fui-button>
+    <fui-button aria-label="question" icon-only appearance="subtle">
+      <fui-icon name="question"></fui-icon>
+    </fui-button>
+  </fui-button-group>
+  <fui-button icon-only appearance="subtle" slot="content" aria-label="sparkle">
+    <fui-icon name="sparkle"></fui-icon>
+  </fui-button>
+</fui-toolbar>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentButtonGroup,
+  FluentDivider,
+  FluentIcon,
+  FluentMenu,
+  FluentMenuItem,
+  FluentToolbar,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentToolbar floating>
+      <FluentButton slot="anchor">Click here</FluentButton>
+      <FluentButtonGroup>
+        <FluentButton icon-only appearance="subtle" aria-label="square">
+          <FluentIcon name="square"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="circle">
+          <FluentIcon name="circle"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="checkmark">
+          <FluentIcon name="checkmark"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="checkmark-circle">
+          <FluentIcon name="checkmark-circle"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentDivider orientation="vertical"></FluentDivider>
+      <FluentButtonGroup>
+        <FluentButton icon-only appearance="subtle" aria-label="search">
+          <FluentIcon name="search"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="like">
+          <FluentIcon name="like"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="dislike">
+          <FluentIcon name="dislike"></FluentIcon>
+        </FluentButton>
+        <FluentButton icon-only appearance="subtle" aria-label="dismiss">
+          <FluentIcon name="dismiss"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentDivider></FluentDivider>
+      <FluentButtonGroup>
+        <FluentButton iconOnly appearance="subtle" aria-label="person">
+          <FluentIcon name="person"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="rocket">
+          <FluentIcon name="rocket"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="prompt">
+          <FluentIcon name="prompt"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="info">
+          <FluentIcon name="info"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentDivider></FluentDivider>
+      <FluentButtonGroup>
+        <FluentButton iconOnly appearance="subtle" aria-label="error-circle">
+          <FluentIcon name="error-circle"></FluentIcon>
+        </FluentButton>
+        <FluentButton iconOnly appearance="subtle" aria-label="question">
+          <FluentIcon name="question"></FluentIcon>
+        </FluentButton>
+      </FluentButtonGroup>
+      <FluentButton icon-only appearance="subtle" slot="content" aria-label="sparkle">
+        <FluentIcon name="sparkle"></FluentIcon>
+      </FluentButton>
+    </FluentToolbar>
+  );
+};
+```
+
+</code-bubble>

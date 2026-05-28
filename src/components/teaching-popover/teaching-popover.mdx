@@ -1,0 +1,298 @@
+### Teaching Popover
+
+The Teaching Popover is a flexible overlay UI component designed to onboard users and explain new features. It wraps the existing `pop-over` component and provides a structured, extensible interface with predefined content areas.
+
+### Default
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-teaching-popover header-text="Tips" placement="bottom-start">
+  <button slot="anchor">Click for tips</button>
+  <div slot="heading">Teaching popover header</div>
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  <a href="#">Learn more</a>
+  <div slot="footer">
+    <fui-button appearance="primary">Try it now</fui-button>
+    <fui-button>Got it</fui-button>
+  </div>
+</fui-teaching-popover>
+```
+
+```jsx
+import { FluentButton, FluentTeachingPopover } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTeachingPopover headerText="Tips">
+      <FluentButton slot="anchor">Click for tips</FluentButton>
+      <div slot="heading">Teaching popover header</div>
+      Teaching popover body text <a href="#">Learn more</a>
+      <div slot="footer">
+        <FluentButton appearance="primary" size="large">
+          Try it now
+        </FluentButton>
+        <FluentButton size="large">Got it</FluentButton>
+      </div>
+    </FluentTeachingPopover>
+  );
+};
+```
+
+</code-bubble>
+
+### With Imagery
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-teaching-popover header-text="Feature Guide" placement="bottom">
+  <fui-button slot="anchor">Show feature guide</fui-button>
+  <div slot="imagery">
+    <div
+      style="width: 288px; height: 176px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 16px;"
+    >
+      Feature Preview
+    </div>
+  </div>
+  <div slot="heading">Feature guide heading</div>
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+  labore et dolore magna aliqua.
+  <div slot="footer">
+    <fui-button appearance="primary" size="large">Primary</fui-button>
+    <fui-button size="large">Secondary</fui-button>
+  </div>
+</fui-teaching-popover>
+```
+
+```jsx
+import { FluentButton, FluentTeachingPopover } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTeachingPopover headerText="Feature Guide">
+      <FluentButton slot="anchor">Show feature guide</FluentButton>
+      <div slot="imagery">
+        <div
+          style={{
+            width: '200px',
+            height: '120px',
+            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            borderRadius: '8px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: 'white',
+            fontWeight: '600',
+            fontSize: '16px',
+          }}
+        >
+          Feature Preview
+        </div>
+      </div>
+      <div slot="heading">Feature preview heading</div>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua.
+      <div slot="footer">
+        <FluentButton appearance="primary" size="large">
+          Primary action
+        </FluentButton>
+        <FluentButton size="large">Secondary action</FluentButton>
+      </div>
+    </FluentTeachingPopover>
+  );
+};
+```
+
+</code-bubble>
+
+### With Custom Header Icon
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-teaching-popover header-text="Feature Tip" placement="bottom">
+  <fui-button slot="anchor">Icon tip</fui-button>
+  <svg
+    slot="header-icon"
+    width="16"
+    height="17"
+    viewBox="0 0 16 17"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M4.5 7C4.5 5.067 6.067 3.5 8 3.5C9.933 3.5 11.5 5.067 11.5 7C11.5 7.97709 11.1003 8.85991 10.4542 9.49541C10.2612 9.68524 10.0912 9.93189 10.0095 10.2314L9.66356 11.5H6.33644L5.99046 10.2314C5.90878 9.93189 5.73883 9.68524 5.54584 9.49541C4.89973 8.85991 4.5 7.97709 4.5 7ZM6.60917 12.5H9.39083L9.21859 13.1316C9.15926 13.3491 8.96168 13.5 8.7362 13.5H7.2638C7.03832 13.5 6.84074 13.3491 6.78141 13.1316L6.60917 12.5ZM8 2.5C5.51472 2.5 3.5 4.51472 3.5 7C3.5 8.25601 4.01523 9.39258 4.8446 10.2083C4.94136 10.3035 5.00044 10.4019 5.02569 10.4945L5.81665 13.3947C5.99463 14.0473 6.58737 14.5 7.2638 14.5H8.7362C9.41263 14.5 10.0054 14.0473 10.1834 13.3947L10.9743 10.4945C10.9996 10.4019 11.0586 10.3035 11.1554 10.2083C11.9848 9.39258 12.5 8.25601 12.5 7C12.5 4.51472 10.4853 2.5 8 2.5Z"
+      fill="#616161"
+    />
+  </svg>
+  <div slot="heading">Custom header icon</div>
+  This teaching popover uses a custom icon in the header.
+  <div slot="footer">
+    <fui-button appearance="primary" size="large">Got it</fui-button>
+  </div>
+</fui-teaching-popover>
+```
+
+```jsx
+import { FluentButton, FluentTeachingPopover } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTeachingPopover headerText="Feature Tip" placement="bottom-start">
+      <FluentButton slot="anchor">Icon tip</FluentButton>
+      <span slot="header-icon">
+        <svg
+          width="16"
+          height="17"
+          viewBox="0 0 16 17"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M4.5 7C4.5 5.067 6.067 3.5 8 3.5C9.933 3.5 11.5 5.067 11.5 7C11.5 7.97709 11.1003 8.85991 10.4542 9.49541C10.2612 9.68524 10.0912 9.93189 10.0095 10.2314L9.66356 11.5H6.33644L5.99046 10.2314C5.90878 9.93189 5.73883 9.68524 5.54584 9.49541C4.89973 8.85991 4.5 7.97709 4.5 7ZM6.60917 12.5H9.39083L9.21859 13.1316C9.15926 13.3491 8.96168 13.5 8.7362 13.5H7.2638C7.03832 13.5 6.84074 13.3491 6.78141 13.1316L6.60917 12.5ZM8 2.5C5.51472 2.5 3.5 4.51472 3.5 7C3.5 8.25601 4.01523 9.39258 4.8446 10.2083C4.94136 10.3035 5.00044 10.4019 5.02569 10.4945L5.81665 13.3947C5.99463 14.0473 6.58737 14.5 7.2638 14.5H8.7362C9.41263 14.5 10.0054 14.0473 10.1834 13.3947L10.9743 10.4945C10.9996 10.4019 11.0586 10.3035 11.1554 10.2083C11.9848 9.39258 12.5 8.25601 12.5 7C12.5 4.51472 10.4853 2.5 8 2.5Z"
+            fill="#616161"
+          />
+        </svg>
+      </span>
+      <div slot="heading">Custom header icon</div>
+      This teaching popover uses a custom icon in the header.
+      <div slot="footer">
+        <FluentButton appearance="primary" size="large">
+          Got it
+        </FluentButton>
+      </div>
+    </FluentTeachingPopover>
+  );
+};
+```
+
+</code-bubble>
+
+### Minimal Version
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<fui-teaching-popover placement="bottom">
+  <fui-button slot="anchor">Quick tip</fui-button>
+  <div slot="heading">Quick tip</div>
+  You can use keyboard shortcuts to navigate faster. Press Ctrl+K to open the command palette.
+  <div slot="footer">
+    <fui-button appearance="primary" size="large">Got it</fui-button>
+  </div>
+</fui-teaching-popover>
+```
+
+```jsx
+import { FluentButton, FluentTeachingPopover } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentTeachingPopover placement="bottom">
+      <FluentButton slot="anchor">Quick tip</FluentButton>
+      <div slot="heading">Quick tip</div>
+      You can use keyboard shortcuts to navigate faster. Press Ctrl+K to open the command palette.
+      <div slot="footer">
+        <FluentButton appearance="primary" size="large">
+          Got it
+        </FluentButton>
+      </div>
+    </FluentTeachingPopover>
+  );
+};
+```
+
+</code-bubble>
+
+### Appearance Variants
+
+<code-bubble style={{'--code-bubble-preview-bg-color': 'var(--neutral-background2)'}}>
+
+```html
+<!-- Default appearance -->
+<fui-teaching-popover header-text="Tips" appearance="default">
+  <fui-button slot="anchor">Default appearance</fui-button>
+  <div slot="heading">Default appearance</div>
+  This teaching popover uses the default appearance.
+</fui-teaching-popover>
+
+<!-- Brand appearance -->
+<fui-teaching-popover header-text="Tips" appearance="brand">
+  <fui-button slot="anchor">Brand appearance</fui-button>
+  <div slot="heading">Brand appearance</div>
+  This teaching popover uses the brand appearance.
+</fui-teaching-popover>
+
+<!-- Inverted appearance -->
+<fui-teaching-popover header-text="Tips" appearance="inverted">
+  <fui-button slot="anchor">Inverted appearance</fui-button>
+  <div slot="heading">Inverted appearance</div>
+  This teaching popover uses the inverted appearance.
+</fui-teaching-popover>
+```
+
+```jsx
+import { FluentButton, FluentTeachingPopover } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        gap: '12rem',
+        width: '320px',
+      }}
+    >
+      {/* Default appearance */}
+      <FluentTeachingPopover headerText="Tips" appearance="default">
+        <FluentButton slot="anchor">Default appearance</FluentButton>
+        <div slot="heading">Default appearance</div>
+        This teaching popover uses the default appearance.
+        <div slot="footer">
+          <FluentButton appearance="primary" size="large">
+            Primary
+          </FluentButton>
+          <FluentButton appearance="outline" size="large">
+            Secondary
+          </FluentButton>
+        </div>
+      </FluentTeachingPopover>
+
+      {/* Brand appearance */}
+      <FluentTeachingPopover headerText="Tips" appearance="brand">
+        <FluentButton slot="anchor">Brand appearance</FluentButton>
+        <div slot="heading">Brand appearance</div>
+        This teaching popover uses the brand appearance.
+        <div slot="footer">
+          <FluentButton appearance="primary" size="large">
+            Primary
+          </FluentButton>
+          <FluentButton appearance="outline" size="large">
+            Secondary
+          </FluentButton>
+        </div>
+      </FluentTeachingPopover>
+
+      {/* Inverted appearance */}
+      <FluentTeachingPopover headerText="Tips" appearance="inverted">
+        <FluentButton slot="anchor">Inverted appearance</FluentButton>
+        <div slot="heading">Inverted appearance</div>
+        This teaching popover uses the inverted appearance.
+        <div slot="footer">
+          <FluentButton appearance="primary" size="large">
+            Primary
+          </FluentButton>
+          <FluentButton appearance="outline" size="large">
+            Secondary
+          </FluentButton>
+        </div>
+      </FluentTeachingPopover>
+    </div>
+  );
+};
+```
+
+</code-bubble>

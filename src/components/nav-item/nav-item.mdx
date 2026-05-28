@@ -1,0 +1,41 @@
+### Nav Item
+
+Nav Item represents a navigational item within a Side Nav. It supports icons, labels, selection state, and nested child items for hierarchical navigation.
+
+<code-bubble>
+
+```html
+<fui-side-nav>
+  <fui-nav-item label="Dashboard">
+    <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+  </fui-nav-item>
+  <fui-nav-item label="Announcements">
+    <fui-icon slot="icon" name="bot" selected-name="bot"></fui-icon>
+  </fui-nav-item>
+  <fui-nav-item label="Interviews">
+    <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+  </fui-nav-item>
+</fui-side-nav>
+```
+
+```jsx
+import { FluentIcon, FluentNavItem, FluentSideNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentSideNav>
+      <FluentNavItem label="Dashboard">
+        <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+      </FluentNavItem>
+      <FluentNavItem label="Announcements">
+        <FluentIcon slot="icon" name="bot" selectedName="bot" />
+      </FluentNavItem>
+      <FluentNavItem label="Interviews">
+        <FluentIcon slot="icon" name="filter" selectedName="filter" />
+      </FluentNavItem>
+    </FluentSideNav>
+  );
+};
+```
+
+</code-bubble>

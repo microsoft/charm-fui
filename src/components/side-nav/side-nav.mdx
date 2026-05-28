@@ -1,0 +1,625 @@
+### SideNav
+
+SideNav displays a list of nav items.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Announcements">
+      <fui-icon slot="icon" name="bot" selected-name="bot"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import { FluentIcon, FluentNavItem, FluentSideNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        maxWidth: '260px',
+      }}
+    >
+      <FluentSideNav>
+        <FluentNavItem label="Dashboard">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Announcements">
+          <FluentIcon slot="icon" name="bot" selectedName="bot" />
+        </FluentNavItem>
+        <FluentNavItem label="Interviews">
+          <FluentIcon slot="icon" name="filter" selectedName="filter" />
+        </FluentNavItem>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Child Nav Item
+
+To create a child item, nest a `nav-item` element within a parent `nav-item`. This establishes a hierarchical structure where child items are grouped under their parent item.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Job Posting">
+      <fui-icon slot="icon" name="history" selected-name="history"></fui-icon>
+      <fui-nav-item label="Openings"></fui-nav-item>
+      <fui-nav-item label="Submissions"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import { FluentIcon, FluentNavItem, FluentSideNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        maxWidth: '260px',
+      }}
+    >
+      <FluentSideNav>
+        <FluentNavItem label="Dashboard">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Job Posting">
+          <FluentIcon slot="icon" name="history" selectedName="history" />
+          <FluentNavItem label="Openings" />
+          <FluentNavItem label="Submissions" />
+        </FluentNavItem>
+        <FluentNavItem label="Interviews">
+          <FluentIcon slot="icon" name="filter" selectedName="filter" />
+        </FluentNavItem>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Navigation Item Split Control
+
+The expand control for child items comes in two variations: a single button or a split button. The single button is the default behavior. To use the split button, add the `split` attribute to the parent `nav-item`.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Job Posting" split>
+      <fui-icon slot="icon" name="history" selected-name="history"></fui-icon>
+      <fui-nav-item label="Openings"></fui-nav-item>
+      <fui-nav-item label="Submissions"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import { FluentIcon, FluentNavItem, FluentSideNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div style={{ maxWidth: '260px' }}>
+      <FluentSideNav>
+        <FluentNavItem label="Dashboard">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Job Posting" split>
+          <FluentIcon slot="icon" name="history" selectedName="history" />
+          <FluentNavItem label="Openings" />
+          <FluentNavItem label="Submissions" />
+        </FluentNavItem>
+        <FluentNavItem label="Interviews">
+          <FluentIcon slot="icon" name="filter" selectedName="filter" />
+        </FluentNavItem>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Side Nav Expand Mode
+
+There are two types of expand modes: `multiple` and `single`. By default, the expand mode is set to `multiple`. This determines whether multiple nav items can be expanded at the same time or only one. To change the expand mode to `single`, add `expand-mode="single"` within the `side-nav` tag.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Job Posting">
+      <fui-icon slot="icon" name="history" selected-name="history"></fui-icon>
+      <fui-nav-item label="Openings"></fui-nav-item>
+      <fui-nav-item label="Submissions"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Retirement">
+      <fui-icon slot="icon" name="link" selected-name="link"></fui-icon>
+      <fui-nav-item label="Plan Information"></fui-nav-item>
+      <fui-nav-item label="Fund Performance"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+<br />
+<br />
+<div style="max-width: 260px;">
+  <fui-side-nav expand-mode="single">
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Job Posting">
+      <fui-icon slot="icon" name="history" selected-name="history"></fui-icon>
+      <fui-nav-item label="Openings"></fui-nav-item>
+      <fui-nav-item label="Submissions"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Retirement">
+      <fui-icon slot="icon" name="link" selected-name="link"></fui-icon>
+      <fui-nav-item label="Plan Information"></fui-nav-item>
+      <fui-nav-item label="Fund Performance"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import { FluentIcon, FluentNavItem, FluentSideNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const sharedDivStyle = {
+    maxWidth: '260px',
+  };
+  return (
+    <>
+      <div style={sharedDivStyle}>
+        <FluentSideNav>
+          <FluentNavItem label="Dashboard">
+            <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+          </FluentNavItem>
+          <FluentNavItem label="Job Posting">
+            <FluentIcon slot="icon" name="history" selectedName="history" />
+            <FluentNavItem label="Openings" />
+            <FluentNavItem label="Submissions" />
+          </FluentNavItem>
+          <FluentNavItem label="Retirement">
+            <FluentIcon slot="icon" name="link" selectedName="link" />
+            <FluentNavItem label="Plan Information" />
+            <FluentNavItem label="Fund Performance" />
+          </FluentNavItem>
+          <FluentNavItem label="Interviews">
+            <FluentIcon slot="icon" name="filter" selectedName="filter" />
+          </FluentNavItem>
+        </FluentSideNav>
+      </div>
+      <br />
+      <div style={sharedDivStyle}>
+        <FluentSideNav expandMode="single">
+          <FluentNavItem label="Dashboard">
+            <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+          </FluentNavItem>
+          <FluentNavItem label="Job Posting">
+            <FluentIcon slot="icon" name="history" selectedName="history" />
+            <FluentNavItem label="Openings" />
+            <FluentNavItem label="Submissions" />
+          </FluentNavItem>
+          <FluentNavItem label="Retirement">
+            <FluentIcon slot="icon" name="link" selectedName="link" />
+            <FluentNavItem label="Plan Information" />
+            <FluentNavItem label="Fund Performance" />
+          </FluentNavItem>
+          <FluentNavItem label="Interviews">
+            <FluentIcon slot="icon" name="filter" selectedName="filter" />
+          </FluentNavItem>
+        </FluentSideNav>
+      </div>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Nav Item Anchor
+
+By default, the `nav-item` is rendered as a button. However, if an `href` attribute is provided, it will render as an anchor link.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-item label="Dashboard" href="javascript:;">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Announcements" href="javascript:;">
+      <fui-icon slot="icon" name="bot" selected-name="bot"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import { FluentIcon, FluentNavItem, FluentSideNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        maxWidth: '260px',
+      }}
+    >
+      <FluentSideNav>
+        <FluentNavItem label="Dashboard" href="javascript:;">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Announcements" href="javascript:;">
+          <FluentIcon slot="icon" name="bot" selectedName="bot" />
+        </FluentNavItem>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Nav Item Label
+
+The label for a `nav-item` can be set in two ways. Preferred: use the `label` attribute directly within the `nav-item` tag for simple text labels. Use the `label` slot when you need to include more complex HTML content, such as badges or other elements.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+</div>
+<br/>
+<br/>
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-item>
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+      <span slot="label" class="d-flex gap-sm">Dashboard <fui-badge>New</fui-badge></span>
+    </fui-nav-item>
+</div>
+```
+
+```jsx
+import { FluentBadge, FluentIcon, FluentNavItem, FluentSideNav } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  const sharedDivStyle = {
+    maxWidth: '260px',
+  };
+  return (
+    <>
+      <div style={sharedDivStyle}>
+        <FluentSideNav>
+          <FluentNavItem label="Dashboard">
+            <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+          </FluentNavItem>
+        </FluentSideNav>
+      </div>
+      <br />
+      <div style={sharedDivStyle}>
+        <FluentSideNav>
+          <FluentNavItem>
+            <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+            <span slot="label" className="d-flex gap-sm">
+              Dashboard <FluentBadge>New</FluentBadge>
+            </span>
+          </FluentNavItem>
+        </FluentSideNav>
+      </div>
+    </>
+  );
+};
+```
+
+</code-bubble>
+
+### Side Nav Heading
+
+Use the `nav-heading` element within the `side-nav` component to add headings and visually group related `nav-item` elements. This helps to organize and structure navigation sections more clearly.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <fui-nav-heading>Home</fui-nav-heading>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Announcements">
+      <fui-icon slot="icon" name="bot" selected-name="bot"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-heading>Benefits</fui-nav-heading>
+    <fui-nav-item label="Work Data">
+      <fui-icon slot="icon" name="person" selected-name="person"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Reports">
+      <fui-icon slot="icon" name="share" selected-name="share"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import {
+  FluentIcon,
+  FluentNavHeading,
+  FluentNavItem,
+  FluentSideNav,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        maxWidth: '260px',
+      }}
+    >
+      <FluentSideNav>
+        <FluentNavHeading>Home</FluentNavHeading>
+        <FluentNavItem label="Dashboard">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Announcements">
+          <FluentIcon slot="icon" name="bot" selectedName="bot" />
+        </FluentNavItem>
+        <FluentNavItem label="Interviews">
+          <FluentIcon slot="icon" name="filter" selectedName="filter" />
+        </FluentNavItem>
+        <FluentNavHeading>Benefits</FluentNavHeading>
+        <FluentNavItem label="Work Data">
+          <FluentIcon slot="icon" name="person" selectedName="person" />
+        </FluentNavItem>
+        <FluentNavItem label="Reports">
+          <FluentIcon slot="icon" name="share" selectedName="share" />
+        </FluentNavItem>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Side Nav Size
+
+Side nav is available in two sizes: `small` and `medium`. The default size for navigation is `medium`.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav size="small">
+    <fui-nav-heading>Home</fui-nav-heading>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Job Posting">
+      <fui-icon slot="icon" name="history" selected-name="history"></fui-icon>
+      <fui-nav-item label="Openings"></fui-nav-item>
+      <fui-nav-item label="Submissions"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import {
+  FluentIcon,
+  FluentNavHeading,
+  FluentNavItem,
+  FluentSideNav,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        maxWidth: '260px',
+      }}
+    >
+      <FluentSideNav size="small">
+        <FluentNavHeading>Home</FluentNavHeading>
+        <FluentNavItem label="Dashboard">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Job Posting">
+          <FluentIcon slot="icon" name="history" selectedName="history" />
+          <FluentNavItem label="Openings" />
+          <FluentNavItem label="Submissions" />
+        </FluentNavItem>
+        <FluentNavItem label="Interviews">
+          <FluentIcon slot="icon" name="filter" selectedName="filter" />
+        </FluentNavItem>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Setting `selectedItem`
+
+You may control what item within the nav is selected by setting `selectedItem` to the nav item DOM reference.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav size="small" id="selected-item-side-nav">
+    <fui-nav-heading>Home</fui-nav-heading>
+    <fui-nav-item label="Dashboard" id="selected-item-nav-item">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Job Posting">
+      <fui-icon slot="icon" name="history" selected-name="history"></fui-icon>
+      <fui-nav-item label="Openings"></fui-nav-item>
+      <fui-nav-item label="Submissions"></fui-nav-item>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+  </fui-side-nav>
+</div>
+<script>
+  document.getElementById('selected-item-side-nav').selectedItem =
+    document.getElementById('selected-item-nav-item');
+</script>
+```
+
+```jsx
+import {
+  FluentIcon,
+  FluentNavHeading,
+  FluentNavItem,
+  FluentSideNav,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        maxWidth: '260px',
+      }}
+    >
+      <FluentSideNav size="small">
+        <FluentNavHeading>Home</FluentNavHeading>
+        <FluentNavItem label="Dashboard">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Job Posting">
+          <FluentIcon slot="icon" name="history" selectedName="history" />
+          <FluentNavItem label="Openings" />
+          <FluentNavItem label="Submissions" />
+        </FluentNavItem>
+        <FluentNavItem label="Interviews">
+          <FluentIcon slot="icon" name="filter" selectedName="filter" />
+        </FluentNavItem>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
+
+### Heading and Footer Slot
+
+The `side-nav` component supports both a heading and a footer slot, allowing you to customize the top and bottom sections of the side nav. `heading` and `footer` slots are not for `nav-item` elements.
+
+<code-bubble>
+
+```html
+<div style="max-width: 260px;">
+  <fui-side-nav>
+    <h2 slot="heading" class="m-none font-base500">App name</h2>
+    <fui-nav-heading>Home</fui-nav-heading>
+    <fui-nav-item label="Dashboard">
+      <fui-icon slot="icon" name="bookmark" selected-name="bookmark"></fui-icon>
+    </fui-nav-item>
+    <fui-nav-item label="Interviews">
+      <fui-icon slot="icon" name="filter" selected-name="filter"></fui-icon>
+    </fui-nav-item>
+    <div slot="footer">
+      <fui-divider></fui-divider>
+      <fui-button appearance="subtle">Footer</fui-button>
+    </div>
+  </fui-side-nav>
+</div>
+```
+
+```jsx
+import {
+  FluentButton,
+  FluentDivider,
+  FluentIcon,
+  FluentNavHeading,
+  FluentNavItem,
+  FluentSideNav,
+} from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <div
+      style={{
+        maxWidth: '260px',
+      }}
+    >
+      <FluentSideNav>
+        <h2 slot="heading" className="m-none font-base500">
+          App name
+        </h2>
+        <FluentNavHeading>Home</FluentNavHeading>
+        <FluentNavItem label="Dashboard">
+          <FluentIcon slot="icon" name="bookmark" selectedName="bookmark" />
+        </FluentNavItem>
+        <FluentNavItem label="Interviews">
+          <FluentIcon slot="icon" name="filter" selectedName="filter" />
+        </FluentNavItem>
+        <div slot="footer">
+          <FluentDivider />
+          <FluentButton appearance="subtle">Footer</FluentButton>
+        </div>
+      </FluentSideNav>
+    </div>
+  );
+};
+```
+
+</code-bubble>
