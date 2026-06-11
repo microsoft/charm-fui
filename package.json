@@ -114,6 +114,7 @@
     "@storybook/web-components": "^10.1.11",
     "@storybook/web-components-vite": "^10.1.11",
     "@types/mocha": "^10.0.2",
+    "@types/sinon": "^21.0.0",
     "@wc-toolkit/cem-sorter": "^1.0.1",
     "@wc-toolkit/jsx-types": "^1.5.2",
     "@wc-toolkit/lazy-loader": "^1.0.1",
