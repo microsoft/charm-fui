@@ -92,7 +92,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
-    "@charm-ux/theming": "0.0.1-alpha.8",
+    "@charm-ux/theming": "0.2.0",
     "@custom-elements-manifest/analyzer": "^0.10.3",
     "@eslint/js": "^9.16.0",
     "@eslint/json": "^0.8.0",
@@ -114,6 +114,7 @@
     "@storybook/web-components": "^10.1.11",
     "@storybook/web-components-vite": "^10.1.11",
     "@types/mocha": "^10.0.2",
+    "@types/sinon": "^21.0.0",
     "@wc-toolkit/cem-sorter": "^1.0.1",
     "@wc-toolkit/jsx-types": "^1.5.2",
     "@wc-toolkit/lazy-loader": "^1.0.1",
