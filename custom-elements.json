@@ -20258,6 +20258,24 @@
     },
     {
       "kind": "javascript-module",
+      "path": "scripts/copy-assets.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "scripts/make-kitchen-sink.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "scripts/make-themes.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/index.ts",
       "declarations": [],
       "exports": [
@@ -20317,24 +20335,6 @@
           }
         }
       ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/copy-assets.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/make-kitchen-sink.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/make-themes.js",
-      "declarations": [],
-      "exports": []
     },
     {
       "kind": "javascript-module",
@@ -89100,611 +89100,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/components/checkbox/checkbox.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Checkboxes give people a way to select one or more items from a group, or switch between two mutually exclusive options (checked or unchecked).",
-          "name": "FluentCheckbox",
-          "cssProperties": [
-            {
-              "description": "The background color when checked and active.",
-              "name": "--checkbox-active-bg-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The border color when checked and active.",
-              "name": "--checkbox-active-border-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The border color when unchecked and active.",
-              "name": "--checkbox-active-border-color-unchecked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The foreground color when active.",
-              "name": "--checkbox-active-fg-color",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The background color of the checkbox.",
-              "name": "--checkbox-bg-color"
-            },
-            {
-              "description": "The background color when checked.",
-              "name": "--checkbox-bg-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The border color when checked.",
-              "name": "--checkbox-border-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The border radius of the checkbox.",
-              "name": "--checkbox-border-radius",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The border color when disabled.",
-              "name": "--checkbox-disabled-border-color",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The foreground color when disabled.",
-              "name": "--checkbox-disabled-fg-color",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The foreground color of the checkbox.",
-              "name": "--checkbox-fg-color",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The foreground color when checked.",
-              "name": "--checkbox-fg-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The background color when checked and hovered.",
-              "name": "--checkbox-hover-bg-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The border color when checked and hovered.",
-              "name": "--checkbox-hover-border-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The border color when unchecked and hovered.",
-              "name": "--checkbox-hover-border-color-unchecked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The foreground color when hovered.",
-              "name": "--checkbox-hover-fg-color",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The size of the checkbox icon.",
-              "name": "--checkbox-icon-size",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The size of the checkbox control.",
-              "name": "--checkbox-size",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Background color when unchecked and active.",
-              "name": "--checkbox-active-bg-color-unchecked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Border color of checkbox when active.",
-              "name": "--checkbox-active-border-color",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The background color of the checkbox when unchecked.",
-              "name": "--checkbox-bg-color-unchecked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Background color of checkbox when checked and disabled.",
-              "name": "--checkbox-disabled-bg-color-checked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Background color of checkbox when unchecked and disabled.",
-              "name": "--checkbox-disabled-bg-color-unchecked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Background color when unchecked and hovered over.",
-              "name": "--checkbox-hover-bg-color-unchecked",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Border color of checkbox while being hovered over.",
-              "name": "--checkbox-hover-border-color",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "dependencies",
-              "static": true,
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "string"
-              },
-              "description": "The size of the checkbox.",
-              "default": "'medium'"
-            },
-            {
-              "kind": "field",
-              "name": "shape",
-              "type": {
-                "text": "string"
-              },
-              "description": "The shape of the checkbox.",
-              "default": "'square'"
-            },
-            {
-              "kind": "method",
-              "name": "firstUpdated",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "willUpdate",
-              "parameters": [
-                {
-                  "name": "changedProperties"
-                }
-              ],
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "handleClick",
-              "description": "Handles the 'click' event on the checkbox. Toggles the checked state and emits the 'change' event.",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "iconTemplate",
-              "description": "Generates the HTML template for the checkbox'S checked icon and indeterminate icon.",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkboxTemplate",
-              "description": "Generates the HTML template for the checkbox.",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "render",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            }
-          ],
-          "superclass": {
-            "module": "dist/components/checkbox/checkbox.js"
-          },
-          "tagName": "fui-checkbox",
-          "customElement": true,
-          "slots": [
-            {
-              "description": "Used for the label.",
-              "name": "",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "HTML label element, whose purpose is to aid with styling.",
-              "name": "checkbox",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The checkbox's base wrapper.",
-              "name": "checkbox-base",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Checkbox visual representation as a span.",
-              "name": "checkbox-control",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "The checkbox's label.",
-              "name": "checkbox-label",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Part who parent's the rendered checkbox as a span and its label.",
-              "name": "checkbox-visual-base",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the control loses focus.",
-              "name": "blur",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Emitted when the control's checked state changes.",
-              "name": "change",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Emitted when the control gains focus.",
-              "name": "focus",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            },
-            {
-              "description": "Emitted when the value of the control changes.",
-              "name": "input",
-              "inheritedFrom": {
-                "name": "CoreCheckbox",
-                "module": "public/html/index.js"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "FluentCheckbox",
-          "declaration": {
-            "name": "FluentCheckbox",
-            "module": "dist/components/checkbox/checkbox.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "FluentCheckbox",
-            "module": "dist/components/checkbox/checkbox.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/components/checkbox/checkbox.styles.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "module": "dist/components/checkbox/checkbox.styles.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/components/checkbox/checkbox.test-harness.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "FluentCheckboxTests",
-          "superclass": {
-            "name": "CoreCheckboxTests",
-            "package": "@charm-ux/core/dist/components/checkbox/checkbox.test-harness.js"
-          },
-          "members": [
-            {
-              "kind": "method",
-              "name": "runTests",
-              "parameters": [
-                {
-                  "name": "component",
-                  "description": "The default setup for the component"
-                }
-              ],
-              "description": "This method executes all of the tests defined in the `tests` property in this test harness.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "updateTests",
-              "parameters": [
-                {
-                  "name": "tests"
-                }
-              ],
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "runComponentTests",
-              "parameters": [
-                {
-                  "name": "config",
-                  "default": "this.tests",
-                  "description": "the group of tests to run for this component"
-                }
-              ],
-              "description": "Iterates over each of the tests defined in the `tests` property in this test harness and executes them.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "runTest",
-              "parameters": [
-                {
-                  "name": "test",
-                  "description": "the test object to run"
-                }
-              ],
-              "description": "Runs an individual test.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "loadComponent",
-              "parameters": [
-                {
-                  "name": "test"
-                }
-              ],
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "runTestGroup",
-              "parameters": [
-                {
-                  "name": "group",
-                  "description": "the object of tests to run"
-                }
-              ],
-              "description": "Runs a group of tests.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "createCharmElement",
-              "parameters": [
-                {
-                  "name": "component",
-                  "description": "the component to create"
-                }
-              ],
-              "description": "Creates a new instance of the component with document.createElement. Adds a slotted trigger element to components\nthat require it.",
-              "return": {
-                "type": {
-                  "text": ""
-                }
-              },
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "component",
-              "description": "Global component reference to be used in each test. Default to a `div` to reduce optional chaining",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "tests",
-              "type": {
-                "text": "object"
-              },
-              "description": "Global test object that can be extended and overridden for each component",
-              "default": "{ base: { description: `\"${this.component.tagName.toLowerCase()}\" base`, tests: { accessibility: { description: 'should be accessible', test: async () => { // wait for initial animations to complete await aTimeout(500); await f$1(this.component).to.be.accessible({ ignoredRules: ['aria-allowed-role'], }); }, }, // attribute and property tests properties: { description: 'properties', tests: { componentAttribute: { description: 'should have an attribute that matches the component name', test: async () => { const attr = this.component.hasAttribute(project.scope.getBaseName(this.component)); f$1(attr).to.not.be.undefined; }, }, }, }, // method tests methods: { description: 'methods', tests: {}, }, // slot tests slots: { description: 'slots', tests: {}, }, // event tests events: { description: 'events', tests: { readyEvent: { description: 'should fire a custom event when the component is ready', test: async () => { const el = this.createCharmElement(this.component); const readyHandler = sinon$1.spy(); el.addEventListener('ready', readyHandler); document.body.append(el); await elementUpdated(el); f$1(readyHandler).to.be.calledOnce; document.body.removeChild(el); }, }, }, }, // interaction tests interactions: { description: 'interactions', tests: {}, }, // style tests styles: { description: 'styles', tests: { directionStyles: { description: `should not use left/right styles that don't flip in RTL`, test: async () => { // this test just scans stylesheet text content, no need to run on all browsers if (!/chrome/i.test(navigator.userAgent)) return; const match = findUnsafeDirectionalCSS(this.component); f$1(match.length, `Direction-specific styles found - ${JSON.stringify(match)}`).to.equal(0); }, }, }, }, }, }, }",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "FluentCheckboxTests",
-          "declaration": {
-            "name": "FluentCheckboxTests",
-            "module": "dist/components/checkbox/checkbox.test-harness.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/components/checkbox/index.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "dist/components/checkbox/checkbox.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "dist/components/combobox/combobox.js",
       "declarations": [
         {
@@ -90350,6 +89745,611 @@
           "declaration": {
             "name": "*",
             "module": "dist/components/combobox/combobox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/checkbox/checkbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Checkboxes give people a way to select one or more items from a group, or switch between two mutually exclusive options (checked or unchecked).",
+          "name": "FluentCheckbox",
+          "cssProperties": [
+            {
+              "description": "The background color when checked and active.",
+              "name": "--checkbox-active-bg-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The border color when checked and active.",
+              "name": "--checkbox-active-border-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The border color when unchecked and active.",
+              "name": "--checkbox-active-border-color-unchecked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The foreground color when active.",
+              "name": "--checkbox-active-fg-color",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The background color of the checkbox.",
+              "name": "--checkbox-bg-color"
+            },
+            {
+              "description": "The background color when checked.",
+              "name": "--checkbox-bg-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The border color when checked.",
+              "name": "--checkbox-border-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The border radius of the checkbox.",
+              "name": "--checkbox-border-radius",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The border color when disabled.",
+              "name": "--checkbox-disabled-border-color",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The foreground color when disabled.",
+              "name": "--checkbox-disabled-fg-color",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The foreground color of the checkbox.",
+              "name": "--checkbox-fg-color",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The foreground color when checked.",
+              "name": "--checkbox-fg-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The background color when checked and hovered.",
+              "name": "--checkbox-hover-bg-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The border color when checked and hovered.",
+              "name": "--checkbox-hover-border-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The border color when unchecked and hovered.",
+              "name": "--checkbox-hover-border-color-unchecked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The foreground color when hovered.",
+              "name": "--checkbox-hover-fg-color",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The size of the checkbox icon.",
+              "name": "--checkbox-icon-size",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The size of the checkbox control.",
+              "name": "--checkbox-size",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Background color when unchecked and active.",
+              "name": "--checkbox-active-bg-color-unchecked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Border color of checkbox when active.",
+              "name": "--checkbox-active-border-color",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The background color of the checkbox when unchecked.",
+              "name": "--checkbox-bg-color-unchecked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Background color of checkbox when checked and disabled.",
+              "name": "--checkbox-disabled-bg-color-checked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Background color of checkbox when unchecked and disabled.",
+              "name": "--checkbox-disabled-bg-color-unchecked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Background color when unchecked and hovered over.",
+              "name": "--checkbox-hover-bg-color-unchecked",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Border color of checkbox while being hovered over.",
+              "name": "--checkbox-hover-border-color",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "static": true,
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "description": "The size of the checkbox.",
+              "default": "'medium'"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "string"
+              },
+              "description": "The shape of the checkbox.",
+              "default": "'square'"
+            },
+            {
+              "kind": "method",
+              "name": "firstUpdated",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "willUpdate",
+              "parameters": [
+                {
+                  "name": "changedProperties"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "description": "Handles the 'click' event on the checkbox. Toggles the checked state and emits the 'change' event.",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "iconTemplate",
+              "description": "Generates the HTML template for the checkbox'S checked icon and indeterminate icon.",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkboxTemplate",
+              "description": "Generates the HTML template for the checkbox.",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "render",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            }
+          ],
+          "superclass": {
+            "module": "dist/components/checkbox/checkbox.js"
+          },
+          "tagName": "fui-checkbox",
+          "customElement": true,
+          "slots": [
+            {
+              "description": "Used for the label.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "HTML label element, whose purpose is to aid with styling.",
+              "name": "checkbox",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The checkbox's base wrapper.",
+              "name": "checkbox-base",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Checkbox visual representation as a span.",
+              "name": "checkbox-control",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "The checkbox's label.",
+              "name": "checkbox-label",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Part who parent's the rendered checkbox as a span and its label.",
+              "name": "checkbox-visual-base",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the control loses focus.",
+              "name": "blur",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Emitted when the control's checked state changes.",
+              "name": "change",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Emitted when the control gains focus.",
+              "name": "focus",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            },
+            {
+              "description": "Emitted when the value of the control changes.",
+              "name": "input",
+              "inheritedFrom": {
+                "name": "CoreCheckbox",
+                "module": "public/html/index.js"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FluentCheckbox",
+          "declaration": {
+            "name": "FluentCheckbox",
+            "module": "dist/components/checkbox/checkbox.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentCheckbox",
+            "module": "dist/components/checkbox/checkbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/checkbox/checkbox.styles.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "module": "dist/components/checkbox/checkbox.styles.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/checkbox/checkbox.test-harness.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "FluentCheckboxTests",
+          "superclass": {
+            "name": "CoreCheckboxTests",
+            "package": "@charm-ux/core/dist/components/checkbox/checkbox.test-harness.js"
+          },
+          "members": [
+            {
+              "kind": "method",
+              "name": "runTests",
+              "parameters": [
+                {
+                  "name": "component",
+                  "description": "The default setup for the component"
+                }
+              ],
+              "description": "This method executes all of the tests defined in the `tests` property in this test harness.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateTests",
+              "parameters": [
+                {
+                  "name": "tests"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "runComponentTests",
+              "parameters": [
+                {
+                  "name": "config",
+                  "default": "this.tests",
+                  "description": "the group of tests to run for this component"
+                }
+              ],
+              "description": "Iterates over each of the tests defined in the `tests` property in this test harness and executes them.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "runTest",
+              "parameters": [
+                {
+                  "name": "test",
+                  "description": "the test object to run"
+                }
+              ],
+              "description": "Runs an individual test.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "loadComponent",
+              "parameters": [
+                {
+                  "name": "test"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "runTestGroup",
+              "parameters": [
+                {
+                  "name": "group",
+                  "description": "the object of tests to run"
+                }
+              ],
+              "description": "Runs a group of tests.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createCharmElement",
+              "parameters": [
+                {
+                  "name": "component",
+                  "description": "the component to create"
+                }
+              ],
+              "description": "Creates a new instance of the component with document.createElement. Adds a slotted trigger element to components\nthat require it.",
+              "return": {
+                "type": {
+                  "text": ""
+                }
+              },
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "component",
+              "description": "Global component reference to be used in each test. Default to a `div` to reduce optional chaining",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tests",
+              "type": {
+                "text": "object"
+              },
+              "description": "Global test object that can be extended and overridden for each component",
+              "default": "{ base: { description: `\"${this.component.tagName.toLowerCase()}\" base`, tests: { accessibility: { description: 'should be accessible', test: async () => { // wait for initial animations to complete await aTimeout(500); await f$1(this.component).to.be.accessible({ ignoredRules: ['aria-allowed-role'], }); }, }, // attribute and property tests properties: { description: 'properties', tests: { componentAttribute: { description: 'should have an attribute that matches the component name', test: async () => { const attr = this.component.hasAttribute(project.scope.getBaseName(this.component)); f$1(attr).to.not.be.undefined; }, }, }, }, // method tests methods: { description: 'methods', tests: {}, }, // slot tests slots: { description: 'slots', tests: {}, }, // event tests events: { description: 'events', tests: { readyEvent: { description: 'should fire a custom event when the component is ready', test: async () => { const el = this.createCharmElement(this.component); const readyHandler = sinon$1.spy(); el.addEventListener('ready', readyHandler); document.body.append(el); await elementUpdated(el); f$1(readyHandler).to.be.calledOnce; document.body.removeChild(el); }, }, }, }, // interaction tests interactions: { description: 'interactions', tests: {}, }, // style tests styles: { description: 'styles', tests: { directionStyles: { description: `should not use left/right styles that don't flip in RTL`, test: async () => { // this test just scans stylesheet text content, no need to run on all browsers if (!/chrome/i.test(navigator.userAgent)) return; const match = findUnsafeDirectionalCSS(this.component); f$1(match.length, `Direction-specific styles found - ${JSON.stringify(match)}`).to.equal(0); }, }, }, }, }, }, }",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FluentCheckboxTests",
+          "declaration": {
+            "name": "FluentCheckboxTests",
+            "module": "dist/components/checkbox/checkbox.test-harness.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/checkbox/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/checkbox/checkbox.js"
           }
         }
       ]
