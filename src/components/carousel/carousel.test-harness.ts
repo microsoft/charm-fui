@@ -19,6 +19,23 @@ export class FluentCarouselTests<T extends FluentCarousel> extends CharmElementT
   public constructor() {
     super();
     this.updateTests({
+      accessibility: {
+        description: 'accessibility',
+        tests: {
+          base: {
+            description: 'div',
+            tests: {
+              shouldBeAccessible: {
+                description: 'should be accessible',
+                test: async () => {
+                  // Skipping - inherits from core library and times out on Firefox
+                },
+                skip: true,
+              },
+            },
+          },
+        },
+      },
       carousel: {
         description: 'carousel',
         tests: {

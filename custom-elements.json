@@ -4,1034 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "C:/dev/GitHub/charm-fui/src/components/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A badge is a small component typically used in user interfaces to convey additional information or status in a compact visual form.",
-          "name": "FluentBadge",
-          "cssParts": [
-            {
-              "description": "The status icon of the badge.",
-              "name": "badge-icon"
-            },
-            {
-              "description": "The component's base wrapper.",
-              "name": "badge-base",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "appearance",
-              "type": {
-                "text": "'filled' | 'ghost' | 'outline' | 'tint'"
-              },
-              "privacy": "public",
-              "default": "'filled'",
-              "description": "Determines the visual appearance of the badge.",
-              "attribute": "appearance",
-              "reflects": true
-            },
-            {
-              "kind": "method",
-              "name": "badgeTemplate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult<1>"
-                }
-              },
-              "description": "Generates the HTML template for badge."
-            },
-            {
-              "kind": "field",
-              "name": "color",
-              "type": {
-                "text": "'brand' | 'danger' | 'important' | 'informative' | 'severe' | 'subtle' | 'success' | 'warning' | undefined"
-              },
-              "privacy": "public",
-              "description": "Determines the background color of the badge.",
-              "attribute": "color",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dependencies",
-              "type": {
-                "text": "(typeof CharmElement)[]"
-              },
-              "privacy": "public",
-              "static": true,
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "iconTemplate",
-              "privacy": "protected",
-              "description": "Generates the HTML template for the status icon."
-            },
-            {
-              "kind": "field",
-              "name": "outOfOffice",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "privacy": "public",
-              "description": "Determines presence out-of-office state.",
-              "attribute": "out-of-office",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "shape",
-              "type": {
-                "text": "'circular' | 'rounded' | 'square' | undefined"
-              },
-              "privacy": "public",
-              "description": "Determines the shape of the badge.",
-              "attribute": "shape",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | undefined"
-              },
-              "privacy": "public",
-              "description": "Determines the size of the badge.",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "privacy": "public",
-              "description": "Determines status visual rendering of badge.",
-              "attribute": "status",
-              "reflects": true,
-              "parsedType": {
-                "text": "undefined | 'available' | 'away' | 'blocked' | 'busy' | 'do-not-disturb' | 'offline' | 'out-of-office' | 'unknown' | undefined"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "statusIcon",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "status",
-                  "type": {
-                    "text": "BadgeStatus"
-                  },
-                  "parsedType": {
-                    "text": "undefined | 'available' | 'away' | 'blocked' | 'busy' | 'do-not-disturb' | 'offline' | 'out-of-office' | 'unknown'"
-                  }
-                }
-              ],
-              "description": "Determines the name of the icon based on the status."
-            },
-            {
-              "kind": "field",
-              "name": "baseName",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "public",
-              "static": true,
-              "default": "'badge'",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "privacy": "public",
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "attribute": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "scope",
-              "type": {
-                "text": "any"
-              },
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "appearance",
-              "type": {
-                "text": "'filled' | 'ghost' | 'outline' | 'tint'"
-              },
-              "default": "'filled'",
-              "description": "Determines the visual appearance of the badge.",
-              "fieldName": "appearance",
-              "propName": "appearance"
-            },
-            {
-              "name": "color",
-              "type": {
-                "text": "'brand' | 'danger' | 'important' | 'informative' | 'severe' | 'subtle' | 'success' | 'warning' | undefined"
-              },
-              "description": "Determines the background color of the badge.",
-              "fieldName": "color",
-              "propName": "color"
-            },
-            {
-              "name": "out-of-office",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "description": "Determines presence out-of-office state.",
-              "fieldName": "outOfOffice",
-              "propName": "outOfOffice"
-            },
-            {
-              "name": "shape",
-              "type": {
-                "text": "'circular' | 'rounded' | 'square' | undefined"
-              },
-              "description": "Determines the shape of the badge.",
-              "fieldName": "shape",
-              "propName": "shape"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | undefined"
-              },
-              "description": "Determines the size of the badge.",
-              "fieldName": "size",
-              "propName": "size"
-            },
-            {
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Determines status visual rendering of badge.",
-              "fieldName": "status",
-              "parsedType": {
-                "text": "undefined | 'available' | 'away' | 'blocked' | 'busy' | 'do-not-disturb' | 'offline' | 'out-of-office' | 'unknown' | undefined"
-              },
-              "propName": "status"
-            },
-            {
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "fieldName": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              },
-              "propName": "dir"
-            }
-          ],
-          "superclass": {
-            "name": "CoreBadge",
-            "package": "@charm-ux/core"
-          },
-          "tagName": "fui-badge",
-          "customElement": true,
-          "since": {
-            "name": "1.0.0",
-            "description": ""
-          },
-          "figma": {
-            "name": "https://www.figma.com/design/e0zRO2jOws26kqpJKvOgQS/Badge?m=auto&t=pOaFkT9zcG6EE7Mk-6",
-            "description": ""
-          },
-          "dependencies": [
-            {
-              "name": "icon",
-              "description": ""
-            }
-          ],
-          "cssProperties": [
-            {
-              "description": "determines the background color.",
-              "name": "--badge-bg-color",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            },
-            {
-              "description": "determines the border color.",
-              "name": "--badge-border-color",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            },
-            {
-              "description": "override css property `--badge-shape` if customs are needed.",
-              "name": "--badge-border-radius",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            },
-            {
-              "description": "determines border style.",
-              "name": "--badge-border-style",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            },
-            {
-              "description": "determines the border.",
-              "name": "--badge-border-width",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            },
-            {
-              "description": "determines the color of the text.",
-              "name": "--badge-fg-color",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            },
-            {
-              "description": "determines the padding.",
-              "name": "--badge-padding",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            },
-            {
-              "description": "used to size the badge in relation to the font.",
-              "name": "--badge-size",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the component is ready.",
-              "name": "ready",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              }
-            }
-          ],
-          "slots": [
-            {
-              "description": "The content of the badge.",
-              "name": "",
-              "inheritedFrom": {
-                "name": "CoreBadge"
-              }
-            }
-          ],
-          "modulePath": "C:/dev/GitHub/charm-fui/src/components/badge/badge.ts"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "FluentBadge",
-            "module": "C:/dev/GitHub/charm-fui/src/components/badge/badge.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "FluentBadge",
-          "declaration": {
-            "name": "FluentBadge",
-            "module": "C:/dev/GitHub/charm-fui/src/components/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "C:/dev/GitHub/charm-fui/src/components/breadcrumb-item/breadcrumb-item.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Breadcrumb item is meant to be used with breadcrumb. Please refer to breadcrumb for more guidance.",
-          "name": "FluentBreadcrumbItem",
-          "cssProperties": [
-            {
-              "description": "The font size of the breadcrumb item.",
-              "name": "--breadcrumb-item-font-size"
-            },
-            {
-              "description": "The font weight of the breadcrumb item.",
-              "name": "--breadcrumb-item-font-weight"
-            },
-            {
-              "description": "The foreground color of the breadcrumb item.",
-              "name": "--breadcrumb-item-fg-color"
-            },
-            {
-              "description": "The background color when hovered.",
-              "name": "--breadcrumb-item-hover-bg-color"
-            },
-            {
-              "description": "The foreground color when hovered.",
-              "name": "--breadcrumb-item-hover-fg-color"
-            },
-            {
-              "description": "The background color when active.",
-              "name": "--breadcrumb-item-active-bg-color"
-            },
-            {
-              "description": "The foreground color when active.",
-              "name": "--breadcrumb-item-active-fg-color"
-            },
-            {
-              "description": "The foreground color when disabled.",
-              "name": "--breadcrumb-item-disabled-fg-color"
-            },
-            {
-              "description": "Determines the width of the control.",
-              "name": "--breadcrumb-item-control-width",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Determines margin around start/end slot and separator.",
-              "name": "--breadcrumb-item-gap",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Determines the padding of the breadcrumb item.",
-              "name": "--breadcrumb-item-padding",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Determines the width of the breadcrumb item border.",
-              "name": "--breadcrumb-item-border-width",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the background color of the breadcrumb item.",
-              "name": "--breadcrumb-item-bg-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the border color of the breadcrumb item.",
-              "name": "--breadcrumb-item-border-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the border color of the breadcrumb item when hover.",
-              "name": "--breadcrumb-item-hover-border-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the border color of the breadcrumb item when active.",
-              "name": "--breadcrumb-item-active-border-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the background color of the breadcrumb item when focus.",
-              "name": "--breadcrumb-item-focus-bg-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the border color of the breadcrumb item when focus.",
-              "name": "--breadcrumb-item-focus-border-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the foreground color of the breadcrumb item when focus.",
-              "name": "--breadcrumb-item-focus-fg-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the background color of the breadcrumb item when disabled.",
-              "name": "--breadcrumb-item-disabled-bg-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "Set the border color of the breadcrumb item when disabled.",
-              "name": "--breadcrumb-item-disabled-border-color",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "active",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "public",
-              "default": "false",
-              "description": "Defines active state of the breadcrumb.",
-              "attribute": "active",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dependencies",
-              "type": {
-                "text": "(typeof CharmElement)[]"
-              },
-              "privacy": "public",
-              "static": true,
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'small' | 'medium' | 'large' | undefined"
-              },
-              "privacy": "public",
-              "description": "The size of the breadcrumb.",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "autofocus",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "public",
-              "default": "false",
-              "description": "Auto focuses the component on page load.",
-              "attribute": "autofocus",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "baseName",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "public",
-              "static": true,
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              },
-              "default": "'breadcrumb-item'"
-            },
-            {
-              "kind": "method",
-              "name": "breadcrumbItemControlTemplate",
-              "privacy": "protected",
-              "description": "Generates the HTML template for the control.",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "breadcrumbItemSeparatorTemplate",
-              "privacy": "protected",
-              "description": "Generates the HTML template for the separator.",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "breadcrumbItemTemplate",
-              "privacy": "protected",
-              "description": "Generates the HTML template for the breadcrumb item.",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "current",
-              "type": {
-                "text": "'page' | 'step' | undefined"
-              },
-              "privacy": "public",
-              "description": "Sets `aria-current` on the div.",
-              "attribute": "current",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "privacy": "public",
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "attribute": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "focusableEventOptions",
-              "type": {
-                "text": "CustomEventInit"
-              },
-              "privacy": "protected",
-              "default": "{}",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "hadFocus",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "handleBlur",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "handleFocus",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "hasFocus",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "href",
-              "type": {
-                "text": "string | undefined"
-              },
-              "privacy": "public",
-              "description": "When set, the underlying button will be rendered as an `<a>` with this `href`\ninstead of a `<button>`.",
-              "attribute": "href",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "referrerPolicy",
-              "type": {
-                "text": "| 'no-referrer'\n    | 'no-referrer-when-downgrade'\n    | 'origin'\n    | 'origin-when-cross-origin'\n    | 'same-origin'\n    | 'strict-origin'\n    | 'strict-origin-when-cross-origin'\n    | 'unsafe-url'\n    | (string & {})"
-              },
-              "privacy": "public",
-              "default": "'strict-origin-when-cross-origin'",
-              "description": "Defining which referrer is sent when fetching the resource.\nOnly applies to links.",
-              "attribute": "referrerpolicy",
-              "parsedType": {
-                "text": "'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url' | (string & {})"
-              },
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "scope",
-              "type": {
-                "text": "any"
-              },
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "separator",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "public",
-              "default": "true",
-              "description": "When true, will render the separator content.",
-              "attribute": "separator",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "object"
-              },
-              "privacy": "public",
-              "static": true,
-              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "target",
-              "type": {
-                "text": "'_blank' | '_parent' | '_self' | '_top' | (string & {}) | undefined"
-              },
-              "privacy": "public",
-              "description": "Tells the browser where to open the link. Only used when `href` is set.",
-              "attribute": "target",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "useBlurHandler",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "true",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "useFocusHandler",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "true",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "active",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Defines active state of the breadcrumb.",
-              "fieldName": "active",
-              "propName": "active"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "'small' | 'medium' | 'large' | undefined"
-              },
-              "description": "The size of the breadcrumb.",
-              "fieldName": "size",
-              "propName": "size"
-            },
-            {
-              "name": "autofocus",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Auto focuses the component on page load.",
-              "fieldName": "autofocus",
-              "inheritedFrom": {
-                "name": "CharmFocusableElement",
-                "module": "src/base/focusable-element/charm-focusable-element.ts"
-              },
-              "propName": "autofocus"
-            },
-            {
-              "name": "current",
-              "type": {
-                "text": "'page' | 'step' | undefined"
-              },
-              "description": "Sets `aria-current` on the div.",
-              "fieldName": "current",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              },
-              "propName": "current"
-            },
-            {
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "fieldName": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              },
-              "propName": "dir"
-            },
-            {
-              "name": "href",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "When set, the underlying button will be rendered as an `<a>` with this `href`\ninstead of a `<button>`.",
-              "fieldName": "href",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              },
-              "propName": "href"
-            },
-            {
-              "name": "referrerpolicy",
-              "type": {
-                "text": "| 'no-referrer'\n    | 'no-referrer-when-downgrade'\n    | 'origin'\n    | 'origin-when-cross-origin'\n    | 'same-origin'\n    | 'strict-origin'\n    | 'strict-origin-when-cross-origin'\n    | 'unsafe-url'\n    | (string & {})"
-              },
-              "default": "'strict-origin-when-cross-origin'",
-              "description": "Defining which referrer is sent when fetching the resource.\nOnly applies to links.",
-              "fieldName": "referrerPolicy",
-              "parsedType": {
-                "text": "'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url' | (string & {})"
-              },
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              },
-              "propName": "referrerpolicy"
-            },
-            {
-              "name": "separator",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "true",
-              "description": "When true, will render the separator content.",
-              "fieldName": "separator",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              },
-              "propName": "separator"
-            },
-            {
-              "name": "target",
-              "type": {
-                "text": "'_blank' | '_parent' | '_self' | '_top' | (string & {}) | undefined"
-              },
-              "description": "Tells the browser where to open the link. Only used when `href` is set.",
-              "fieldName": "target",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              },
-              "propName": "target"
-            }
-          ],
-          "superclass": {
-            "name": "CoreBreadcrumbItem",
-            "package": "@charm-ux/core"
-          },
-          "tagName": "fui-breadcrumb-item",
-          "customElement": true,
-          "since": {
-            "name": "1.0.0",
-            "description": ""
-          },
-          "figma": {
-            "name": "https://www.figma.com/design/kFS0a9HlhSRCtSUuZK2g4v/Breadcrumb?m=auto&t=pOaFkT9zcG6EE7Mk-6",
-            "description": ""
-          },
-          "cssParts": [
-            {
-              "description": "The component's base wrapper.",
-              "name": "breadcrumb-item-base",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "The container for start, default, and end slot.",
-              "name": "breadcrumb-item-control",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "The separator between breadcrumb items.",
-              "name": "breadcrumb-item-separator",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "The container for the default slot.",
-              "name": "content",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "The container for the 'end' slot.",
-              "name": "end",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "The container for the 'start' slot.",
-              "name": "start",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the component is ready.",
-              "name": "ready",
-              "inheritedFrom": {
-                "name": "CharmElement",
-                "module": "src/base/charm-element/charm-element.ts"
-              }
-            }
-          ],
-          "slots": [
-            {
-              "description": "Breadcrumb item's content.",
-              "name": "",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "A presentational suffix icon or similar element.",
-              "name": "end",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "A separator between breadcrumb items.",
-              "name": "separator",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            },
-            {
-              "description": "A presentational prefix icon or similar element.",
-              "name": "start",
-              "inheritedFrom": {
-                "name": "CoreBreadcrumbItem"
-              }
-            }
-          ],
-          "modulePath": "C:/dev/GitHub/charm-fui/src/components/breadcrumb-item/breadcrumb-item.ts"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "FluentBreadcrumbItem",
-            "module": "C:/dev/GitHub/charm-fui/src/components/breadcrumb-item/breadcrumb-item.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "FluentBreadcrumbItem",
-          "declaration": {
-            "name": "FluentBreadcrumbItem",
-            "module": "C:/dev/GitHub/charm-fui/src/components/breadcrumb-item/breadcrumb-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "C:/dev/GitHub/charm-fui/src/components/button/button.ts",
       "declarations": [
         {
@@ -2230,499 +1202,6 @@
           "declaration": {
             "name": "FluentButton",
             "module": "C:/dev/GitHub/charm-fui/src/components/button/button.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "C:/dev/GitHub/charm-fui/src/components/carousel-nav/carousel-nav.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A Carousel navigation component contains the controls for navigating through carousel items.",
-          "name": "FluentCarouselNav",
-          "cssProperties": [
-            {
-              "description": "The background color of the navigation container.",
-              "name": "--nav-background-color"
-            },
-            {
-              "description": "The border radius of the navigation container.",
-              "name": "--nav-border-radius"
-            },
-            {
-              "description": "The padding of the navigation container.",
-              "name": "--nav-padding"
-            },
-            {
-              "description": "The gap between navigation items.",
-              "name": "--nav-item-gap"
-            },
-            {
-              "description": "The color of inactive pip indicators.",
-              "name": "--pip-color"
-            },
-            {
-              "description": "The color of the active pip indicator.",
-              "name": "--pip-active-color"
-            },
-            {
-              "description": "The width and height of inactive thumbnail indicators.",
-              "name": "--thumbnail-size"
-            },
-            {
-              "description": "The width and height of the active thumbnail indicator.",
-              "name": "--thumbnail-active-size"
-            },
-            {
-              "description": "The border radius of thumbnail indicators.",
-              "name": "--thumbnail-border-radius"
-            },
-            {
-              "description": "The background color of the active letter/number token and large pip. *",
-              "name": "--token-active-background"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The container for the navigation items.",
-              "name": "nav-container"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "activeIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "public",
-              "default": "0",
-              "attribute": "activeIndex"
-            },
-            {
-              "kind": "field",
-              "name": "baseName",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "public",
-              "static": true,
-              "default": "'carousel-nav'"
-            },
-            {
-              "kind": "field",
-              "name": "dependencies",
-              "type": {
-                "text": "(typeof CharmElement)[]"
-              },
-              "privacy": "public",
-              "static": true,
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "getButtonsTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getItemsTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getLetterTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getNavTemplate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getNumberTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getPipClassName",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "includeAdjacent",
-                  "default": "true"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getPipsCompactTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getPipsTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getSelectTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "items",
-                  "type": {
-                    "text": "FluentCarouselItem[]"
-                  }
-                },
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getThumbnailsTemplate",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "activeIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "goTo",
-              "type": {
-                "text": "(index: number) => void"
-              },
-              "privacy": "public",
-              "attribute": "goTo"
-            },
-            {
-              "kind": "field",
-              "name": "items",
-              "type": {
-                "text": "FluentCarouselItem[]"
-              },
-              "privacy": "public",
-              "default": "[]",
-              "attribute": "items"
-            },
-            {
-              "kind": "field",
-              "name": "navType",
-              "type": {
-                "text": "NavType"
-              },
-              "privacy": "public",
-              "default": "'pips'",
-              "description": "The type of navigation for the carousel.",
-              "attribute": "nav-type",
-              "reflects": true,
-              "parsedType": {
-                "text": "'number' | 'pips' | 'thumbnails' | 'pips-large' | 'pips-compact' | 'letter' | 'buttons' | 'select'"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "onNavKeydown",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "onSelectedInputChange",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "FocusEvent"
-                  }
-                },
-                {
-                  "name": "itemCount",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "thumbnails",
-              "type": {
-                "text": "HTMLElement[]"
-              },
-              "privacy": "protected",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "privacy": "public",
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "attribute": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "scope",
-              "type": {
-                "text": "any"
-              },
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "activeIndex",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "fieldName": "activeIndex",
-              "propName": "activeindex"
-            },
-            {
-              "name": "goTo",
-              "type": {
-                "text": "(index: number) => void"
-              },
-              "fieldName": "goTo",
-              "propName": "goto"
-            },
-            {
-              "name": "items",
-              "type": {
-                "text": "FluentCarouselItem[]"
-              },
-              "default": "[]",
-              "fieldName": "items",
-              "propName": "items"
-            },
-            {
-              "name": "nav-type",
-              "type": {
-                "text": "NavType"
-              },
-              "default": "'pips'",
-              "description": "The type of navigation for the carousel.",
-              "fieldName": "navType",
-              "parsedType": {
-                "text": "'number' | 'pips' | 'thumbnails' | 'pips-large' | 'pips-compact' | 'letter' | 'buttons' | 'select'"
-              },
-              "propName": "navType"
-            },
-            {
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "fieldName": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              },
-              "propName": "dir"
-            }
-          ],
-          "superclass": {
-            "name": "CharmElement",
-            "package": "@charm-ux/core"
-          },
-          "tagName": "fui-carousel-nav",
-          "customElement": true,
-          "since": {
-            "name": "1.0.0",
-            "description": ""
-          },
-          "figma": {
-            "name": "https://www.figma.com/design/sYs7FK5EFbIxedSGbGIZQa/Carousel?m=auto",
-            "description": ""
-          },
-          "dependencies": [
-            {
-              "name": "button",
-              "description": ""
-            },
-            {
-              "name": "input",
-              "description": ""
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the component is ready.",
-              "name": "ready",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            }
-          ],
-          "modulePath": "C:/dev/GitHub/charm-fui/src/components/carousel-nav/carousel-nav.ts"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "FluentCarouselNav",
-            "module": "C:/dev/GitHub/charm-fui/src/components/carousel-nav/carousel-nav.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "FluentCarouselNav",
-          "declaration": {
-            "name": "FluentCarouselNav",
-            "module": "C:/dev/GitHub/charm-fui/src/components/carousel-nav/carousel-nav.ts"
           }
         }
       ]
@@ -17589,6 +16068,1034 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A badge is a small component typically used in user interfaces to convey additional information or status in a compact visual form.",
+          "name": "FluentBadge",
+          "cssParts": [
+            {
+              "description": "The status icon of the badge.",
+              "name": "badge-icon"
+            },
+            {
+              "description": "The component's base wrapper.",
+              "name": "badge-base",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "appearance",
+              "type": {
+                "text": "'filled' | 'ghost' | 'outline' | 'tint'"
+              },
+              "privacy": "public",
+              "default": "'filled'",
+              "description": "Determines the visual appearance of the badge.",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "badgeTemplate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              },
+              "description": "Generates the HTML template for badge."
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "'brand' | 'danger' | 'important' | 'informative' | 'severe' | 'subtle' | 'success' | 'warning' | undefined"
+              },
+              "privacy": "public",
+              "description": "Determines the background color of the badge.",
+              "attribute": "color",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "type": {
+                "text": "(typeof CharmElement)[]"
+              },
+              "privacy": "public",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "iconTemplate",
+              "privacy": "protected",
+              "description": "Generates the HTML template for the status icon."
+            },
+            {
+              "kind": "field",
+              "name": "outOfOffice",
+              "type": {
+                "text": "boolean | undefined"
+              },
+              "privacy": "public",
+              "description": "Determines presence out-of-office state.",
+              "attribute": "out-of-office",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'circular' | 'rounded' | 'square' | undefined"
+              },
+              "privacy": "public",
+              "description": "Determines the shape of the badge.",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | undefined"
+              },
+              "privacy": "public",
+              "description": "Determines the size of the badge.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "privacy": "public",
+              "description": "Determines status visual rendering of badge.",
+              "attribute": "status",
+              "reflects": true,
+              "parsedType": {
+                "text": "undefined | 'available' | 'away' | 'blocked' | 'busy' | 'do-not-disturb' | 'offline' | 'out-of-office' | 'unknown' | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "statusIcon",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "status",
+                  "type": {
+                    "text": "BadgeStatus"
+                  },
+                  "parsedType": {
+                    "text": "undefined | 'available' | 'away' | 'blocked' | 'busy' | 'do-not-disturb' | 'offline' | 'out-of-office' | 'unknown'"
+                  }
+                }
+              ],
+              "description": "Determines the name of the icon based on the status."
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "'badge'",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "appearance",
+              "type": {
+                "text": "'filled' | 'ghost' | 'outline' | 'tint'"
+              },
+              "default": "'filled'",
+              "description": "Determines the visual appearance of the badge.",
+              "fieldName": "appearance",
+              "propName": "appearance"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "'brand' | 'danger' | 'important' | 'informative' | 'severe' | 'subtle' | 'success' | 'warning' | undefined"
+              },
+              "description": "Determines the background color of the badge.",
+              "fieldName": "color",
+              "propName": "color"
+            },
+            {
+              "name": "out-of-office",
+              "type": {
+                "text": "boolean | undefined"
+              },
+              "description": "Determines presence out-of-office state.",
+              "fieldName": "outOfOffice",
+              "propName": "outOfOffice"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'circular' | 'rounded' | 'square' | undefined"
+              },
+              "description": "Determines the shape of the badge.",
+              "fieldName": "shape",
+              "propName": "shape"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | undefined"
+              },
+              "description": "Determines the size of the badge.",
+              "fieldName": "size",
+              "propName": "size"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "description": "Determines status visual rendering of badge.",
+              "fieldName": "status",
+              "parsedType": {
+                "text": "undefined | 'available' | 'away' | 'blocked' | 'busy' | 'do-not-disturb' | 'offline' | 'out-of-office' | 'unknown' | undefined"
+              },
+              "propName": "status"
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              },
+              "propName": "dir"
+            }
+          ],
+          "superclass": {
+            "name": "CoreBadge",
+            "package": "@charm-ux/core"
+          },
+          "tagName": "fui-badge",
+          "customElement": true,
+          "since": {
+            "name": "1.0.0",
+            "description": ""
+          },
+          "figma": {
+            "name": "https://www.figma.com/design/e0zRO2jOws26kqpJKvOgQS/Badge?m=auto&t=pOaFkT9zcG6EE7Mk-6",
+            "description": ""
+          },
+          "dependencies": [
+            {
+              "name": "icon",
+              "description": ""
+            }
+          ],
+          "cssProperties": [
+            {
+              "description": "determines the background color.",
+              "name": "--badge-bg-color",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            },
+            {
+              "description": "determines the border color.",
+              "name": "--badge-border-color",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            },
+            {
+              "description": "override css property `--badge-shape` if customs are needed.",
+              "name": "--badge-border-radius",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            },
+            {
+              "description": "determines border style.",
+              "name": "--badge-border-style",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            },
+            {
+              "description": "determines the border.",
+              "name": "--badge-border-width",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            },
+            {
+              "description": "determines the color of the text.",
+              "name": "--badge-fg-color",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            },
+            {
+              "description": "determines the padding.",
+              "name": "--badge-padding",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            },
+            {
+              "description": "used to size the badge in relation to the font.",
+              "name": "--badge-size",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content of the badge.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "CoreBadge"
+              }
+            }
+          ],
+          "modulePath": "src/components/badge/badge.ts"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentBadge",
+            "module": "src/components/badge/badge.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentBadge",
+          "declaration": {
+            "name": "FluentBadge",
+            "module": "src/components/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/breadcrumb-item/breadcrumb-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Breadcrumb item is meant to be used with breadcrumb. Please refer to breadcrumb for more guidance.",
+          "name": "FluentBreadcrumbItem",
+          "cssProperties": [
+            {
+              "description": "The font size of the breadcrumb item.",
+              "name": "--breadcrumb-item-font-size"
+            },
+            {
+              "description": "The font weight of the breadcrumb item.",
+              "name": "--breadcrumb-item-font-weight"
+            },
+            {
+              "description": "The foreground color of the breadcrumb item.",
+              "name": "--breadcrumb-item-fg-color"
+            },
+            {
+              "description": "The background color when hovered.",
+              "name": "--breadcrumb-item-hover-bg-color"
+            },
+            {
+              "description": "The foreground color when hovered.",
+              "name": "--breadcrumb-item-hover-fg-color"
+            },
+            {
+              "description": "The background color when active.",
+              "name": "--breadcrumb-item-active-bg-color"
+            },
+            {
+              "description": "The foreground color when active.",
+              "name": "--breadcrumb-item-active-fg-color"
+            },
+            {
+              "description": "The foreground color when disabled.",
+              "name": "--breadcrumb-item-disabled-fg-color"
+            },
+            {
+              "description": "Determines the width of the control.",
+              "name": "--breadcrumb-item-control-width",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Determines margin around start/end slot and separator.",
+              "name": "--breadcrumb-item-gap",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Determines the padding of the breadcrumb item.",
+              "name": "--breadcrumb-item-padding",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Determines the width of the breadcrumb item border.",
+              "name": "--breadcrumb-item-border-width",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the background color of the breadcrumb item.",
+              "name": "--breadcrumb-item-bg-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the border color of the breadcrumb item.",
+              "name": "--breadcrumb-item-border-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the border color of the breadcrumb item when hover.",
+              "name": "--breadcrumb-item-hover-border-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the border color of the breadcrumb item when active.",
+              "name": "--breadcrumb-item-active-border-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the background color of the breadcrumb item when focus.",
+              "name": "--breadcrumb-item-focus-bg-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the border color of the breadcrumb item when focus.",
+              "name": "--breadcrumb-item-focus-border-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the foreground color of the breadcrumb item when focus.",
+              "name": "--breadcrumb-item-focus-fg-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the background color of the breadcrumb item when disabled.",
+              "name": "--breadcrumb-item-disabled-bg-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "Set the border color of the breadcrumb item when disabled.",
+              "name": "--breadcrumb-item-disabled-border-color",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "description": "Defines active state of the breadcrumb.",
+              "attribute": "active",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "type": {
+                "text": "(typeof CharmElement)[]"
+              },
+              "privacy": "public",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | undefined"
+              },
+              "privacy": "public",
+              "description": "The size of the breadcrumb.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autofocus",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "description": "Auto focuses the component on page load.",
+              "attribute": "autofocus",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              },
+              "default": "'breadcrumb-item'"
+            },
+            {
+              "kind": "method",
+              "name": "breadcrumbItemControlTemplate",
+              "privacy": "protected",
+              "description": "Generates the HTML template for the control.",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "breadcrumbItemSeparatorTemplate",
+              "privacy": "protected",
+              "description": "Generates the HTML template for the separator.",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "breadcrumbItemTemplate",
+              "privacy": "protected",
+              "description": "Generates the HTML template for the breadcrumb item.",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "'page' | 'step' | undefined"
+              },
+              "privacy": "public",
+              "description": "Sets `aria-current` on the div.",
+              "attribute": "current",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "focusableEventOptions",
+              "type": {
+                "text": "CustomEventInit"
+              },
+              "privacy": "protected",
+              "default": "{}",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hadFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleBlur",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleFocus",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "public",
+              "description": "When set, the underlying button will be rendered as an `<a>` with this `href`\ninstead of a `<button>`.",
+              "attribute": "href",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "referrerPolicy",
+              "type": {
+                "text": "| 'no-referrer'\n    | 'no-referrer-when-downgrade'\n    | 'origin'\n    | 'origin-when-cross-origin'\n    | 'same-origin'\n    | 'strict-origin'\n    | 'strict-origin-when-cross-origin'\n    | 'unsafe-url'\n    | (string & {})"
+              },
+              "privacy": "public",
+              "default": "'strict-origin-when-cross-origin'",
+              "description": "Defining which referrer is sent when fetching the resource.\nOnly applies to links.",
+              "attribute": "referrerpolicy",
+              "parsedType": {
+                "text": "'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url' | (string & {})"
+              },
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "separator",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "true",
+              "description": "When true, will render the separator content.",
+              "attribute": "separator",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "'_blank' | '_parent' | '_self' | '_top' | (string & {}) | undefined"
+              },
+              "privacy": "public",
+              "description": "Tells the browser where to open the link. Only used when `href` is set.",
+              "attribute": "target",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "useBlurHandler",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "useFocusHandler",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines active state of the breadcrumb.",
+              "fieldName": "active",
+              "propName": "active"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | undefined"
+              },
+              "description": "The size of the breadcrumb.",
+              "fieldName": "size",
+              "propName": "size"
+            },
+            {
+              "name": "autofocus",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Auto focuses the component on page load.",
+              "fieldName": "autofocus",
+              "inheritedFrom": {
+                "name": "CharmFocusableElement",
+                "module": "src/base/focusable-element/charm-focusable-element.ts"
+              },
+              "propName": "autofocus"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "'page' | 'step' | undefined"
+              },
+              "description": "Sets `aria-current` on the div.",
+              "fieldName": "current",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              },
+              "propName": "current"
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              },
+              "propName": "dir"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "When set, the underlying button will be rendered as an `<a>` with this `href`\ninstead of a `<button>`.",
+              "fieldName": "href",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              },
+              "propName": "href"
+            },
+            {
+              "name": "referrerpolicy",
+              "type": {
+                "text": "| 'no-referrer'\n    | 'no-referrer-when-downgrade'\n    | 'origin'\n    | 'origin-when-cross-origin'\n    | 'same-origin'\n    | 'strict-origin'\n    | 'strict-origin-when-cross-origin'\n    | 'unsafe-url'\n    | (string & {})"
+              },
+              "default": "'strict-origin-when-cross-origin'",
+              "description": "Defining which referrer is sent when fetching the resource.\nOnly applies to links.",
+              "fieldName": "referrerPolicy",
+              "parsedType": {
+                "text": "'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url' | (string & {})"
+              },
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              },
+              "propName": "referrerpolicy"
+            },
+            {
+              "name": "separator",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "When true, will render the separator content.",
+              "fieldName": "separator",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              },
+              "propName": "separator"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "'_blank' | '_parent' | '_self' | '_top' | (string & {}) | undefined"
+              },
+              "description": "Tells the browser where to open the link. Only used when `href` is set.",
+              "fieldName": "target",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              },
+              "propName": "target"
+            }
+          ],
+          "superclass": {
+            "name": "CoreBreadcrumbItem",
+            "package": "@charm-ux/core"
+          },
+          "tagName": "fui-breadcrumb-item",
+          "customElement": true,
+          "since": {
+            "name": "1.0.0",
+            "description": ""
+          },
+          "figma": {
+            "name": "https://www.figma.com/design/kFS0a9HlhSRCtSUuZK2g4v/Breadcrumb?m=auto&t=pOaFkT9zcG6EE7Mk-6",
+            "description": ""
+          },
+          "cssParts": [
+            {
+              "description": "The component's base wrapper.",
+              "name": "breadcrumb-item-base",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "The container for start, default, and end slot.",
+              "name": "breadcrumb-item-control",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "The separator between breadcrumb items.",
+              "name": "breadcrumb-item-separator",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "The container for the default slot.",
+              "name": "content",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "The container for the 'end' slot.",
+              "name": "end",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "The container for the 'start' slot.",
+              "name": "start",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement",
+                "module": "src/base/charm-element/charm-element.ts"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "description": "Breadcrumb item's content.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "A presentational suffix icon or similar element.",
+              "name": "end",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "A separator between breadcrumb items.",
+              "name": "separator",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            },
+            {
+              "description": "A presentational prefix icon or similar element.",
+              "name": "start",
+              "inheritedFrom": {
+                "name": "CoreBreadcrumbItem"
+              }
+            }
+          ],
+          "modulePath": "src/components/breadcrumb-item/breadcrumb-item.ts"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentBreadcrumbItem",
+            "module": "src/components/breadcrumb-item/breadcrumb-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentBreadcrumbItem",
+          "declaration": {
+            "name": "FluentBreadcrumbItem",
+            "module": "src/components/breadcrumb-item/breadcrumb-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/breadcrumb/breadcrumb.ts",
       "declarations": [
         {
@@ -19825,6 +19332,499 @@
           "declaration": {
             "name": "FluentCarouselItem",
             "module": "src/components/carousel-item/carousel-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/carousel-nav/carousel-nav.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A Carousel navigation component contains the controls for navigating through carousel items.",
+          "name": "FluentCarouselNav",
+          "cssProperties": [
+            {
+              "description": "The background color of the navigation container.",
+              "name": "--nav-background-color"
+            },
+            {
+              "description": "The border radius of the navigation container.",
+              "name": "--nav-border-radius"
+            },
+            {
+              "description": "The padding of the navigation container.",
+              "name": "--nav-padding"
+            },
+            {
+              "description": "The gap between navigation items.",
+              "name": "--nav-item-gap"
+            },
+            {
+              "description": "The color of inactive pip indicators.",
+              "name": "--pip-color"
+            },
+            {
+              "description": "The color of the active pip indicator.",
+              "name": "--pip-active-color"
+            },
+            {
+              "description": "The width and height of inactive thumbnail indicators.",
+              "name": "--thumbnail-size"
+            },
+            {
+              "description": "The width and height of the active thumbnail indicator.",
+              "name": "--thumbnail-active-size"
+            },
+            {
+              "description": "The border radius of thumbnail indicators.",
+              "name": "--thumbnail-border-radius"
+            },
+            {
+              "description": "The background color of the active letter/number token and large pip. *",
+              "name": "--token-active-background"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The container for the navigation items.",
+              "name": "nav-container"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "activeIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "public",
+              "default": "0",
+              "attribute": "activeIndex"
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "'carousel-nav'"
+            },
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "type": {
+                "text": "(typeof CharmElement)[]"
+              },
+              "privacy": "public",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "getButtonsTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getItemsTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getLetterTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getNavTemplate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getNumberTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getPipClassName",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "includeAdjacent",
+                  "default": "true"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getPipsCompactTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getPipsTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getSelectTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "FluentCarouselItem[]"
+                  }
+                },
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getThumbnailsTemplate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "activeIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "goTo",
+              "type": {
+                "text": "(index: number) => void"
+              },
+              "privacy": "public",
+              "attribute": "goTo"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "FluentCarouselItem[]"
+              },
+              "privacy": "public",
+              "default": "[]",
+              "attribute": "items"
+            },
+            {
+              "kind": "field",
+              "name": "navType",
+              "type": {
+                "text": "NavType"
+              },
+              "privacy": "public",
+              "default": "'pips'",
+              "description": "The type of navigation for the carousel.",
+              "attribute": "nav-type",
+              "reflects": true,
+              "parsedType": {
+                "text": "'number' | 'pips' | 'thumbnails' | 'pips-large' | 'pips-compact' | 'letter' | 'buttons' | 'select'"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "onNavKeydown",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onSelectedInputChange",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                },
+                {
+                  "name": "itemCount",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "thumbnails",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "privacy": "protected",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "activeIndex",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "activeIndex",
+              "propName": "activeindex"
+            },
+            {
+              "name": "goTo",
+              "type": {
+                "text": "(index: number) => void"
+              },
+              "fieldName": "goTo",
+              "propName": "goto"
+            },
+            {
+              "name": "items",
+              "type": {
+                "text": "FluentCarouselItem[]"
+              },
+              "default": "[]",
+              "fieldName": "items",
+              "propName": "items"
+            },
+            {
+              "name": "nav-type",
+              "type": {
+                "text": "NavType"
+              },
+              "default": "'pips'",
+              "description": "The type of navigation for the carousel.",
+              "fieldName": "navType",
+              "parsedType": {
+                "text": "'number' | 'pips' | 'thumbnails' | 'pips-large' | 'pips-compact' | 'letter' | 'buttons' | 'select'"
+              },
+              "propName": "navType"
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              },
+              "propName": "dir"
+            }
+          ],
+          "superclass": {
+            "name": "CharmElement",
+            "package": "@charm-ux/core"
+          },
+          "tagName": "fui-carousel-nav",
+          "customElement": true,
+          "since": {
+            "name": "1.0.0",
+            "description": ""
+          },
+          "figma": {
+            "name": "https://www.figma.com/design/sYs7FK5EFbIxedSGbGIZQa/Carousel?m=auto",
+            "description": ""
+          },
+          "dependencies": [
+            {
+              "name": "button",
+              "description": ""
+            },
+            {
+              "name": "input",
+              "description": ""
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "modulePath": "src/components/carousel-nav/carousel-nav.ts"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentCarouselNav",
+            "module": "src/components/carousel-nav/carousel-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentCarouselNav",
+          "declaration": {
+            "name": "FluentCarouselNav",
+            "module": "src/components/carousel-nav/carousel-nav.ts"
           }
         }
       ]
