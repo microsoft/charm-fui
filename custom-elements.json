@@ -20294,6 +20294,86 @@
     },
     {
       "kind": "javascript-module",
+      "path": "scripts/copy-assets.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "scripts/make-kitchen-sink.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "scripts/make-themes.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/components/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/project-config.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/themes/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createScope",
+          "declaration": {
+            "name": "createScope",
+            "package": "@charm-ux/core"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HasSlotController",
+          "declaration": {
+            "name": "HasSlotController",
+            "package": "@charm-ux/core"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/project-config.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "project",
+          "declaration": {
+            "name": "project",
+            "module": "src/project-config.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "react/FluentAccordion.js",
       "declarations": [
         {
@@ -22069,86 +22149,6 @@
           "declaration": {
             "name": "useEventListener",
             "module": "react/react-utils.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/copy-assets.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/make-kitchen-sink.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/make-themes.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/components/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/project-config.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/themes/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "createScope",
-          "declaration": {
-            "name": "createScope",
-            "package": "@charm-ux/core"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "HasSlotController",
-          "declaration": {
-            "name": "HasSlotController",
-            "package": "@charm-ux/core"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/project-config.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "project",
-          "declaration": {
-            "name": "project",
-            "module": "src/project-config.ts"
           }
         }
       ]
@@ -119880,651 +119880,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/accordion/accordion.html.stories.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "Default",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => template( args, html` <fui-accordion-item> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> ` ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "DefaultOpen",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => template( args, html` <fui-accordion-item> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item open> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> ` ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "Single",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => template( args, html` <fui-accordion-item> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> ` ), args: { 'open-single': true, }, }"
-        },
-        {
-          "kind": "variable",
-          "name": "WithStartAndEndSlot",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => { return template( args, html` <fui-accordion-item> <span slot=\"heading\">With Start slot</span> Accordion Content One <span slot=\"start\" style=\"font-size: 20px;\">😀</span> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">With End slot</span> <span slot=\"end\" style=\"font-size: 20px;\">😀</span> Accordion Content Two </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">With both Start and End slot</span> <span slot=\"start\" style=\"font-size: 20px;\">😀</span> <span slot=\"end\" style=\"font-size: 20px;\">😀</span> Accordion Content Three </fui-accordion-item> ` ); }, }"
-        },
-        {
-          "kind": "variable",
-          "name": "Disabled",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => template( args, html` <fui-accordion-item disabled> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item disabled> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Five</span> Content Five </fui-accordion-item> <fui-accordion-item disabled> <span slot=\"heading\">Panel Six</span> Content Six </fui-accordion-item> ` ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "Size",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: () => html` <h3>Size small</h3> <fui-accordion size=\"small\"> <fui-accordion-item> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 3</span> <div>Accordion Panel 3</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> </fui-accordion> <h3>Size medium</h3> <fui-accordion size=\"medium\"> <fui-accordion-item> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 3</span> <div>Accordion Panel 3</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> </fui-accordion> <h3>Size large</h3> <fui-accordion size=\"large\"> <fui-accordion-item> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 3</span> <div>Accordion Panel 3</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> </fui-accordion> `, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "module": "src/components/accordion/accordion.html.stories.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Default",
-          "declaration": {
-            "name": "Default",
-            "module": "src/components/accordion/accordion.html.stories.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DefaultOpen",
-          "declaration": {
-            "name": "DefaultOpen",
-            "module": "src/components/accordion/accordion.html.stories.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Single",
-          "declaration": {
-            "name": "Single",
-            "module": "src/components/accordion/accordion.html.stories.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "WithStartAndEndSlot",
-          "declaration": {
-            "name": "WithStartAndEndSlot",
-            "module": "src/components/accordion/accordion.html.stories.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Disabled",
-          "declaration": {
-            "name": "Disabled",
-            "module": "src/components/accordion/accordion.html.stories.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Size",
-          "declaration": {
-            "name": "Size",
-            "module": "src/components/accordion/accordion.html.stories.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/accordion/accordion.react.stories.tsx",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "meta",
-          "type": {
-            "text": "Meta<typeof FluentAccordion>"
-          },
-          "default": "{ title: 'Components/Accordion', component: FluentAccordion, args: reactArgs, argTypes: reactArgTypes, parameters: { actions: { handles: events, }, }, }"
-        },
-        {
-          "kind": "variable",
-          "name": "Default",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "DefaultOpen",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem open> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "Collapsible",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), args: { collapsible: true, }, }"
-        },
-        {
-          "kind": "variable",
-          "name": "Multiple",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), args: { 'expand-mode': 'multiple', }, }"
-        },
-        {
-          "kind": "variable",
-          "name": "Navigation",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), args: { navigation: 'linear', }, }"
-        },
-        {
-          "kind": "variable",
-          "name": "DefaultOpenItems",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem expanded> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "Size",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <> <h3>Size small</h3> <FluentAccordion {...args} size=\"small\"> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> <h3>Size medium</h3> <FluentAccordion {...args} size=\"medium\"> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> <h3>Size large</h3> <FluentAccordion {...args} size=\"large\"> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> </> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "HeadingLevels",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem heading-level=\"1\"> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem heading-level=\"2\"> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem heading-level=\"3\"> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> <FluentAccordionItem heading-level=\"4\"> <span slot=\"heading\">Accordion Header 4</span>Fourth Item Content </FluentAccordionItem> </FluentAccordion> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "Disabled",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 4</span>Fourth Item Content </FluentAccordionItem> </FluentAccordion> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "ExpandIcon",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <FluentIcon slot=\"expand-icon\" name=\"add\"></FluentIcon> <FluentIcon slot=\"collapse-icon\" name=\"subtract\"></FluentIcon> </FluentAccordionItem> </FluentAccordion> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "ExpandIconPosition",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem expand-icon-position=\"end\"> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> </FluentAccordionItem> </FluentAccordion> ), }"
-        },
-        {
-          "kind": "variable",
-          "name": "WithIcon",
-          "type": {
-            "text": "Story"
-          },
-          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <FluentIcon name=\"rocket\"></FluentIcon> </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <FluentIcon name=\"rocket\" slot=\"end\"></FluentIcon> </FluentAccordionItem> </FluentAccordion> ), }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "meta",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Default",
-          "declaration": {
-            "name": "Default",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DefaultOpen",
-          "declaration": {
-            "name": "DefaultOpen",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Collapsible",
-          "declaration": {
-            "name": "Collapsible",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Multiple",
-          "declaration": {
-            "name": "Multiple",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Navigation",
-          "declaration": {
-            "name": "Navigation",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DefaultOpenItems",
-          "declaration": {
-            "name": "DefaultOpenItems",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Size",
-          "declaration": {
-            "name": "Size",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "HeadingLevels",
-          "declaration": {
-            "name": "HeadingLevels",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "Disabled",
-          "declaration": {
-            "name": "Disabled",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ExpandIcon",
-          "declaration": {
-            "name": "ExpandIcon",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ExpandIconPosition",
-          "declaration": {
-            "name": "ExpandIconPosition",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "WithIcon",
-          "declaration": {
-            "name": "WithIcon",
-            "module": "src/components/accordion/accordion.react.stories.tsx"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/accordion/accordion.styles.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "module": "src/components/accordion/accordion.styles.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/accordion/accordion.test-harness.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "FluentAccordionTests",
-          "superclass": {
-            "name": "CoreAccordionTests",
-            "package": "@charm-ux/core/dist/components/accordion/accordion.test-harness.js"
-          },
-          "members": [
-            {
-              "kind": "method",
-              "name": "runTests",
-              "parameters": [
-                {
-                  "name": "component",
-                  "description": "The default setup for the component"
-                }
-              ],
-              "description": "This method executes all of the tests defined in the `tests` property in this test harness.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "updateTests",
-              "parameters": [
-                {
-                  "name": "tests"
-                }
-              ],
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "runComponentTests",
-              "parameters": [
-                {
-                  "name": "config",
-                  "default": "this.tests",
-                  "description": "the group of tests to run for this component"
-                }
-              ],
-              "description": "Iterates over each of the tests defined in the `tests` property in this test harness and executes them.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "runTest",
-              "parameters": [
-                {
-                  "name": "test",
-                  "description": "the test object to run"
-                }
-              ],
-              "description": "Runs an individual test.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "loadComponent",
-              "parameters": [
-                {
-                  "name": "test"
-                }
-              ],
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "runTestGroup",
-              "parameters": [
-                {
-                  "name": "group",
-                  "description": "the object of tests to run"
-                }
-              ],
-              "description": "Runs a group of tests.",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "createCharmElement",
-              "parameters": [
-                {
-                  "name": "component",
-                  "description": "the component to create"
-                }
-              ],
-              "description": "Creates a new instance of the component with document.createElement. Adds a slotted trigger element to components\nthat require it.",
-              "return": {
-                "type": {
-                  "text": ""
-                }
-              },
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "component",
-              "description": "Global component reference to be used in each test. Default to a `div` to reduce optional chaining",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "tests",
-              "type": {
-                "text": "object"
-              },
-              "description": "Global test object that can be extended and overridden for each component",
-              "default": "{ base: { description: `\"${this.component.tagName.toLowerCase()}\" base`, tests: { accessibility: { description: 'should be accessible', test: async () => { // wait for initial animations to complete await aTimeout(500); await f$1(this.component).to.be.accessible({ ignoredRules: ['aria-allowed-role'], }); }, }, // attribute and property tests properties: { description: 'properties', tests: { componentAttribute: { description: 'should have an attribute that matches the component name', test: async () => { const attr = this.component.hasAttribute(project.scope.getBaseName(this.component)); f$1(attr).to.not.be.undefined; }, }, }, }, // method tests methods: { description: 'methods', tests: {}, }, // slot tests slots: { description: 'slots', tests: {}, }, // event tests events: { description: 'events', tests: { readyEvent: { description: 'should fire a custom event when the component is ready', test: async () => { const el = this.createCharmElement(this.component); const readyHandler = sinon$1.spy(); el.addEventListener('ready', readyHandler); document.body.append(el); await elementUpdated(el); f$1(readyHandler).to.be.calledOnce; document.body.removeChild(el); }, }, }, }, // interaction tests interactions: { description: 'interactions', tests: {}, }, // style tests styles: { description: 'styles', tests: { directionStyles: { description: `should not use left/right styles that don't flip in RTL`, test: async () => { // this test just scans stylesheet text content, no need to run on all browsers if (!/chrome/i.test(navigator.userAgent)) return; const match = findUnsafeDirectionalCSS(this.component); f$1(match.length, `Direction-specific styles found - ${JSON.stringify(match)}`).to.equal(0); }, }, }, }, }, }, }",
-              "inheritedFrom": {
-                "name": "CharmElementTests",
-                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "FluentAccordionTests",
-          "declaration": {
-            "name": "FluentAccordionTests",
-            "module": "src/components/accordion/accordion.test-harness.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/accordion/accordion.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "An accordion allows users to toggle the display of content by expanding or collapsing sections.",
-          "name": "FluentAccordion",
-          "members": [
-            {
-              "kind": "field",
-              "name": "styles",
-              "type": {
-                "text": "array"
-              },
-              "privacy": "public",
-              "static": true,
-              "default": "[...super.styles, styles]"
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'small' | 'medium' | 'large' | 'extra-large' | undefined"
-              },
-              "privacy": "public",
-              "description": "Sets the size of the accordion and accepts predefined size values.\nIt reflects its value to the attribute for styling purposes. The available sizes are:\n- 'small': Sets the accordion to a small size.\n- 'medium': Sets the accordion to a medium size. This is the default size.\n- 'large': Sets the accordion to a large size.\n- 'extra-large': Sets the accordion to an extra-large size."
-            },
-            {
-              "kind": "method",
-              "name": "handleOpenChange",
-              "parameters": [
-                {
-                  "name": "event"
-                }
-              ],
-              "description": "Ensures only one item is open at a time.",
-              "inheritedFrom": {
-                "name": "CoreAccordion",
-                "module": "public/react/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "accordionTemplate",
-              "description": "Generate the accordion template with declarative event handling.",
-              "inheritedFrom": {
-                "name": "CoreAccordion",
-                "module": "public/react/index.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "render",
-              "inheritedFrom": {
-                "name": "CoreAccordion",
-                "module": "public/react/index.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "openSingle",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "If set, allows only one child accordion-item to be open at a time.",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "CoreAccordion",
-                "module": "public/react/index.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "updating",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Used to prevent multiple calls to the logic when updating the `open` attribute when `openSingle` is true",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "CoreAccordion",
-                "module": "public/react/index.js"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "CoreAccordion",
-            "package": "@charm-ux/core"
-          },
-          "tagName": "fui-accordion",
-          "customElement": true,
-          "slots": [
-            {
-              "description": "The default slot where accordion items are placed.",
-              "name": "",
-              "inheritedFrom": {
-                "name": "CoreAccordion",
-                "module": "public/react/index.js"
-              }
-            }
-          ],
-          "cssProperties": [
-            {
-              "description": "Sets the border top color of the accordion.",
-              "name": "--accordion-top-border-color",
-              "inheritedFrom": {
-                "name": "CoreAccordion",
-                "module": "public/react/index.js"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "FluentAccordion",
-          "declaration": {
-            "name": "FluentAccordion",
-            "module": "src/components/accordion/accordion.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "FluentAccordion",
-            "module": "src/components/accordion/accordion.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/accordion/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/components/accordion/accordion.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/accordion-item/accordion-item.html.stories.ts",
       "declarations": [
         {
@@ -121414,6 +120769,651 @@
           "declaration": {
             "name": "*",
             "module": "src/components/accordion-item/accordion-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/accordion/accordion.html.stories.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "Default",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => template( args, html` <fui-accordion-item> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> ` ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "DefaultOpen",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => template( args, html` <fui-accordion-item> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item open> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> ` ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "Single",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => template( args, html` <fui-accordion-item> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> ` ), args: { 'open-single': true, }, }"
+        },
+        {
+          "kind": "variable",
+          "name": "WithStartAndEndSlot",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => { return template( args, html` <fui-accordion-item> <span slot=\"heading\">With Start slot</span> Accordion Content One <span slot=\"start\" style=\"font-size: 20px;\">😀</span> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">With End slot</span> <span slot=\"end\" style=\"font-size: 20px;\">😀</span> Accordion Content Two </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">With both Start and End slot</span> <span slot=\"start\" style=\"font-size: 20px;\">😀</span> <span slot=\"end\" style=\"font-size: 20px;\">😀</span> Accordion Content Three </fui-accordion-item> ` ); }, }"
+        },
+        {
+          "kind": "variable",
+          "name": "Disabled",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => template( args, html` <fui-accordion-item disabled> <span slot=\"heading\">Panel One</span> Content One </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Two</span> Content Two </fui-accordion-item> <fui-accordion-item disabled> <span slot=\"heading\">Panel Three</span> Content Three </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Four</span> Content Four </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Panel Five</span> Content Five </fui-accordion-item> <fui-accordion-item disabled> <span slot=\"heading\">Panel Six</span> Content Six </fui-accordion-item> ` ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "Size",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: () => html` <h3>Size small</h3> <fui-accordion size=\"small\"> <fui-accordion-item> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 3</span> <div>Accordion Panel 3</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> </fui-accordion> <h3>Size medium</h3> <fui-accordion size=\"medium\"> <fui-accordion-item> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 3</span> <div>Accordion Panel 3</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> </fui-accordion> <h3>Size large</h3> <fui-accordion size=\"large\"> <fui-accordion-item> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> <fui-accordion-item> <span slot=\"heading\">Accordion Header 3</span> <div>Accordion Panel 3</div> <fui-icon slot=\"start\" name=\"apps\" label=\"apps\"></fui-icon> <fui-icon slot=\"end\" name=\"apps\" label=\"apps\"></fui-icon> </fui-accordion-item> </fui-accordion> `, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "module": "src/components/accordion/accordion.html.stories.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Default",
+          "declaration": {
+            "name": "Default",
+            "module": "src/components/accordion/accordion.html.stories.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DefaultOpen",
+          "declaration": {
+            "name": "DefaultOpen",
+            "module": "src/components/accordion/accordion.html.stories.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Single",
+          "declaration": {
+            "name": "Single",
+            "module": "src/components/accordion/accordion.html.stories.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WithStartAndEndSlot",
+          "declaration": {
+            "name": "WithStartAndEndSlot",
+            "module": "src/components/accordion/accordion.html.stories.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Disabled",
+          "declaration": {
+            "name": "Disabled",
+            "module": "src/components/accordion/accordion.html.stories.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Size",
+          "declaration": {
+            "name": "Size",
+            "module": "src/components/accordion/accordion.html.stories.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/accordion/accordion.react.stories.tsx",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "meta",
+          "type": {
+            "text": "Meta<typeof FluentAccordion>"
+          },
+          "default": "{ title: 'Components/Accordion', component: FluentAccordion, args: reactArgs, argTypes: reactArgTypes, parameters: { actions: { handles: events, }, }, }"
+        },
+        {
+          "kind": "variable",
+          "name": "Default",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "DefaultOpen",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem open> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "Collapsible",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), args: { collapsible: true, }, }"
+        },
+        {
+          "kind": "variable",
+          "name": "Multiple",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), args: { 'expand-mode': 'multiple', }, }"
+        },
+        {
+          "kind": "variable",
+          "name": "Navigation",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), args: { navigation: 'linear', }, }"
+        },
+        {
+          "kind": "variable",
+          "name": "DefaultOpenItems",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem expanded> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "Size",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <> <h3>Size small</h3> <FluentAccordion {...args} size=\"small\"> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> <h3>Size medium</h3> <FluentAccordion {...args} size=\"medium\"> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> <h3>Size large</h3> <FluentAccordion {...args} size=\"large\"> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> </FluentAccordion> </> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "HeadingLevels",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem heading-level=\"1\"> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem heading-level=\"2\"> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem heading-level=\"3\"> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> <FluentAccordionItem heading-level=\"4\"> <span slot=\"heading\">Accordion Header 4</span>Fourth Item Content </FluentAccordionItem> </FluentAccordion> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "Disabled",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 1</span>First Item Content </FluentAccordionItem> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 2</span>Second Item Content </FluentAccordionItem> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 3</span>Third Item Content </FluentAccordionItem> <FluentAccordionItem disabled> <span slot=\"heading\">Accordion Header 4</span>Fourth Item Content </FluentAccordionItem> </FluentAccordion> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "ExpandIcon",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <FluentIcon slot=\"expand-icon\" name=\"add\"></FluentIcon> <FluentIcon slot=\"collapse-icon\" name=\"subtract\"></FluentIcon> </FluentAccordionItem> </FluentAccordion> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "ExpandIconPosition",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem expand-icon-position=\"end\"> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> </FluentAccordionItem> </FluentAccordion> ), }"
+        },
+        {
+          "kind": "variable",
+          "name": "WithIcon",
+          "type": {
+            "text": "Story"
+          },
+          "default": "{ render: args => ( <FluentAccordion {...args}> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 1</span> <div>Accordion Panel 1</div> <FluentIcon name=\"rocket\"></FluentIcon> </FluentAccordionItem> <FluentAccordionItem> <span slot=\"heading\">Accordion Header 2</span> <div>Accordion Panel 2</div> <FluentIcon name=\"rocket\" slot=\"end\"></FluentIcon> </FluentAccordionItem> </FluentAccordion> ), }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "meta",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Default",
+          "declaration": {
+            "name": "Default",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DefaultOpen",
+          "declaration": {
+            "name": "DefaultOpen",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Collapsible",
+          "declaration": {
+            "name": "Collapsible",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Multiple",
+          "declaration": {
+            "name": "Multiple",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Navigation",
+          "declaration": {
+            "name": "Navigation",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DefaultOpenItems",
+          "declaration": {
+            "name": "DefaultOpenItems",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Size",
+          "declaration": {
+            "name": "Size",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HeadingLevels",
+          "declaration": {
+            "name": "HeadingLevels",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "Disabled",
+          "declaration": {
+            "name": "Disabled",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ExpandIcon",
+          "declaration": {
+            "name": "ExpandIcon",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ExpandIconPosition",
+          "declaration": {
+            "name": "ExpandIconPosition",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WithIcon",
+          "declaration": {
+            "name": "WithIcon",
+            "module": "src/components/accordion/accordion.react.stories.tsx"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/accordion/accordion.styles.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "module": "src/components/accordion/accordion.styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/accordion/accordion.test-harness.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "FluentAccordionTests",
+          "superclass": {
+            "name": "CoreAccordionTests",
+            "package": "@charm-ux/core/dist/components/accordion/accordion.test-harness.js"
+          },
+          "members": [
+            {
+              "kind": "method",
+              "name": "runTests",
+              "parameters": [
+                {
+                  "name": "component",
+                  "description": "The default setup for the component"
+                }
+              ],
+              "description": "This method executes all of the tests defined in the `tests` property in this test harness.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateTests",
+              "parameters": [
+                {
+                  "name": "tests"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "runComponentTests",
+              "parameters": [
+                {
+                  "name": "config",
+                  "default": "this.tests",
+                  "description": "the group of tests to run for this component"
+                }
+              ],
+              "description": "Iterates over each of the tests defined in the `tests` property in this test harness and executes them.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "runTest",
+              "parameters": [
+                {
+                  "name": "test",
+                  "description": "the test object to run"
+                }
+              ],
+              "description": "Runs an individual test.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "loadComponent",
+              "parameters": [
+                {
+                  "name": "test"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "runTestGroup",
+              "parameters": [
+                {
+                  "name": "group",
+                  "description": "the object of tests to run"
+                }
+              ],
+              "description": "Runs a group of tests.",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createCharmElement",
+              "parameters": [
+                {
+                  "name": "component",
+                  "description": "the component to create"
+                }
+              ],
+              "description": "Creates a new instance of the component with document.createElement. Adds a slotted trigger element to components\nthat require it.",
+              "return": {
+                "type": {
+                  "text": ""
+                }
+              },
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "component",
+              "description": "Global component reference to be used in each test. Default to a `div` to reduce optional chaining",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tests",
+              "type": {
+                "text": "object"
+              },
+              "description": "Global test object that can be extended and overridden for each component",
+              "default": "{ base: { description: `\"${this.component.tagName.toLowerCase()}\" base`, tests: { accessibility: { description: 'should be accessible', test: async () => { // wait for initial animations to complete await aTimeout(500); await f$1(this.component).to.be.accessible({ ignoredRules: ['aria-allowed-role'], }); }, }, // attribute and property tests properties: { description: 'properties', tests: { componentAttribute: { description: 'should have an attribute that matches the component name', test: async () => { const attr = this.component.hasAttribute(project.scope.getBaseName(this.component)); f$1(attr).to.not.be.undefined; }, }, }, }, // method tests methods: { description: 'methods', tests: {}, }, // slot tests slots: { description: 'slots', tests: {}, }, // event tests events: { description: 'events', tests: { readyEvent: { description: 'should fire a custom event when the component is ready', test: async () => { const el = this.createCharmElement(this.component); const readyHandler = sinon$1.spy(); el.addEventListener('ready', readyHandler); document.body.append(el); await elementUpdated(el); f$1(readyHandler).to.be.calledOnce; document.body.removeChild(el); }, }, }, }, // interaction tests interactions: { description: 'interactions', tests: {}, }, // style tests styles: { description: 'styles', tests: { directionStyles: { description: `should not use left/right styles that don't flip in RTL`, test: async () => { // this test just scans stylesheet text content, no need to run on all browsers if (!/chrome/i.test(navigator.userAgent)) return; const match = findUnsafeDirectionalCSS(this.component); f$1(match.length, `Direction-specific styles found - ${JSON.stringify(match)}`).to.equal(0); }, }, }, }, }, }, }",
+              "inheritedFrom": {
+                "name": "CharmElementTests",
+                "module": "cdn/charm-element.test-harness-DBwiA43Q.js"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FluentAccordionTests",
+          "declaration": {
+            "name": "FluentAccordionTests",
+            "module": "src/components/accordion/accordion.test-harness.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/accordion/accordion.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An accordion allows users to toggle the display of content by expanding or collapsing sections.",
+          "name": "FluentAccordion",
+          "members": [
+            {
+              "kind": "field",
+              "name": "styles",
+              "type": {
+                "text": "array"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "[...super.styles, styles]"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium' | 'large' | 'extra-large' | undefined"
+              },
+              "privacy": "public",
+              "description": "Sets the size of the accordion and accepts predefined size values.\nIt reflects its value to the attribute for styling purposes. The available sizes are:\n- 'small': Sets the accordion to a small size.\n- 'medium': Sets the accordion to a medium size. This is the default size.\n- 'large': Sets the accordion to a large size.\n- 'extra-large': Sets the accordion to an extra-large size."
+            },
+            {
+              "kind": "method",
+              "name": "handleOpenChange",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "description": "Ensures only one item is open at a time.",
+              "inheritedFrom": {
+                "name": "CoreAccordion",
+                "module": "public/react/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "accordionTemplate",
+              "description": "Generate the accordion template with declarative event handling.",
+              "inheritedFrom": {
+                "name": "CoreAccordion",
+                "module": "public/react/index.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "render",
+              "inheritedFrom": {
+                "name": "CoreAccordion",
+                "module": "public/react/index.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "openSingle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "If set, allows only one child accordion-item to be open at a time.",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "CoreAccordion",
+                "module": "public/react/index.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "updating",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Used to prevent multiple calls to the logic when updating the `open` attribute when `openSingle` is true",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "CoreAccordion",
+                "module": "public/react/index.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "CoreAccordion",
+            "package": "@charm-ux/core"
+          },
+          "tagName": "fui-accordion",
+          "customElement": true,
+          "slots": [
+            {
+              "description": "The default slot where accordion items are placed.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "CoreAccordion",
+                "module": "public/react/index.js"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "description": "Sets the border top color of the accordion.",
+              "name": "--accordion-top-border-color",
+              "inheritedFrom": {
+                "name": "CoreAccordion",
+                "module": "public/react/index.js"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FluentAccordion",
+          "declaration": {
+            "name": "FluentAccordion",
+            "module": "src/components/accordion/accordion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentAccordion",
+            "module": "src/components/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/accordion/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/components/accordion/accordion.js"
           }
         }
       ]
