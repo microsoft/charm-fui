@@ -20294,86 +20294,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "scripts/copy-assets.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/make-kitchen-sink.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "scripts/make-themes.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/components/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/project-config.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/themes/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "createScope",
-          "declaration": {
-            "name": "createScope",
-            "package": "@charm-ux/core"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "HasSlotController",
-          "declaration": {
-            "name": "HasSlotController",
-            "package": "@charm-ux/core"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/project-config.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "project",
-          "declaration": {
-            "name": "project",
-            "module": "src/project-config.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "react/FluentAccordion.js",
       "declarations": [
         {
@@ -22149,6 +22069,86 @@
           "declaration": {
             "name": "useEventListener",
             "module": "react/react-utils.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "scripts/copy-assets.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "scripts/make-kitchen-sink.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "scripts/make-themes.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/components/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/project-config.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/themes/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createScope",
+          "declaration": {
+            "name": "createScope",
+            "package": "@charm-ux/core"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HasSlotController",
+          "declaration": {
+            "name": "HasSlotController",
+            "package": "@charm-ux/core"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/project-config.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "project",
+          "declaration": {
+            "name": "project",
+            "module": "src/project-config.ts"
           }
         }
       ]
