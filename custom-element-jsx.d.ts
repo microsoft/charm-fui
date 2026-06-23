@@ -1,23 +1,43 @@
+import type { FluentBadge } from "./react/FluentBadge.d.ts";
+import type { FluentBreadcrumbItem } from "./react/FluentBreadcrumbItem.d.ts";
+import type { FluentButton } from "./react/FluentButton.d.ts";
+import type { FluentCarouselItem } from "./react/FluentCarouselItem.d.ts";
+import type { FluentCarouselNav } from "./react/FluentCarouselNav.d.ts";
+import type { FluentChainOfThoughtIndicator } from "./react/FluentChainOfThoughtIndicator.d.ts";
+import type { FluentComboboxOptionGroup } from "./react/FluentComboboxOptionGroup.d.ts";
+import type { FluentComboboxOption } from "./react/FluentComboboxOption.d.ts";
+import type { FluentDivider } from "./react/FluentDivider.d.ts";
+import type { FluentFeedbackButtons } from "./react/FluentFeedbackButtons.d.ts";
+import type { FluentIcon, IconErrorEvent } from "./react/FluentIcon.d.ts";
+import type { FluentInput } from "./react/FluentInput.d.ts";
+import type { FluentMenuItem } from "./react/FluentMenuItem.d.ts";
+import type {
+  FluentMenu,
+  MenuRequestCloseEvent,
+} from "./react/FluentMenu.d.ts";
+import type { FluentPopOver } from "./react/FluentPopOver.d.ts";
+import type { FluentProgressBar } from "./react/FluentProgressBar.d.ts";
+import type {
+  FluentPushPane,
+  PushPaneRequestCloseEvent,
+} from "./react/FluentPushPane.d.ts";
+import type { FluentRadio } from "./react/FluentRadio.d.ts";
+import type { FluentSkeleton } from "./react/FluentSkeleton.d.ts";
+import type { FluentSpinner } from "./react/FluentSpinner.d.ts";
+import type { FluentTooltip } from "./react/FluentTooltip.d.ts";
+import type { FluentTreeItem } from "./react/FluentTreeItem.d.ts";
 import type { FluentAccordionItem } from "./react/FluentAccordionItem.d.ts";
 import type { FluentAccordion } from "./react/FluentAccordion.d.ts";
 import type { FluentAiChat } from "./react/FluentAiChat.d.ts";
 import type { FluentAvatar } from "./react/FluentAvatar.d.ts";
-import type { FluentBadge } from "./react/FluentBadge.d.ts";
-import type { FluentBreadcrumbItem } from "./react/FluentBreadcrumbItem.d.ts";
 import type { FluentBreadcrumb } from "./react/FluentBreadcrumb.d.ts";
 import type { FluentButtonGroupOverflow } from "./react/FluentButtonGroupOverflow.d.ts";
 import type { FluentButtonGroup } from "./react/FluentButtonGroup.d.ts";
-import type { FluentButton } from "./react/FluentButton.d.ts";
 import type { FluentCard } from "./react/FluentCard.d.ts";
-import type { FluentCarouselItem } from "./react/FluentCarouselItem.d.ts";
-import type { FluentCarouselNav } from "./react/FluentCarouselNav.d.ts";
 import type { FluentCarousel } from "./react/FluentCarousel.d.ts";
-import type { FluentChainOfThoughtIndicator } from "./react/FluentChainOfThoughtIndicator.d.ts";
 import type { FluentChainOfThoughtItem } from "./react/FluentChainOfThoughtItem.d.ts";
 import type { FluentChainOfThought } from "./react/FluentChainOfThought.d.ts";
 import type { FluentCheckbox } from "./react/FluentCheckbox.d.ts";
-import type { FluentComboboxOptionGroup } from "./react/FluentComboboxOptionGroup.d.ts";
-import type { FluentComboboxOption } from "./react/FluentComboboxOption.d.ts";
 import type { FluentCombobox } from "./react/FluentCombobox.d.ts";
 import type { FluentDataGrid } from "./react/FluentDataGrid.d.ts";
 import type {
@@ -25,37 +45,19 @@ import type {
   DialogRequestCloseEvent,
 } from "./react/FluentDialog.d.ts";
 import type { FluentDisclosure } from "./react/FluentDisclosure.d.ts";
-import type { FluentDivider } from "./react/FluentDivider.d.ts";
 import type { FluentDrawer } from "./react/FluentDrawer.d.ts";
-import type { FluentFeedbackButtons } from "./react/FluentFeedbackButtons.d.ts";
-import type { FluentIcon, IconErrorEvent } from "./react/FluentIcon.d.ts";
-import type { FluentInput } from "./react/FluentInput.d.ts";
 import type { FluentMenuGroup } from "./react/FluentMenuGroup.d.ts";
-import type { FluentMenuItem } from "./react/FluentMenuItem.d.ts";
-import type {
-  FluentMenu,
-  MenuRequestCloseEvent,
-} from "./react/FluentMenu.d.ts";
 import type { FluentMessageBar } from "./react/FluentMessageBar.d.ts";
 import type { FluentNavHeading } from "./react/FluentNavHeading.d.ts";
 import type { FluentNavItem } from "./react/FluentNavItem.d.ts";
 import type { FluentOverflow } from "./react/FluentOverflow.d.ts";
 import type { FluentPersona } from "./react/FluentPersona.d.ts";
-import type { FluentPopOver } from "./react/FluentPopOver.d.ts";
-import type { FluentProgressBar } from "./react/FluentProgressBar.d.ts";
-import type {
-  FluentPushPane,
-  PushPaneRequestCloseEvent,
-} from "./react/FluentPushPane.d.ts";
 import type { FluentRadioGroup } from "./react/FluentRadioGroup.d.ts";
-import type { FluentRadio } from "./react/FluentRadio.d.ts";
 import type { FluentScopedStyles } from "./react/FluentScopedStyles.d.ts";
 import type { FluentSearchBox } from "./react/FluentSearchBox.d.ts";
 import type { FluentSelect } from "./react/FluentSelect.d.ts";
 import type { FluentSideNav } from "./react/FluentSideNav.d.ts";
-import type { FluentSkeleton } from "./react/FluentSkeleton.d.ts";
 import type { FluentSlider } from "./react/FluentSlider.d.ts";
-import type { FluentSpinner } from "./react/FluentSpinner.d.ts";
 import type { FluentSwitch } from "./react/FluentSwitch.d.ts";
 import type { FluentTabPanel } from "./react/FluentTabPanel.d.ts";
 import type { FluentTab } from "./react/FluentTab.d.ts";
@@ -64,8 +66,6 @@ import type { FluentTag } from "./react/FluentTag.d.ts";
 import type { FluentTeachingPopover } from "./react/FluentTeachingPopover.d.ts";
 import type { FluentTextArea } from "./react/FluentTextArea.d.ts";
 import type { FluentToolbar } from "./react/FluentToolbar.d.ts";
-import type { FluentTooltip } from "./react/FluentTooltip.d.ts";
-import type { FluentTreeItem } from "./react/FluentTreeItem.d.ts";
 import type { FluentTree } from "./react/FluentTree.d.ts";
 
 /**
@@ -148,6 +148,1682 @@ type BaseProps<T extends HTMLElement> = {
 };
 
 type BaseEvents = {};
+
+/** `FluentBadge` component event */
+export type FluentBadgeElementEvent<E = Event> = TypedEvent<FluentBadge, E>;
+
+export type FluentBadgeProps = {
+  /** Determines the visual appearance of the badge. */
+  appearance?: FluentBadge["appearance"];
+  /** Determines the background color of the badge. */
+  color?: FluentBadge["color"];
+  /** Determines presence out-of-office state. */
+  "out-of-office"?: FluentBadge["outOfOffice"];
+  /** Determines presence out-of-office state. */
+  outOfOffice?: FluentBadge["outOfOffice"];
+  /** Determines the shape of the badge. */
+  shape?: FluentBadge["shape"];
+  /** Determines the size of the badge. */
+  size?: FluentBadge["size"];
+  /** Determines status visual rendering of badge. */
+  status?: FluentBadge["status"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentBadge["dir"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentBadgeElementEvent) => void;
+};
+
+export type FluentBadgeSolidJsProps = {
+  /** Determines the visual appearance of the badge. */
+  "prop:appearance"?: FluentBadge["appearance"];
+  /** Determines the background color of the badge. */
+  "prop:color"?: FluentBadge["color"];
+  /** Determines presence out-of-office state. */
+  "bool:out-of-office"?: FluentBadge["outOfOffice"];
+  /** Determines presence out-of-office state. */
+  "prop:outOfOffice"?: FluentBadge["outOfOffice"];
+  /** Determines the shape of the badge. */
+  "prop:shape"?: FluentBadge["shape"];
+  /** Determines the size of the badge. */
+  "prop:size"?: FluentBadge["size"];
+  /** Determines status visual rendering of badge. */
+  "prop:status"?: FluentBadge["status"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentBadge["dir"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentBadgeElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentBreadcrumbItem` component event */
+export type FluentBreadcrumbItemElementEvent<E = Event> = TypedEvent<
+  FluentBreadcrumbItem,
+  E
+>;
+
+export type FluentBreadcrumbItemProps = {
+  /** Defines active state of the breadcrumb. */
+  active?: FluentBreadcrumbItem["active"];
+  /** The size of the breadcrumb. */
+  size?: FluentBreadcrumbItem["size"];
+  /** Auto focuses the component on page load. */
+  autofocus?: FluentBreadcrumbItem["autofocus"];
+  /** Sets `aria-current` on the div. */
+  current?: FluentBreadcrumbItem["current"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentBreadcrumbItem["dir"];
+  /** When set, the underlying button will be rendered as an `<a>` with this `href`
+instead of a `<button>`. */
+  href?: FluentBreadcrumbItem["href"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  referrerpolicy?: FluentBreadcrumbItem["referrerPolicy"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  referrerPolicy?: FluentBreadcrumbItem["referrerPolicy"];
+  /** When true, will render the separator content. */
+  separator?: FluentBreadcrumbItem["separator"];
+  /** Tells the browser where to open the link. Only used when `href` is set. */
+  target?: FluentBreadcrumbItem["target"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentBreadcrumbItemElementEvent) => void;
+};
+
+export type FluentBreadcrumbItemSolidJsProps = {
+  /** Defines active state of the breadcrumb. */
+  "prop:active"?: FluentBreadcrumbItem["active"];
+  /** The size of the breadcrumb. */
+  "prop:size"?: FluentBreadcrumbItem["size"];
+  /** Auto focuses the component on page load. */
+  "prop:autofocus"?: FluentBreadcrumbItem["autofocus"];
+  /** Sets `aria-current` on the div. */
+  "prop:current"?: FluentBreadcrumbItem["current"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentBreadcrumbItem["dir"];
+  /** When set, the underlying button will be rendered as an `<a>` with this `href`
+instead of a `<button>`. */
+  "prop:href"?: FluentBreadcrumbItem["href"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  "attr:referrerpolicy"?: FluentBreadcrumbItem["referrerPolicy"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  "prop:referrerPolicy"?: FluentBreadcrumbItem["referrerPolicy"];
+  /** When true, will render the separator content. */
+  "prop:separator"?: FluentBreadcrumbItem["separator"];
+  /** Tells the browser where to open the link. Only used when `href` is set. */
+  "prop:target"?: FluentBreadcrumbItem["target"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentBreadcrumbItemElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentButton` component event */
+export type FluentButtonElementEvent<E = Event> = TypedEvent<FluentButton, E>;
+
+export type FluentButtonProps = {
+  /** Appearance of the button */
+  appearance?: FluentButton["appearance"];
+  /** Shape of the button */
+  shape?: FluentButton["shape"];
+  /** Size of the button */
+  size?: FluentButton["size"];
+  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
+  "allow-wrap"?: FluentButton["allowWrap"];
+  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
+  allowWrap?: FluentButton["allowWrap"];
+  /** Auto focuses the component on page load. */
+  autofocus?: FluentButton["autofocus"];
+  /** Sets "aria-current" on the internal button or link. */
+  current?: FluentButton["current"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentButton["dir"];
+  /** Disables the component on page load. */
+  disabled?: FluentButton["disabled"];
+  /** Downloads the linked file as the filename.
+Only used when `href` is set. */
+  download?: FluentButton["download"];
+  /** Sets "aria-expanded" on the internal button or link. */
+  expanded?: FluentButton["expanded"];
+  /** referencing a dismissible element's ID, this button will hide it when clicked */
+  hides?: FluentButton["hides"];
+  /** When set, the underlying button will be rendered as an `<a>` with this `href`
+instead of a `<button>`. */
+  href?: FluentButton["href"];
+  /** Allows component to render using only the icon as visual element.
+Optional, default is false, associated attribute is 'icon-only' */
+  "icon-only"?: FluentButton["iconOnly"];
+  /** Allows component to render using only the icon as visual element.
+Optional, default is false, associated attribute is 'icon-only' */
+  iconOnly?: FluentButton["iconOnly"];
+  /** An optional name for the button. Ignored when `href` is set. */
+  name?: FluentButton["name"];
+  /** Sets "aria-pressed" on the internal button or link. */
+  pressed?: FluentButton["pressed"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  referrerpolicy?: FluentButton["referrerPolicy"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  referrerPolicy?: FluentButton["referrerPolicy"];
+  /** referencing a dismissible element's ID, this button will show it when clicked */
+  shows?: FluentButton["shows"];
+  /** Tells the browser where to open the link. Only used when `href` is set. */
+  target?: FluentButton["target"];
+  /** Allows a toggling behavior on the component that emits change event if not disabled.
+Only when is a button. */
+  toggle?: FluentButton["toggle"];
+  /** referencing a dismissible element's ID, this button will show/hide it when clicked */
+  toggles?: FluentButton["toggles"];
+  /** Allows the component to be treated standalone or part of a form.
+The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
+value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave. */
+  type?: FluentButton["type"];
+  /** An optional value for the button. Ignored when `href` is set. */
+  value?: FluentButton["value"];
+
+  /** Emitted when the compound state of the button changes. */
+  "onbutton-compound-change"?: (e: FluentButtonElementEvent) => void;
+  /** Custom event that indicates when focus is lost. */
+  onblur?: (e: FluentButtonElementEvent) => void;
+  /** Custom event that indicates the current toggling state through e.target.pressed. */
+  onchange?: (e: FluentButtonElementEvent) => void;
+  /** Custom event that indicates when focus is gained. */
+  onfocus?: (e: FluentButtonElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentButtonElementEvent) => void;
+};
+
+export type FluentButtonSolidJsProps = {
+  /** Appearance of the button */
+  "prop:appearance"?: FluentButton["appearance"];
+  /** Shape of the button */
+  "prop:shape"?: FluentButton["shape"];
+  /** Size of the button */
+  "prop:size"?: FluentButton["size"];
+  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
+  "bool:allow-wrap"?: FluentButton["allowWrap"];
+  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
+  "prop:allowWrap"?: FluentButton["allowWrap"];
+  /** Auto focuses the component on page load. */
+  "prop:autofocus"?: FluentButton["autofocus"];
+  /** Sets "aria-current" on the internal button or link. */
+  "prop:current"?: FluentButton["current"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentButton["dir"];
+  /** Disables the component on page load. */
+  "prop:disabled"?: FluentButton["disabled"];
+  /** Downloads the linked file as the filename.
+Only used when `href` is set. */
+  "prop:download"?: FluentButton["download"];
+  /** Sets "aria-expanded" on the internal button or link. */
+  "prop:expanded"?: FluentButton["expanded"];
+  /** referencing a dismissible element's ID, this button will hide it when clicked */
+  "prop:hides"?: FluentButton["hides"];
+  /** When set, the underlying button will be rendered as an `<a>` with this `href`
+instead of a `<button>`. */
+  "prop:href"?: FluentButton["href"];
+  /** Allows component to render using only the icon as visual element.
+Optional, default is false, associated attribute is 'icon-only' */
+  "bool:icon-only"?: FluentButton["iconOnly"];
+  /** Allows component to render using only the icon as visual element.
+Optional, default is false, associated attribute is 'icon-only' */
+  "prop:iconOnly"?: FluentButton["iconOnly"];
+  /** An optional name for the button. Ignored when `href` is set. */
+  "prop:name"?: FluentButton["name"];
+  /** Sets "aria-pressed" on the internal button or link. */
+  "prop:pressed"?: FluentButton["pressed"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  "attr:referrerpolicy"?: FluentButton["referrerPolicy"];
+  /** Defining which referrer is sent when fetching the resource.
+Only applies to links. */
+  "prop:referrerPolicy"?: FluentButton["referrerPolicy"];
+  /** referencing a dismissible element's ID, this button will show it when clicked */
+  "prop:shows"?: FluentButton["shows"];
+  /** Tells the browser where to open the link. Only used when `href` is set. */
+  "prop:target"?: FluentButton["target"];
+  /** Allows a toggling behavior on the component that emits change event if not disabled.
+Only when is a button. */
+  "prop:toggle"?: FluentButton["toggle"];
+  /** referencing a dismissible element's ID, this button will show/hide it when clicked */
+  "prop:toggles"?: FluentButton["toggles"];
+  /** Allows the component to be treated standalone or part of a form.
+The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
+value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave. */
+  "prop:type"?: FluentButton["type"];
+  /** An optional value for the button. Ignored when `href` is set. */
+  "prop:value"?: FluentButton["value"];
+  /** Emitted when the compound state of the button changes. */
+  "on:button-compound-change"?: (e: FluentButtonElementEvent) => void;
+  /** Custom event that indicates when focus is lost. */
+  "on:blur"?: (e: FluentButtonElementEvent) => void;
+  /** Custom event that indicates the current toggling state through e.target.pressed. */
+  "on:change"?: (e: FluentButtonElementEvent) => void;
+  /** Custom event that indicates when focus is gained. */
+  "on:focus"?: (e: FluentButtonElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentButtonElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentCarouselItem` component event */
+export type FluentCarouselItemElementEvent<E = Event> = TypedEvent<
+  FluentCarouselItem,
+  E
+>;
+
+export type FluentCarouselItemProps = {
+  /** Whether the carousel item is currently active. */
+  active?: FluentCarouselItem["active"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentCarouselItem["dir"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentCarouselItemElementEvent) => void;
+};
+
+export type FluentCarouselItemSolidJsProps = {
+  /** Whether the carousel item is currently active. */
+  "prop:active"?: FluentCarouselItem["active"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentCarouselItem["dir"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentCarouselItemElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentCarouselNav` component event */
+export type FluentCarouselNavElementEvent<E = Event> = TypedEvent<
+  FluentCarouselNav,
+  E
+>;
+
+export type FluentCarouselNavProps = {
+  /**  */
+  activeIndex?: FluentCarouselNav["activeIndex"];
+  /**  */
+  goTo?: FluentCarouselNav["goTo"];
+  /**  */
+  items?: FluentCarouselNav["items"];
+  /** The type of navigation for the carousel. */
+  "nav-type"?: FluentCarouselNav["navType"];
+  /** The type of navigation for the carousel. */
+  navType?: FluentCarouselNav["navType"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentCarouselNav["dir"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentCarouselNavElementEvent) => void;
+};
+
+export type FluentCarouselNavSolidJsProps = {
+  /**  */
+  "prop:activeIndex"?: FluentCarouselNav["activeIndex"];
+  /**  */
+  "prop:goTo"?: FluentCarouselNav["goTo"];
+  /**  */
+  "prop:items"?: FluentCarouselNav["items"];
+  /** The type of navigation for the carousel. */
+  "attr:nav-type"?: FluentCarouselNav["navType"];
+  /** The type of navigation for the carousel. */
+  "prop:navType"?: FluentCarouselNav["navType"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentCarouselNav["dir"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentCarouselNavElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentChainOfThoughtIndicator` component event */
+export type FluentChainOfThoughtIndicatorElementEvent<E = Event> = TypedEvent<
+  FluentChainOfThoughtIndicator,
+  E
+>;
+
+export type FluentChainOfThoughtIndicatorProps = {
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentChainOfThoughtIndicator["dir"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentChainOfThoughtIndicatorElementEvent) => void;
+};
+
+export type FluentChainOfThoughtIndicatorSolidJsProps = {
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentChainOfThoughtIndicator["dir"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentChainOfThoughtIndicatorElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentComboboxOptionGroup` component event */
+export type FluentComboboxOptionGroupElementEvent<E = Event> = TypedEvent<
+  FluentComboboxOptionGroup,
+  E
+>;
+
+export type FluentComboboxOptionGroupProps = {
+  /** Whether the option group is disabled */
+  disabled?: FluentComboboxOptionGroup["disabled"];
+  /** The label for the option group */
+  label?: FluentComboboxOptionGroup["label"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentComboboxOptionGroup["dir"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentComboboxOptionGroupElementEvent) => void;
+};
+
+export type FluentComboboxOptionGroupSolidJsProps = {
+  /** Whether the option group is disabled */
+  "prop:disabled"?: FluentComboboxOptionGroup["disabled"];
+  /** The label for the option group */
+  "prop:label"?: FluentComboboxOptionGroup["label"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentComboboxOptionGroup["dir"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentComboboxOptionGroupElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentComboboxOption` component event */
+export type FluentComboboxOptionElementEvent<E = Event> = TypedEvent<
+  FluentComboboxOption,
+  E
+>;
+
+export type FluentComboboxOptionProps = {
+  /** Whether the option is disabled */
+  disabled?: FluentComboboxOption["disabled"];
+  /** Whether the parent combobox is in multiselect mode (set by parent) */
+  multiple?: FluentComboboxOption["multiple"];
+  /** Optional text label when not using slot content */
+  text?: FluentComboboxOption["text"];
+  /** The value of the option (what gets selected) */
+  value?: FluentComboboxOption["_internalValue"];
+  /** The value of the option (what gets selected) */
+  _internalValue?: FluentComboboxOption["_internalValue"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentComboboxOption["dir"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentComboboxOptionElementEvent) => void;
+};
+
+export type FluentComboboxOptionSolidJsProps = {
+  /** Whether the option is disabled */
+  "prop:disabled"?: FluentComboboxOption["disabled"];
+  /** Whether the parent combobox is in multiselect mode (set by parent) */
+  "prop:multiple"?: FluentComboboxOption["multiple"];
+  /** Optional text label when not using slot content */
+  "prop:text"?: FluentComboboxOption["text"];
+  /** The value of the option (what gets selected) */
+  "attr:value"?: FluentComboboxOption["_internalValue"];
+  /** The value of the option (what gets selected) */
+  "prop:_internalValue"?: FluentComboboxOption["_internalValue"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentComboboxOption["dir"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentComboboxOptionElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentDivider` component event */
+export type FluentDividerElementEvent<E = Event> = TypedEvent<FluentDivider, E>;
+
+export type FluentDividerProps = {
+  /** A divider can have one of the preset appearances. When not specified, the divider has its default appearance. */
+  appearance?: FluentDivider["appearance"];
+  /** Determines the alignment of the content within the divider. */
+  "align-content"?: FluentDivider["alignContent"];
+  /** Determines the alignment of the content within the divider. */
+  alignContent?: FluentDivider["alignContent"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentDivider["dir"];
+  /** Adds padding to the beginning and end of the divider. */
+  inset?: FluentDivider["inset"];
+  /** The divider's orientation. */
+  orientation?: FluentDivider["orientation"];
+  /** Renders the divider as a presentational element instead of a content separator when set to true. */
+  presentation?: FluentDivider["presentation"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentDividerElementEvent) => void;
+};
+
+export type FluentDividerSolidJsProps = {
+  /** A divider can have one of the preset appearances. When not specified, the divider has its default appearance. */
+  "prop:appearance"?: FluentDivider["appearance"];
+  /** Determines the alignment of the content within the divider. */
+  "attr:align-content"?: FluentDivider["alignContent"];
+  /** Determines the alignment of the content within the divider. */
+  "prop:alignContent"?: FluentDivider["alignContent"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentDivider["dir"];
+  /** Adds padding to the beginning and end of the divider. */
+  "prop:inset"?: FluentDivider["inset"];
+  /** The divider's orientation. */
+  "prop:orientation"?: FluentDivider["orientation"];
+  /** Renders the divider as a presentational element instead of a content separator when set to true. */
+  "prop:presentation"?: FluentDivider["presentation"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentDividerElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentFeedbackButtons` component event */
+export type FluentFeedbackButtonsElementEvent<E = Event> = TypedEvent<
+  FluentFeedbackButtons,
+  E
+>;
+
+export type FluentFeedbackButtonsProps = {
+  /** Which buttons to include. */
+  buttons?: FluentFeedbackButtons["buttons"];
+  /** Disables the feedback-buttons. */
+  disabled?: FluentFeedbackButtons["disabled"];
+  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
+  "dislike-label"?: FluentFeedbackButtons["dislikeLabel"];
+  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
+  dislikeLabel?: FluentFeedbackButtons["dislikeLabel"];
+  /** Label for the feedback buttons group for assistive devices. */
+  label?: FluentFeedbackButtons["label"];
+  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
+  "like-label"?: FluentFeedbackButtons["likeLabel"];
+  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
+  likeLabel?: FluentFeedbackButtons["likeLabel"];
+  /** Current feedback-buttons value. */
+  value?: FluentFeedbackButtons["value"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentFeedbackButtons["dir"];
+
+  /** Event emitted when `value` is changed. */
+  "onfeedback-buttons-change"?: (e: FluentFeedbackButtonsElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentFeedbackButtonsElementEvent) => void;
+};
+
+export type FluentFeedbackButtonsSolidJsProps = {
+  /** Which buttons to include. */
+  "prop:buttons"?: FluentFeedbackButtons["buttons"];
+  /** Disables the feedback-buttons. */
+  "prop:disabled"?: FluentFeedbackButtons["disabled"];
+  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
+  "attr:dislike-label"?: FluentFeedbackButtons["dislikeLabel"];
+  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
+  "prop:dislikeLabel"?: FluentFeedbackButtons["dislikeLabel"];
+  /** Label for the feedback buttons group for assistive devices. */
+  "prop:label"?: FluentFeedbackButtons["label"];
+  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
+  "attr:like-label"?: FluentFeedbackButtons["likeLabel"];
+  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
+  "prop:likeLabel"?: FluentFeedbackButtons["likeLabel"];
+  /** Current feedback-buttons value. */
+  "prop:value"?: FluentFeedbackButtons["value"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentFeedbackButtons["dir"];
+  /** Event emitted when `value` is changed. */
+  "on:feedback-buttons-change"?: (e: FluentFeedbackButtonsElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentFeedbackButtonsElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentIcon` component event */
+export type FluentIconElementEvent<E = Event> = TypedEvent<FluentIcon, E>;
+/** `icon-error` event type */
+export type FluentIconIconErrorElementEvent =
+  FluentIconElementEvent<IconErrorEvent>;
+
+export type FluentIconProps = {
+  /** Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set */
+  selected?: FluentIcon["selected"];
+  /** The name of the selected icon to draw */
+  "selected-name"?: FluentIcon["selectedName"];
+  /** The name of the selected icon to draw */
+  selectedName?: FluentIcon["selectedName"];
+  /** A string that points to a selected icon URL */
+  "selected-url"?: FluentIcon["selectedUrl"];
+  /** A string that points to a selected icon URL */
+  selectedUrl?: FluentIcon["selectedUrl"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentIcon["dir"];
+  /** Label of the icon for assertive technologies. This is required for accessibility. */
+  label?: FluentIcon["label"];
+  /** The name of the icon to draw. */
+  name?: FluentIcon["name"];
+  /** A string that points to an external SVG. */
+  url?: FluentIcon["url"];
+
+  /** Emitted when the icon fails to load. */
+  "onicon-error"?: (e: FluentIconIconErrorElementEvent) => void;
+  /** Emitted when the icon has loaded. */
+  "onicon-load"?: (e: FluentIconElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentIconElementEvent) => void;
+};
+
+export type FluentIconSolidJsProps = {
+  /** Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set */
+  "prop:selected"?: FluentIcon["selected"];
+  /** The name of the selected icon to draw */
+  "attr:selected-name"?: FluentIcon["selectedName"];
+  /** The name of the selected icon to draw */
+  "prop:selectedName"?: FluentIcon["selectedName"];
+  /** A string that points to a selected icon URL */
+  "attr:selected-url"?: FluentIcon["selectedUrl"];
+  /** A string that points to a selected icon URL */
+  "prop:selectedUrl"?: FluentIcon["selectedUrl"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentIcon["dir"];
+  /** Label of the icon for assertive technologies. This is required for accessibility. */
+  "prop:label"?: FluentIcon["label"];
+  /** The name of the icon to draw. */
+  "prop:name"?: FluentIcon["name"];
+  /** A string that points to an external SVG. */
+  "prop:url"?: FluentIcon["url"];
+  /** Emitted when the icon fails to load. */
+  "on:icon-error"?: (e: FluentIconIconErrorElementEvent) => void;
+  /** Emitted when the icon has loaded. */
+  "on:icon-load"?: (e: FluentIconElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentIconElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentInput` component event */
+export type FluentInputElementEvent<E = Event> = TypedEvent<FluentInput, E>;
+
+export type FluentInputProps = {
+  /** Controls the appearance of the input. */
+  appearance?: FluentInput["appearance"];
+  /** Controls the size of the input. */
+  size?: FluentInput["size"];
+  /** Controls whether and how text input is automatically capitalized as it is entered/edited by the user. */
+  autocapitalize?: FluentInput["autocapitalize"];
+  /** Permission the user agent has to provide automated assistance in filling out form field values and the type of
+information expected in the field. */
+  autocomplete?: FluentInput["autocomplete"];
+  /** Focus on the input on page load. */
+  autofocus?: FluentInput["autofocus"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentInput["dir"];
+  /** Disables the input. */
+  disabled?: FluentInput["disabled"];
+  /** Used to customize the label or icon of the Enter key on virtual keyboards. */
+  enterkeyhint?: FluentInput["enterkeyhint"];
+  /** The input's error message. */
+  "error-message"?: FluentInput["errorMessage"];
+  /** The input's error message. */
+  errorMessage?: FluentInput["errorMessage"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  "help-text"?: FluentInput["helpText"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  helpText?: FluentInput["helpText"];
+  /** Hides the input label and help text. */
+  "hide-label"?: FluentInput["hideLabel"];
+  /** Hides the input label and help text. */
+  hideLabel?: FluentInput["hideLabel"];
+  /** Hints at the type of data that might be entered by the user while editing the element or its contents. */
+  inputmode?: FluentInput["inputmode"];
+  /** This will be true when the control is in an invalid state. Validity is determined by the `required` prop. */
+  invalid?: FluentInput["invalid"];
+  /** The input's label. If you need to display HTML, you can use the `label` slot instead. */
+  label?: FluentInput["label"];
+  /** The position of the label */
+  "label-position"?: FluentInput["labelPosition"];
+  /** The position of the label */
+  labelPosition?: FluentInput["labelPosition"];
+  /** The input's max attribute. */
+  max?: FluentInput["max"];
+  /** The input's maxlength attribute. */
+  maxlength?: FluentInput["maxlength"];
+  /** The input's min attribute. */
+  min?: FluentInput["min"];
+  /** The input's minlength attribute. */
+  minlength?: FluentInput["minlength"];
+  /** The input's name attribute. */
+  name?: FluentInput["name"];
+  /** A pattern to validate input against. */
+  pattern?: FluentInput["pattern"];
+  /** The input's placeholder text. */
+  placeholder?: FluentInput["placeholder"];
+  /** Makes the input readonly. */
+  readonly?: FluentInput["readonly"];
+  /** Makes the input a required field. */
+  required?: FluentInput["required"];
+  /** Enables spell checking on the input. */
+  spellcheck?: FluentInput["spellcheck"];
+  /** The input's step attribute. */
+  step?: FluentInput["step"];
+  /**  */
+  type?: FluentInput["type"];
+  /** The input's value attribute. */
+  value?: FluentInput["value"];
+  /** Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. */
+  valueAsDate?: FluentInput["valueAsDate"];
+  /** Gets or sets the current value as a number. */
+  valueAsNumber?: FluentInput["valueAsNumber"];
+
+  /** Emitted when an alteration to the control's value is committed by the user. */
+  onchange?: (e: FluentInputElementEvent) => void;
+  /** Emitted when the value is being changed by the user. */
+  oninput?: (e: FluentInputElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentInputElementEvent) => void;
+};
+
+export type FluentInputSolidJsProps = {
+  /** Controls the appearance of the input. */
+  "prop:appearance"?: FluentInput["appearance"];
+  /** Controls the size of the input. */
+  "prop:size"?: FluentInput["size"];
+  /** Controls whether and how text input is automatically capitalized as it is entered/edited by the user. */
+  "prop:autocapitalize"?: FluentInput["autocapitalize"];
+  /** Permission the user agent has to provide automated assistance in filling out form field values and the type of
+information expected in the field. */
+  "prop:autocomplete"?: FluentInput["autocomplete"];
+  /** Focus on the input on page load. */
+  "prop:autofocus"?: FluentInput["autofocus"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentInput["dir"];
+  /** Disables the input. */
+  "prop:disabled"?: FluentInput["disabled"];
+  /** Used to customize the label or icon of the Enter key on virtual keyboards. */
+  "prop:enterkeyhint"?: FluentInput["enterkeyhint"];
+  /** The input's error message. */
+  "attr:error-message"?: FluentInput["errorMessage"];
+  /** The input's error message. */
+  "prop:errorMessage"?: FluentInput["errorMessage"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  "attr:help-text"?: FluentInput["helpText"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  "prop:helpText"?: FluentInput["helpText"];
+  /** Hides the input label and help text. */
+  "bool:hide-label"?: FluentInput["hideLabel"];
+  /** Hides the input label and help text. */
+  "prop:hideLabel"?: FluentInput["hideLabel"];
+  /** Hints at the type of data that might be entered by the user while editing the element or its contents. */
+  "prop:inputmode"?: FluentInput["inputmode"];
+  /** This will be true when the control is in an invalid state. Validity is determined by the `required` prop. */
+  "prop:invalid"?: FluentInput["invalid"];
+  /** The input's label. If you need to display HTML, you can use the `label` slot instead. */
+  "prop:label"?: FluentInput["label"];
+  /** The position of the label */
+  "attr:label-position"?: FluentInput["labelPosition"];
+  /** The position of the label */
+  "prop:labelPosition"?: FluentInput["labelPosition"];
+  /** The input's max attribute. */
+  "prop:max"?: FluentInput["max"];
+  /** The input's maxlength attribute. */
+  "prop:maxlength"?: FluentInput["maxlength"];
+  /** The input's min attribute. */
+  "prop:min"?: FluentInput["min"];
+  /** The input's minlength attribute. */
+  "prop:minlength"?: FluentInput["minlength"];
+  /** The input's name attribute. */
+  "prop:name"?: FluentInput["name"];
+  /** A pattern to validate input against. */
+  "prop:pattern"?: FluentInput["pattern"];
+  /** The input's placeholder text. */
+  "prop:placeholder"?: FluentInput["placeholder"];
+  /** Makes the input readonly. */
+  "prop:readonly"?: FluentInput["readonly"];
+  /** Makes the input a required field. */
+  "prop:required"?: FluentInput["required"];
+  /** Enables spell checking on the input. */
+  "prop:spellcheck"?: FluentInput["spellcheck"];
+  /** The input's step attribute. */
+  "prop:step"?: FluentInput["step"];
+  /**  */
+  "prop:type"?: FluentInput["type"];
+  /** The input's value attribute. */
+  "prop:value"?: FluentInput["value"];
+  /** Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. */
+  "prop:valueAsDate"?: FluentInput["valueAsDate"];
+  /** Gets or sets the current value as a number. */
+  "prop:valueAsNumber"?: FluentInput["valueAsNumber"];
+  /** Emitted when an alteration to the control's value is committed by the user. */
+  "on:change"?: (e: FluentInputElementEvent) => void;
+  /** Emitted when the value is being changed by the user. */
+  "on:input"?: (e: FluentInputElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentInputElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentMenuItem` component event */
+export type FluentMenuItemElementEvent<E = Event> = TypedEvent<
+  FluentMenuItem,
+  E
+>;
+
+export type FluentMenuItemProps = {
+  /** Indicates whether the menu item is checked. */
+  checked?: FluentMenuItem["checked"];
+  /** Sets `aria-current` on the internal link. */
+  current?: FluentMenuItem["current"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentMenuItem["dir"];
+  /** Disables the emitted click event. */
+  disabled?: FluentMenuItem["disabled"];
+  /** Expands the menu item to reveal a submenu. */
+  expanded?: FluentMenuItem["expanded"];
+  /** When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`. */
+  href?: FluentMenuItem["href"];
+  /** The role of the menu item. */
+  role?: FluentMenuItem["role"];
+  /** Controls the placement of the submenu popup. */
+  "sub-menu-placement"?: FluentMenuItem["subMenuPlacement"];
+  /** Controls the placement of the submenu popup. */
+  subMenuPlacement?: FluentMenuItem["subMenuPlacement"];
+  /** Tells the browser where to open the link. Only used when `href` is set. */
+  target?: FluentMenuItem["target"];
+  /** Indicates whether the menu item contains a submenu. */
+  hasSubmenu?: FluentMenuItem["hasSubmenu"];
+
+  /** Emitted when the item's expanded state changes. */
+  "onexpanded-change"?: (e: FluentMenuItemElementEvent) => void;
+  /** Emitted when the menu item is change. */
+  "onmenu-item-change"?: (e: FluentMenuItemElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentMenuItemElementEvent) => void;
+};
+
+export type FluentMenuItemSolidJsProps = {
+  /** Indicates whether the menu item is checked. */
+  "prop:checked"?: FluentMenuItem["checked"];
+  /** Sets `aria-current` on the internal link. */
+  "prop:current"?: FluentMenuItem["current"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentMenuItem["dir"];
+  /** Disables the emitted click event. */
+  "prop:disabled"?: FluentMenuItem["disabled"];
+  /** Expands the menu item to reveal a submenu. */
+  "prop:expanded"?: FluentMenuItem["expanded"];
+  /** When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`. */
+  "prop:href"?: FluentMenuItem["href"];
+  /** The role of the menu item. */
+  "prop:role"?: FluentMenuItem["role"];
+  /** Controls the placement of the submenu popup. */
+  "attr:sub-menu-placement"?: FluentMenuItem["subMenuPlacement"];
+  /** Controls the placement of the submenu popup. */
+  "prop:subMenuPlacement"?: FluentMenuItem["subMenuPlacement"];
+  /** Tells the browser where to open the link. Only used when `href` is set. */
+  "prop:target"?: FluentMenuItem["target"];
+  /** Indicates whether the menu item contains a submenu. */
+  "prop:hasSubmenu"?: FluentMenuItem["hasSubmenu"];
+  /** Emitted when the item's expanded state changes. */
+  "on:expanded-change"?: (e: FluentMenuItemElementEvent) => void;
+  /** Emitted when the menu item is change. */
+  "on:menu-item-change"?: (e: FluentMenuItemElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentMenuItemElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentMenu` component event */
+export type FluentMenuElementEvent<E = Event> = TypedEvent<FluentMenu, E>;
+/** `menu-request-close` event type */
+export type FluentMenuMenuRequestCloseElementEvent =
+  FluentMenuElementEvent<MenuRequestCloseEvent>;
+
+export type FluentMenuProps = {
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentMenu["dir"];
+  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
+  "fixed-placement"?: FluentMenu["fixedPlacement"];
+  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
+  fixedPlacement?: FluentMenu["fixedPlacement"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  open?: FluentMenu["open"];
+  /** The placement of the menu. */
+  placement?: FluentMenu["placement"];
+  /**  */
+  popup?: FluentMenu["popup"];
+
+  /** Emitted after the menu content closes and transitions are complete. */
+  "onmenu-after-hide"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted after the menu content is shown and transitions are complete. */
+  "onmenu-after-show"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted when the menu content closes. */
+  "onmenu-hide"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted when the user attempts to close the menu. */
+  "onmenu-request-close"?: (e: FluentMenuMenuRequestCloseElementEvent) => void;
+  /** Emitted when the menu content is shown. */
+  "onmenu-show"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted when the component has completed its initial render. */
+  onready?: (e: FluentMenuElementEvent) => void;
+};
+
+export type FluentMenuSolidJsProps = {
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentMenu["dir"];
+  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
+  "bool:fixed-placement"?: FluentMenu["fixedPlacement"];
+  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
+  "prop:fixedPlacement"?: FluentMenu["fixedPlacement"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  "prop:open"?: FluentMenu["open"];
+  /** The placement of the menu. */
+  "prop:placement"?: FluentMenu["placement"];
+  /**  */
+  "prop:popup"?: FluentMenu["popup"];
+  /** Emitted after the menu content closes and transitions are complete. */
+  "on:menu-after-hide"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted after the menu content is shown and transitions are complete. */
+  "on:menu-after-show"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted when the menu content closes. */
+  "on:menu-hide"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted when the user attempts to close the menu. */
+  "on:menu-request-close"?: (e: FluentMenuMenuRequestCloseElementEvent) => void;
+  /** Emitted when the menu content is shown. */
+  "on:menu-show"?: (e: FluentMenuElementEvent) => void;
+  /** Emitted when the component has completed its initial render. */
+  "on:ready"?: (e: FluentMenuElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentPopOver` component event */
+export type FluentPopOverElementEvent<E = Event> = TypedEvent<FluentPopOver, E>;
+/** `popup-request-close` event type */
+export type FluentPopOverPopupRequestCloseElementEvent =
+  FluentPopOverElementEvent<
+    CustomEvent<{ source: "document" | "trigger" | "escape" }>
+  >;
+
+export type FluentPopOverProps = {
+  /** Appearance of the pop over. */
+  appearance?: FluentPopOver["appearance"];
+  /** The amount of space between the arrow and the edges of the dialog. */
+  "arrow-offset"?: FluentPopOver["arrowOffset"];
+  /** The amount of space between the arrow and the edges of the dialog. */
+  arrowOffset?: FluentPopOver["arrowOffset"];
+  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
+  "fixed-placement"?: FluentPopOver["fixedPlacement"];
+  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
+  fixedPlacement?: FluentPopOver["fixedPlacement"];
+  /** The heading text. Alternatively, you can use the `heading` slot. */
+  heading?: FluentPopOver["heading"];
+  /** Hides the arrow. */
+  "hide-arrow"?: FluentPopOver["hideArrow"];
+  /** Hides the arrow. */
+  hideArrow?: FluentPopOver["hideArrow"];
+  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
+  "viewport-threshold"?: FluentPopOver["viewportThreshold"];
+  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
+  viewportThreshold?: FluentPopOver["viewportThreshold"];
+  /** The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead. */
+  anchor?: FluentPopOver["anchor"];
+  /** Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet. */
+  arrow?: FluentPopOver["arrow"];
+  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
+  "arrow-padding"?: FluentPopOver["arrowPadding"];
+  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
+  arrowPadding?: FluentPopOver["arrowPadding"];
+  /** The placement of the arrow. */
+  "arrow-placement"?: FluentPopOver["arrowPlacement"];
+  /** The placement of the arrow. */
+  arrowPlacement?: FluentPopOver["arrowPlacement"];
+  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
+  "auto-size"?: FluentPopOver["autoSize"];
+  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
+  autoSize?: FluentPopOver["autoSize"];
+  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
+  "auto-size-padding"?: FluentPopOver["autoSizePadding"];
+  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
+  autoSizePadding?: FluentPopOver["autoSizePadding"];
+  /** Sets the role of the overlay content. */
+  "content-role"?: FluentPopOver["contentRole"];
+  /** Sets the role of the overlay content. */
+  contentRole?: FluentPopOver["contentRole"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentPopOver["dir"];
+  /** The distance in pixels from which to offset the panel away from its anchor. */
+  distance?: FluentPopOver["distance"];
+  /** When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined. */
+  flip?: FluentPopOver["flip"];
+  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
+  "flip-fallback-placements"?: FluentPopOver["flipFallbackPlacements"];
+  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
+  flipFallbackPlacements?: FluentPopOver["flipFallbackPlacements"];
+  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
+  "flip-fallback-strategy"?: FluentPopOver["flipFallbackStrategy"];
+  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
+  flipFallbackStrategy?: FluentPopOver["flipFallbackStrategy"];
+  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
+  "flip-padding"?: FluentPopOver["flipPadding"];
+  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
+  flipPadding?: FluentPopOver["flipPadding"];
+  /** The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
+  flipBoundary?: FluentPopOver["flipBoundary"];
+  /** Provides keyboard focus trapping within the overlay content. */
+  "focus-trap"?: FluentPopOver["focusTrap"];
+  /** Provides keyboard focus trapping within the overlay content. */
+  focusTrap?: FluentPopOver["focusTrap"];
+  /** The `aria-label` of the popup for assistive technologies. */
+  label?: FluentPopOver["label"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  open?: FluentPopOver["open"];
+  /** The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport. */
+  placement?: FluentPopOver["placement"];
+  /** Moves the popup along the axis to keep it in view when clipped. */
+  shift?: FluentPopOver["shift"];
+  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
+  "shift-padding"?: FluentPopOver["shiftPadding"];
+  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
+  shiftPadding?: FluentPopOver["shiftPadding"];
+  /** The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
+  shiftBoundary?: FluentPopOver["shiftBoundary"];
+  /** The distance in pixels from which to offset the panel along its anchor. */
+  skidding?: FluentPopOver["skidding"];
+  /** Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it. */
+  strategy?: FluentPopOver["strategy"];
+  /** Syncs the popup's width or height to that of the anchor element. */
+  sync?: FluentPopOver["sync"];
+  /** The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
+  autoSizeBoundary?: FluentPopOver["autoSizeBoundary"];
+
+  /** Emitted after the pop-over is closed and all transitions are complete. */
+  "onpop-over-after-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted after the pop-over is visible and all transitions are complete. */
+  "onpop-over-after-show"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted when the pop-over closes. */
+  "onpop-over-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted when the pop-over is shown. */
+  "onpop-over-show"?: (e: FluentPopOverElementEvent) => void;
+  /** @ignore */
+  "onpopup-after-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** @ignore */
+  "onpopup-after-show"?: (e: FluentPopOverElementEvent) => void;
+  /** @ignore */
+  "onpopup-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button. */
+  "onpopup-request-close"?: (
+    e: FluentPopOverPopupRequestCloseElementEvent,
+  ) => void;
+  /** @ignore */
+  "onpopup-show"?: (e: FluentPopOverElementEvent) => void;
+  /** PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it. */
+  "onpopup-reposition"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentPopOverElementEvent) => void;
+};
+
+export type FluentPopOverSolidJsProps = {
+  /** Appearance of the pop over. */
+  "prop:appearance"?: FluentPopOver["appearance"];
+  /** The amount of space between the arrow and the edges of the dialog. */
+  "attr:arrow-offset"?: FluentPopOver["arrowOffset"];
+  /** The amount of space between the arrow and the edges of the dialog. */
+  "prop:arrowOffset"?: FluentPopOver["arrowOffset"];
+  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
+  "bool:fixed-placement"?: FluentPopOver["fixedPlacement"];
+  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
+  "prop:fixedPlacement"?: FluentPopOver["fixedPlacement"];
+  /** The heading text. Alternatively, you can use the `heading` slot. */
+  "prop:heading"?: FluentPopOver["heading"];
+  /** Hides the arrow. */
+  "bool:hide-arrow"?: FluentPopOver["hideArrow"];
+  /** Hides the arrow. */
+  "prop:hideArrow"?: FluentPopOver["hideArrow"];
+  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
+  "attr:viewport-threshold"?: FluentPopOver["viewportThreshold"];
+  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
+  "prop:viewportThreshold"?: FluentPopOver["viewportThreshold"];
+  /** The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead. */
+  "prop:anchor"?: FluentPopOver["anchor"];
+  /** Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet. */
+  "prop:arrow"?: FluentPopOver["arrow"];
+  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
+  "attr:arrow-padding"?: FluentPopOver["arrowPadding"];
+  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
+  "prop:arrowPadding"?: FluentPopOver["arrowPadding"];
+  /** The placement of the arrow. */
+  "attr:arrow-placement"?: FluentPopOver["arrowPlacement"];
+  /** The placement of the arrow. */
+  "prop:arrowPlacement"?: FluentPopOver["arrowPlacement"];
+  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
+  "attr:auto-size"?: FluentPopOver["autoSize"];
+  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
+  "prop:autoSize"?: FluentPopOver["autoSize"];
+  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
+  "attr:auto-size-padding"?: FluentPopOver["autoSizePadding"];
+  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
+  "prop:autoSizePadding"?: FluentPopOver["autoSizePadding"];
+  /** Sets the role of the overlay content. */
+  "attr:content-role"?: FluentPopOver["contentRole"];
+  /** Sets the role of the overlay content. */
+  "prop:contentRole"?: FluentPopOver["contentRole"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentPopOver["dir"];
+  /** The distance in pixels from which to offset the panel away from its anchor. */
+  "prop:distance"?: FluentPopOver["distance"];
+  /** When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined. */
+  "prop:flip"?: FluentPopOver["flip"];
+  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
+  "attr:flip-fallback-placements"?: FluentPopOver["flipFallbackPlacements"];
+  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
+  "prop:flipFallbackPlacements"?: FluentPopOver["flipFallbackPlacements"];
+  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
+  "attr:flip-fallback-strategy"?: FluentPopOver["flipFallbackStrategy"];
+  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
+  "prop:flipFallbackStrategy"?: FluentPopOver["flipFallbackStrategy"];
+  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
+  "attr:flip-padding"?: FluentPopOver["flipPadding"];
+  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
+  "prop:flipPadding"?: FluentPopOver["flipPadding"];
+  /** The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
+  "prop:flipBoundary"?: FluentPopOver["flipBoundary"];
+  /** Provides keyboard focus trapping within the overlay content. */
+  "bool:focus-trap"?: FluentPopOver["focusTrap"];
+  /** Provides keyboard focus trapping within the overlay content. */
+  "prop:focusTrap"?: FluentPopOver["focusTrap"];
+  /** The `aria-label` of the popup for assistive technologies. */
+  "prop:label"?: FluentPopOver["label"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  "prop:open"?: FluentPopOver["open"];
+  /** The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport. */
+  "prop:placement"?: FluentPopOver["placement"];
+  /** Moves the popup along the axis to keep it in view when clipped. */
+  "prop:shift"?: FluentPopOver["shift"];
+  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
+  "attr:shift-padding"?: FluentPopOver["shiftPadding"];
+  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
+  "prop:shiftPadding"?: FluentPopOver["shiftPadding"];
+  /** The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
+  "prop:shiftBoundary"?: FluentPopOver["shiftBoundary"];
+  /** The distance in pixels from which to offset the panel along its anchor. */
+  "prop:skidding"?: FluentPopOver["skidding"];
+  /** Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it. */
+  "prop:strategy"?: FluentPopOver["strategy"];
+  /** Syncs the popup's width or height to that of the anchor element. */
+  "prop:sync"?: FluentPopOver["sync"];
+  /** The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
+  "prop:autoSizeBoundary"?: FluentPopOver["autoSizeBoundary"];
+  /** Emitted after the pop-over is closed and all transitions are complete. */
+  "on:pop-over-after-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted after the pop-over is visible and all transitions are complete. */
+  "on:pop-over-after-show"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted when the pop-over closes. */
+  "on:pop-over-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted when the pop-over is shown. */
+  "on:pop-over-show"?: (e: FluentPopOverElementEvent) => void;
+  /** @ignore */
+  "on:popup-after-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** @ignore */
+  "on:popup-after-show"?: (e: FluentPopOverElementEvent) => void;
+  /** @ignore */
+  "on:popup-hide"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button. */
+  "on:popup-request-close"?: (
+    e: FluentPopOverPopupRequestCloseElementEvent,
+  ) => void;
+  /** @ignore */
+  "on:popup-show"?: (e: FluentPopOverElementEvent) => void;
+  /** PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it. */
+  "on:popup-reposition"?: (e: FluentPopOverElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentPopOverElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentProgressBar` component event */
+export type FluentProgressBarElementEvent<E = Event> = TypedEvent<
+  FluentProgressBar,
+  E
+>;
+
+export type FluentProgressBarProps = {
+  /** Defines the color theme of the progress bar. */
+  color?: FluentProgressBar["color"];
+  /** The shape of the bar and track. */
+  shape?: FluentProgressBar["shape"];
+  /** The thickness of the progress bar. */
+  thickness?: FluentProgressBar["thickness"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentProgressBar["dir"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  "help-text"?: FluentProgressBar["helpText"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  helpText?: FluentProgressBar["helpText"];
+  /** Hides the input label and help text. */
+  "hide-label"?: FluentProgressBar["hideLabel"];
+  /** Hides the input label and help text. */
+  hideLabel?: FluentProgressBar["hideLabel"];
+  /** When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state. */
+  indeterminate?: FluentProgressBar["indeterminate"];
+  /** A custom label for the progress bar's aria label. */
+  label?: FluentProgressBar["label"];
+  /** The maximum value, which indicates the task is complete.. */
+  max?: FluentProgressBar["max"];
+  /** Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task. */
+  meter?: FluentProgressBar["meter"];
+  /** The current progress, 0 to `max` or 100 if max is not defined. */
+  value?: FluentProgressBar["value"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentProgressBarElementEvent) => void;
+};
+
+export type FluentProgressBarSolidJsProps = {
+  /** Defines the color theme of the progress bar. */
+  "prop:color"?: FluentProgressBar["color"];
+  /** The shape of the bar and track. */
+  "prop:shape"?: FluentProgressBar["shape"];
+  /** The thickness of the progress bar. */
+  "prop:thickness"?: FluentProgressBar["thickness"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentProgressBar["dir"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  "attr:help-text"?: FluentProgressBar["helpText"];
+  /** The input's help text. Alternatively, you can use the help-text slot. */
+  "prop:helpText"?: FluentProgressBar["helpText"];
+  /** Hides the input label and help text. */
+  "bool:hide-label"?: FluentProgressBar["hideLabel"];
+  /** Hides the input label and help text. */
+  "prop:hideLabel"?: FluentProgressBar["hideLabel"];
+  /** When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state. */
+  "prop:indeterminate"?: FluentProgressBar["indeterminate"];
+  /** A custom label for the progress bar's aria label. */
+  "prop:label"?: FluentProgressBar["label"];
+  /** The maximum value, which indicates the task is complete.. */
+  "prop:max"?: FluentProgressBar["max"];
+  /** Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task. */
+  "prop:meter"?: FluentProgressBar["meter"];
+  /** The current progress, 0 to `max` or 100 if max is not defined. */
+  "prop:value"?: FluentProgressBar["value"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentProgressBarElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentPushPane` component event */
+export type FluentPushPaneElementEvent<E = Event> = TypedEvent<
+  FluentPushPane,
+  E
+>;
+/** `push-pane-request-close` event type */
+export type FluentPushPanePushPaneRequestCloseElementEvent =
+  FluentPushPaneElementEvent<PushPaneRequestCloseEvent>;
+
+export type FluentPushPaneProps = {
+  /** The size of the push pane. */
+  size?: FluentPushPane["size"];
+  /** The label for the close button. */
+  "close-button-label"?: FluentPushPane["closeButtonLabel"];
+  /** The label for the close button. */
+  closeButtonLabel?: FluentPushPane["closeButtonLabel"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentPushPane["dir"];
+  /** The heading to display at the top of the pane opposite the close button. */
+  heading?: FluentPushPane["heading"];
+  /** Hides the close button when it is not focused. */
+  "hide-close-button"?: FluentPushPane["hideCloseButton"];
+  /** Hides the close button when it is not focused. */
+  hideCloseButton?: FluentPushPane["hideCloseButton"];
+  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
+  "no-header"?: FluentPushPane["noHeader"];
+  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
+  noHeader?: FluentPushPane["noHeader"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  open?: FluentPushPane["open"];
+  /** The layout edge from which the pane opens. */
+  position?: FluentPushPane["position"];
+
+  /** Emitted after the pane closes. */
+  "onpush-pane-after-hide"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted after the pane opens. */
+  "onpush-pane-after-show"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted when the pane closes. */
+  "onpush-pane-hide"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted when the pane is requested to close. */
+  "onpush-pane-request-close"?: (
+    e: FluentPushPanePushPaneRequestCloseElementEvent,
+  ) => void;
+  /** Emitted when the pane opens. */
+  "onpush-pane-show"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentPushPaneElementEvent) => void;
+};
+
+export type FluentPushPaneSolidJsProps = {
+  /** The size of the push pane. */
+  "prop:size"?: FluentPushPane["size"];
+  /** The label for the close button. */
+  "attr:close-button-label"?: FluentPushPane["closeButtonLabel"];
+  /** The label for the close button. */
+  "prop:closeButtonLabel"?: FluentPushPane["closeButtonLabel"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentPushPane["dir"];
+  /** The heading to display at the top of the pane opposite the close button. */
+  "prop:heading"?: FluentPushPane["heading"];
+  /** Hides the close button when it is not focused. */
+  "bool:hide-close-button"?: FluentPushPane["hideCloseButton"];
+  /** Hides the close button when it is not focused. */
+  "prop:hideCloseButton"?: FluentPushPane["hideCloseButton"];
+  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
+  "bool:no-header"?: FluentPushPane["noHeader"];
+  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
+  "prop:noHeader"?: FluentPushPane["noHeader"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  "prop:open"?: FluentPushPane["open"];
+  /** The layout edge from which the pane opens. */
+  "prop:position"?: FluentPushPane["position"];
+  /** Emitted after the pane closes. */
+  "on:push-pane-after-hide"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted after the pane opens. */
+  "on:push-pane-after-show"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted when the pane closes. */
+  "on:push-pane-hide"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted when the pane is requested to close. */
+  "on:push-pane-request-close"?: (
+    e: FluentPushPanePushPaneRequestCloseElementEvent,
+  ) => void;
+  /** Emitted when the pane opens. */
+  "on:push-pane-show"?: (e: FluentPushPaneElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentPushPaneElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentRadio` component event */
+export type FluentRadioElementEvent<E = Event> = TypedEvent<FluentRadio, E>;
+
+export type FluentRadioProps = {
+  /** Focus on the radio on page load. */
+  autofocus?: FluentRadio["autofocus"];
+  /** This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value. */
+  checked?: FluentRadio["checked"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentRadio["dir"];
+  /** Disables the radio. */
+  disabled?: FluentRadio["disabled"];
+  /** Hides the input label. */
+  "hide-label"?: FluentRadio["hideLabel"];
+  /** Hides the input label. */
+  hideLabel?: FluentRadio["hideLabel"];
+  /** The input's label. Alternatively, you can use the default slot. */
+  label?: FluentRadio["label"];
+  /** Makes the input readonly. */
+  readonly?: FluentRadio["readonly"];
+  /** The radio's value attribute. */
+  value?: FluentRadio["value"];
+  /** The layout direction of the radio. */
+  vertical?: FluentRadio["vertical"];
+
+  /** Emitted when the control loses focus. */
+  onblur?: (e: FluentRadioElementEvent) => void;
+  /** Emitted when the control gains focus. */
+  onfocus?: (e: FluentRadioElementEvent) => void;
+  /** Emitted when the component has completed its initial render. */
+  onready?: (e: FluentRadioElementEvent) => void;
+  /** Emitted when the radio is selected. */
+  onselected?: (e: FluentRadioElementEvent) => void;
+};
+
+export type FluentRadioSolidJsProps = {
+  /** Focus on the radio on page load. */
+  "prop:autofocus"?: FluentRadio["autofocus"];
+  /** This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value. */
+  "prop:checked"?: FluentRadio["checked"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentRadio["dir"];
+  /** Disables the radio. */
+  "prop:disabled"?: FluentRadio["disabled"];
+  /** Hides the input label. */
+  "bool:hide-label"?: FluentRadio["hideLabel"];
+  /** Hides the input label. */
+  "prop:hideLabel"?: FluentRadio["hideLabel"];
+  /** The input's label. Alternatively, you can use the default slot. */
+  "prop:label"?: FluentRadio["label"];
+  /** Makes the input readonly. */
+  "prop:readonly"?: FluentRadio["readonly"];
+  /** The radio's value attribute. */
+  "prop:value"?: FluentRadio["value"];
+  /** The layout direction of the radio. */
+  "prop:vertical"?: FluentRadio["vertical"];
+  /** Emitted when the control loses focus. */
+  "on:blur"?: (e: FluentRadioElementEvent) => void;
+  /** Emitted when the control gains focus. */
+  "on:focus"?: (e: FluentRadioElementEvent) => void;
+  /** Emitted when the component has completed its initial render. */
+  "on:ready"?: (e: FluentRadioElementEvent) => void;
+  /** Emitted when the radio is selected. */
+  "on:selected"?: (e: FluentRadioElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentSkeleton` component event */
+export type FluentSkeletonElementEvent<E = Event> = TypedEvent<
+  FluentSkeleton,
+  E
+>;
+
+export type FluentSkeletonProps = {
+  /** The animation type of the skeleton. */
+  animation?: FluentSkeleton["animation"];
+  /** The appearance of the skeleton. */
+  appearance?: FluentSkeleton["appearance"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentSkeleton["dir"];
+  /** The shape of the Skeleton. */
+  shape?: FluentSkeleton["shape"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentSkeletonElementEvent) => void;
+};
+
+export type FluentSkeletonSolidJsProps = {
+  /** The animation type of the skeleton. */
+  "prop:animation"?: FluentSkeleton["animation"];
+  /** The appearance of the skeleton. */
+  "prop:appearance"?: FluentSkeleton["appearance"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentSkeleton["dir"];
+  /** The shape of the Skeleton. */
+  "prop:shape"?: FluentSkeleton["shape"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentSkeletonElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentSpinner` component event */
+export type FluentSpinnerElementEvent<E = Event> = TypedEvent<FluentSpinner, E>;
+
+export type FluentSpinnerProps = {
+  /** Controls the appearance of the spinner. */
+  appearance?: FluentSpinner["appearance"];
+  /** Controls the size of the spinner. */
+  size?: FluentSpinner["size"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentSpinner["dir"];
+  /** A custom label rendered under the progress ring. */
+  label?: FluentSpinner["label"];
+  /** The position of the progress label. */
+  "label-position"?: FluentSpinner["labelPosition"];
+  /** The position of the progress label. */
+  labelPosition?: FluentSpinner["labelPosition"];
+
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentSpinnerElementEvent) => void;
+};
+
+export type FluentSpinnerSolidJsProps = {
+  /** Controls the appearance of the spinner. */
+  "prop:appearance"?: FluentSpinner["appearance"];
+  /** Controls the size of the spinner. */
+  "prop:size"?: FluentSpinner["size"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentSpinner["dir"];
+  /** A custom label rendered under the progress ring. */
+  "prop:label"?: FluentSpinner["label"];
+  /** The position of the progress label. */
+  "attr:label-position"?: FluentSpinner["labelPosition"];
+  /** The position of the progress label. */
+  "prop:labelPosition"?: FluentSpinner["labelPosition"];
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentSpinnerElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentTooltip` component event */
+export type FluentTooltipElementEvent<E = Event> = TypedEvent<FluentTooltip, E>;
+
+export type FluentTooltipProps = {
+  /** The tooltip's visual appearance. */
+  appearance?: FluentTooltip["appearance"];
+  /** When the anchor element is separate from the popup, provide its ID or a reference to the anchor element. */
+  anchor?: FluentTooltip["anchor"];
+  /** Attaches an arrow pointing to the tooltip. */
+  arrow?: FluentTooltip["arrow"];
+  /** The content to display inside the tooltip. You can use `content` slot instead if you need text formatting. */
+  content?: FluentTooltip["content"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentTooltip["dir"];
+  /** Disables/enables the tooltip */
+  disabled?: FluentTooltip["disabled"];
+  /** The distance in pixels from which to offset the tooltip away from its target. */
+  distance?: FluentTooltip["distance"];
+  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
+  "fixed-placement"?: FluentTooltip["fixedPlacement"];
+  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
+  fixedPlacement?: FluentTooltip["fixedPlacement"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  open?: FluentTooltip["open"];
+  /** The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip inside of the viewport. */
+  placement?: FluentTooltip["placement"];
+  /** The distance in pixels from which to offset the tooltip along its target. */
+  skidding?: FluentTooltip["skidding"];
+  /** Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple options can be passed by separating them with a space. When manual is used, the tooltip must be activated programmatically. */
+  trigger?: FluentTooltip["trigger"];
+
+  /** Emitted when the component has completed its initial render. */
+  onready?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted after the tooltip has hidden and all animations are complete. */
+  "ontooltip-after-hide"?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted after the tooltip has shown and all animations are complete. */
+  "ontooltip-after-show"?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted when the tooltip begins to hide. */
+  "ontooltip-hide"?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted when the tooltip begins to show. */
+  "ontooltip-show"?: (e: FluentTooltipElementEvent) => void;
+};
+
+export type FluentTooltipSolidJsProps = {
+  /** The tooltip's visual appearance. */
+  "prop:appearance"?: FluentTooltip["appearance"];
+  /** When the anchor element is separate from the popup, provide its ID or a reference to the anchor element. */
+  "prop:anchor"?: FluentTooltip["anchor"];
+  /** Attaches an arrow pointing to the tooltip. */
+  "prop:arrow"?: FluentTooltip["arrow"];
+  /** The content to display inside the tooltip. You can use `content` slot instead if you need text formatting. */
+  "prop:content"?: FluentTooltip["content"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentTooltip["dir"];
+  /** Disables/enables the tooltip */
+  "prop:disabled"?: FluentTooltip["disabled"];
+  /** The distance in pixels from which to offset the tooltip away from its target. */
+  "prop:distance"?: FluentTooltip["distance"];
+  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
+  "bool:fixed-placement"?: FluentTooltip["fixedPlacement"];
+  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
+  "prop:fixedPlacement"?: FluentTooltip["fixedPlacement"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  "prop:open"?: FluentTooltip["open"];
+  /** The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip inside of the viewport. */
+  "prop:placement"?: FluentTooltip["placement"];
+  /** The distance in pixels from which to offset the tooltip along its target. */
+  "prop:skidding"?: FluentTooltip["skidding"];
+  /** Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple options can be passed by separating them with a space. When manual is used, the tooltip must be activated programmatically. */
+  "prop:trigger"?: FluentTooltip["trigger"];
+  /** Emitted when the component has completed its initial render. */
+  "on:ready"?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted after the tooltip has hidden and all animations are complete. */
+  "on:tooltip-after-hide"?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted after the tooltip has shown and all animations are complete. */
+  "on:tooltip-after-show"?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted when the tooltip begins to hide. */
+  "on:tooltip-hide"?: (e: FluentTooltipElementEvent) => void;
+  /** Emitted when the tooltip begins to show. */
+  "on:tooltip-show"?: (e: FluentTooltipElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentTreeItem` component event */
+export type FluentTreeItemElementEvent<E = Event> = TypedEvent<
+  FluentTreeItem,
+  E
+>;
+
+export type FluentTreeItemProps = {
+  /** Whether the tree item is disabled. */
+  disabled?: FluentTreeItem["disabled"];
+  /** The layout style of the tree item. */
+  layout?: FluentTreeItem["layout"];
+  /** Whether the tree item defers loading its children until expansion. */
+  lazy?: FluentTreeItem["lazy"];
+  /** True while an async lazy load is in progress. */
+  loading?: FluentTreeItem["loading"];
+  /** Whether the tree item is selected. */
+  selected?: FluentTreeItem["selected"];
+  /** The tertiary text (ignored in default layout). */
+  "tertiary-text"?: FluentTreeItem["tertiaryText"];
+  /** The tertiary text (ignored in default layout). */
+  tertiaryText?: FluentTreeItem["tertiaryText"];
+  /** Whether a persona tree item is unread */
+  unread?: FluentTreeItem["unread"];
+  /** Stable identifier for this item.
+If omitted, a deterministic path-based id is generated (for example: "0/2/1").
+The path is derived from the index at each level of slotted siblings. */
+  value?: FluentTreeItem["value"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentTreeItem["dir"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  open?: FluentTreeItem["open"];
+  /** Internal flag used by the owning tree to suppress 'tree-item-selected-change'
+when the tree is programmatically syncing selection state. */
+  suppressSelectedEvent?: FluentTreeItem["suppressSelectedEvent"];
+
+  /** Emitted when a lazy tree item needs to load its children. */
+  "ontree-item-lazy-load"?: (e: FluentTreeItemElementEvent) => void;
+  /** Emitted when the open state changes. */
+  "ontree-item-open-change"?: (e: FluentTreeItemElementEvent) => void;
+  /** Emitted when the selected state changes. */
+  "ontree-item-selected-change"?: (e: FluentTreeItemElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentTreeItemElementEvent) => void;
+};
+
+export type FluentTreeItemSolidJsProps = {
+  /** Whether the tree item is disabled. */
+  "prop:disabled"?: FluentTreeItem["disabled"];
+  /** The layout style of the tree item. */
+  "prop:layout"?: FluentTreeItem["layout"];
+  /** Whether the tree item defers loading its children until expansion. */
+  "prop:lazy"?: FluentTreeItem["lazy"];
+  /** True while an async lazy load is in progress. */
+  "prop:loading"?: FluentTreeItem["loading"];
+  /** Whether the tree item is selected. */
+  "prop:selected"?: FluentTreeItem["selected"];
+  /** The tertiary text (ignored in default layout). */
+  "attr:tertiary-text"?: FluentTreeItem["tertiaryText"];
+  /** The tertiary text (ignored in default layout). */
+  "prop:tertiaryText"?: FluentTreeItem["tertiaryText"];
+  /** Whether a persona tree item is unread */
+  "prop:unread"?: FluentTreeItem["unread"];
+  /** Stable identifier for this item.
+If omitted, a deterministic path-based id is generated (for example: "0/2/1").
+The path is derived from the index at each level of slotted siblings. */
+  "prop:value"?: FluentTreeItem["value"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentTreeItem["dir"];
+  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
+  "prop:open"?: FluentTreeItem["open"];
+  /** Internal flag used by the owning tree to suppress 'tree-item-selected-change'
+when the tree is programmatically syncing selection state. */
+  "prop:suppressSelectedEvent"?: FluentTreeItem["suppressSelectedEvent"];
+  /** Emitted when a lazy tree item needs to load its children. */
+  "on:tree-item-lazy-load"?: (e: FluentTreeItemElementEvent) => void;
+  /** Emitted when the open state changes. */
+  "on:tree-item-open-change"?: (e: FluentTreeItemElementEvent) => void;
+  /** Emitted when the selected state changes. */
+  "on:tree-item-selected-change"?: (e: FluentTreeItemElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentTreeItemElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
 
 /** `FluentAccordionItem` component event */
 export type FluentAccordionItemElementEvent<E = Event> = TypedEvent<
@@ -536,125 +2212,6 @@ export type FluentAvatarSolidJsProps = {
   textContent?: string | number;
 };
 
-/** `FluentBadge` component event */
-export type FluentBadgeElementEvent<E = Event> = TypedEvent<FluentBadge, E>;
-
-export type FluentBadgeProps = {
-  /** Determines the visual appearance of the badge. */
-  appearance?: FluentBadge["appearance"];
-  /** Determines the background color of the badge. */
-  color?: FluentBadge["color"];
-  /** Determines presence out-of-office state. */
-  "out-of-office"?: FluentBadge["outOfOffice"];
-  /** Determines presence out-of-office state. */
-  outOfOffice?: FluentBadge["outOfOffice"];
-  /** Determines the shape of the badge. */
-  shape?: FluentBadge["shape"];
-  /** Determines the size of the badge. */
-  size?: FluentBadge["size"];
-  /** Determines status visual rendering of badge. */
-  status?: FluentBadge["status"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentBadge["dir"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentBadgeElementEvent) => void;
-};
-
-export type FluentBadgeSolidJsProps = {
-  /** Determines the visual appearance of the badge. */
-  "prop:appearance"?: FluentBadge["appearance"];
-  /** Determines the background color of the badge. */
-  "prop:color"?: FluentBadge["color"];
-  /** Determines presence out-of-office state. */
-  "bool:out-of-office"?: FluentBadge["outOfOffice"];
-  /** Determines presence out-of-office state. */
-  "prop:outOfOffice"?: FluentBadge["outOfOffice"];
-  /** Determines the shape of the badge. */
-  "prop:shape"?: FluentBadge["shape"];
-  /** Determines the size of the badge. */
-  "prop:size"?: FluentBadge["size"];
-  /** Determines status visual rendering of badge. */
-  "prop:status"?: FluentBadge["status"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentBadge["dir"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentBadgeElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentBreadcrumbItem` component event */
-export type FluentBreadcrumbItemElementEvent<E = Event> = TypedEvent<
-  FluentBreadcrumbItem,
-  E
->;
-
-export type FluentBreadcrumbItemProps = {
-  /** Defines active state of the breadcrumb. */
-  active?: FluentBreadcrumbItem["active"];
-  /** The size of the breadcrumb. */
-  size?: FluentBreadcrumbItem["size"];
-  /** Auto focuses the component on page load. */
-  autofocus?: FluentBreadcrumbItem["autofocus"];
-  /** Sets `aria-current` on the div. */
-  current?: FluentBreadcrumbItem["current"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentBreadcrumbItem["dir"];
-  /** When set, the underlying button will be rendered as an `<a>` with this `href`
-instead of a `<button>`. */
-  href?: FluentBreadcrumbItem["href"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  referrerpolicy?: FluentBreadcrumbItem["referrerPolicy"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  referrerPolicy?: FluentBreadcrumbItem["referrerPolicy"];
-  /** When true, will render the separator content. */
-  separator?: FluentBreadcrumbItem["separator"];
-  /** Tells the browser where to open the link. Only used when `href` is set. */
-  target?: FluentBreadcrumbItem["target"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentBreadcrumbItemElementEvent) => void;
-};
-
-export type FluentBreadcrumbItemSolidJsProps = {
-  /** Defines active state of the breadcrumb. */
-  "prop:active"?: FluentBreadcrumbItem["active"];
-  /** The size of the breadcrumb. */
-  "prop:size"?: FluentBreadcrumbItem["size"];
-  /** Auto focuses the component on page load. */
-  "prop:autofocus"?: FluentBreadcrumbItem["autofocus"];
-  /** Sets `aria-current` on the div. */
-  "prop:current"?: FluentBreadcrumbItem["current"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentBreadcrumbItem["dir"];
-  /** When set, the underlying button will be rendered as an `<a>` with this `href`
-instead of a `<button>`. */
-  "prop:href"?: FluentBreadcrumbItem["href"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  "attr:referrerpolicy"?: FluentBreadcrumbItem["referrerPolicy"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  "prop:referrerPolicy"?: FluentBreadcrumbItem["referrerPolicy"];
-  /** When true, will render the separator content. */
-  "prop:separator"?: FluentBreadcrumbItem["separator"];
-  /** Tells the browser where to open the link. Only used when `href` is set. */
-  "prop:target"?: FluentBreadcrumbItem["target"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentBreadcrumbItemElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
 /** `FluentBreadcrumb` component event */
 export type FluentBreadcrumbElementEvent<E = Event> = TypedEvent<
   FluentBreadcrumb,
@@ -805,159 +2362,6 @@ export type FluentButtonGroupSolidJsProps = {
   textContent?: string | number;
 };
 
-/** `FluentButton` component event */
-export type FluentButtonElementEvent<E = Event> = TypedEvent<FluentButton, E>;
-
-export type FluentButtonProps = {
-  /** Appearance of the button */
-  appearance?: FluentButton["appearance"];
-  /** Shape of the button */
-  shape?: FluentButton["shape"];
-  /** Size of the button */
-  size?: FluentButton["size"];
-  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
-  "allow-wrap"?: FluentButton["allowWrap"];
-  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
-  allowWrap?: FluentButton["allowWrap"];
-  /** Auto focuses the component on page load. */
-  autofocus?: FluentButton["autofocus"];
-  /** Sets "aria-current" on the internal button or link. */
-  current?: FluentButton["current"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentButton["dir"];
-  /** Disables the component on page load. */
-  disabled?: FluentButton["disabled"];
-  /** Downloads the linked file as the filename.
-Only used when `href` is set. */
-  download?: FluentButton["download"];
-  /** Sets "aria-expanded" on the internal button or link. */
-  expanded?: FluentButton["expanded"];
-  /** referencing a dismissible element's ID, this button will hide it when clicked */
-  hides?: FluentButton["hides"];
-  /** When set, the underlying button will be rendered as an `<a>` with this `href`
-instead of a `<button>`. */
-  href?: FluentButton["href"];
-  /** Allows component to render using only the icon as visual element.
-Optional, default is false, associated attribute is 'icon-only' */
-  "icon-only"?: FluentButton["iconOnly"];
-  /** Allows component to render using only the icon as visual element.
-Optional, default is false, associated attribute is 'icon-only' */
-  iconOnly?: FluentButton["iconOnly"];
-  /** An optional name for the button. Ignored when `href` is set. */
-  name?: FluentButton["name"];
-  /** Sets "aria-pressed" on the internal button or link. */
-  pressed?: FluentButton["pressed"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  referrerpolicy?: FluentButton["referrerPolicy"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  referrerPolicy?: FluentButton["referrerPolicy"];
-  /** referencing a dismissible element's ID, this button will show it when clicked */
-  shows?: FluentButton["shows"];
-  /** Tells the browser where to open the link. Only used when `href` is set. */
-  target?: FluentButton["target"];
-  /** Allows a toggling behavior on the component that emits change event if not disabled.
-Only when is a button. */
-  toggle?: FluentButton["toggle"];
-  /** referencing a dismissible element's ID, this button will show/hide it when clicked */
-  toggles?: FluentButton["toggles"];
-  /** Allows the component to be treated standalone or part of a form.
-The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
-value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave. */
-  type?: FluentButton["type"];
-  /** An optional value for the button. Ignored when `href` is set. */
-  value?: FluentButton["value"];
-
-  /** Emitted when the compound state of the button changes. */
-  "onbutton-compound-change"?: (e: FluentButtonElementEvent) => void;
-  /** Custom event that indicates when focus is lost. */
-  onblur?: (e: FluentButtonElementEvent) => void;
-  /** Custom event that indicates the current toggling state through e.target.pressed. */
-  onchange?: (e: FluentButtonElementEvent) => void;
-  /** Custom event that indicates when focus is gained. */
-  onfocus?: (e: FluentButtonElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentButtonElementEvent) => void;
-};
-
-export type FluentButtonSolidJsProps = {
-  /** Appearance of the button */
-  "prop:appearance"?: FluentButton["appearance"];
-  /** Shape of the button */
-  "prop:shape"?: FluentButton["shape"];
-  /** Size of the button */
-  "prop:size"?: FluentButton["size"];
-  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
-  "bool:allow-wrap"?: FluentButton["allowWrap"];
-  /** An optional toggle that allows text to wrap. Helper for longer text scenarios. */
-  "prop:allowWrap"?: FluentButton["allowWrap"];
-  /** Auto focuses the component on page load. */
-  "prop:autofocus"?: FluentButton["autofocus"];
-  /** Sets "aria-current" on the internal button or link. */
-  "prop:current"?: FluentButton["current"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentButton["dir"];
-  /** Disables the component on page load. */
-  "prop:disabled"?: FluentButton["disabled"];
-  /** Downloads the linked file as the filename.
-Only used when `href` is set. */
-  "prop:download"?: FluentButton["download"];
-  /** Sets "aria-expanded" on the internal button or link. */
-  "prop:expanded"?: FluentButton["expanded"];
-  /** referencing a dismissible element's ID, this button will hide it when clicked */
-  "prop:hides"?: FluentButton["hides"];
-  /** When set, the underlying button will be rendered as an `<a>` with this `href`
-instead of a `<button>`. */
-  "prop:href"?: FluentButton["href"];
-  /** Allows component to render using only the icon as visual element.
-Optional, default is false, associated attribute is 'icon-only' */
-  "bool:icon-only"?: FluentButton["iconOnly"];
-  /** Allows component to render using only the icon as visual element.
-Optional, default is false, associated attribute is 'icon-only' */
-  "prop:iconOnly"?: FluentButton["iconOnly"];
-  /** An optional name for the button. Ignored when `href` is set. */
-  "prop:name"?: FluentButton["name"];
-  /** Sets "aria-pressed" on the internal button or link. */
-  "prop:pressed"?: FluentButton["pressed"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  "attr:referrerpolicy"?: FluentButton["referrerPolicy"];
-  /** Defining which referrer is sent when fetching the resource.
-Only applies to links. */
-  "prop:referrerPolicy"?: FluentButton["referrerPolicy"];
-  /** referencing a dismissible element's ID, this button will show it when clicked */
-  "prop:shows"?: FluentButton["shows"];
-  /** Tells the browser where to open the link. Only used when `href` is set. */
-  "prop:target"?: FluentButton["target"];
-  /** Allows a toggling behavior on the component that emits change event if not disabled.
-Only when is a button. */
-  "prop:toggle"?: FluentButton["toggle"];
-  /** referencing a dismissible element's ID, this button will show/hide it when clicked */
-  "prop:toggles"?: FluentButton["toggles"];
-  /** Allows the component to be treated standalone or part of a form.
-The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
-value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave. */
-  "prop:type"?: FluentButton["type"];
-  /** An optional value for the button. Ignored when `href` is set. */
-  "prop:value"?: FluentButton["value"];
-  /** Emitted when the compound state of the button changes. */
-  "on:button-compound-change"?: (e: FluentButtonElementEvent) => void;
-  /** Custom event that indicates when focus is lost. */
-  "on:blur"?: (e: FluentButtonElementEvent) => void;
-  /** Custom event that indicates the current toggling state through e.target.pressed. */
-  "on:change"?: (e: FluentButtonElementEvent) => void;
-  /** Custom event that indicates when focus is gained. */
-  "on:focus"?: (e: FluentButtonElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentButtonElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
 /** `FluentCard` component event */
 export type FluentCardElementEvent<E = Event> = TypedEvent<FluentCard, E>;
 
@@ -998,82 +2402,6 @@ export type FluentCardSolidJsProps = {
   "prop:subheading"?: FluentCard["subheading"];
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentCardElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentCarouselItem` component event */
-export type FluentCarouselItemElementEvent<E = Event> = TypedEvent<
-  FluentCarouselItem,
-  E
->;
-
-export type FluentCarouselItemProps = {
-  /** Whether the carousel item is currently active. */
-  active?: FluentCarouselItem["active"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentCarouselItem["dir"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentCarouselItemElementEvent) => void;
-};
-
-export type FluentCarouselItemSolidJsProps = {
-  /** Whether the carousel item is currently active. */
-  "prop:active"?: FluentCarouselItem["active"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentCarouselItem["dir"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentCarouselItemElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentCarouselNav` component event */
-export type FluentCarouselNavElementEvent<E = Event> = TypedEvent<
-  FluentCarouselNav,
-  E
->;
-
-export type FluentCarouselNavProps = {
-  /**  */
-  activeIndex?: FluentCarouselNav["activeIndex"];
-  /**  */
-  goTo?: FluentCarouselNav["goTo"];
-  /**  */
-  items?: FluentCarouselNav["items"];
-  /** The type of navigation for the carousel. */
-  "nav-type"?: FluentCarouselNav["navType"];
-  /** The type of navigation for the carousel. */
-  navType?: FluentCarouselNav["navType"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentCarouselNav["dir"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentCarouselNavElementEvent) => void;
-};
-
-export type FluentCarouselNavSolidJsProps = {
-  /**  */
-  "prop:activeIndex"?: FluentCarouselNav["activeIndex"];
-  /**  */
-  "prop:goTo"?: FluentCarouselNav["goTo"];
-  /**  */
-  "prop:items"?: FluentCarouselNav["items"];
-  /** The type of navigation for the carousel. */
-  "attr:nav-type"?: FluentCarouselNav["navType"];
-  /** The type of navigation for the carousel. */
-  "prop:navType"?: FluentCarouselNav["navType"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentCarouselNav["dir"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentCarouselNavElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -1168,32 +2496,6 @@ export type FluentCarouselSolidJsProps = {
   "on:played"?: (e: FluentCarouselElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentCarouselElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentChainOfThoughtIndicator` component event */
-export type FluentChainOfThoughtIndicatorElementEvent<E = Event> = TypedEvent<
-  FluentChainOfThoughtIndicator,
-  E
->;
-
-export type FluentChainOfThoughtIndicatorProps = {
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentChainOfThoughtIndicator["dir"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentChainOfThoughtIndicatorElementEvent) => void;
-};
-
-export type FluentChainOfThoughtIndicatorSolidJsProps = {
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentChainOfThoughtIndicator["dir"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentChainOfThoughtIndicatorElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -1432,86 +2734,6 @@ export type FluentCheckboxSolidJsProps = {
   "on:input"?: (e: FluentCheckboxElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentCheckboxElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentComboboxOptionGroup` component event */
-export type FluentComboboxOptionGroupElementEvent<E = Event> = TypedEvent<
-  FluentComboboxOptionGroup,
-  E
->;
-
-export type FluentComboboxOptionGroupProps = {
-  /** Whether the option group is disabled */
-  disabled?: FluentComboboxOptionGroup["disabled"];
-  /** The label for the option group */
-  label?: FluentComboboxOptionGroup["label"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentComboboxOptionGroup["dir"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentComboboxOptionGroupElementEvent) => void;
-};
-
-export type FluentComboboxOptionGroupSolidJsProps = {
-  /** Whether the option group is disabled */
-  "prop:disabled"?: FluentComboboxOptionGroup["disabled"];
-  /** The label for the option group */
-  "prop:label"?: FluentComboboxOptionGroup["label"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentComboboxOptionGroup["dir"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentComboboxOptionGroupElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentComboboxOption` component event */
-export type FluentComboboxOptionElementEvent<E = Event> = TypedEvent<
-  FluentComboboxOption,
-  E
->;
-
-export type FluentComboboxOptionProps = {
-  /** Whether the option is disabled */
-  disabled?: FluentComboboxOption["disabled"];
-  /** Whether the parent combobox is in multiselect mode (set by parent) */
-  multiple?: FluentComboboxOption["multiple"];
-  /** Optional text label when not using slot content */
-  text?: FluentComboboxOption["text"];
-  /** The value of the option (what gets selected) */
-  value?: FluentComboboxOption["_internalValue"];
-  /** The value of the option (what gets selected) */
-  _internalValue?: FluentComboboxOption["_internalValue"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentComboboxOption["dir"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentComboboxOptionElementEvent) => void;
-};
-
-export type FluentComboboxOptionSolidJsProps = {
-  /** Whether the option is disabled */
-  "prop:disabled"?: FluentComboboxOption["disabled"];
-  /** Whether the parent combobox is in multiselect mode (set by parent) */
-  "prop:multiple"?: FluentComboboxOption["multiple"];
-  /** Optional text label when not using slot content */
-  "prop:text"?: FluentComboboxOption["text"];
-  /** The value of the option (what gets selected) */
-  "attr:value"?: FluentComboboxOption["_internalValue"];
-  /** The value of the option (what gets selected) */
-  "prop:_internalValue"?: FluentComboboxOption["_internalValue"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentComboboxOption["dir"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentComboboxOptionElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -2030,53 +3252,6 @@ export type FluentDisclosureSolidJsProps = {
   textContent?: string | number;
 };
 
-/** `FluentDivider` component event */
-export type FluentDividerElementEvent<E = Event> = TypedEvent<FluentDivider, E>;
-
-export type FluentDividerProps = {
-  /** A divider can have one of the preset appearances. When not specified, the divider has its default appearance. */
-  appearance?: FluentDivider["appearance"];
-  /** Determines the alignment of the content within the divider. */
-  "align-content"?: FluentDivider["alignContent"];
-  /** Determines the alignment of the content within the divider. */
-  alignContent?: FluentDivider["alignContent"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentDivider["dir"];
-  /** Adds padding to the beginning and end of the divider. */
-  inset?: FluentDivider["inset"];
-  /** The divider's orientation. */
-  orientation?: FluentDivider["orientation"];
-  /** Renders the divider as a presentational element instead of a content separator when set to true. */
-  presentation?: FluentDivider["presentation"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentDividerElementEvent) => void;
-};
-
-export type FluentDividerSolidJsProps = {
-  /** A divider can have one of the preset appearances. When not specified, the divider has its default appearance. */
-  "prop:appearance"?: FluentDivider["appearance"];
-  /** Determines the alignment of the content within the divider. */
-  "attr:align-content"?: FluentDivider["alignContent"];
-  /** Determines the alignment of the content within the divider. */
-  "prop:alignContent"?: FluentDivider["alignContent"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentDivider["dir"];
-  /** Adds padding to the beginning and end of the divider. */
-  "prop:inset"?: FluentDivider["inset"];
-  /** The divider's orientation. */
-  "prop:orientation"?: FluentDivider["orientation"];
-  /** Renders the divider as a presentational element instead of a content separator when set to true. */
-  "prop:presentation"?: FluentDivider["presentation"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentDividerElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
 /** `FluentDrawer` component event */
 export type FluentDrawerElementEvent<E = Event> = TypedEvent<FluentDrawer, E>;
 /** `drawer-request-close` event type */
@@ -2171,299 +3346,6 @@ export type FluentDrawerSolidJsProps = {
   textContent?: string | number;
 };
 
-/** `FluentFeedbackButtons` component event */
-export type FluentFeedbackButtonsElementEvent<E = Event> = TypedEvent<
-  FluentFeedbackButtons,
-  E
->;
-
-export type FluentFeedbackButtonsProps = {
-  /** Which buttons to include. */
-  buttons?: FluentFeedbackButtons["buttons"];
-  /** Disables the feedback-buttons. */
-  disabled?: FluentFeedbackButtons["disabled"];
-  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
-  "dislike-label"?: FluentFeedbackButtons["dislikeLabel"];
-  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
-  dislikeLabel?: FluentFeedbackButtons["dislikeLabel"];
-  /** Label for the feedback buttons group for assistive devices. */
-  label?: FluentFeedbackButtons["label"];
-  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
-  "like-label"?: FluentFeedbackButtons["likeLabel"];
-  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
-  likeLabel?: FluentFeedbackButtons["likeLabel"];
-  /** Current feedback-buttons value. */
-  value?: FluentFeedbackButtons["value"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentFeedbackButtons["dir"];
-
-  /** Event emitted when `value` is changed. */
-  "onfeedback-buttons-change"?: (e: FluentFeedbackButtonsElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentFeedbackButtonsElementEvent) => void;
-};
-
-export type FluentFeedbackButtonsSolidJsProps = {
-  /** Which buttons to include. */
-  "prop:buttons"?: FluentFeedbackButtons["buttons"];
-  /** Disables the feedback-buttons. */
-  "prop:disabled"?: FluentFeedbackButtons["disabled"];
-  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
-  "attr:dislike-label"?: FluentFeedbackButtons["dislikeLabel"];
-  /** Label for the "dislike" button for assistive devices. Defaults to text for "Dislike". */
-  "prop:dislikeLabel"?: FluentFeedbackButtons["dislikeLabel"];
-  /** Label for the feedback buttons group for assistive devices. */
-  "prop:label"?: FluentFeedbackButtons["label"];
-  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
-  "attr:like-label"?: FluentFeedbackButtons["likeLabel"];
-  /** Label for the "like" button for assistive devices. Defaults to text for "Like". */
-  "prop:likeLabel"?: FluentFeedbackButtons["likeLabel"];
-  /** Current feedback-buttons value. */
-  "prop:value"?: FluentFeedbackButtons["value"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentFeedbackButtons["dir"];
-  /** Event emitted when `value` is changed. */
-  "on:feedback-buttons-change"?: (e: FluentFeedbackButtonsElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentFeedbackButtonsElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentIcon` component event */
-export type FluentIconElementEvent<E = Event> = TypedEvent<FluentIcon, E>;
-/** `icon-error` event type */
-export type FluentIconIconErrorElementEvent =
-  FluentIconElementEvent<IconErrorEvent>;
-
-export type FluentIconProps = {
-  /** Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set */
-  selected?: FluentIcon["selected"];
-  /** The name of the selected icon to draw */
-  "selected-name"?: FluentIcon["selectedName"];
-  /** The name of the selected icon to draw */
-  selectedName?: FluentIcon["selectedName"];
-  /** A string that points to a selected icon URL */
-  "selected-url"?: FluentIcon["selectedUrl"];
-  /** A string that points to a selected icon URL */
-  selectedUrl?: FluentIcon["selectedUrl"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentIcon["dir"];
-  /** Label of the icon for assertive technologies. This is required for accessibility. */
-  label?: FluentIcon["label"];
-  /** The name of the icon to draw. */
-  name?: FluentIcon["name"];
-  /** A string that points to an external SVG. */
-  url?: FluentIcon["url"];
-
-  /** Emitted when the icon fails to load. */
-  "onicon-error"?: (e: FluentIconIconErrorElementEvent) => void;
-  /** Emitted when the icon has loaded. */
-  "onicon-load"?: (e: FluentIconElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentIconElementEvent) => void;
-};
-
-export type FluentIconSolidJsProps = {
-  /** Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set */
-  "prop:selected"?: FluentIcon["selected"];
-  /** The name of the selected icon to draw */
-  "attr:selected-name"?: FluentIcon["selectedName"];
-  /** The name of the selected icon to draw */
-  "prop:selectedName"?: FluentIcon["selectedName"];
-  /** A string that points to a selected icon URL */
-  "attr:selected-url"?: FluentIcon["selectedUrl"];
-  /** A string that points to a selected icon URL */
-  "prop:selectedUrl"?: FluentIcon["selectedUrl"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentIcon["dir"];
-  /** Label of the icon for assertive technologies. This is required for accessibility. */
-  "prop:label"?: FluentIcon["label"];
-  /** The name of the icon to draw. */
-  "prop:name"?: FluentIcon["name"];
-  /** A string that points to an external SVG. */
-  "prop:url"?: FluentIcon["url"];
-  /** Emitted when the icon fails to load. */
-  "on:icon-error"?: (e: FluentIconIconErrorElementEvent) => void;
-  /** Emitted when the icon has loaded. */
-  "on:icon-load"?: (e: FluentIconElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentIconElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentInput` component event */
-export type FluentInputElementEvent<E = Event> = TypedEvent<FluentInput, E>;
-
-export type FluentInputProps = {
-  /** Controls the appearance of the input. */
-  appearance?: FluentInput["appearance"];
-  /** Controls the size of the input. */
-  size?: FluentInput["size"];
-  /** Controls whether and how text input is automatically capitalized as it is entered/edited by the user. */
-  autocapitalize?: FluentInput["autocapitalize"];
-  /** Permission the user agent has to provide automated assistance in filling out form field values and the type of
-information expected in the field. */
-  autocomplete?: FluentInput["autocomplete"];
-  /** Focus on the input on page load. */
-  autofocus?: FluentInput["autofocus"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentInput["dir"];
-  /** Disables the input. */
-  disabled?: FluentInput["disabled"];
-  /** Used to customize the label or icon of the Enter key on virtual keyboards. */
-  enterkeyhint?: FluentInput["enterkeyhint"];
-  /** The input's error message. */
-  "error-message"?: FluentInput["errorMessage"];
-  /** The input's error message. */
-  errorMessage?: FluentInput["errorMessage"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  "help-text"?: FluentInput["helpText"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  helpText?: FluentInput["helpText"];
-  /** Hides the input label and help text. */
-  "hide-label"?: FluentInput["hideLabel"];
-  /** Hides the input label and help text. */
-  hideLabel?: FluentInput["hideLabel"];
-  /** Hints at the type of data that might be entered by the user while editing the element or its contents. */
-  inputmode?: FluentInput["inputmode"];
-  /** This will be true when the control is in an invalid state. Validity is determined by the `required` prop. */
-  invalid?: FluentInput["invalid"];
-  /** The input's label. If you need to display HTML, you can use the `label` slot instead. */
-  label?: FluentInput["label"];
-  /** The position of the label */
-  "label-position"?: FluentInput["labelPosition"];
-  /** The position of the label */
-  labelPosition?: FluentInput["labelPosition"];
-  /** The input's max attribute. */
-  max?: FluentInput["max"];
-  /** The input's maxlength attribute. */
-  maxlength?: FluentInput["maxlength"];
-  /** The input's min attribute. */
-  min?: FluentInput["min"];
-  /** The input's minlength attribute. */
-  minlength?: FluentInput["minlength"];
-  /** The input's name attribute. */
-  name?: FluentInput["name"];
-  /** A pattern to validate input against. */
-  pattern?: FluentInput["pattern"];
-  /** The input's placeholder text. */
-  placeholder?: FluentInput["placeholder"];
-  /** Makes the input readonly. */
-  readonly?: FluentInput["readonly"];
-  /** Makes the input a required field. */
-  required?: FluentInput["required"];
-  /** Enables spell checking on the input. */
-  spellcheck?: FluentInput["spellcheck"];
-  /** The input's step attribute. */
-  step?: FluentInput["step"];
-  /**  */
-  type?: FluentInput["type"];
-  /** The input's value attribute. */
-  value?: FluentInput["value"];
-  /** Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. */
-  valueAsDate?: FluentInput["valueAsDate"];
-  /** Gets or sets the current value as a number. */
-  valueAsNumber?: FluentInput["valueAsNumber"];
-
-  /** Emitted when an alteration to the control's value is committed by the user. */
-  onchange?: (e: FluentInputElementEvent) => void;
-  /** Emitted when the value is being changed by the user. */
-  oninput?: (e: FluentInputElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentInputElementEvent) => void;
-};
-
-export type FluentInputSolidJsProps = {
-  /** Controls the appearance of the input. */
-  "prop:appearance"?: FluentInput["appearance"];
-  /** Controls the size of the input. */
-  "prop:size"?: FluentInput["size"];
-  /** Controls whether and how text input is automatically capitalized as it is entered/edited by the user. */
-  "prop:autocapitalize"?: FluentInput["autocapitalize"];
-  /** Permission the user agent has to provide automated assistance in filling out form field values and the type of
-information expected in the field. */
-  "prop:autocomplete"?: FluentInput["autocomplete"];
-  /** Focus on the input on page load. */
-  "prop:autofocus"?: FluentInput["autofocus"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentInput["dir"];
-  /** Disables the input. */
-  "prop:disabled"?: FluentInput["disabled"];
-  /** Used to customize the label or icon of the Enter key on virtual keyboards. */
-  "prop:enterkeyhint"?: FluentInput["enterkeyhint"];
-  /** The input's error message. */
-  "attr:error-message"?: FluentInput["errorMessage"];
-  /** The input's error message. */
-  "prop:errorMessage"?: FluentInput["errorMessage"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  "attr:help-text"?: FluentInput["helpText"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  "prop:helpText"?: FluentInput["helpText"];
-  /** Hides the input label and help text. */
-  "bool:hide-label"?: FluentInput["hideLabel"];
-  /** Hides the input label and help text. */
-  "prop:hideLabel"?: FluentInput["hideLabel"];
-  /** Hints at the type of data that might be entered by the user while editing the element or its contents. */
-  "prop:inputmode"?: FluentInput["inputmode"];
-  /** This will be true when the control is in an invalid state. Validity is determined by the `required` prop. */
-  "prop:invalid"?: FluentInput["invalid"];
-  /** The input's label. If you need to display HTML, you can use the `label` slot instead. */
-  "prop:label"?: FluentInput["label"];
-  /** The position of the label */
-  "attr:label-position"?: FluentInput["labelPosition"];
-  /** The position of the label */
-  "prop:labelPosition"?: FluentInput["labelPosition"];
-  /** The input's max attribute. */
-  "prop:max"?: FluentInput["max"];
-  /** The input's maxlength attribute. */
-  "prop:maxlength"?: FluentInput["maxlength"];
-  /** The input's min attribute. */
-  "prop:min"?: FluentInput["min"];
-  /** The input's minlength attribute. */
-  "prop:minlength"?: FluentInput["minlength"];
-  /** The input's name attribute. */
-  "prop:name"?: FluentInput["name"];
-  /** A pattern to validate input against. */
-  "prop:pattern"?: FluentInput["pattern"];
-  /** The input's placeholder text. */
-  "prop:placeholder"?: FluentInput["placeholder"];
-  /** Makes the input readonly. */
-  "prop:readonly"?: FluentInput["readonly"];
-  /** Makes the input a required field. */
-  "prop:required"?: FluentInput["required"];
-  /** Enables spell checking on the input. */
-  "prop:spellcheck"?: FluentInput["spellcheck"];
-  /** The input's step attribute. */
-  "prop:step"?: FluentInput["step"];
-  /**  */
-  "prop:type"?: FluentInput["type"];
-  /** The input's value attribute. */
-  "prop:value"?: FluentInput["value"];
-  /** Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. */
-  "prop:valueAsDate"?: FluentInput["valueAsDate"];
-  /** Gets or sets the current value as a number. */
-  "prop:valueAsNumber"?: FluentInput["valueAsNumber"];
-  /** Emitted when an alteration to the control's value is committed by the user. */
-  "on:change"?: (e: FluentInputElementEvent) => void;
-  /** Emitted when the value is being changed by the user. */
-  "on:input"?: (e: FluentInputElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentInputElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
 /** `FluentMenuGroup` component event */
 export type FluentMenuGroupElementEvent<E = Event> = TypedEvent<
   FluentMenuGroup,
@@ -2495,146 +3377,6 @@ export type FluentMenuGroupSolidJsProps = {
   "on:menu-group-select"?: (e: FluentMenuGroupElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentMenuGroupElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentMenuItem` component event */
-export type FluentMenuItemElementEvent<E = Event> = TypedEvent<
-  FluentMenuItem,
-  E
->;
-
-export type FluentMenuItemProps = {
-  /** Indicates whether the menu item is checked. */
-  checked?: FluentMenuItem["checked"];
-  /** Sets `aria-current` on the internal link. */
-  current?: FluentMenuItem["current"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentMenuItem["dir"];
-  /** Disables the emitted click event. */
-  disabled?: FluentMenuItem["disabled"];
-  /** Expands the menu item to reveal a submenu. */
-  expanded?: FluentMenuItem["expanded"];
-  /** When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`. */
-  href?: FluentMenuItem["href"];
-  /** The role of the menu item. */
-  role?: FluentMenuItem["role"];
-  /** Controls the placement of the submenu popup. */
-  "sub-menu-placement"?: FluentMenuItem["subMenuPlacement"];
-  /** Controls the placement of the submenu popup. */
-  subMenuPlacement?: FluentMenuItem["subMenuPlacement"];
-  /** Tells the browser where to open the link. Only used when `href` is set. */
-  target?: FluentMenuItem["target"];
-  /** Indicates whether the menu item contains a submenu. */
-  hasSubmenu?: FluentMenuItem["hasSubmenu"];
-
-  /** Emitted when the item's expanded state changes. */
-  "onexpanded-change"?: (e: FluentMenuItemElementEvent) => void;
-  /** Emitted when the menu item is change. */
-  "onmenu-item-change"?: (e: FluentMenuItemElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentMenuItemElementEvent) => void;
-};
-
-export type FluentMenuItemSolidJsProps = {
-  /** Indicates whether the menu item is checked. */
-  "prop:checked"?: FluentMenuItem["checked"];
-  /** Sets `aria-current` on the internal link. */
-  "prop:current"?: FluentMenuItem["current"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentMenuItem["dir"];
-  /** Disables the emitted click event. */
-  "prop:disabled"?: FluentMenuItem["disabled"];
-  /** Expands the menu item to reveal a submenu. */
-  "prop:expanded"?: FluentMenuItem["expanded"];
-  /** When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`. */
-  "prop:href"?: FluentMenuItem["href"];
-  /** The role of the menu item. */
-  "prop:role"?: FluentMenuItem["role"];
-  /** Controls the placement of the submenu popup. */
-  "attr:sub-menu-placement"?: FluentMenuItem["subMenuPlacement"];
-  /** Controls the placement of the submenu popup. */
-  "prop:subMenuPlacement"?: FluentMenuItem["subMenuPlacement"];
-  /** Tells the browser where to open the link. Only used when `href` is set. */
-  "prop:target"?: FluentMenuItem["target"];
-  /** Indicates whether the menu item contains a submenu. */
-  "prop:hasSubmenu"?: FluentMenuItem["hasSubmenu"];
-  /** Emitted when the item's expanded state changes. */
-  "on:expanded-change"?: (e: FluentMenuItemElementEvent) => void;
-  /** Emitted when the menu item is change. */
-  "on:menu-item-change"?: (e: FluentMenuItemElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentMenuItemElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentMenu` component event */
-export type FluentMenuElementEvent<E = Event> = TypedEvent<FluentMenu, E>;
-/** `menu-request-close` event type */
-export type FluentMenuMenuRequestCloseElementEvent =
-  FluentMenuElementEvent<MenuRequestCloseEvent>;
-
-export type FluentMenuProps = {
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentMenu["dir"];
-  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
-  "fixed-placement"?: FluentMenu["fixedPlacement"];
-  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
-  fixedPlacement?: FluentMenu["fixedPlacement"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  open?: FluentMenu["open"];
-  /** The placement of the menu. */
-  placement?: FluentMenu["placement"];
-  /**  */
-  popup?: FluentMenu["popup"];
-
-  /** Emitted after the menu content closes and transitions are complete. */
-  "onmenu-after-hide"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted after the menu content is shown and transitions are complete. */
-  "onmenu-after-show"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted when the menu content closes. */
-  "onmenu-hide"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted when the user attempts to close the menu. */
-  "onmenu-request-close"?: (e: FluentMenuMenuRequestCloseElementEvent) => void;
-  /** Emitted when the menu content is shown. */
-  "onmenu-show"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted when the component has completed its initial render. */
-  onready?: (e: FluentMenuElementEvent) => void;
-};
-
-export type FluentMenuSolidJsProps = {
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentMenu["dir"];
-  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
-  "bool:fixed-placement"?: FluentMenu["fixedPlacement"];
-  /** Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'. */
-  "prop:fixedPlacement"?: FluentMenu["fixedPlacement"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  "prop:open"?: FluentMenu["open"];
-  /** The placement of the menu. */
-  "prop:placement"?: FluentMenu["placement"];
-  /**  */
-  "prop:popup"?: FluentMenu["popup"];
-  /** Emitted after the menu content closes and transitions are complete. */
-  "on:menu-after-hide"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted after the menu content is shown and transitions are complete. */
-  "on:menu-after-show"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted when the menu content closes. */
-  "on:menu-hide"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted when the user attempts to close the menu. */
-  "on:menu-request-close"?: (e: FluentMenuMenuRequestCloseElementEvent) => void;
-  /** Emitted when the menu content is shown. */
-  "on:menu-show"?: (e: FluentMenuElementEvent) => void;
-  /** Emitted when the component has completed its initial render. */
-  "on:ready"?: (e: FluentMenuElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -2954,421 +3696,6 @@ export type FluentPersonaSolidJsProps = {
   textContent?: string | number;
 };
 
-/** `FluentPopOver` component event */
-export type FluentPopOverElementEvent<E = Event> = TypedEvent<FluentPopOver, E>;
-/** `popup-request-close` event type */
-export type FluentPopOverPopupRequestCloseElementEvent =
-  FluentPopOverElementEvent<
-    CustomEvent<{ source: "document" | "trigger" | "escape" }>
-  >;
-
-export type FluentPopOverProps = {
-  /** Appearance of the pop over. */
-  appearance?: FluentPopOver["appearance"];
-  /** The amount of space between the arrow and the edges of the dialog. */
-  "arrow-offset"?: FluentPopOver["arrowOffset"];
-  /** The amount of space between the arrow and the edges of the dialog. */
-  arrowOffset?: FluentPopOver["arrowOffset"];
-  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
-  "fixed-placement"?: FluentPopOver["fixedPlacement"];
-  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
-  fixedPlacement?: FluentPopOver["fixedPlacement"];
-  /** The heading text. Alternatively, you can use the `heading` slot. */
-  heading?: FluentPopOver["heading"];
-  /** Hides the arrow. */
-  "hide-arrow"?: FluentPopOver["hideArrow"];
-  /** Hides the arrow. */
-  hideArrow?: FluentPopOver["hideArrow"];
-  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
-  "viewport-threshold"?: FluentPopOver["viewportThreshold"];
-  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
-  viewportThreshold?: FluentPopOver["viewportThreshold"];
-  /** The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead. */
-  anchor?: FluentPopOver["anchor"];
-  /** Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet. */
-  arrow?: FluentPopOver["arrow"];
-  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
-  "arrow-padding"?: FluentPopOver["arrowPadding"];
-  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
-  arrowPadding?: FluentPopOver["arrowPadding"];
-  /** The placement of the arrow. */
-  "arrow-placement"?: FluentPopOver["arrowPlacement"];
-  /** The placement of the arrow. */
-  arrowPlacement?: FluentPopOver["arrowPlacement"];
-  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
-  "auto-size"?: FluentPopOver["autoSize"];
-  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
-  autoSize?: FluentPopOver["autoSize"];
-  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
-  "auto-size-padding"?: FluentPopOver["autoSizePadding"];
-  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
-  autoSizePadding?: FluentPopOver["autoSizePadding"];
-  /** Sets the role of the overlay content. */
-  "content-role"?: FluentPopOver["contentRole"];
-  /** Sets the role of the overlay content. */
-  contentRole?: FluentPopOver["contentRole"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentPopOver["dir"];
-  /** The distance in pixels from which to offset the panel away from its anchor. */
-  distance?: FluentPopOver["distance"];
-  /** When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined. */
-  flip?: FluentPopOver["flip"];
-  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
-  "flip-fallback-placements"?: FluentPopOver["flipFallbackPlacements"];
-  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
-  flipFallbackPlacements?: FluentPopOver["flipFallbackPlacements"];
-  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
-  "flip-fallback-strategy"?: FluentPopOver["flipFallbackStrategy"];
-  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
-  flipFallbackStrategy?: FluentPopOver["flipFallbackStrategy"];
-  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
-  "flip-padding"?: FluentPopOver["flipPadding"];
-  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
-  flipPadding?: FluentPopOver["flipPadding"];
-  /** The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
-  flipBoundary?: FluentPopOver["flipBoundary"];
-  /** Provides keyboard focus trapping within the overlay content. */
-  "focus-trap"?: FluentPopOver["focusTrap"];
-  /** Provides keyboard focus trapping within the overlay content. */
-  focusTrap?: FluentPopOver["focusTrap"];
-  /** The `aria-label` of the popup for assistive technologies. */
-  label?: FluentPopOver["label"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  open?: FluentPopOver["open"];
-  /** The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport. */
-  placement?: FluentPopOver["placement"];
-  /** Moves the popup along the axis to keep it in view when clipped. */
-  shift?: FluentPopOver["shift"];
-  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
-  "shift-padding"?: FluentPopOver["shiftPadding"];
-  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
-  shiftPadding?: FluentPopOver["shiftPadding"];
-  /** The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
-  shiftBoundary?: FluentPopOver["shiftBoundary"];
-  /** The distance in pixels from which to offset the panel along its anchor. */
-  skidding?: FluentPopOver["skidding"];
-  /** Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it. */
-  strategy?: FluentPopOver["strategy"];
-  /** Syncs the popup's width or height to that of the anchor element. */
-  sync?: FluentPopOver["sync"];
-  /** The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
-  autoSizeBoundary?: FluentPopOver["autoSizeBoundary"];
-
-  /** Emitted after the pop-over is closed and all transitions are complete. */
-  "onpop-over-after-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted after the pop-over is visible and all transitions are complete. */
-  "onpop-over-after-show"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted when the pop-over closes. */
-  "onpop-over-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted when the pop-over is shown. */
-  "onpop-over-show"?: (e: FluentPopOverElementEvent) => void;
-  /** @ignore */
-  "onpopup-after-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** @ignore */
-  "onpopup-after-show"?: (e: FluentPopOverElementEvent) => void;
-  /** @ignore */
-  "onpopup-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button. */
-  "onpopup-request-close"?: (
-    e: FluentPopOverPopupRequestCloseElementEvent,
-  ) => void;
-  /** @ignore */
-  "onpopup-show"?: (e: FluentPopOverElementEvent) => void;
-  /** PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it. */
-  "onpopup-reposition"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentPopOverElementEvent) => void;
-};
-
-export type FluentPopOverSolidJsProps = {
-  /** Appearance of the pop over. */
-  "prop:appearance"?: FluentPopOver["appearance"];
-  /** The amount of space between the arrow and the edges of the dialog. */
-  "attr:arrow-offset"?: FluentPopOver["arrowOffset"];
-  /** The amount of space between the arrow and the edges of the dialog. */
-  "prop:arrowOffset"?: FluentPopOver["arrowOffset"];
-  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
-  "bool:fixed-placement"?: FluentPopOver["fixedPlacement"];
-  /** Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it. */
-  "prop:fixedPlacement"?: FluentPopOver["fixedPlacement"];
-  /** The heading text. Alternatively, you can use the `heading` slot. */
-  "prop:heading"?: FluentPopOver["heading"];
-  /** Hides the arrow. */
-  "bool:hide-arrow"?: FluentPopOver["hideArrow"];
-  /** Hides the arrow. */
-  "prop:hideArrow"?: FluentPopOver["hideArrow"];
-  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
-  "attr:viewport-threshold"?: FluentPopOver["viewportThreshold"];
-  /** The minimum amount of space allowed between the edge of the dialog and the edge of the viewport. */
-  "prop:viewportThreshold"?: FluentPopOver["viewportThreshold"];
-  /** The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead. */
-  "prop:anchor"?: FluentPopOver["anchor"];
-  /** Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet. */
-  "prop:arrow"?: FluentPopOver["arrow"];
-  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
-  "attr:arrow-padding"?: FluentPopOver["arrowPadding"];
-  /** The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners. */
-  "prop:arrowPadding"?: FluentPopOver["arrowPadding"];
-  /** The placement of the arrow. */
-  "attr:arrow-placement"?: FluentPopOver["arrowPlacement"];
-  /** The placement of the arrow. */
-  "prop:arrowPlacement"?: FluentPopOver["arrowPlacement"];
-  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
-  "attr:auto-size"?: FluentPopOver["autoSize"];
-  /** When set, this will cause the popup to automatically resize itself to prevent it from overflowing. */
-  "prop:autoSize"?: FluentPopOver["autoSize"];
-  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
-  "attr:auto-size-padding"?: FluentPopOver["autoSizePadding"];
-  /** The amount of padding, in pixels, to exceed before the auto-size behavior will occur. */
-  "prop:autoSizePadding"?: FluentPopOver["autoSizePadding"];
-  /** Sets the role of the overlay content. */
-  "attr:content-role"?: FluentPopOver["contentRole"];
-  /** Sets the role of the overlay content. */
-  "prop:contentRole"?: FluentPopOver["contentRole"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentPopOver["dir"];
-  /** The distance in pixels from which to offset the panel away from its anchor. */
-  "prop:distance"?: FluentPopOver["distance"];
-  /** When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined. */
-  "prop:flip"?: FluentPopOver["flip"];
-  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
-  "attr:flip-fallback-placements"?: FluentPopOver["flipFallbackPlacements"];
-  /** If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead. */
-  "prop:flipFallbackPlacements"?: FluentPopOver["flipFallbackPlacements"];
-  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
-  "attr:flip-fallback-strategy"?: FluentPopOver["flipFallbackStrategy"];
-  /** When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space. */
-  "prop:flipFallbackStrategy"?: FluentPopOver["flipFallbackStrategy"];
-  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
-  "attr:flip-padding"?: FluentPopOver["flipPadding"];
-  /** The amount of padding, in pixels, to exceed before the flip behavior will occur. */
-  "prop:flipPadding"?: FluentPopOver["flipPadding"];
-  /** The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
-  "prop:flipBoundary"?: FluentPopOver["flipBoundary"];
-  /** Provides keyboard focus trapping within the overlay content. */
-  "bool:focus-trap"?: FluentPopOver["focusTrap"];
-  /** Provides keyboard focus trapping within the overlay content. */
-  "prop:focusTrap"?: FluentPopOver["focusTrap"];
-  /** The `aria-label` of the popup for assistive technologies. */
-  "prop:label"?: FluentPopOver["label"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  "prop:open"?: FluentPopOver["open"];
-  /** The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport. */
-  "prop:placement"?: FluentPopOver["placement"];
-  /** Moves the popup along the axis to keep it in view when clipped. */
-  "prop:shift"?: FluentPopOver["shift"];
-  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
-  "attr:shift-padding"?: FluentPopOver["shiftPadding"];
-  /** The amount of padding, in pixels, to exceed before the shift behavior will occur. */
-  "prop:shiftPadding"?: FluentPopOver["shiftPadding"];
-  /** The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
-  "prop:shiftBoundary"?: FluentPopOver["shiftBoundary"];
-  /** The distance in pixels from which to offset the panel along its anchor. */
-  "prop:skidding"?: FluentPopOver["skidding"];
-  /** Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it. */
-  "prop:strategy"?: FluentPopOver["strategy"];
-  /** Syncs the popup's width or height to that of the anchor element. */
-  "prop:sync"?: FluentPopOver["sync"];
-  /** The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. */
-  "prop:autoSizeBoundary"?: FluentPopOver["autoSizeBoundary"];
-  /** Emitted after the pop-over is closed and all transitions are complete. */
-  "on:pop-over-after-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted after the pop-over is visible and all transitions are complete. */
-  "on:pop-over-after-show"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted when the pop-over closes. */
-  "on:pop-over-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted when the pop-over is shown. */
-  "on:pop-over-show"?: (e: FluentPopOverElementEvent) => void;
-  /** @ignore */
-  "on:popup-after-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** @ignore */
-  "on:popup-after-show"?: (e: FluentPopOverElementEvent) => void;
-  /** @ignore */
-  "on:popup-hide"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button. */
-  "on:popup-request-close"?: (
-    e: FluentPopOverPopupRequestCloseElementEvent,
-  ) => void;
-  /** @ignore */
-  "on:popup-show"?: (e: FluentPopOverElementEvent) => void;
-  /** PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it. */
-  "on:popup-reposition"?: (e: FluentPopOverElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentPopOverElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentProgressBar` component event */
-export type FluentProgressBarElementEvent<E = Event> = TypedEvent<
-  FluentProgressBar,
-  E
->;
-
-export type FluentProgressBarProps = {
-  /** Defines the color theme of the progress bar. */
-  color?: FluentProgressBar["color"];
-  /** The shape of the bar and track. */
-  shape?: FluentProgressBar["shape"];
-  /** The thickness of the progress bar. */
-  thickness?: FluentProgressBar["thickness"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentProgressBar["dir"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  "help-text"?: FluentProgressBar["helpText"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  helpText?: FluentProgressBar["helpText"];
-  /** Hides the input label and help text. */
-  "hide-label"?: FluentProgressBar["hideLabel"];
-  /** Hides the input label and help text. */
-  hideLabel?: FluentProgressBar["hideLabel"];
-  /** When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state. */
-  indeterminate?: FluentProgressBar["indeterminate"];
-  /** A custom label for the progress bar's aria label. */
-  label?: FluentProgressBar["label"];
-  /** The maximum value, which indicates the task is complete.. */
-  max?: FluentProgressBar["max"];
-  /** Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task. */
-  meter?: FluentProgressBar["meter"];
-  /** The current progress, 0 to `max` or 100 if max is not defined. */
-  value?: FluentProgressBar["value"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentProgressBarElementEvent) => void;
-};
-
-export type FluentProgressBarSolidJsProps = {
-  /** Defines the color theme of the progress bar. */
-  "prop:color"?: FluentProgressBar["color"];
-  /** The shape of the bar and track. */
-  "prop:shape"?: FluentProgressBar["shape"];
-  /** The thickness of the progress bar. */
-  "prop:thickness"?: FluentProgressBar["thickness"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentProgressBar["dir"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  "attr:help-text"?: FluentProgressBar["helpText"];
-  /** The input's help text. Alternatively, you can use the help-text slot. */
-  "prop:helpText"?: FluentProgressBar["helpText"];
-  /** Hides the input label and help text. */
-  "bool:hide-label"?: FluentProgressBar["hideLabel"];
-  /** Hides the input label and help text. */
-  "prop:hideLabel"?: FluentProgressBar["hideLabel"];
-  /** When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state. */
-  "prop:indeterminate"?: FluentProgressBar["indeterminate"];
-  /** A custom label for the progress bar's aria label. */
-  "prop:label"?: FluentProgressBar["label"];
-  /** The maximum value, which indicates the task is complete.. */
-  "prop:max"?: FluentProgressBar["max"];
-  /** Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task. */
-  "prop:meter"?: FluentProgressBar["meter"];
-  /** The current progress, 0 to `max` or 100 if max is not defined. */
-  "prop:value"?: FluentProgressBar["value"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentProgressBarElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentPushPane` component event */
-export type FluentPushPaneElementEvent<E = Event> = TypedEvent<
-  FluentPushPane,
-  E
->;
-/** `push-pane-request-close` event type */
-export type FluentPushPanePushPaneRequestCloseElementEvent =
-  FluentPushPaneElementEvent<PushPaneRequestCloseEvent>;
-
-export type FluentPushPaneProps = {
-  /** The size of the push pane. */
-  size?: FluentPushPane["size"];
-  /** The label for the close button. */
-  "close-button-label"?: FluentPushPane["closeButtonLabel"];
-  /** The label for the close button. */
-  closeButtonLabel?: FluentPushPane["closeButtonLabel"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentPushPane["dir"];
-  /** The heading to display at the top of the pane opposite the close button. */
-  heading?: FluentPushPane["heading"];
-  /** Hides the close button when it is not focused. */
-  "hide-close-button"?: FluentPushPane["hideCloseButton"];
-  /** Hides the close button when it is not focused. */
-  hideCloseButton?: FluentPushPane["hideCloseButton"];
-  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
-  "no-header"?: FluentPushPane["noHeader"];
-  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
-  noHeader?: FluentPushPane["noHeader"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  open?: FluentPushPane["open"];
-  /** The layout edge from which the pane opens. */
-  position?: FluentPushPane["position"];
-
-  /** Emitted after the pane closes. */
-  "onpush-pane-after-hide"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted after the pane opens. */
-  "onpush-pane-after-show"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted when the pane closes. */
-  "onpush-pane-hide"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted when the pane is requested to close. */
-  "onpush-pane-request-close"?: (
-    e: FluentPushPanePushPaneRequestCloseElementEvent,
-  ) => void;
-  /** Emitted when the pane opens. */
-  "onpush-pane-show"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentPushPaneElementEvent) => void;
-};
-
-export type FluentPushPaneSolidJsProps = {
-  /** The size of the push pane. */
-  "prop:size"?: FluentPushPane["size"];
-  /** The label for the close button. */
-  "attr:close-button-label"?: FluentPushPane["closeButtonLabel"];
-  /** The label for the close button. */
-  "prop:closeButtonLabel"?: FluentPushPane["closeButtonLabel"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentPushPane["dir"];
-  /** The heading to display at the top of the pane opposite the close button. */
-  "prop:heading"?: FluentPushPane["heading"];
-  /** Hides the close button when it is not focused. */
-  "bool:hide-close-button"?: FluentPushPane["hideCloseButton"];
-  /** Hides the close button when it is not focused. */
-  "prop:hideCloseButton"?: FluentPushPane["hideCloseButton"];
-  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
-  "bool:no-header"?: FluentPushPane["noHeader"];
-  /** Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel. */
-  "prop:noHeader"?: FluentPushPane["noHeader"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  "prop:open"?: FluentPushPane["open"];
-  /** The layout edge from which the pane opens. */
-  "prop:position"?: FluentPushPane["position"];
-  /** Emitted after the pane closes. */
-  "on:push-pane-after-hide"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted after the pane opens. */
-  "on:push-pane-after-show"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted when the pane closes. */
-  "on:push-pane-hide"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted when the pane is requested to close. */
-  "on:push-pane-request-close"?: (
-    e: FluentPushPanePushPaneRequestCloseElementEvent,
-  ) => void;
-  /** Emitted when the pane opens. */
-  "on:push-pane-show"?: (e: FluentPushPaneElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentPushPaneElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
 /** `FluentRadioGroup` component event */
 export type FluentRadioGroupElementEvent<E = Event> = TypedEvent<
   FluentRadioGroup,
@@ -3472,77 +3799,6 @@ export type FluentRadioGroupSolidJsProps = {
   "on:input"?: (e: FluentRadioGroupElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentRadioGroupElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentRadio` component event */
-export type FluentRadioElementEvent<E = Event> = TypedEvent<FluentRadio, E>;
-
-export type FluentRadioProps = {
-  /** Focus on the radio on page load. */
-  autofocus?: FluentRadio["autofocus"];
-  /** This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value. */
-  checked?: FluentRadio["checked"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentRadio["dir"];
-  /** Disables the radio. */
-  disabled?: FluentRadio["disabled"];
-  /** Hides the input label. */
-  "hide-label"?: FluentRadio["hideLabel"];
-  /** Hides the input label. */
-  hideLabel?: FluentRadio["hideLabel"];
-  /** The input's label. Alternatively, you can use the default slot. */
-  label?: FluentRadio["label"];
-  /** Makes the input readonly. */
-  readonly?: FluentRadio["readonly"];
-  /** The radio's value attribute. */
-  value?: FluentRadio["value"];
-  /** The layout direction of the radio. */
-  vertical?: FluentRadio["vertical"];
-
-  /** Emitted when the control loses focus. */
-  onblur?: (e: FluentRadioElementEvent) => void;
-  /** Emitted when the control gains focus. */
-  onfocus?: (e: FluentRadioElementEvent) => void;
-  /** Emitted when the component has completed its initial render. */
-  onready?: (e: FluentRadioElementEvent) => void;
-  /** Emitted when the radio is selected. */
-  onselected?: (e: FluentRadioElementEvent) => void;
-};
-
-export type FluentRadioSolidJsProps = {
-  /** Focus on the radio on page load. */
-  "prop:autofocus"?: FluentRadio["autofocus"];
-  /** This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value. */
-  "prop:checked"?: FluentRadio["checked"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentRadio["dir"];
-  /** Disables the radio. */
-  "prop:disabled"?: FluentRadio["disabled"];
-  /** Hides the input label. */
-  "bool:hide-label"?: FluentRadio["hideLabel"];
-  /** Hides the input label. */
-  "prop:hideLabel"?: FluentRadio["hideLabel"];
-  /** The input's label. Alternatively, you can use the default slot. */
-  "prop:label"?: FluentRadio["label"];
-  /** Makes the input readonly. */
-  "prop:readonly"?: FluentRadio["readonly"];
-  /** The radio's value attribute. */
-  "prop:value"?: FluentRadio["value"];
-  /** The layout direction of the radio. */
-  "prop:vertical"?: FluentRadio["vertical"];
-  /** Emitted when the control loses focus. */
-  "on:blur"?: (e: FluentRadioElementEvent) => void;
-  /** Emitted when the control gains focus. */
-  "on:focus"?: (e: FluentRadioElementEvent) => void;
-  /** Emitted when the component has completed its initial render. */
-  "on:ready"?: (e: FluentRadioElementEvent) => void;
-  /** Emitted when the radio is selected. */
-  "on:selected"?: (e: FluentRadioElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -3918,44 +4174,6 @@ export type FluentSideNavSolidJsProps = {
   textContent?: string | number;
 };
 
-/** `FluentSkeleton` component event */
-export type FluentSkeletonElementEvent<E = Event> = TypedEvent<
-  FluentSkeleton,
-  E
->;
-
-export type FluentSkeletonProps = {
-  /** The animation type of the skeleton. */
-  animation?: FluentSkeleton["animation"];
-  /** The appearance of the skeleton. */
-  appearance?: FluentSkeleton["appearance"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentSkeleton["dir"];
-  /** The shape of the Skeleton. */
-  shape?: FluentSkeleton["shape"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentSkeletonElementEvent) => void;
-};
-
-export type FluentSkeletonSolidJsProps = {
-  /** The animation type of the skeleton. */
-  "prop:animation"?: FluentSkeleton["animation"];
-  /** The appearance of the skeleton. */
-  "prop:appearance"?: FluentSkeleton["appearance"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentSkeleton["dir"];
-  /** The shape of the Skeleton. */
-  "prop:shape"?: FluentSkeleton["shape"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentSkeletonElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
 /** `FluentSlider` component event */
 export type FluentSliderElementEvent<E = Event> = TypedEvent<FluentSlider, E>;
 
@@ -4114,49 +4332,6 @@ information expected in the field. */
   "on:input"?: (e: FluentSliderElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentSliderElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentSpinner` component event */
-export type FluentSpinnerElementEvent<E = Event> = TypedEvent<FluentSpinner, E>;
-
-export type FluentSpinnerProps = {
-  /** Controls the appearance of the spinner. */
-  appearance?: FluentSpinner["appearance"];
-  /** Controls the size of the spinner. */
-  size?: FluentSpinner["size"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentSpinner["dir"];
-  /** A custom label rendered under the progress ring. */
-  label?: FluentSpinner["label"];
-  /** The position of the progress label. */
-  "label-position"?: FluentSpinner["labelPosition"];
-  /** The position of the progress label. */
-  labelPosition?: FluentSpinner["labelPosition"];
-
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentSpinnerElementEvent) => void;
-};
-
-export type FluentSpinnerSolidJsProps = {
-  /** Controls the appearance of the spinner. */
-  "prop:appearance"?: FluentSpinner["appearance"];
-  /** Controls the size of the spinner. */
-  "prop:size"?: FluentSpinner["size"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentSpinner["dir"];
-  /** A custom label rendered under the progress ring. */
-  "prop:label"?: FluentSpinner["label"];
-  /** The position of the progress label. */
-  "attr:label-position"?: FluentSpinner["labelPosition"];
-  /** The position of the progress label. */
-  "prop:labelPosition"?: FluentSpinner["labelPosition"];
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentSpinnerElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -4989,181 +5164,6 @@ export type FluentToolbarSolidJsProps = {
   textContent?: string | number;
 };
 
-/** `FluentTooltip` component event */
-export type FluentTooltipElementEvent<E = Event> = TypedEvent<FluentTooltip, E>;
-
-export type FluentTooltipProps = {
-  /** The tooltip's visual appearance. */
-  appearance?: FluentTooltip["appearance"];
-  /** When the anchor element is separate from the popup, provide its ID or a reference to the anchor element. */
-  anchor?: FluentTooltip["anchor"];
-  /** Attaches an arrow pointing to the tooltip. */
-  arrow?: FluentTooltip["arrow"];
-  /** The content to display inside the tooltip. You can use `content` slot instead if you need text formatting. */
-  content?: FluentTooltip["content"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentTooltip["dir"];
-  /** Disables/enables the tooltip */
-  disabled?: FluentTooltip["disabled"];
-  /** The distance in pixels from which to offset the tooltip away from its target. */
-  distance?: FluentTooltip["distance"];
-  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
-  "fixed-placement"?: FluentTooltip["fixedPlacement"];
-  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
-  fixedPlacement?: FluentTooltip["fixedPlacement"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  open?: FluentTooltip["open"];
-  /** The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip inside of the viewport. */
-  placement?: FluentTooltip["placement"];
-  /** The distance in pixels from which to offset the tooltip along its target. */
-  skidding?: FluentTooltip["skidding"];
-  /** Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple options can be passed by separating them with a space. When manual is used, the tooltip must be activated programmatically. */
-  trigger?: FluentTooltip["trigger"];
-
-  /** Emitted when the component has completed its initial render. */
-  onready?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted after the tooltip has hidden and all animations are complete. */
-  "ontooltip-after-hide"?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted after the tooltip has shown and all animations are complete. */
-  "ontooltip-after-show"?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted when the tooltip begins to hide. */
-  "ontooltip-hide"?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted when the tooltip begins to show. */
-  "ontooltip-show"?: (e: FluentTooltipElementEvent) => void;
-};
-
-export type FluentTooltipSolidJsProps = {
-  /** The tooltip's visual appearance. */
-  "prop:appearance"?: FluentTooltip["appearance"];
-  /** When the anchor element is separate from the popup, provide its ID or a reference to the anchor element. */
-  "prop:anchor"?: FluentTooltip["anchor"];
-  /** Attaches an arrow pointing to the tooltip. */
-  "prop:arrow"?: FluentTooltip["arrow"];
-  /** The content to display inside the tooltip. You can use `content` slot instead if you need text formatting. */
-  "prop:content"?: FluentTooltip["content"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentTooltip["dir"];
-  /** Disables/enables the tooltip */
-  "prop:disabled"?: FluentTooltip["disabled"];
-  /** The distance in pixels from which to offset the tooltip away from its target. */
-  "prop:distance"?: FluentTooltip["distance"];
-  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
-  "bool:fixed-placement"?: FluentTooltip["fixedPlacement"];
-  /** Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`. */
-  "prop:fixedPlacement"?: FluentTooltip["fixedPlacement"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  "prop:open"?: FluentTooltip["open"];
-  /** The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip inside of the viewport. */
-  "prop:placement"?: FluentTooltip["placement"];
-  /** The distance in pixels from which to offset the tooltip along its target. */
-  "prop:skidding"?: FluentTooltip["skidding"];
-  /** Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple options can be passed by separating them with a space. When manual is used, the tooltip must be activated programmatically. */
-  "prop:trigger"?: FluentTooltip["trigger"];
-  /** Emitted when the component has completed its initial render. */
-  "on:ready"?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted after the tooltip has hidden and all animations are complete. */
-  "on:tooltip-after-hide"?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted after the tooltip has shown and all animations are complete. */
-  "on:tooltip-after-show"?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted when the tooltip begins to hide. */
-  "on:tooltip-hide"?: (e: FluentTooltipElementEvent) => void;
-  /** Emitted when the tooltip begins to show. */
-  "on:tooltip-show"?: (e: FluentTooltipElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
-/** `FluentTreeItem` component event */
-export type FluentTreeItemElementEvent<E = Event> = TypedEvent<
-  FluentTreeItem,
-  E
->;
-
-export type FluentTreeItemProps = {
-  /** Whether the tree item is disabled. */
-  disabled?: FluentTreeItem["disabled"];
-  /** The layout style of the tree item. */
-  layout?: FluentTreeItem["layout"];
-  /** Whether the tree item defers loading its children until expansion. */
-  lazy?: FluentTreeItem["lazy"];
-  /** True while an async lazy load is in progress. */
-  loading?: FluentTreeItem["loading"];
-  /** Whether the tree item is selected. */
-  selected?: FluentTreeItem["selected"];
-  /** The tertiary text (ignored in default layout). */
-  "tertiary-text"?: FluentTreeItem["tertiaryText"];
-  /** The tertiary text (ignored in default layout). */
-  tertiaryText?: FluentTreeItem["tertiaryText"];
-  /** Whether a persona tree item is unread */
-  unread?: FluentTreeItem["unread"];
-  /** Stable identifier for this item.
-If omitted, a deterministic path-based id is generated (for example: "0/2/1").
-The path is derived from the index at each level of slotted siblings. */
-  value?: FluentTreeItem["value"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  dir?: FluentTreeItem["dir"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  open?: FluentTreeItem["open"];
-  /** Internal flag used by the owning tree to suppress 'tree-item-selected-change'
-when the tree is programmatically syncing selection state. */
-  suppressSelectedEvent?: FluentTreeItem["suppressSelectedEvent"];
-
-  /** Emitted when a lazy tree item needs to load its children. */
-  "ontree-item-lazy-load"?: (e: FluentTreeItemElementEvent) => void;
-  /** Emitted when the open state changes. */
-  "ontree-item-open-change"?: (e: FluentTreeItemElementEvent) => void;
-  /** Emitted when the selected state changes. */
-  "ontree-item-selected-change"?: (e: FluentTreeItemElementEvent) => void;
-  /** Emitted when the component is ready. */
-  onready?: (e: FluentTreeItemElementEvent) => void;
-};
-
-export type FluentTreeItemSolidJsProps = {
-  /** Whether the tree item is disabled. */
-  "prop:disabled"?: FluentTreeItem["disabled"];
-  /** The layout style of the tree item. */
-  "prop:layout"?: FluentTreeItem["layout"];
-  /** Whether the tree item defers loading its children until expansion. */
-  "prop:lazy"?: FluentTreeItem["lazy"];
-  /** True while an async lazy load is in progress. */
-  "prop:loading"?: FluentTreeItem["loading"];
-  /** Whether the tree item is selected. */
-  "prop:selected"?: FluentTreeItem["selected"];
-  /** The tertiary text (ignored in default layout). */
-  "attr:tertiary-text"?: FluentTreeItem["tertiaryText"];
-  /** The tertiary text (ignored in default layout). */
-  "prop:tertiaryText"?: FluentTreeItem["tertiaryText"];
-  /** Whether a persona tree item is unread */
-  "prop:unread"?: FluentTreeItem["unread"];
-  /** Stable identifier for this item.
-If omitted, a deterministic path-based id is generated (for example: "0/2/1").
-The path is derived from the index at each level of slotted siblings. */
-  "prop:value"?: FluentTreeItem["value"];
-  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
-  "prop:dir"?: FluentTreeItem["dir"];
-  /** Indicates whether or not the component is open. Can be used in lieu of show/hide methods. */
-  "prop:open"?: FluentTreeItem["open"];
-  /** Internal flag used by the owning tree to suppress 'tree-item-selected-change'
-when the tree is programmatically syncing selection state. */
-  "prop:suppressSelectedEvent"?: FluentTreeItem["suppressSelectedEvent"];
-  /** Emitted when a lazy tree item needs to load its children. */
-  "on:tree-item-lazy-load"?: (e: FluentTreeItemElementEvent) => void;
-  /** Emitted when the open state changes. */
-  "on:tree-item-open-change"?: (e: FluentTreeItemElementEvent) => void;
-  /** Emitted when the selected state changes. */
-  "on:tree-item-selected-change"?: (e: FluentTreeItemElementEvent) => void;
-  /** Emitted when the component is ready. */
-  "on:ready"?: (e: FluentTreeItemElementEvent) => void;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string;
-  /** Set the textContent of the element */
-  textContent?: string | number;
-};
-
 /** `FluentTree` component event */
 export type FluentTreeElementEvent<E = Event> = TypedEvent<FluentTree, E>;
 
@@ -5216,6 +5216,1474 @@ export type FluentTreeSolidJsProps = {
 };
 
 export type CustomElements = {
+  /**
+   * A badge is a small component typically used in user interfaces to convey additional information or status in a compact visual form.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Determines the visual appearance of the badge.
+   * - `color`: Determines the background color of the badge.
+   * - `out-of-office`/`outOfOffice`: Determines presence out-of-office state.
+   * - `shape`: Determines the shape of the badge.
+   * - `size`: Determines the size of the badge.
+   * - `status`: Determines status visual rendering of badge.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content of the badge.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--badge-bg-color`: determines the background color. (default: `undefined`)
+   * - `--badge-border-color`: determines the border color. (default: `undefined`)
+   * - `--badge-border-radius`: override css property `--badge-shape` if customs are needed. (default: `undefined`)
+   * - `--badge-border-style`: determines border style. (default: `undefined`)
+   * - `--badge-border-width`: determines the border. (default: `undefined`)
+   * - `--badge-fg-color`: determines the color of the text. (default: `undefined`)
+   * - `--badge-padding`: determines the padding. (default: `undefined`)
+   * - `--badge-size`: used to size the badge in relation to the font. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `badge-icon`: The status icon of the badge.
+   * - `badge-base`: The component's base wrapper.
+   */
+  "fui-badge": Partial<FluentBadgeProps & BaseProps<FluentBadge> & BaseEvents>;
+
+  /**
+   * Breadcrumb item is meant to be used with breadcrumb. Please refer to breadcrumb for more guidance.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `active`: Defines active state of the breadcrumb.
+   * - `size`: The size of the breadcrumb.
+   * - `autofocus`: Auto focuses the component on page load.
+   * - `current`: Sets `aria-current` on the div.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
+   * instead of a `<button>`.
+   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
+   * Only applies to links.
+   * - `separator`: When true, will render the separator content.
+   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Breadcrumb item's content.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `separator`: A separator between breadcrumb items.
+   * - `start`: A presentational prefix icon or similar element.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--breadcrumb-item-font-size`: The font size of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-font-weight`: The font weight of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-fg-color`: The foreground color of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
+   * - `--breadcrumb-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
+   * - `--breadcrumb-item-active-bg-color`: The background color when active. (default: `undefined`)
+   * - `--breadcrumb-item-active-fg-color`: The foreground color when active. (default: `undefined`)
+   * - `--breadcrumb-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
+   * - `--breadcrumb-item-control-width`: Determines the width of the control. (default: `undefined`)
+   * - `--breadcrumb-item-gap`: Determines margin around start/end slot and separator. (default: `undefined`)
+   * - `--breadcrumb-item-padding`: Determines the padding of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-border-width`: Determines the width of the breadcrumb item border. (default: `undefined`)
+   * - `--breadcrumb-item-bg-color`: Set the background color of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-border-color`: Set the border color of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-hover-border-color`: Set the border color of the breadcrumb item when hover. (default: `undefined`)
+   * - `--breadcrumb-item-active-border-color`: Set the border color of the breadcrumb item when active. (default: `undefined`)
+   * - `--breadcrumb-item-focus-bg-color`: Set the background color of the breadcrumb item when focus. (default: `undefined`)
+   * - `--breadcrumb-item-focus-border-color`: Set the border color of the breadcrumb item when focus. (default: `undefined`)
+   * - `--breadcrumb-item-focus-fg-color`: Set the foreground color of the breadcrumb item when focus. (default: `undefined`)
+   * - `--breadcrumb-item-disabled-bg-color`: Set the background color of the breadcrumb item when disabled. (default: `undefined`)
+   * - `--breadcrumb-item-disabled-border-color`: Set the border color of the breadcrumb item when disabled. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `breadcrumb-item-base`: The component's base wrapper.
+   * - `breadcrumb-item-control`: The container for start, default, and end slot.
+   * - `breadcrumb-item-separator`: The separator between breadcrumb items.
+   * - `content`: The container for the default slot.
+   * - `end`: The container for the 'end' slot.
+   * - `start`: The container for the 'start' slot.
+   */
+  "fui-breadcrumb-item": Partial<
+    FluentBreadcrumbItemProps & BaseProps<FluentBreadcrumbItem> & BaseEvents
+  >;
+
+  /**
+   * A button triggers an action or event when activated.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Appearance of the button
+   * - `shape`: Shape of the button
+   * - `size`: Size of the button
+   * - `allow-wrap`/`allowWrap`: An optional toggle that allows text to wrap. Helper for longer text scenarios.
+   * - `autofocus`: Auto focuses the component on page load.
+   * - `current`: Sets "aria-current" on the internal button or link.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the component on page load.
+   * - `download`: Downloads the linked file as the filename.
+   * Only used when `href` is set.
+   * - `expanded`: Sets "aria-expanded" on the internal button or link.
+   * - `hides`: referencing a dismissible element's ID, this button will hide it when clicked
+   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
+   * instead of a `<button>`.
+   * - `icon-only`/`iconOnly`: Allows component to render using only the icon as visual element.
+   * Optional, default is false, associated attribute is 'icon-only'
+   * - `name`: An optional name for the button. Ignored when `href` is set.
+   * - `pressed`: Sets "aria-pressed" on the internal button or link.
+   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
+   * Only applies to links.
+   * - `shows`: referencing a dismissible element's ID, this button will show it when clicked
+   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
+   * - `toggle`: Allows a toggling behavior on the component that emits change event if not disabled.
+   * Only when is a button.
+   * - `toggles`: referencing a dismissible element's ID, this button will show/hide it when clicked
+   * - `type`: Allows the component to be treated standalone or part of a form.
+   * The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
+   * value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave.
+   * - `value`: An optional value for the button. Ignored when `href` is set.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `button-compound-change`: Emitted when the compound state of the button changes.
+   * - `blur`: Custom event that indicates when focus is lost.
+   * - `change`: Custom event that indicates the current toggling state through e.target.pressed.
+   * - `focus`: Custom event that indicates when focus is gained.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `subtext`: The subtext of the button.
+   * - `(default)`: The button's content.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `start`: A presentational prefix icon or similar element.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--button-subtext-fg-color`: The foreground color of the subtext. (default: `undefined`)
+   * - `--button-subtext-font-size`: The font size of the subtext. (default: `undefined`)
+   * - `--button-active-bg-color`: Sets the background color of the button when active. (default: `undefined`)
+   * - `--button-active-border-color`: Sets the border color of the button when active. (default: `undefined`)
+   * - `--button-active-fg-color`: Sets button's text color when active. (default: `undefined`)
+   * - `--button-active-shadow`: Sets button's box-shadow when active. (default: `undefined`)
+   * - `--button-bg-color`: Sets the background color of the button. (default: `undefined`)
+   * - `--button-border-color`: Sets the border color of the button. (default: `undefined`)
+   * - `--button-border-radius`: Sets button's border-radius. (default: `undefined`)
+   * - `--button-border-size`: Sets the border width of the button. (default: `undefined`)
+   * - `--button-border-style`: Sets the border style of the button. (default: `undefined`)
+   * - `--button-content-gap`: Determines the spacing between the slots. (default: `undefined`)
+   * - `--button-disabled-bg-color`: Sets the background color of the button when disabled. (default: `undefined`)
+   * - `--button-disabled-border-color`: Sets the border color of the button when disabled. (default: `undefined`)
+   * - `--button-disabled-fg-color`: Sets button's text color when disabled. (default: `undefined`)
+   * - `--button-disabled-shadow`: Sets button's box-shadow when disabled. (default: `undefined`)
+   * - `--button-fg-color`: Sets button's text color. (default: `undefined`)
+   * - `--button-focus-bg-color`: Sets the background color of the button when focused. (default: `undefined`)
+   * - `--button-focus-border-color`: Sets the border color of the button when focused. (default: `undefined`)
+   * - `--button-focus-fg-color`: Sets button's text color when focused. (default: `undefined`)
+   * - `--button-focus-shadow`: Sets button's box-shadow when focused. (default: `undefined`)
+   * - `--button-hover-bg-color`: Sets the background color of the button when hovered. (default: `undefined`)
+   * - `--button-hover-border-color`: Sets the border color of the button when hovered. (default: `undefined`)
+   * - `--button-hover-fg-color`: Sets button's text color when hovered. (default: `undefined`)
+   * - `--button-hover-shadow`: Sets button's box-shadow when hovered. (default: `undefined`)
+   * - `--button-icon-size`: Sets the height and width of the slotted icon and svg. (default: `undefined`)
+   * - `--button-padding-x`: Determines left and right padding. (default: `undefined`)
+   * - `--button-padding-y`: Determines top and bottom padding. (default: `undefined`)
+   * - `--button-shadow`: Sets button's box-shadow. (default: `undefined`)
+   * - `--button-pressed-bg-color`: Sets the background color of the button when toggled. (default: `undefined`)
+   * - `--button-pressed-border`: Sets the border of the button when toggled. (default: `undefined`)
+   * - `--button-pressed-fg-color`: Sets button's text color when toggled. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `subtext`: The subtext of the button.
+   * - `button-control`: The component's base wrapper.
+   * - `content`: The button's label.
+   * - `end`: The container that wraps the suffix.
+   * - `start`: The container that wraps the prefix.
+   */
+  "fui-button": Partial<
+    FluentButtonProps & BaseProps<FluentButton> & BaseEvents
+  >;
+
+  /**
+   * A Carousel item component contains the content for a single item within a carousel, including an optional thumbnail for image navigation.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `active`: Whether the carousel item is currently active.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `default`: Default slot contains carousel item content.
+   * - `thumbnail`: Optional thumbnail for image navigation.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--carousel-item-border-radius`: The border radius of the carousel item. (default: `undefined`)
+   * - `--carousel-item-shadow`: The box shadow of the carousel item. * (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `content`: The wrapper for the default slot content.
+   */
+  "fui-carousel-item": Partial<
+    FluentCarouselItemProps & BaseProps<FluentCarouselItem> & BaseEvents
+  >;
+
+  /**
+   * A Carousel navigation component contains the controls for navigating through carousel items.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `activeIndex`: undefined
+   * - `goTo`: undefined
+   * - `items`: undefined
+   * - `nav-type`/`navType`: The type of navigation for the carousel.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--nav-background-color`: The background color of the navigation container. (default: `undefined`)
+   * - `--nav-border-radius`: The border radius of the navigation container. (default: `undefined`)
+   * - `--nav-padding`: The padding of the navigation container. (default: `undefined`)
+   * - `--nav-item-gap`: The gap between navigation items. (default: `undefined`)
+   * - `--pip-color`: The color of inactive pip indicators. (default: `undefined`)
+   * - `--pip-active-color`: The color of the active pip indicator. (default: `undefined`)
+   * - `--thumbnail-size`: The width and height of inactive thumbnail indicators. (default: `undefined`)
+   * - `--thumbnail-active-size`: The width and height of the active thumbnail indicator. (default: `undefined`)
+   * - `--thumbnail-border-radius`: The border radius of thumbnail indicators. (default: `undefined`)
+   * - `--token-active-background`: The background color of the active letter/number token and large pip. * (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `nav-container`: The container for the navigation items.
+   */
+  "fui-carousel-nav": Partial<
+    FluentCarouselNavProps & BaseProps<FluentCarouselNav> & BaseEvents
+  >;
+
+  /**
+   * Small animated activity indicator used by chain-of-thought and other components.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   */
+  "fui-chain-of-thought-indicator": Partial<
+    FluentChainOfThoughtIndicatorProps &
+      BaseProps<FluentChainOfThoughtIndicator> &
+      BaseEvents
+  >;
+
+  /**
+   * Combobox option group is a child component of combobox that groups related options together.
+   * It functions like the HTML <optgroup> element.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: Whether the option group is disabled
+   * - `label`: The label for the option group
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Default slot for combobox-option children
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `group`: The option group container
+   * - `label`: The group label
+   */
+  "fui-combobox-option-group": Partial<
+    FluentComboboxOptionGroupProps &
+      BaseProps<FluentComboboxOptionGroup> &
+      BaseEvents
+  >;
+
+  /**
+   * Combobox option is a child component of combobox that represents a single selectable option.
+   * It allows arbitrary HTML/component children for rich option content.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: Whether the option is disabled
+   * - `multiple`: Whether the parent combobox is in multiselect mode (set by parent)
+   * - `text`: Optional text label when not using slot content
+   * - `value`/`_internalValue`: The value of the option (what gets selected)
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `value`: Set the value explicitly (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Default slot for option content (rich HTML/components)
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--combobox-option-height`: Height of the option (default: 32px) (default: `undefined`)
+   * - `--combobox-option-hover-bg`: Background color on hover (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `option`: The option container
+   */
+  "fui-combobox-option": Partial<
+    FluentComboboxOptionProps & BaseProps<FluentComboboxOption> & BaseEvents
+  >;
+
+  /**
+   * Divider is a horizontal or vertical rule that separates content.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: A divider can have one of the preset appearances. When not specified, the divider has its default appearance.
+   * - `align-content`/`alignContent`: Determines the alignment of the content within the divider.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `inset`: Adds padding to the beginning and end of the divider.
+   * - `orientation`: The divider's orientation.
+   * - `presentation`: Renders the divider as a presentational element instead of a content separator when set to true.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--fui-divider-border`: The border style of the divider (overrides --divider-border). (default: `undefined`)
+   * - `--divider-border`: The border style of the divider. (default: `undefined`)
+   * - `--divider-padding`: The padding of the divider. (default: `undefined`)
+   * - `--divider-text-gap`: The gap between the divider line and text content. (default: `undefined`)
+   * - `--divider-text-offset`: The offset of the text content from center. (default: `undefined`)
+   * - `--divider-inset`: The padding of the divider in the direction of the inset. (default: `undefined`)
+   * - `--divider-vertical-min-height`: The minimum height of the divider when it is vertical. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `divider-line`: The divider's line.
+   * - `divider-text`: The divider's text.
+   */
+  "fui-divider": Partial<
+    FluentDividerProps & BaseProps<FluentDivider> & BaseEvents
+  >;
+
+  /**
+   * feedback-buttons is a component that allows users to provide feedback on a page or component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `buttons`: Which buttons to include.
+   * - `disabled`: Disables the feedback-buttons.
+   * - `dislike-label`/`dislikeLabel`: Label for the "dislike" button for assistive devices. Defaults to text for "Dislike".
+   * - `label`: Label for the feedback buttons group for assistive devices.
+   * - `like-label`/`likeLabel`: Label for the "like" button for assistive devices. Defaults to text for "Like".
+   * - `value`: Current feedback-buttons value.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `feedback-buttons-change`: Event emitted when `value` is changed.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `dislike-icon`: The slot for the icon of the "dislike" feedback item.
+   * - `dislike-icon-active`: The slot for the active icon of the "dislike" feedback item.
+   * - `dislike-label`: The slot for the optional text label next to the "dislike" icon. (Defaults to a visually hidden element with the contents of the `dislike-label` attribute.)
+   * - `like-icon`: The slot for the icon of the "like" feedback item.
+   * - `like-icon-active`: The slot for the active icon of the "like" feedback item.
+   * - `like-label`: The slot for the optional text label next to the "like" icon. (Defaults to a visually hidden element with the contents of the `like-label` attribute.)
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--feedback-buttons-gap`: The gap between the feedback buttons. (default: `undefined`)
+   * - `--feedback-buttons-icon-size`: Size of icons. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `feedback-buttons-dislike-button`: The "dislike" button element.
+   * - `feedback-buttons-dislike-icon`: The default "dislike" icon.
+   * - `feedback-buttons-dislike-icon-active`: The default active "dislike" icon.
+   * - `feedback-buttons-dislike-label`: The "dislike" visually hidden label element.
+   * - `feedback-buttons-like-button`: The "like" button element.
+   * - `feedback-buttons-like-icon`: The default "like" icon.
+   * - `feedback-buttons-like-icon-active`: The default active "like" icon.
+   * - `feedback-buttons-like-label`: The "like" visually hidden label element.
+   */
+  "fui-feedback-buttons": Partial<
+    FluentFeedbackButtonsProps & BaseProps<FluentFeedbackButtons> & BaseEvents
+  >;
+
+  /**
+   * Fluent icon component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `selected`: Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set
+   * - `selected-name`/`selectedName`: The name of the selected icon to draw
+   * - `selected-url`/`selectedUrl`: A string that points to a selected icon URL
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `label`: Label of the icon for assertive technologies. This is required for accessibility.
+   * - `name`: The name of the icon to draw.
+   * - `url`: A string that points to an external SVG.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `icon-error`: Emitted when the icon fails to load.
+   * - `icon-load`: Emitted when the icon has loaded.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Default slot for inline SVG content.
+   * - `selected`: Slot for a selected-state icon element.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon-base`: The base wrapper of the icon.
+   */
+  "fui-icon": Partial<FluentIconProps & BaseProps<FluentIcon> & BaseEvents>;
+
+  /**
+   * Input allows the user to enter and edit text.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Controls the appearance of the input.
+   * - `size`: Controls the size of the input.
+   * - `autocapitalize`: Controls whether and how text input is automatically capitalized as it is entered/edited by the user.
+   * - `autocomplete`: Permission the user agent has to provide automated assistance in filling out form field values and the type of
+   * information expected in the field.
+   * - `autofocus`: Focus on the input on page load.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the input.
+   * - `enterkeyhint`: Used to customize the label or icon of the Enter key on virtual keyboards.
+   * - `error-message`/`errorMessage`: The input's error message.
+   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
+   * - `hide-label`/`hideLabel`: Hides the input label and help text.
+   * - `inputmode`: Hints at the type of data that might be entered by the user while editing the element or its contents.
+   * - `invalid`: This will be true when the control is in an invalid state. Validity is determined by the `required` prop.
+   * - `label`: The input's label. If you need to display HTML, you can use the `label` slot instead.
+   * - `label-position`/`labelPosition`: The position of the label
+   * - `max`: The input's max attribute.
+   * - `maxlength`: The input's maxlength attribute.
+   * - `min`: The input's min attribute.
+   * - `minlength`: The input's minlength attribute.
+   * - `name`: The input's name attribute.
+   * - `pattern`: A pattern to validate input against.
+   * - `placeholder`: The input's placeholder text.
+   * - `readonly`: Makes the input readonly.
+   * - `required`: Makes the input a required field.
+   * - `spellcheck`: Enables spell checking on the input.
+   * - `step`: The input's step attribute.
+   * - `type`: undefined
+   * - `value`: The input's value attribute.
+   * - `validationMessage`: Gets the current validation message, if one exists. (property only) (readonly)
+   * - `validity`: Gets the validity of the input. (property only) (readonly)
+   * - `valueAsDate`: Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. (property only)
+   * - `valueAsNumber`: Gets or sets the current value as a number. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Emitted when an alteration to the control's value is committed by the user.
+   * - `input`: Emitted when the value is being changed by the user.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The options in the datalist.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `label`: The input's label. Alternatively, you can use the label prop.
+   * - `start`: A presentational prefix icon or similar element.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => boolean | undefined`: Checks for validity but doesn't report a validation message when invalid.
+   * - `reportValidity() => boolean | undefined`: Checks for validity and shows the browser's validation message if the control is invalid.
+   * - `setCustomValidity(message = '') => void`: Sets a custom validation message.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--input-focus-border-bottom-width`: The width of the border bottom when the input is focused. (default: `undefined`)
+   * - `--input-border-bottom-radius`: The border radius of the bottom corners of the input. (default: `undefined`)
+   * - `--input-range-active-bg-color`: The background color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
+   * - `--input-range-active-fg-color`: The foreground color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
+   * - `--input-range-disabled-bg-color`: The background color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
+   * - `--input-range-disabled-fg-color`: The foreground color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
+   * - `--input-range-hover-bg-color`: The background color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
+   * - `--input-range-hover-fg-color`: The foreground color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
+   * - `--input-range-progress-color`: The color of the slider's track that represents the selected range. (default: `undefined`)
+   * - `--input-range-thumb-color`: The color of the slider's thumb. (default: `undefined`)
+   * - `--input-range-track-color`: The color of the slider's track. (default: `undefined`)
+   * - `--default-border`: Determines the border of the control. (default: `undefined`)
+   * - `--form-control-bg-color`: Determines the background color for the control. (default: `undefined`)
+   * - `--form-control-border-radius`: Determines the border radius of the control. (default: `undefined`)
+   * - `--form-control-disabled-bg-color`: Determines the disabled input background color. (default: `undefined`)
+   * - `--form-control-disabled-border-color`: Determines the disabled input border color. (default: `undefined`)
+   * - `--form-control-disabled-fg-color`: Determines the disabled input foreground color. (default: `undefined`)
+   * - `--form-control-disabled-opacity`: Determines the disabled input opacity. (default: `undefined`)
+   * - `--form-control-fg-color`: Determines the control text color. (default: `undefined`)
+   * - `--form-control-focus-border-color`: Determines the focused control border color. (default: `undefined`)
+   * - `--form-control-font-size`: Determines the font size. (default: `undefined`)
+   * - `--form-control-help-text-fg-color`: Determines the help text color. (default: `undefined`)
+   * - `--form-control-help-text-font-size`: Determines the help text font size. (default: `undefined`)
+   * - `--form-control-help-text-font-weight`: Determines the help text font weight. (default: `undefined`)
+   * - `--form-control-help-text-gap`: Determines the margin after help text. (default: `undefined`)
+   * - `--form-control-icon-gap`: Determines the margin between start/end icons and the input. (default: `undefined`)
+   * - `--form-control-input-height`: Determines the input height. (default: `undefined`)
+   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
+   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
+   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
+   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
+   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
+   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
+   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
+   * - `--form-control-label-required-indicator-gap`: Determines the margin between the required indicator and the label. (default: `undefined`)
+   * - `--form-control-padding-x`: Determines the inline padding within the input element. (default: `undefined`)
+   * - `--form-control-padding-y`: Determines the input block padding within the input element. (default: `undefined`)
+   * - `--form-control-placeholder-color`: Determines the placeholder text color. (default: `undefined`)
+   * - `--form-control-range-thumb-size`: Determines thumb size when the input type is range. (default: `undefined`)
+   * - `--form-control-range-track-margin-top`: Determines the margin-top of the track when the input type is range. (default: `undefined`)
+   * - `--form-control-range-track-size`: Determines track size when the input type is range. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `end`: Container for end slot.
+   * - `form-control-error-text`: The error message container.
+   * - `form-control-error-text-icon`: The error message icon.
+   * - `form-control-error-text-message`: The error message text.
+   * - `form-control-help-text`: The help text container.
+   * - `input`: The native input element.
+   * - `input-base`: The component's base wrapper.
+   * - `input-control`: The wrapper for start, input, and end.
+   * - `input-label`: The label.
+   * - `start`: Container for start slot.
+   */
+  "fui-input": Partial<FluentInputProps & BaseProps<FluentInput> & BaseEvents>;
+
+  /**
+   * Menu items are used to compose menus and are intended to be used with the menu component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `checked`: Indicates whether the menu item is checked.
+   * - `current`: Sets `aria-current` on the internal link.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the emitted click event.
+   * - `expanded`: Expands the menu item to reveal a submenu.
+   * - `href`: When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`.
+   * - `role`: The role of the menu item.
+   * - `sub-menu-placement`/`subMenuPlacement`: Controls the placement of the submenu popup.
+   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
+   * - `hasSubmenu`: Indicates whether the menu item contains a submenu. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `expanded-change`: Emitted when the item's expanded state changes.
+   * - `menu-item-change`: Emitted when the menu item is change.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The menu item's content.
+   * - `anchor`: The anchor element when the menu item has a submenu.
+   * - `checkbox-indicator`: The checkbox indicator icon.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `radio-indicator`: The radio indicator icon.
+   * - `start`: A presentational prefix icon or similar element.
+   * - `trigger`: The trigger element when the menu item has a submenu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `click() => void`: Overrides the default click action for the menu item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--menu-item-active-bg-color`: The background color when active. (default: `undefined`)
+   * - `--menu-item-active-fg-color`: The foreground color when active. (default: `undefined`)
+   * - `--menu-item-bg-color`: The background color of the menu item. (default: `undefined`)
+   * - `--menu-item-border-radius`: The border radius of the menu item. (default: `undefined`)
+   * - `--menu-item-disabled-bg-color`: The background color when disabled. (default: `undefined`)
+   * - `--menu-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
+   * - `--menu-item-fg-color`: The foreground color of the menu item. (default: `undefined`)
+   * - `--menu-item-focus-outline-color`: The outline color when focused. (default: `undefined`)
+   * - `--menu-item-focus-outline-offset`: The outline offset when focused. (default: `undefined`)
+   * - `--menu-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
+   * - `--menu-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
+   * - `--menu-item-padding-x`: The horizontal padding of the menu item. (default: `undefined`)
+   * - `--menu-item-padding-y`: The vertical padding of the menu item. (default: `undefined`)
+   * - `--menu-item-submenu-item-icon-size`: Determines the size of the submenu icon. (default: `undefined`)
+   * - `--menu-item-submenu-item-icon-rotation`: Determines the rotation of the submenu icon on expanded. (default: `undefined`)
+   * - `--menu-item-margin-x`: Determines the inline margin of the menu item. (default: `undefined`)
+   * - `--menu-item-input-container-width`: Determines the width of the input container. (default: `undefined`)
+   * - `--menu-item-radio-bg-color`: Determines the background color of the radio indicator. (default: `undefined`)
+   * - `--menu-item-radio-border-color`: Determines the border color of the radio indicator. (default: `undefined`)
+   * - `--menu-item-radio-hover-bg-color`: Determines the background color of the radio indicator when hovered. (default: `undefined`)
+   * - `--menu-item-radio-hover-border-color`: Determines the border color of the radio indicator when hovered. (default: `undefined`)
+   * - `--menu-item-radio-active`: Determines the background color of the radio indicator when active. (default: `undefined`)
+   * - `--menu-item-radio-active-border-color`: Determines the border color of the radio indicator when active. (default: `undefined`)
+   * - `--menu-item-border-color`: -Determines the border color. (default: `undefined`)
+   * - `--menu-item-hover-border-color`: Determines the border color when hovered. (default: `undefined`)
+   * - `--menu-item-active-border-color`: Determines the border color when active. (default: `undefined`)
+   * - `--menu-item-disabled-border-color`: Determines the border color when disabled. (default: `undefined`)
+   * - `--menu-item-checkbox-icon-size`: Determines the size of the checkbox icon. (default: `undefined`)
+   * - `--menu-item-input-size`: Determines the size of the input (checkbox or radio). (default: `undefined`)
+   * - `--menu-item-input-hover-bg-color`: Determines the background color of the input container when hovered. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `menu-item-base`: The control's base.
+   * - `menu-item-checkbox`: The control's checkbox.
+   * - `menu-item-checkbox-container`: The control's checkbox container.
+   * - `menu-item-checkbox-icon`: The control's checkbox icon.
+   * - `menu-item-radio`: The control's radio.
+   * - `menu-item-radio-container`: The control's radio container.
+   * - `menu-item-radio-indicator`: The control's radio indicator.
+   * - `menu-item-submenu-item-icon`: The control's submenu icon.
+   * - `menu-item-submenu-item-icon-expanded`: The control's submenu icon when expanded.
+   */
+  "fui-menu-item": Partial<
+    FluentMenuItemProps & BaseProps<FluentMenuItem> & BaseEvents
+  >;
+
+  /**
+   * A menu list displays a list of actions. It is usually rendered inside of the Menu component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `fixed-placement`/`fixedPlacement`: Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `placement`: The placement of the menu.
+   * - `popup`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `menu-after-hide`: Emitted after the menu content closes and transitions are complete.
+   * - `menu-after-show`: Emitted after the menu content is shown and transitions are complete.
+   * - `menu-hide`: Emitted when the menu content closes.
+   * - `menu-request-close`: Emitted when the user attempts to close the menu.
+   * - `menu-show`: Emitted when the menu content is shown.
+   * - `ready`: Emitted when the component has completed its initial render.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The menu items.
+   * - `trigger`: The element which should toggle the menu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `getItems() => Array<HTMLElement>`: Gets the menu items.
+   * - `hide() => void`: Hides/closes the component.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--menu-bg-color`: The background color of the menu. (default: `undefined`)
+   * - `--menu-border-radius`: The border radius of the menu. (default: `undefined`)
+   * - `--menu-border-style`: The border style of the menu. (default: `undefined`)
+   * - `--menu-min-width`: The minimum width of the menu. (default: `undefined`)
+   * - `--menu-max-width`: The maximum width of the menu. (default: `undefined`)
+   * - `--menu-popup-padding`: The padding inside the menu popup. (default: `undefined`)
+   * - `--menu-shadow`: The box shadow of the menu. (default: `undefined`)
+   * - `--menu-border-color`: The border color of the menu. (default: `undefined`)
+   * - `--menu-border-width`: The border width of the menu. (default: `undefined`)
+   * - `--menu-transition`: The transition of the menu. (default: `undefined`)
+   * - `--menu-width`: The width of the menu. (default: `undefined`)
+   * - `--menu-z-index`: The z-index of the menu. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `menu-popup`: The popup's base wrapper.
+   * - `menu-popup-base`: The popup's internal container.
+   */
+  "fui-menu": Partial<FluentMenuProps & BaseProps<FluentMenu> & BaseEvents>;
+
+  /**
+   * A popover displays content on top of other content.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Appearance of the pop over.
+   * - `arrow-offset`/`arrowOffset`: The amount of space between the arrow and the edges of the dialog.
+   * - `fixed-placement`/`fixedPlacement`: Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it.
+   * - `heading`: The heading text. Alternatively, you can use the `heading` slot.
+   * - `hide-arrow`/`hideArrow`: Hides the arrow.
+   * - `viewport-threshold`/`viewportThreshold`: The minimum amount of space allowed between the edge of the dialog and the edge of the viewport.
+   * - `anchor`: The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead.
+   * - `arrow`: Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet.
+   * - `arrow-padding`/`arrowPadding`: The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners.
+   * - `arrow-placement`/`arrowPlacement`: The placement of the arrow.
+   * - `auto-size`/`autoSize`: When set, this will cause the popup to automatically resize itself to prevent it from overflowing.
+   * - `auto-size-padding`/`autoSizePadding`: The amount of padding, in pixels, to exceed before the auto-size behavior will occur.
+   * - `content-role`/`contentRole`: Sets the role of the overlay content.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `distance`: The distance in pixels from which to offset the panel away from its anchor.
+   * - `flip`: When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined.
+   * - `flip-fallback-placements`/`flipFallbackPlacements`: If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead.
+   * - `flip-fallback-strategy`/`flipFallbackStrategy`: When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space.
+   * - `flip-padding`/`flipPadding`: The amount of padding, in pixels, to exceed before the flip behavior will occur.
+   * - `flipBoundary`: The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
+   * - `focus-trap`/`focusTrap`: Provides keyboard focus trapping within the overlay content.
+   * - `label`: The `aria-label` of the popup for assistive technologies.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `placement`: The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport.
+   * - `shift`: Moves the popup along the axis to keep it in view when clipped.
+   * - `shift-padding`/`shiftPadding`: The amount of padding, in pixels, to exceed before the shift behavior will occur.
+   * - `shiftBoundary`: The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
+   * - `skidding`: The distance in pixels from which to offset the panel along its anchor.
+   * - `strategy`: Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it.
+   * - `sync`: Syncs the popup's width or height to that of the anchor element.
+   * - `autoSizeBoundary`: The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `pop-over-after-hide`: Emitted after the pop-over is closed and all transitions are complete.
+   * - `pop-over-after-show`: Emitted after the pop-over is visible and all transitions are complete.
+   * - `pop-over-hide`: Emitted when the pop-over closes.
+   * - `pop-over-show`: Emitted when the pop-over is shown.
+   * - `popup-after-hide`: @ignore
+   * - `popup-after-show`: @ignore
+   * - `popup-hide`: @ignore
+   * - `popup-request-close`: Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button.
+   * - `popup-show`: @ignore
+   * - `popup-reposition`: PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content of the dialog.
+   * - `anchor`: The element the pop-over is anchored to. Clicking this element will trigger it's visibility by default.
+   * - `heading`: The pop-over heading text. Alternatively, you can use the `heading` attribute.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `hide() => void`: Hides/closes the component.
+   * - `reposition() => void`: Recalculate and repositions the popup.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--pop-over-arrow-size`: Size of the arrow. (default: `undefined`)
+   * - `--pop-over-border-radius`: Border radius of dialog. (default: `undefined`)
+   * - `--pop-over-box-shadow`: Box shadow of dialog. (default: `undefined`)
+   * - `--pop-over-bg-color`: The background color of the pop-over and arrow. (default: `undefined`)
+   * - `--pop-over-fg-color`: The foreground color of the dialog. (default: `undefined`)
+   * - `--pop-over-padding`: Padding of pop-over. (default: `undefined`)
+   * - `--pop-over-max-height`: Maximum height of pop-over. (default: `undefined`)
+   * - `--pop-over-hide-transition`: Transition for hiding the pop-over. (default: `undefined`)
+   * - `--pop-over-show-transition`: Transition for showing the pop-over. (default: `undefined`)
+   * - `--pop-over-width`: Width of pop-over. (default: `undefined`)
+   * - `--popup-arrow-color`: The color of the arrow. (default: `undefined`)
+   * - `--popup-arrow-size`: The size of the arrow. Note that an arrow won't be shown unless the `arrow` attribute is used. (default: `undefined`)
+   * - `--popup-auto-size-available-height`: A read-only custom property that determines the amount of height the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
+   * - `--popup-auto-size-available-width`: A read-only custom property that determines the amount of width the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
+   * - `--popup-drop-shadow`: The shadow of the popup, using CSS filter drop-shadow approach, enabling shadowing on non-rectangular shapes. (default: `undefined`)
+   * - `--popup-hide-transition`: animation when the overlay is hidden. (default: `undefined`)
+   * - `--popup-show-transition`: animation when the overlay is shown. (default: `undefined`)
+   * - `--popup-z-index`: controls the CSS z-index value for the overlay content. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `pop-over-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
+   * - `pop-over-base`: The component's base container.
+   * - `pop-over-body`: Body content of the pop-over.
+   * - `pop-over-content`: Container with the main content.
+   * - `pop-over-dialog`: The dialog component.
+   * - `pop-over-dialog-wrapper`: The dialog's wrapper.
+   * - `pop-over-heading`: Container of the heading text.
+   * - `pop-over-overlay`: The overlay that covers the screen when the pop-over is open.
+   * - `popup-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
+   * - `popup-base`: The popup's container. Useful for setting a background color, box shadow, etc.
+   */
+  "fui-pop-over": Partial<
+    FluentPopOverProps & BaseProps<FluentPopOver> & BaseEvents
+  >;
+
+  /**
+   * Progress bar is used to visualize a known percentage value (determinate) or to represent an unspecified wait time (indeterminate).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `color`: Defines the color theme of the progress bar.
+   * - `shape`: The shape of the bar and track.
+   * - `thickness`: The thickness of the progress bar.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
+   * - `hide-label`/`hideLabel`: Hides the input label and help text.
+   * - `indeterminate`: When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state.
+   * - `label`: A custom label for the progress bar's aria label.
+   * - `max`: The maximum value, which indicates the task is complete..
+   * - `meter`: Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task.
+   * - `value`: The current progress, 0 to `max` or 100 if max is not defined.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: A label to show inside the indicator when the `label` attribute is not provided.
+   * - `help-text`: The progress bar's help text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--progress-bar-animation`: The animation for the indeterminate state. (default: `undefined`)
+   * - `--progress-bar-border-radius`: The border radius of the progress bar. (default: `undefined`)
+   * - `--progress-bar-height`: The height of the progress bar. (default: `undefined`)
+   * - `--progress-bar-icon-color`: The color of the validation icon. (default: `undefined`)
+   * - `--progress-bar-indicator-color`: The color of the progress indicator. (default: `undefined`)
+   * - `--progress-bar-track-color`: The color of the progress track. (default: `undefined`)
+   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
+   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
+   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
+   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
+   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
+   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
+   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
+   * - `--progress-bar-transition`: The transition for the indicator. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `progress-bar-base`: The component's internal wrapper.
+   * - `progress-bar-help-text`: The progress bar's help text.
+   * - `progress-bar-indicator`: The progress bar indicator.
+   * - `progress-bar-label`: The progress bar label.
+   * - `progress-bar-track`: The progress bar's track.
+   */
+  "fui-progress-bar": Partial<
+    FluentProgressBarProps & BaseProps<FluentProgressBar> & BaseEvents
+  >;
+
+  /**
+   * Push pane is an inline drawer. Push Panes add a non-overlaying section to a page and are used when all of the page content needs to remain in view. Generally, push panes are used to provide additional context, for example, when combined with a table, a push-pane can be used to toggle additional information about the currently selected item.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: The size of the push pane.
+   * - `close-button-label`/`closeButtonLabel`: The label for the close button.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `heading`: The heading to display at the top of the pane opposite the close button.
+   * - `hide-close-button`/`hideCloseButton`: Hides the close button when it is not focused.
+   * - `no-header`/`noHeader`: Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `position`: The layout edge from which the pane opens.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `push-pane-after-hide`: Emitted after the pane closes.
+   * - `push-pane-after-show`: Emitted after the pane opens.
+   * - `push-pane-hide`: Emitted when the pane closes.
+   * - `push-pane-request-close`: Emitted when the pane is requested to close.
+   * - `push-pane-show`: Emitted when the pane opens.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The default push pane content.
+   * - `actions`: The actions to be displayed in the header of the push pane.
+   * - `footer`: The push pane's footer content.
+   * - `heading`: The push pane's title.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `hide() => void`: Hides/closes the component.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--push-pane-body-margin-bottom`: The bottom margin of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-margin-inline`: The inline margin of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-margin-top`: The top margin of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-padding-x`: The horizontal padding of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-padding-y`: The vertical padding of the push pane body. (default: `undefined`)
+   * - `--push-pane-close-button-active-bg-color`: The close button background color when active. (default: `undefined`)
+   * - `--push-pane-close-button-active-fg-color`: The close button foreground color when active. (default: `undefined`)
+   * - `--push-pane-close-button-bg-color`: The close button background color. (default: `undefined`)
+   * - `--push-pane-close-button-border-color`: The close button border color. (default: `undefined`)
+   * - `--push-pane-close-button-fg-color`: The close button foreground color. (default: `undefined`)
+   * - `--push-pane-close-button-focus-bg-color`: The close button background color when focused. (default: `undefined`)
+   * - `--push-pane-close-button-focus-fg-color`: The close button foreground color when focused. (default: `undefined`)
+   * - `--push-pane-close-button-hover-bg-color`: The close button background color when hovered. (default: `undefined`)
+   * - `--push-pane-close-button-hover-fg-color`: The close button foreground color when hovered. (default: `undefined`)
+   * - `--push-pane-content-margin-top`: The top margin of the push pane content. (default: `undefined`)
+   * - `--push-pane-fg-color`: The foreground color of the push pane. (default: `undefined`)
+   * - `--push-pane-footer-button-gap`: The gap between footer buttons. (default: `undefined`)
+   * - `--push-pane-size`: The current size of the push pane. (default: `undefined`)
+   * - `--push-pane-size-full`: The push pane size when `size` is full. (default: `undefined`)
+   * - `--push-pane-size-large`: The push pane size when `size` is large. (default: `undefined`)
+   * - `--push-pane-size-medium`: The push pane size when `size` is medium. (default: `undefined`)
+   * - `--push-pane-size-small`: The push pane size when `size` is small. (default: `undefined`)
+   * - `--push-pane-toolbar-button-gap`: The gap between toolbar buttons. (default: `undefined`)
+   * - `--push-pane-transition`: The transition applied to the push pane. (default: `undefined`)
+   * - `--push-pane-bg-color`: The background color of the push pane. (default: `undefined`)
+   * - `--push-pane-close-button-active-border-color`: sets close button active border color. (default: `undefined`)
+   * - `--push-pane-close-button-border-radius`: sets close button border radius. (default: `undefined`)
+   * - `--push-pane-close-button-border-width`: sets close button border width. (default: `undefined`)
+   * - `--push-pane-close-button-focus-border-color`: sets close button focus border color. (default: `undefined`)
+   * - `--push-pane-close-button-hover-border-color`: sets close button hover border color. (default: `undefined`)
+   * - `--push-pane-close-button-padding`: sets close button padding. (default: `undefined`)
+   * - `--push-pane-divider-color`: sets the color of the divider. (default: `undefined`)
+   * - `--push-pane-footer-padding-x`: sets block padding for pane footer. (default: `undefined`)
+   * - `--push-pane-footer-padding-y`: sets inline padding for pane footer. (default: `undefined`)
+   * - `--push-pane-header-padding-x`: sets block padding for pane header. (default: `undefined`)
+   * - `--push-pane-header-padding-y`: sets inline padding for pane header. (default: `undefined`)
+   * - `--push-pane-padding-x`: sets block padding for pane component. (default: `undefined`)
+   * - `--push-pane-padding-y`: sets inline padding for pane component. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `push-pane-actions`: The actions container in the footer.
+   * - `push-pane-base`: The base container of the push pane.
+   * - `push-pane-close-button`: The close button in header.
+   * - `push-pane-container`: The push pane wrapper.
+   * - `push-pane-footer`: The footer of the push pane.
+   * - `push-pane-header`: The header of the push pane.
+   * - `push-pane-heading`: The heading of the push pane.
+   * - `push-pane-toolbar`: The toolbar of the push pane.
+   */
+  "fui-push-pane": Partial<
+    FluentPushPaneProps & BaseProps<FluentPushPane> & BaseEvents
+  >;
+
+  /**
+   * Radio is a component that allows users to select a single option from a list of options and is designed to be used in a Radio Group.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `autofocus`: Focus on the radio on page load.
+   * - `checked`: This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the radio.
+   * - `hide-label`/`hideLabel`: Hides the input label.
+   * - `label`: The input's label. Alternatively, you can use the default slot.
+   * - `readonly`: Makes the input readonly.
+   * - `value`: The radio's value attribute.
+   * - `vertical`: The layout direction of the radio.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `blur`: Emitted when the control loses focus.
+   * - `focus`: Emitted when the control gains focus.
+   * - `ready`: Emitted when the component has completed its initial render.
+   * - `selected`: Emitted when the radio is selected.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The radio's label.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--radio-active-border-color-checked`: The border color when checked and active. (default: `undefined`)
+   * - `--radio-active-border-color-unchecked`: The border color when unchecked and active. (default: `undefined`)
+   * - `--radio-bg-color`: The background color of the radio indicator. (default: `undefined`)
+   * - `--radio-border-color`: The border color of the radio control. (default: `undefined`)
+   * - `--radio-checked-border-color`: The border color when checked. (default: `undefined`)
+   * - `--radio-control-size`: The size of the radio control. (default: `undefined`)
+   * - `--radio-disabled-bg-color`: The background color when disabled. (default: `undefined`)
+   * - `--radio-disabled-border-color`: The border color when disabled. (default: `undefined`)
+   * - `--radio-hover-bg-color`: The background color when hovered. (default: `undefined`)
+   * - `--radio-hover-border-color-checked`: The border color when checked and hovered. (default: `undefined`)
+   * - `--radio-hover-border-color-unchecked`: The border color when unchecked and hovered. (default: `undefined`)
+   * - `--radio-indicator-size`: The size of the radio indicator dot. (default: `undefined`)
+   * - `--radio-label-active-fg-color`: The label foreground color when active. (default: `undefined`)
+   * - `--radio-label-checked-fg-color`: The label foreground color when checked. (default: `undefined`)
+   * - `--radio-label-checked-hover-fg-color`: The label foreground color when checked and hovered. (default: `undefined`)
+   * - `--radio-label-disabled-color`: The label color when disabled. (default: `undefined`)
+   * - `--radio-label-unchecked-hover-fg-color`: The label foreground color when unchecked and hovered. (default: `undefined`)
+   * - `--radio-active-bg-color`: The background color of the radio control when active. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `radio-base`: The component's internal wrapper.
+   * - `radio-checked-icon`: The container the wraps the checked icon.
+   * - `radio-control`: The radio control.
+   * - `radio-label`: The radio label.
+   */
+  "fui-radio": Partial<FluentRadioProps & BaseProps<FluentRadio> & BaseEvents>;
+
+  /**
+   * The Skeleton component is a temporary animation placeholder for when a service call takes time to return data and we don't want to block rendering the rest of the UI.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `animation`: The animation type of the skeleton.
+   * - `appearance`: The appearance of the skeleton.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `shape`: The shape of the Skeleton.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--skeleton-bg-color`: The background color of the skeleton. (default: `undefined`)
+   * - `--skeleton-sheen-color`: The color of the skeleton sheen effect. (default: `undefined`)
+   * - `--skeleton-animation`: the animation for the skeleton. (default: `undefined`)
+   * - `--skeleton-bg-size`: the background image size for pulse or wave animations. (default: `undefined`)
+   * - `--skeleton-border-radius`: the border radius for the skeleton. (default: `undefined`)
+   * - `--skeleton-min-height`: minimum height of the skeleton. (default: `undefined`)
+   * - `--skeleton-width`: the width of the skeleton. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `skeleton-base`: the component's base wrapper
+   */
+  "fui-skeleton": Partial<
+    FluentSkeletonProps & BaseProps<FluentSkeleton> & BaseEvents
+  >;
+
+  /**
+   * A spinner alerts a user that content is being loaded or processed and they should wait for the activity to complete.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Controls the appearance of the spinner.
+   * - `size`: Controls the size of the spinner.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `label`: A custom label rendered under the progress ring.
+   * - `label-position`/`labelPosition`: The position of the progress label.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: A label to show next to the spinner when the `label` attribute is not provided.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--spinner-gap`: The gap between the spinner and its label. (default: `undefined`)
+   * - `--spinner-image-animation`: The animation for the spinner image. (default: `undefined`)
+   * - `--spinner-indicator-animation`: The animation for the spinner indicator. (default: `undefined`)
+   * - `--spinner-indicator-color`: The color of the spinner indicator. (default: `undefined`)
+   * - `--spinner-label-color`: The color of the spinner label. (default: `undefined`)
+   * - `--spinner-label-font-size`: The font size of the spinner label. (default: `undefined`)
+   * - `--spinner-label-font-weight`: The font weight of the spinner label. (default: `undefined`)
+   * - `--spinner-ring-size`: The size of the spinner ring. (default: `undefined`)
+   * - `--spinner-stroke-dasharray`: The stroke dash array of the spinner. (default: `undefined`)
+   * - `--spinner-stroke-dashoffset`: The stroke dash offset of the spinner. (default: `undefined`)
+   * - `--spinner-track-color`: The color of the spinner track. (default: `undefined`)
+   * - `--spinner-track-width`: The width of the spinner track. (default: `undefined`)
+   * - `--spinner-label-line-height`: Line height of the label text. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `spinner-base`: The component's base wrapper.
+   * - `spinner-container`: The spinner's container.
+   * - `spinner-image`: The spinner's SVG element.
+   * - `spinner-indicator`: The spinner's indicator.
+   * - `spinner-label`: The spinner's label.
+   * - `spinner-track`: The spinner's track.
+   */
+  "fui-spinner": Partial<
+    FluentSpinnerProps & BaseProps<FluentSpinner> & BaseEvents
+  >;
+
+  /**
+   * Tooltips display informative text when users hover over, focus on, or tap an element.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: The tooltip's visual appearance.
+   * - `anchor`: When the anchor element is separate from the popup, provide its ID or a reference to the anchor element.
+   * - `arrow`: Attaches an arrow pointing to the tooltip.
+   * - `content`: The content to display inside the tooltip. You can use `content` slot instead if you need text formatting.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables/enables the tooltip
+   * - `distance`: The distance in pixels from which to offset the tooltip away from its target.
+   * - `fixed-placement`/`fixedPlacement`: Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `placement`: The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip inside of the viewport.
+   * - `skidding`: The distance in pixels from which to offset the tooltip along its target.
+   * - `trigger`: Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple options can be passed by separating them with a space. When manual is used, the tooltip must be activated programmatically.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component has completed its initial render.
+   * - `tooltip-after-hide`: Emitted after the tooltip has hidden and all animations are complete.
+   * - `tooltip-after-show`: Emitted after the tooltip has shown and all animations are complete.
+   * - `tooltip-hide`: Emitted when the tooltip begins to hide.
+   * - `tooltip-show`: Emitted when the tooltip begins to show.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The element to anchor the tooltip to.
+   * - `content`: The tooltip's content. You can also use the `content` attribute.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `hide() => void`: Hides/closes the component.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--tooltip-arrow-border-color`: The border color of the tooltip arrow. (default: `undefined`)
+   * - `--tooltip-arrow-size`: The size of the tooltip arrow. (default: `undefined`)
+   * - `--tooltip-bg-color`: The background color of the tooltip. (default: `undefined`)
+   * - `--tooltip-border-color`: The border color of the tooltip. (default: `undefined`)
+   * - `--tooltip-border-radius`: The border radius of the tooltip. (default: `undefined`)
+   * - `--tooltip-drop-shadow`: The drop shadow of the tooltip. (default: `undefined`)
+   * - `--tooltip-fg-color`: The foreground color of the tooltip. (default: `undefined`)
+   * - `--tooltip-hide-delay`: The delay before the tooltip hides. (default: `undefined`)
+   * - `--tooltip-max-width`: The maximum width of the tooltip. (default: `undefined`)
+   * - `--tooltip-padding`: The padding of the tooltip. (default: `undefined`)
+   * - `--tooltip-padding-x`: The horizontal padding of the tooltip. (default: `undefined`)
+   * - `--tooltip-padding-y`: The vertical padding of the tooltip. (default: `undefined`)
+   * - `--tooltip-show-delay`: The delay before the tooltip shows. (default: `undefined`)
+   * - `--tooltip-transition-in`: The transition for showing the tooltip. (default: `undefined`)
+   * - `--tooltip-transition-out`: The transition for hiding the tooltip. (default: `undefined`)
+   * - `--tooltip-border-style`: The border style of the tooltip (default: `undefined`)
+   * - `--tooltip-border-width`: The border width of the tooltip (default: `undefined`)
+   * - `--tooltip-box-shadow`: The box shadow of the tooltip (default: `undefined`)
+   * - `--tooltip-show-transition`: The transition effect when opening the tooltip (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The tooltip's body.
+   * - `popup-arrow`: The popup's `arrow` part. Use this to target the tooltip's arrow.
+   * - `popup-base`: The popup's `popup` part. Use this to target the tooltip's popup container.
+   * - `tooltip-base`: The component's base wrapper, a `<ch-popup>` element.
+   */
+  "fui-tooltip": Partial<
+    FluentTooltipProps & BaseProps<FluentTooltip> & BaseEvents
+  >;
+
+  /**
+   * The TreeItem component represents a single item in a tree structure.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: Whether the tree item is disabled.
+   * - `layout`: The layout style of the tree item.
+   * - `lazy`: Whether the tree item defers loading its children until expansion.
+   * - `loading`: True while an async lazy load is in progress.
+   * - `selected`: Whether the tree item is selected.
+   * - `tertiary-text`/`tertiaryText`: The tertiary text (ignored in default layout).
+   * - `unread`: Whether a persona tree item is unread
+   * - `value`: Stable identifier for this item.
+   * If omitted, a deterministic path-based id is generated (for example: "0/2/1").
+   * The path is derived from the index at each level of slotted siblings.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `isLeaf`: Whether this is a leaf node (has no children).
+   * Used for selectable='leaf' logic. (property only) (readonly)
+   * - `suppressSelectedEvent`: Internal flag used by the owning tree to suppress 'tree-item-selected-change'
+   * when the tree is programmatically syncing selection state. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `tree-item-lazy-load`: Emitted when a lazy tree item needs to load its children.
+   * - `tree-item-open-change`: Emitted when the open state changes.
+   * - `tree-item-selected-change`: Emitted when the selected state changes.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The default slot for text content.
+   * - `after`: Optional icons after content.
+   * - `before`: Optional icon/avatar before content.
+   * - `end`: Optional right-aligned elements (badges, tags).
+   * - `subtext`: Optional subtext content (persona layout only).
+   * - `tree-item`: Automatically slotted for nested tree items.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus() => void`: Focuses the inner container to present the correct focus visuals and
+   * support keyboard interaction.
+   * - `hide() => void`: Hides/closes the component.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--tree-item-height`: Minimum height of a tree item row. (default: `undefined`)
+   * - `--tree-item-padding-inline`: Inline (left/right) padding for a tree item. (default: `undefined`)
+   * - `--tree-item-padding-block`: Block (top/bottom) padding for a tree item. (default: `undefined`)
+   * - `--tree-item-border-radius`: Border radius of the tree item container. (default: `undefined`)
+   * - `--tree-item-content-gap`: Gap between parts of the item (chevron, icon, text, after/end). (default: `undefined`)
+   * - `--tree-item-chevron-color`: Color of the chevron icon. (default: `undefined`)
+   * - `--tree-item-text-font`: Shorthand font for the primary text (weight, size, family). (default: `undefined`)
+   * - `--tree-item-text-color`: Color of the primary text. (default: `undefined`)
+   * - `--tree-item-secondary-font`: Shorthand font for secondary text (weight, size, family). (default: `undefined`)
+   * - `--tree-item-secondary-color`: Color of the secondary text. (default: `undefined`)
+   * - `--tree-item-tertiary-font`: Shorthand font for tertiary text (persona layout) (weight, size, family). (default: `undefined`)
+   * - `--tree-item-tertiary-color`: Color of the tertiary text (persona layout). (default: `undefined`)
+   * - `--tree-item-level`: The nesting level of the item (automatically set). (default: `undefined`)
+   * - `--tree-item-persona-subtext-height`: Height for persona layout with subtext (automatically referenced). (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `tree-item-after`: The after slot container.
+   * - `tree-item-avatar`: The avatar container.
+   * - `tree-item-before`: The before slot container.
+   * - `tree-item-chevron`: The chevron icon.
+   * - `tree-item-container`: The container element.
+   * - `tree-item-end`: The end slot container.
+   * - `tree-item-secondary-text`: The secondary text container.
+   * - `tree-item-select`: The selection control (checkbox/radio).
+   * - `tree-item-tertiary-text`: The tertiary text container.
+   * - `tree-item-text`: The text content container.
+   */
+  "fui-tree-item": Partial<
+    FluentTreeItemProps & BaseProps<FluentTreeItem> & BaseEvents
+  >;
+
   /**
    * An accordion item is a single selectable item in an accordion. It is used to create a collapsible section of content.
    *
@@ -5489,130 +6957,6 @@ export type CustomElements = {
   >;
 
   /**
-   * A badge is a small component typically used in user interfaces to convey additional information or status in a compact visual form.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Determines the visual appearance of the badge.
-   * - `color`: Determines the background color of the badge.
-   * - `out-of-office`/`outOfOffice`: Determines presence out-of-office state.
-   * - `shape`: Determines the shape of the badge.
-   * - `size`: Determines the size of the badge.
-   * - `status`: Determines status visual rendering of badge.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The content of the badge.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--badge-bg-color`: determines the background color. (default: `undefined`)
-   * - `--badge-border-color`: determines the border color. (default: `undefined`)
-   * - `--badge-border-radius`: override css property `--badge-shape` if customs are needed. (default: `undefined`)
-   * - `--badge-border-style`: determines border style. (default: `undefined`)
-   * - `--badge-border-width`: determines the border. (default: `undefined`)
-   * - `--badge-fg-color`: determines the color of the text. (default: `undefined`)
-   * - `--badge-padding`: determines the padding. (default: `undefined`)
-   * - `--badge-size`: used to size the badge in relation to the font. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `badge-icon`: The status icon of the badge.
-   * - `badge-base`: The component's base wrapper.
-   */
-  "fui-badge": Partial<FluentBadgeProps & BaseProps<FluentBadge> & BaseEvents>;
-
-  /**
-   * Breadcrumb item is meant to be used with breadcrumb. Please refer to breadcrumb for more guidance.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `active`: Defines active state of the breadcrumb.
-   * - `size`: The size of the breadcrumb.
-   * - `autofocus`: Auto focuses the component on page load.
-   * - `current`: Sets `aria-current` on the div.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
-   * instead of a `<button>`.
-   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
-   * Only applies to links.
-   * - `separator`: When true, will render the separator content.
-   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Breadcrumb item's content.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `separator`: A separator between breadcrumb items.
-   * - `start`: A presentational prefix icon or similar element.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--breadcrumb-item-font-size`: The font size of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-font-weight`: The font weight of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-fg-color`: The foreground color of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
-   * - `--breadcrumb-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
-   * - `--breadcrumb-item-active-bg-color`: The background color when active. (default: `undefined`)
-   * - `--breadcrumb-item-active-fg-color`: The foreground color when active. (default: `undefined`)
-   * - `--breadcrumb-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
-   * - `--breadcrumb-item-control-width`: Determines the width of the control. (default: `undefined`)
-   * - `--breadcrumb-item-gap`: Determines margin around start/end slot and separator. (default: `undefined`)
-   * - `--breadcrumb-item-padding`: Determines the padding of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-border-width`: Determines the width of the breadcrumb item border. (default: `undefined`)
-   * - `--breadcrumb-item-bg-color`: Set the background color of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-border-color`: Set the border color of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-hover-border-color`: Set the border color of the breadcrumb item when hover. (default: `undefined`)
-   * - `--breadcrumb-item-active-border-color`: Set the border color of the breadcrumb item when active. (default: `undefined`)
-   * - `--breadcrumb-item-focus-bg-color`: Set the background color of the breadcrumb item when focus. (default: `undefined`)
-   * - `--breadcrumb-item-focus-border-color`: Set the border color of the breadcrumb item when focus. (default: `undefined`)
-   * - `--breadcrumb-item-focus-fg-color`: Set the foreground color of the breadcrumb item when focus. (default: `undefined`)
-   * - `--breadcrumb-item-disabled-bg-color`: Set the background color of the breadcrumb item when disabled. (default: `undefined`)
-   * - `--breadcrumb-item-disabled-border-color`: Set the border color of the breadcrumb item when disabled. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `breadcrumb-item-base`: The component's base wrapper.
-   * - `breadcrumb-item-control`: The container for start, default, and end slot.
-   * - `breadcrumb-item-separator`: The separator between breadcrumb items.
-   * - `content`: The container for the default slot.
-   * - `end`: The container for the 'end' slot.
-   * - `start`: The container for the 'start' slot.
-   */
-  "fui-breadcrumb-item": Partial<
-    FluentBreadcrumbItemProps & BaseProps<FluentBreadcrumbItem> & BaseEvents
-  >;
-
-  /**
    * Breadcrumbs should be used as a navigational aid in your app or site. They indicate the current page’s location within a hierarchy and help the user understand where they are in relation to the rest of that hierarchy.
    *
    * ## Attributes & Properties
@@ -5765,113 +7109,6 @@ export type CustomElements = {
   >;
 
   /**
-   * A button triggers an action or event when activated.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Appearance of the button
-   * - `shape`: Shape of the button
-   * - `size`: Size of the button
-   * - `allow-wrap`/`allowWrap`: An optional toggle that allows text to wrap. Helper for longer text scenarios.
-   * - `autofocus`: Auto focuses the component on page load.
-   * - `current`: Sets "aria-current" on the internal button or link.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the component on page load.
-   * - `download`: Downloads the linked file as the filename.
-   * Only used when `href` is set.
-   * - `expanded`: Sets "aria-expanded" on the internal button or link.
-   * - `hides`: referencing a dismissible element's ID, this button will hide it when clicked
-   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
-   * instead of a `<button>`.
-   * - `icon-only`/`iconOnly`: Allows component to render using only the icon as visual element.
-   * Optional, default is false, associated attribute is 'icon-only'
-   * - `name`: An optional name for the button. Ignored when `href` is set.
-   * - `pressed`: Sets "aria-pressed" on the internal button or link.
-   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
-   * Only applies to links.
-   * - `shows`: referencing a dismissible element's ID, this button will show it when clicked
-   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
-   * - `toggle`: Allows a toggling behavior on the component that emits change event if not disabled.
-   * Only when is a button.
-   * - `toggles`: referencing a dismissible element's ID, this button will show/hide it when clicked
-   * - `type`: Allows the component to be treated standalone or part of a form.
-   * The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
-   * value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave.
-   * - `value`: An optional value for the button. Ignored when `href` is set.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `button-compound-change`: Emitted when the compound state of the button changes.
-   * - `blur`: Custom event that indicates when focus is lost.
-   * - `change`: Custom event that indicates the current toggling state through e.target.pressed.
-   * - `focus`: Custom event that indicates when focus is gained.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `subtext`: The subtext of the button.
-   * - `(default)`: The button's content.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `start`: A presentational prefix icon or similar element.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--button-subtext-fg-color`: The foreground color of the subtext. (default: `undefined`)
-   * - `--button-subtext-font-size`: The font size of the subtext. (default: `undefined`)
-   * - `--button-active-bg-color`: Sets the background color of the button when active. (default: `undefined`)
-   * - `--button-active-border-color`: Sets the border color of the button when active. (default: `undefined`)
-   * - `--button-active-fg-color`: Sets button's text color when active. (default: `undefined`)
-   * - `--button-active-shadow`: Sets button's box-shadow when active. (default: `undefined`)
-   * - `--button-bg-color`: Sets the background color of the button. (default: `undefined`)
-   * - `--button-border-color`: Sets the border color of the button. (default: `undefined`)
-   * - `--button-border-radius`: Sets button's border-radius. (default: `undefined`)
-   * - `--button-border-size`: Sets the border width of the button. (default: `undefined`)
-   * - `--button-border-style`: Sets the border style of the button. (default: `undefined`)
-   * - `--button-content-gap`: Determines the spacing between the slots. (default: `undefined`)
-   * - `--button-disabled-bg-color`: Sets the background color of the button when disabled. (default: `undefined`)
-   * - `--button-disabled-border-color`: Sets the border color of the button when disabled. (default: `undefined`)
-   * - `--button-disabled-fg-color`: Sets button's text color when disabled. (default: `undefined`)
-   * - `--button-disabled-shadow`: Sets button's box-shadow when disabled. (default: `undefined`)
-   * - `--button-fg-color`: Sets button's text color. (default: `undefined`)
-   * - `--button-focus-bg-color`: Sets the background color of the button when focused. (default: `undefined`)
-   * - `--button-focus-border-color`: Sets the border color of the button when focused. (default: `undefined`)
-   * - `--button-focus-fg-color`: Sets button's text color when focused. (default: `undefined`)
-   * - `--button-focus-shadow`: Sets button's box-shadow when focused. (default: `undefined`)
-   * - `--button-hover-bg-color`: Sets the background color of the button when hovered. (default: `undefined`)
-   * - `--button-hover-border-color`: Sets the border color of the button when hovered. (default: `undefined`)
-   * - `--button-hover-fg-color`: Sets button's text color when hovered. (default: `undefined`)
-   * - `--button-hover-shadow`: Sets button's box-shadow when hovered. (default: `undefined`)
-   * - `--button-icon-size`: Sets the height and width of the slotted icon and svg. (default: `undefined`)
-   * - `--button-padding-x`: Determines left and right padding. (default: `undefined`)
-   * - `--button-padding-y`: Determines top and bottom padding. (default: `undefined`)
-   * - `--button-shadow`: Sets button's box-shadow. (default: `undefined`)
-   * - `--button-pressed-bg-color`: Sets the background color of the button when toggled. (default: `undefined`)
-   * - `--button-pressed-border`: Sets the border of the button when toggled. (default: `undefined`)
-   * - `--button-pressed-fg-color`: Sets button's text color when toggled. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `subtext`: The subtext of the button.
-   * - `button-control`: The component's base wrapper.
-   * - `content`: The button's label.
-   * - `end`: The container that wraps the suffix.
-   * - `start`: The container that wraps the prefix.
-   */
-  "fui-button": Partial<
-    FluentButtonProps & BaseProps<FluentButton> & BaseEvents
-  >;
-
-  /**
    *
    * A card is a container that holds information and actions related to a single concept or object, like a document or a contact.
    *
@@ -5943,90 +7180,6 @@ export type CustomElements = {
   "fui-card": Partial<FluentCardProps & BaseProps<FluentCard> & BaseEvents>;
 
   /**
-   * A Carousel item component contains the content for a single item within a carousel, including an optional thumbnail for image navigation.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `active`: Whether the carousel item is currently active.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `default`: Default slot contains carousel item content.
-   * - `thumbnail`: Optional thumbnail for image navigation.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--carousel-item-border-radius`: The border radius of the carousel item. (default: `undefined`)
-   * - `--carousel-item-shadow`: The box shadow of the carousel item. * (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `content`: The wrapper for the default slot content.
-   */
-  "fui-carousel-item": Partial<
-    FluentCarouselItemProps & BaseProps<FluentCarouselItem> & BaseEvents
-  >;
-
-  /**
-   * A Carousel navigation component contains the controls for navigating through carousel items.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `activeIndex`: undefined
-   * - `goTo`: undefined
-   * - `items`: undefined
-   * - `nav-type`/`navType`: The type of navigation for the carousel.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--nav-background-color`: The background color of the navigation container. (default: `undefined`)
-   * - `--nav-border-radius`: The border radius of the navigation container. (default: `undefined`)
-   * - `--nav-padding`: The padding of the navigation container. (default: `undefined`)
-   * - `--nav-item-gap`: The gap between navigation items. (default: `undefined`)
-   * - `--pip-color`: The color of inactive pip indicators. (default: `undefined`)
-   * - `--pip-active-color`: The color of the active pip indicator. (default: `undefined`)
-   * - `--thumbnail-size`: The width and height of inactive thumbnail indicators. (default: `undefined`)
-   * - `--thumbnail-active-size`: The width and height of the active thumbnail indicator. (default: `undefined`)
-   * - `--thumbnail-border-radius`: The border radius of thumbnail indicators. (default: `undefined`)
-   * - `--token-active-background`: The background color of the active letter/number token and large pip. * (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `nav-container`: The container for the navigation items.
-   */
-  "fui-carousel-nav": Partial<
-    FluentCarouselNavProps & BaseProps<FluentCarouselNav> & BaseEvents
-  >;
-
-  /**
    * A Carousel component is a sliding window of elements controlled by previous, next, and direct pagination buttons.
    *
    * ## Attributes & Properties
@@ -6093,27 +7246,6 @@ export type CustomElements = {
    */
   "fui-carousel": Partial<
     FluentCarouselProps & BaseProps<FluentCarousel> & BaseEvents
-  >;
-
-  /**
-   * Small animated activity indicator used by chain-of-thought and other components.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   */
-  "fui-chain-of-thought-indicator": Partial<
-    FluentChainOfThoughtIndicatorProps &
-      BaseProps<FluentChainOfThoughtIndicator> &
-      BaseEvents
   >;
 
   /**
@@ -6341,87 +7473,6 @@ export type CustomElements = {
    */
   "fui-checkbox": Partial<
     FluentCheckboxProps & BaseProps<FluentCheckbox> & BaseEvents
-  >;
-
-  /**
-   * Combobox option group is a child component of combobox that groups related options together.
-   * It functions like the HTML <optgroup> element.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `disabled`: Whether the option group is disabled
-   * - `label`: The label for the option group
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Default slot for combobox-option children
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `group`: The option group container
-   * - `label`: The group label
-   */
-  "fui-combobox-option-group": Partial<
-    FluentComboboxOptionGroupProps &
-      BaseProps<FluentComboboxOptionGroup> &
-      BaseEvents
-  >;
-
-  /**
-   * Combobox option is a child component of combobox that represents a single selectable option.
-   * It allows arbitrary HTML/component children for rich option content.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `disabled`: Whether the option is disabled
-   * - `multiple`: Whether the parent combobox is in multiselect mode (set by parent)
-   * - `text`: Optional text label when not using slot content
-   * - `value`/`_internalValue`: The value of the option (what gets selected)
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `value`: Set the value explicitly (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Default slot for option content (rich HTML/components)
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--combobox-option-height`: Height of the option (default: 32px) (default: `undefined`)
-   * - `--combobox-option-hover-bg`: Background color on hover (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `option`: The option container
-   */
-  "fui-combobox-option": Partial<
-    FluentComboboxOptionProps & BaseProps<FluentComboboxOption> & BaseEvents
   >;
 
   /**
@@ -6742,49 +7793,6 @@ export type CustomElements = {
   >;
 
   /**
-   * Divider is a horizontal or vertical rule that separates content.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: A divider can have one of the preset appearances. When not specified, the divider has its default appearance.
-   * - `align-content`/`alignContent`: Determines the alignment of the content within the divider.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `inset`: Adds padding to the beginning and end of the divider.
-   * - `orientation`: The divider's orientation.
-   * - `presentation`: Renders the divider as a presentational element instead of a content separator when set to true.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--fui-divider-border`: The border style of the divider (overrides --divider-border). (default: `undefined`)
-   * - `--divider-border`: The border style of the divider. (default: `undefined`)
-   * - `--divider-padding`: The padding of the divider. (default: `undefined`)
-   * - `--divider-text-gap`: The gap between the divider line and text content. (default: `undefined`)
-   * - `--divider-text-offset`: The offset of the text content from center. (default: `undefined`)
-   * - `--divider-inset`: The padding of the divider in the direction of the inset. (default: `undefined`)
-   * - `--divider-vertical-min-height`: The minimum height of the divider when it is vertical. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `divider-line`: The divider's line.
-   * - `divider-text`: The divider's text.
-   */
-  "fui-divider": Partial<
-    FluentDividerProps & BaseProps<FluentDivider> & BaseEvents
-  >;
-
-  /**
    * The Drawer gives users a quick entry point to configuration and information. It should be used when retaining context is beneficial to users.
    *
    * ## Attributes & Properties
@@ -6854,230 +7862,6 @@ export type CustomElements = {
   >;
 
   /**
-   * feedback-buttons is a component that allows users to provide feedback on a page or component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `buttons`: Which buttons to include.
-   * - `disabled`: Disables the feedback-buttons.
-   * - `dislike-label`/`dislikeLabel`: Label for the "dislike" button for assistive devices. Defaults to text for "Dislike".
-   * - `label`: Label for the feedback buttons group for assistive devices.
-   * - `like-label`/`likeLabel`: Label for the "like" button for assistive devices. Defaults to text for "Like".
-   * - `value`: Current feedback-buttons value.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `feedback-buttons-change`: Event emitted when `value` is changed.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `dislike-icon`: The slot for the icon of the "dislike" feedback item.
-   * - `dislike-icon-active`: The slot for the active icon of the "dislike" feedback item.
-   * - `dislike-label`: The slot for the optional text label next to the "dislike" icon. (Defaults to a visually hidden element with the contents of the `dislike-label` attribute.)
-   * - `like-icon`: The slot for the icon of the "like" feedback item.
-   * - `like-icon-active`: The slot for the active icon of the "like" feedback item.
-   * - `like-label`: The slot for the optional text label next to the "like" icon. (Defaults to a visually hidden element with the contents of the `like-label` attribute.)
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--feedback-buttons-gap`: The gap between the feedback buttons. (default: `undefined`)
-   * - `--feedback-buttons-icon-size`: Size of icons. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `feedback-buttons-dislike-button`: The "dislike" button element.
-   * - `feedback-buttons-dislike-icon`: The default "dislike" icon.
-   * - `feedback-buttons-dislike-icon-active`: The default active "dislike" icon.
-   * - `feedback-buttons-dislike-label`: The "dislike" visually hidden label element.
-   * - `feedback-buttons-like-button`: The "like" button element.
-   * - `feedback-buttons-like-icon`: The default "like" icon.
-   * - `feedback-buttons-like-icon-active`: The default active "like" icon.
-   * - `feedback-buttons-like-label`: The "like" visually hidden label element.
-   */
-  "fui-feedback-buttons": Partial<
-    FluentFeedbackButtonsProps & BaseProps<FluentFeedbackButtons> & BaseEvents
-  >;
-
-  /**
-   * Fluent icon component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `selected`: Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set
-   * - `selected-name`/`selectedName`: The name of the selected icon to draw
-   * - `selected-url`/`selectedUrl`: A string that points to a selected icon URL
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `label`: Label of the icon for assertive technologies. This is required for accessibility.
-   * - `name`: The name of the icon to draw.
-   * - `url`: A string that points to an external SVG.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `icon-error`: Emitted when the icon fails to load.
-   * - `icon-load`: Emitted when the icon has loaded.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Default slot for inline SVG content.
-   * - `selected`: Slot for a selected-state icon element.
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `icon-base`: The base wrapper of the icon.
-   */
-  "fui-icon": Partial<FluentIconProps & BaseProps<FluentIcon> & BaseEvents>;
-
-  /**
-   * Input allows the user to enter and edit text.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Controls the appearance of the input.
-   * - `size`: Controls the size of the input.
-   * - `autocapitalize`: Controls whether and how text input is automatically capitalized as it is entered/edited by the user.
-   * - `autocomplete`: Permission the user agent has to provide automated assistance in filling out form field values and the type of
-   * information expected in the field.
-   * - `autofocus`: Focus on the input on page load.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the input.
-   * - `enterkeyhint`: Used to customize the label or icon of the Enter key on virtual keyboards.
-   * - `error-message`/`errorMessage`: The input's error message.
-   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
-   * - `hide-label`/`hideLabel`: Hides the input label and help text.
-   * - `inputmode`: Hints at the type of data that might be entered by the user while editing the element or its contents.
-   * - `invalid`: This will be true when the control is in an invalid state. Validity is determined by the `required` prop.
-   * - `label`: The input's label. If you need to display HTML, you can use the `label` slot instead.
-   * - `label-position`/`labelPosition`: The position of the label
-   * - `max`: The input's max attribute.
-   * - `maxlength`: The input's maxlength attribute.
-   * - `min`: The input's min attribute.
-   * - `minlength`: The input's minlength attribute.
-   * - `name`: The input's name attribute.
-   * - `pattern`: A pattern to validate input against.
-   * - `placeholder`: The input's placeholder text.
-   * - `readonly`: Makes the input readonly.
-   * - `required`: Makes the input a required field.
-   * - `spellcheck`: Enables spell checking on the input.
-   * - `step`: The input's step attribute.
-   * - `type`: undefined
-   * - `value`: The input's value attribute.
-   * - `validationMessage`: Gets the current validation message, if one exists. (property only) (readonly)
-   * - `validity`: Gets the validity of the input. (property only) (readonly)
-   * - `valueAsDate`: Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. (property only)
-   * - `valueAsNumber`: Gets or sets the current value as a number. (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `change`: Emitted when an alteration to the control's value is committed by the user.
-   * - `input`: Emitted when the value is being changed by the user.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The options in the datalist.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `label`: The input's label. Alternatively, you can use the label prop.
-   * - `start`: A presentational prefix icon or similar element.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `checkValidity() => boolean | undefined`: Checks for validity but doesn't report a validation message when invalid.
-   * - `reportValidity() => boolean | undefined`: Checks for validity and shows the browser's validation message if the control is invalid.
-   * - `setCustomValidity(message = '') => void`: Sets a custom validation message.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--input-focus-border-bottom-width`: The width of the border bottom when the input is focused. (default: `undefined`)
-   * - `--input-border-bottom-radius`: The border radius of the bottom corners of the input. (default: `undefined`)
-   * - `--input-range-active-bg-color`: The background color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
-   * - `--input-range-active-fg-color`: The foreground color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
-   * - `--input-range-disabled-bg-color`: The background color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
-   * - `--input-range-disabled-fg-color`: The foreground color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
-   * - `--input-range-hover-bg-color`: The background color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
-   * - `--input-range-hover-fg-color`: The foreground color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
-   * - `--input-range-progress-color`: The color of the slider's track that represents the selected range. (default: `undefined`)
-   * - `--input-range-thumb-color`: The color of the slider's thumb. (default: `undefined`)
-   * - `--input-range-track-color`: The color of the slider's track. (default: `undefined`)
-   * - `--default-border`: Determines the border of the control. (default: `undefined`)
-   * - `--form-control-bg-color`: Determines the background color for the control. (default: `undefined`)
-   * - `--form-control-border-radius`: Determines the border radius of the control. (default: `undefined`)
-   * - `--form-control-disabled-bg-color`: Determines the disabled input background color. (default: `undefined`)
-   * - `--form-control-disabled-border-color`: Determines the disabled input border color. (default: `undefined`)
-   * - `--form-control-disabled-fg-color`: Determines the disabled input foreground color. (default: `undefined`)
-   * - `--form-control-disabled-opacity`: Determines the disabled input opacity. (default: `undefined`)
-   * - `--form-control-fg-color`: Determines the control text color. (default: `undefined`)
-   * - `--form-control-focus-border-color`: Determines the focused control border color. (default: `undefined`)
-   * - `--form-control-font-size`: Determines the font size. (default: `undefined`)
-   * - `--form-control-help-text-fg-color`: Determines the help text color. (default: `undefined`)
-   * - `--form-control-help-text-font-size`: Determines the help text font size. (default: `undefined`)
-   * - `--form-control-help-text-font-weight`: Determines the help text font weight. (default: `undefined`)
-   * - `--form-control-help-text-gap`: Determines the margin after help text. (default: `undefined`)
-   * - `--form-control-icon-gap`: Determines the margin between start/end icons and the input. (default: `undefined`)
-   * - `--form-control-input-height`: Determines the input height. (default: `undefined`)
-   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
-   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
-   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
-   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
-   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
-   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
-   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
-   * - `--form-control-label-required-indicator-gap`: Determines the margin between the required indicator and the label. (default: `undefined`)
-   * - `--form-control-padding-x`: Determines the inline padding within the input element. (default: `undefined`)
-   * - `--form-control-padding-y`: Determines the input block padding within the input element. (default: `undefined`)
-   * - `--form-control-placeholder-color`: Determines the placeholder text color. (default: `undefined`)
-   * - `--form-control-range-thumb-size`: Determines thumb size when the input type is range. (default: `undefined`)
-   * - `--form-control-range-track-margin-top`: Determines the margin-top of the track when the input type is range. (default: `undefined`)
-   * - `--form-control-range-track-size`: Determines track size when the input type is range. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `end`: Container for end slot.
-   * - `form-control-error-text`: The error message container.
-   * - `form-control-error-text-icon`: The error message icon.
-   * - `form-control-error-text-message`: The error message text.
-   * - `form-control-help-text`: The help text container.
-   * - `input`: The native input element.
-   * - `input-base`: The component's base wrapper.
-   * - `input-control`: The wrapper for start, input, and end.
-   * - `input-label`: The label.
-   * - `start`: Container for start slot.
-   */
-  "fui-input": Partial<FluentInputProps & BaseProps<FluentInput> & BaseEvents>;
-
-  /**
    * MenuGroup component that allows grouping of menu items with optional selection behavior.
    *
    * ## Attributes & Properties
@@ -7125,169 +7909,6 @@ export type CustomElements = {
   "fui-menu-group": Partial<
     FluentMenuGroupProps & BaseProps<FluentMenuGroup> & BaseEvents
   >;
-
-  /**
-   * Menu items are used to compose menus and are intended to be used with the menu component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `checked`: Indicates whether the menu item is checked.
-   * - `current`: Sets `aria-current` on the internal link.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the emitted click event.
-   * - `expanded`: Expands the menu item to reveal a submenu.
-   * - `href`: When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`.
-   * - `role`: The role of the menu item.
-   * - `sub-menu-placement`/`subMenuPlacement`: Controls the placement of the submenu popup.
-   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
-   * - `hasSubmenu`: Indicates whether the menu item contains a submenu. (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `expanded-change`: Emitted when the item's expanded state changes.
-   * - `menu-item-change`: Emitted when the menu item is change.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The menu item's content.
-   * - `anchor`: The anchor element when the menu item has a submenu.
-   * - `checkbox-indicator`: The checkbox indicator icon.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `radio-indicator`: The radio indicator icon.
-   * - `start`: A presentational prefix icon or similar element.
-   * - `trigger`: The trigger element when the menu item has a submenu.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `click() => void`: Overrides the default click action for the menu item.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--menu-item-active-bg-color`: The background color when active. (default: `undefined`)
-   * - `--menu-item-active-fg-color`: The foreground color when active. (default: `undefined`)
-   * - `--menu-item-bg-color`: The background color of the menu item. (default: `undefined`)
-   * - `--menu-item-border-radius`: The border radius of the menu item. (default: `undefined`)
-   * - `--menu-item-disabled-bg-color`: The background color when disabled. (default: `undefined`)
-   * - `--menu-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
-   * - `--menu-item-fg-color`: The foreground color of the menu item. (default: `undefined`)
-   * - `--menu-item-focus-outline-color`: The outline color when focused. (default: `undefined`)
-   * - `--menu-item-focus-outline-offset`: The outline offset when focused. (default: `undefined`)
-   * - `--menu-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
-   * - `--menu-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
-   * - `--menu-item-padding-x`: The horizontal padding of the menu item. (default: `undefined`)
-   * - `--menu-item-padding-y`: The vertical padding of the menu item. (default: `undefined`)
-   * - `--menu-item-submenu-item-icon-size`: Determines the size of the submenu icon. (default: `undefined`)
-   * - `--menu-item-submenu-item-icon-rotation`: Determines the rotation of the submenu icon on expanded. (default: `undefined`)
-   * - `--menu-item-margin-x`: Determines the inline margin of the menu item. (default: `undefined`)
-   * - `--menu-item-input-container-width`: Determines the width of the input container. (default: `undefined`)
-   * - `--menu-item-radio-bg-color`: Determines the background color of the radio indicator. (default: `undefined`)
-   * - `--menu-item-radio-border-color`: Determines the border color of the radio indicator. (default: `undefined`)
-   * - `--menu-item-radio-hover-bg-color`: Determines the background color of the radio indicator when hovered. (default: `undefined`)
-   * - `--menu-item-radio-hover-border-color`: Determines the border color of the radio indicator when hovered. (default: `undefined`)
-   * - `--menu-item-radio-active`: Determines the background color of the radio indicator when active. (default: `undefined`)
-   * - `--menu-item-radio-active-border-color`: Determines the border color of the radio indicator when active. (default: `undefined`)
-   * - `--menu-item-border-color`: -Determines the border color. (default: `undefined`)
-   * - `--menu-item-hover-border-color`: Determines the border color when hovered. (default: `undefined`)
-   * - `--menu-item-active-border-color`: Determines the border color when active. (default: `undefined`)
-   * - `--menu-item-disabled-border-color`: Determines the border color when disabled. (default: `undefined`)
-   * - `--menu-item-checkbox-icon-size`: Determines the size of the checkbox icon. (default: `undefined`)
-   * - `--menu-item-input-size`: Determines the size of the input (checkbox or radio). (default: `undefined`)
-   * - `--menu-item-input-hover-bg-color`: Determines the background color of the input container when hovered. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `menu-item-base`: The control's base.
-   * - `menu-item-checkbox`: The control's checkbox.
-   * - `menu-item-checkbox-container`: The control's checkbox container.
-   * - `menu-item-checkbox-icon`: The control's checkbox icon.
-   * - `menu-item-radio`: The control's radio.
-   * - `menu-item-radio-container`: The control's radio container.
-   * - `menu-item-radio-indicator`: The control's radio indicator.
-   * - `menu-item-submenu-item-icon`: The control's submenu icon.
-   * - `menu-item-submenu-item-icon-expanded`: The control's submenu icon when expanded.
-   */
-  "fui-menu-item": Partial<
-    FluentMenuItemProps & BaseProps<FluentMenuItem> & BaseEvents
-  >;
-
-  /**
-   * A menu list displays a list of actions. It is usually rendered inside of the Menu component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `fixed-placement`/`fixedPlacement`: Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `placement`: The placement of the menu.
-   * - `popup`: undefined (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `menu-after-hide`: Emitted after the menu content closes and transitions are complete.
-   * - `menu-after-show`: Emitted after the menu content is shown and transitions are complete.
-   * - `menu-hide`: Emitted when the menu content closes.
-   * - `menu-request-close`: Emitted when the user attempts to close the menu.
-   * - `menu-show`: Emitted when the menu content is shown.
-   * - `ready`: Emitted when the component has completed its initial render.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The menu items.
-   * - `trigger`: The element which should toggle the menu.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `getItems() => Array<HTMLElement>`: Gets the menu items.
-   * - `hide() => void`: Hides/closes the component.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--menu-bg-color`: The background color of the menu. (default: `undefined`)
-   * - `--menu-border-radius`: The border radius of the menu. (default: `undefined`)
-   * - `--menu-border-style`: The border style of the menu. (default: `undefined`)
-   * - `--menu-min-width`: The minimum width of the menu. (default: `undefined`)
-   * - `--menu-max-width`: The maximum width of the menu. (default: `undefined`)
-   * - `--menu-popup-padding`: The padding inside the menu popup. (default: `undefined`)
-   * - `--menu-shadow`: The box shadow of the menu. (default: `undefined`)
-   * - `--menu-border-color`: The border color of the menu. (default: `undefined`)
-   * - `--menu-border-width`: The border width of the menu. (default: `undefined`)
-   * - `--menu-transition`: The transition of the menu. (default: `undefined`)
-   * - `--menu-width`: The width of the menu. (default: `undefined`)
-   * - `--menu-z-index`: The z-index of the menu. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `menu-popup`: The popup's base wrapper.
-   * - `menu-popup-base`: The popup's internal container.
-   */
-  "fui-menu": Partial<FluentMenuProps & BaseProps<FluentMenu> & BaseEvents>;
 
   /**
    * A message bar displays a brief, important message to the user, with optional actions and dismiss functionality.
@@ -7619,289 +8240,6 @@ export type CustomElements = {
   >;
 
   /**
-   * A popover displays content on top of other content.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Appearance of the pop over.
-   * - `arrow-offset`/`arrowOffset`: The amount of space between the arrow and the edges of the dialog.
-   * - `fixed-placement`/`fixedPlacement`: Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it.
-   * - `heading`: The heading text. Alternatively, you can use the `heading` slot.
-   * - `hide-arrow`/`hideArrow`: Hides the arrow.
-   * - `viewport-threshold`/`viewportThreshold`: The minimum amount of space allowed between the edge of the dialog and the edge of the viewport.
-   * - `anchor`: The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead.
-   * - `arrow`: Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet.
-   * - `arrow-padding`/`arrowPadding`: The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners.
-   * - `arrow-placement`/`arrowPlacement`: The placement of the arrow.
-   * - `auto-size`/`autoSize`: When set, this will cause the popup to automatically resize itself to prevent it from overflowing.
-   * - `auto-size-padding`/`autoSizePadding`: The amount of padding, in pixels, to exceed before the auto-size behavior will occur.
-   * - `content-role`/`contentRole`: Sets the role of the overlay content.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `distance`: The distance in pixels from which to offset the panel away from its anchor.
-   * - `flip`: When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined.
-   * - `flip-fallback-placements`/`flipFallbackPlacements`: If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead.
-   * - `flip-fallback-strategy`/`flipFallbackStrategy`: When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space.
-   * - `flip-padding`/`flipPadding`: The amount of padding, in pixels, to exceed before the flip behavior will occur.
-   * - `flipBoundary`: The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
-   * - `focus-trap`/`focusTrap`: Provides keyboard focus trapping within the overlay content.
-   * - `label`: The `aria-label` of the popup for assistive technologies.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `placement`: The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport.
-   * - `shift`: Moves the popup along the axis to keep it in view when clipped.
-   * - `shift-padding`/`shiftPadding`: The amount of padding, in pixels, to exceed before the shift behavior will occur.
-   * - `shiftBoundary`: The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
-   * - `skidding`: The distance in pixels from which to offset the panel along its anchor.
-   * - `strategy`: Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it.
-   * - `sync`: Syncs the popup's width or height to that of the anchor element.
-   * - `autoSizeBoundary`: The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `pop-over-after-hide`: Emitted after the pop-over is closed and all transitions are complete.
-   * - `pop-over-after-show`: Emitted after the pop-over is visible and all transitions are complete.
-   * - `pop-over-hide`: Emitted when the pop-over closes.
-   * - `pop-over-show`: Emitted when the pop-over is shown.
-   * - `popup-after-hide`: @ignore
-   * - `popup-after-show`: @ignore
-   * - `popup-hide`: @ignore
-   * - `popup-request-close`: Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button.
-   * - `popup-show`: @ignore
-   * - `popup-reposition`: PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The content of the dialog.
-   * - `anchor`: The element the pop-over is anchored to. Clicking this element will trigger it's visibility by default.
-   * - `heading`: The pop-over heading text. Alternatively, you can use the `heading` attribute.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `hide() => void`: Hides/closes the component.
-   * - `reposition() => void`: Recalculate and repositions the popup.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--pop-over-arrow-size`: Size of the arrow. (default: `undefined`)
-   * - `--pop-over-border-radius`: Border radius of dialog. (default: `undefined`)
-   * - `--pop-over-box-shadow`: Box shadow of dialog. (default: `undefined`)
-   * - `--pop-over-bg-color`: The background color of the pop-over and arrow. (default: `undefined`)
-   * - `--pop-over-fg-color`: The foreground color of the dialog. (default: `undefined`)
-   * - `--pop-over-padding`: Padding of pop-over. (default: `undefined`)
-   * - `--pop-over-max-height`: Maximum height of pop-over. (default: `undefined`)
-   * - `--pop-over-hide-transition`: Transition for hiding the pop-over. (default: `undefined`)
-   * - `--pop-over-show-transition`: Transition for showing the pop-over. (default: `undefined`)
-   * - `--pop-over-width`: Width of pop-over. (default: `undefined`)
-   * - `--popup-arrow-color`: The color of the arrow. (default: `undefined`)
-   * - `--popup-arrow-size`: The size of the arrow. Note that an arrow won't be shown unless the `arrow` attribute is used. (default: `undefined`)
-   * - `--popup-auto-size-available-height`: A read-only custom property that determines the amount of height the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
-   * - `--popup-auto-size-available-width`: A read-only custom property that determines the amount of width the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
-   * - `--popup-drop-shadow`: The shadow of the popup, using CSS filter drop-shadow approach, enabling shadowing on non-rectangular shapes. (default: `undefined`)
-   * - `--popup-hide-transition`: animation when the overlay is hidden. (default: `undefined`)
-   * - `--popup-show-transition`: animation when the overlay is shown. (default: `undefined`)
-   * - `--popup-z-index`: controls the CSS z-index value for the overlay content. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `pop-over-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
-   * - `pop-over-base`: The component's base container.
-   * - `pop-over-body`: Body content of the pop-over.
-   * - `pop-over-content`: Container with the main content.
-   * - `pop-over-dialog`: The dialog component.
-   * - `pop-over-dialog-wrapper`: The dialog's wrapper.
-   * - `pop-over-heading`: Container of the heading text.
-   * - `pop-over-overlay`: The overlay that covers the screen when the pop-over is open.
-   * - `popup-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
-   * - `popup-base`: The popup's container. Useful for setting a background color, box shadow, etc.
-   */
-  "fui-pop-over": Partial<
-    FluentPopOverProps & BaseProps<FluentPopOver> & BaseEvents
-  >;
-
-  /**
-   * Progress bar is used to visualize a known percentage value (determinate) or to represent an unspecified wait time (indeterminate).
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `color`: Defines the color theme of the progress bar.
-   * - `shape`: The shape of the bar and track.
-   * - `thickness`: The thickness of the progress bar.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
-   * - `hide-label`/`hideLabel`: Hides the input label and help text.
-   * - `indeterminate`: When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state.
-   * - `label`: A custom label for the progress bar's aria label.
-   * - `max`: The maximum value, which indicates the task is complete..
-   * - `meter`: Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task.
-   * - `value`: The current progress, 0 to `max` or 100 if max is not defined.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: A label to show inside the indicator when the `label` attribute is not provided.
-   * - `help-text`: The progress bar's help text.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--progress-bar-animation`: The animation for the indeterminate state. (default: `undefined`)
-   * - `--progress-bar-border-radius`: The border radius of the progress bar. (default: `undefined`)
-   * - `--progress-bar-height`: The height of the progress bar. (default: `undefined`)
-   * - `--progress-bar-icon-color`: The color of the validation icon. (default: `undefined`)
-   * - `--progress-bar-indicator-color`: The color of the progress indicator. (default: `undefined`)
-   * - `--progress-bar-track-color`: The color of the progress track. (default: `undefined`)
-   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
-   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
-   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
-   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
-   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
-   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
-   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
-   * - `--progress-bar-transition`: The transition for the indicator. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `progress-bar-base`: The component's internal wrapper.
-   * - `progress-bar-help-text`: The progress bar's help text.
-   * - `progress-bar-indicator`: The progress bar indicator.
-   * - `progress-bar-label`: The progress bar label.
-   * - `progress-bar-track`: The progress bar's track.
-   */
-  "fui-progress-bar": Partial<
-    FluentProgressBarProps & BaseProps<FluentProgressBar> & BaseEvents
-  >;
-
-  /**
-   * Push pane is an inline drawer. Push Panes add a non-overlaying section to a page and are used when all of the page content needs to remain in view. Generally, push panes are used to provide additional context, for example, when combined with a table, a push-pane can be used to toggle additional information about the currently selected item.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `size`: The size of the push pane.
-   * - `close-button-label`/`closeButtonLabel`: The label for the close button.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `heading`: The heading to display at the top of the pane opposite the close button.
-   * - `hide-close-button`/`hideCloseButton`: Hides the close button when it is not focused.
-   * - `no-header`/`noHeader`: Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `position`: The layout edge from which the pane opens.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `push-pane-after-hide`: Emitted after the pane closes.
-   * - `push-pane-after-show`: Emitted after the pane opens.
-   * - `push-pane-hide`: Emitted when the pane closes.
-   * - `push-pane-request-close`: Emitted when the pane is requested to close.
-   * - `push-pane-show`: Emitted when the pane opens.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The default push pane content.
-   * - `actions`: The actions to be displayed in the header of the push pane.
-   * - `footer`: The push pane's footer content.
-   * - `heading`: The push pane's title.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `hide() => void`: Hides/closes the component.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--push-pane-body-margin-bottom`: The bottom margin of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-margin-inline`: The inline margin of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-margin-top`: The top margin of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-padding-x`: The horizontal padding of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-padding-y`: The vertical padding of the push pane body. (default: `undefined`)
-   * - `--push-pane-close-button-active-bg-color`: The close button background color when active. (default: `undefined`)
-   * - `--push-pane-close-button-active-fg-color`: The close button foreground color when active. (default: `undefined`)
-   * - `--push-pane-close-button-bg-color`: The close button background color. (default: `undefined`)
-   * - `--push-pane-close-button-border-color`: The close button border color. (default: `undefined`)
-   * - `--push-pane-close-button-fg-color`: The close button foreground color. (default: `undefined`)
-   * - `--push-pane-close-button-focus-bg-color`: The close button background color when focused. (default: `undefined`)
-   * - `--push-pane-close-button-focus-fg-color`: The close button foreground color when focused. (default: `undefined`)
-   * - `--push-pane-close-button-hover-bg-color`: The close button background color when hovered. (default: `undefined`)
-   * - `--push-pane-close-button-hover-fg-color`: The close button foreground color when hovered. (default: `undefined`)
-   * - `--push-pane-content-margin-top`: The top margin of the push pane content. (default: `undefined`)
-   * - `--push-pane-fg-color`: The foreground color of the push pane. (default: `undefined`)
-   * - `--push-pane-footer-button-gap`: The gap between footer buttons. (default: `undefined`)
-   * - `--push-pane-size`: The current size of the push pane. (default: `undefined`)
-   * - `--push-pane-size-full`: The push pane size when `size` is full. (default: `undefined`)
-   * - `--push-pane-size-large`: The push pane size when `size` is large. (default: `undefined`)
-   * - `--push-pane-size-medium`: The push pane size when `size` is medium. (default: `undefined`)
-   * - `--push-pane-size-small`: The push pane size when `size` is small. (default: `undefined`)
-   * - `--push-pane-toolbar-button-gap`: The gap between toolbar buttons. (default: `undefined`)
-   * - `--push-pane-transition`: The transition applied to the push pane. (default: `undefined`)
-   * - `--push-pane-bg-color`: The background color of the push pane. (default: `undefined`)
-   * - `--push-pane-close-button-active-border-color`: sets close button active border color. (default: `undefined`)
-   * - `--push-pane-close-button-border-radius`: sets close button border radius. (default: `undefined`)
-   * - `--push-pane-close-button-border-width`: sets close button border width. (default: `undefined`)
-   * - `--push-pane-close-button-focus-border-color`: sets close button focus border color. (default: `undefined`)
-   * - `--push-pane-close-button-hover-border-color`: sets close button hover border color. (default: `undefined`)
-   * - `--push-pane-close-button-padding`: sets close button padding. (default: `undefined`)
-   * - `--push-pane-divider-color`: sets the color of the divider. (default: `undefined`)
-   * - `--push-pane-footer-padding-x`: sets block padding for pane footer. (default: `undefined`)
-   * - `--push-pane-footer-padding-y`: sets inline padding for pane footer. (default: `undefined`)
-   * - `--push-pane-header-padding-x`: sets block padding for pane header. (default: `undefined`)
-   * - `--push-pane-header-padding-y`: sets inline padding for pane header. (default: `undefined`)
-   * - `--push-pane-padding-x`: sets block padding for pane component. (default: `undefined`)
-   * - `--push-pane-padding-y`: sets inline padding for pane component. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `push-pane-actions`: The actions container in the footer.
-   * - `push-pane-base`: The base container of the push pane.
-   * - `push-pane-close-button`: The close button in header.
-   * - `push-pane-container`: The push pane wrapper.
-   * - `push-pane-footer`: The footer of the push pane.
-   * - `push-pane-header`: The header of the push pane.
-   * - `push-pane-heading`: The heading of the push pane.
-   * - `push-pane-toolbar`: The toolbar of the push pane.
-   */
-  "fui-push-pane": Partial<
-    FluentPushPaneProps & BaseProps<FluentPushPane> & BaseEvents
-  >;
-
-  /**
    * A radio group is a set of radio buttons, which can have no more than one button selected at a time.
    *
    * ## Attributes & Properties
@@ -8003,72 +8341,6 @@ export type CustomElements = {
   "fui-radio-group": Partial<
     FluentRadioGroupProps & BaseProps<FluentRadioGroup> & BaseEvents
   >;
-
-  /**
-   * Radio is a component that allows users to select a single option from a list of options and is designed to be used in a Radio Group.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `autofocus`: Focus on the radio on page load.
-   * - `checked`: This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the radio.
-   * - `hide-label`/`hideLabel`: Hides the input label.
-   * - `label`: The input's label. Alternatively, you can use the default slot.
-   * - `readonly`: Makes the input readonly.
-   * - `value`: The radio's value attribute.
-   * - `vertical`: The layout direction of the radio.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `blur`: Emitted when the control loses focus.
-   * - `focus`: Emitted when the control gains focus.
-   * - `ready`: Emitted when the component has completed its initial render.
-   * - `selected`: Emitted when the radio is selected.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The radio's label.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--radio-active-border-color-checked`: The border color when checked and active. (default: `undefined`)
-   * - `--radio-active-border-color-unchecked`: The border color when unchecked and active. (default: `undefined`)
-   * - `--radio-bg-color`: The background color of the radio indicator. (default: `undefined`)
-   * - `--radio-border-color`: The border color of the radio control. (default: `undefined`)
-   * - `--radio-checked-border-color`: The border color when checked. (default: `undefined`)
-   * - `--radio-control-size`: The size of the radio control. (default: `undefined`)
-   * - `--radio-disabled-bg-color`: The background color when disabled. (default: `undefined`)
-   * - `--radio-disabled-border-color`: The border color when disabled. (default: `undefined`)
-   * - `--radio-hover-bg-color`: The background color when hovered. (default: `undefined`)
-   * - `--radio-hover-border-color-checked`: The border color when checked and hovered. (default: `undefined`)
-   * - `--radio-hover-border-color-unchecked`: The border color when unchecked and hovered. (default: `undefined`)
-   * - `--radio-indicator-size`: The size of the radio indicator dot. (default: `undefined`)
-   * - `--radio-label-active-fg-color`: The label foreground color when active. (default: `undefined`)
-   * - `--radio-label-checked-fg-color`: The label foreground color when checked. (default: `undefined`)
-   * - `--radio-label-checked-hover-fg-color`: The label foreground color when checked and hovered. (default: `undefined`)
-   * - `--radio-label-disabled-color`: The label color when disabled. (default: `undefined`)
-   * - `--radio-label-unchecked-hover-fg-color`: The label foreground color when unchecked and hovered. (default: `undefined`)
-   * - `--radio-active-bg-color`: The background color of the radio control when active. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `radio-base`: The component's internal wrapper.
-   * - `radio-checked-icon`: The container the wraps the checked icon.
-   * - `radio-control`: The radio control.
-   * - `radio-label`: The radio label.
-   */
-  "fui-radio": Partial<FluentRadioProps & BaseProps<FluentRadio> & BaseEvents>;
 
   /**
    *
@@ -8395,46 +8667,6 @@ export type CustomElements = {
   >;
 
   /**
-   * The Skeleton component is a temporary animation placeholder for when a service call takes time to return data and we don't want to block rendering the rest of the UI.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `animation`: The animation type of the skeleton.
-   * - `appearance`: The appearance of the skeleton.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `shape`: The shape of the Skeleton.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--skeleton-bg-color`: The background color of the skeleton. (default: `undefined`)
-   * - `--skeleton-sheen-color`: The color of the skeleton sheen effect. (default: `undefined`)
-   * - `--skeleton-animation`: the animation for the skeleton. (default: `undefined`)
-   * - `--skeleton-bg-size`: the background image size for pulse or wave animations. (default: `undefined`)
-   * - `--skeleton-border-radius`: the border radius for the skeleton. (default: `undefined`)
-   * - `--skeleton-min-height`: minimum height of the skeleton. (default: `undefined`)
-   * - `--skeleton-width`: the width of the skeleton. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `skeleton-base`: the component's base wrapper
-   */
-  "fui-skeleton": Partial<
-    FluentSkeletonProps & BaseProps<FluentSkeleton> & BaseEvents
-  >;
-
-  /**
    * A Slider represents an input that allows user to choose a value from within a specific range.
    *
    * ## Attributes & Properties
@@ -8565,64 +8797,6 @@ export type CustomElements = {
    */
   "fui-slider": Partial<
     FluentSliderProps & BaseProps<FluentSlider> & BaseEvents
-  >;
-
-  /**
-   * A spinner alerts a user that content is being loaded or processed and they should wait for the activity to complete.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Controls the appearance of the spinner.
-   * - `size`: Controls the size of the spinner.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `label`: A custom label rendered under the progress ring.
-   * - `label-position`/`labelPosition`: The position of the progress label.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: A label to show next to the spinner when the `label` attribute is not provided.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--spinner-gap`: The gap between the spinner and its label. (default: `undefined`)
-   * - `--spinner-image-animation`: The animation for the spinner image. (default: `undefined`)
-   * - `--spinner-indicator-animation`: The animation for the spinner indicator. (default: `undefined`)
-   * - `--spinner-indicator-color`: The color of the spinner indicator. (default: `undefined`)
-   * - `--spinner-label-color`: The color of the spinner label. (default: `undefined`)
-   * - `--spinner-label-font-size`: The font size of the spinner label. (default: `undefined`)
-   * - `--spinner-label-font-weight`: The font weight of the spinner label. (default: `undefined`)
-   * - `--spinner-ring-size`: The size of the spinner ring. (default: `undefined`)
-   * - `--spinner-stroke-dasharray`: The stroke dash array of the spinner. (default: `undefined`)
-   * - `--spinner-stroke-dashoffset`: The stroke dash offset of the spinner. (default: `undefined`)
-   * - `--spinner-track-color`: The color of the spinner track. (default: `undefined`)
-   * - `--spinner-track-width`: The width of the spinner track. (default: `undefined`)
-   * - `--spinner-label-line-height`: Line height of the label text. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `spinner-base`: The component's base wrapper.
-   * - `spinner-container`: The spinner's container.
-   * - `spinner-image`: The spinner's SVG element.
-   * - `spinner-indicator`: The spinner's indicator.
-   * - `spinner-label`: The spinner's label.
-   * - `spinner-track`: The spinner's track.
-   */
-  "fui-spinner": Partial<
-    FluentSpinnerProps & BaseProps<FluentSpinner> & BaseEvents
   >;
 
   /**
@@ -9344,6 +9518,1421 @@ export type CustomElements = {
   >;
 
   /**
+   * The Tree component displays a hierarchical list structure for organizing and navigating data.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: The visual appearance of the tree.
+   * - `disabled`: Whether the tree is disabled.
+   * - `selectable`: Which tree items can be selected (`all` items or only `leaf` items).
+   * - `selection-mode`/`selectionMode`: The selection mode for tree items.
+   * - `size`: The size of the tree items.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `isUpdatingSelection`: Flag to prevent re-entrant selection updates during sync operations (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `tree-item`: Automatically slotted tree items. Selection: - Set `selection-mode` to "single" or "multiselect" to enable selection - Set `selectable` to "all" (default) or "leaf" to control which items can be selected - In multiselect mode, parent selection propagates to children and vice versa - Use the selection API methods: select(), deselect(), toggle(), clearSelection(), getSelectedValues() Accessibility and keyboard navigation: - This element renders the tree container with role="tree" and manages top-level ARIA set metadata. - Keyboard navigation and item-level ARIA (e.g., aria-expanded, aria-selected) are managed by individual `fui-tree-item` elements. - In single-select mode, uses aria-selected; in multiselect mode, relies on checkbox semantics
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `clearSelection() => void`: Clears all selections.
+   * - `deselect(value: string) => void`: Deselects the item with the given value.
+   * - `getSelectedValues() => string[]`: Returns the selected values in document order.
+   * - `select(value: string) => void`: Selects the item with the given value.
+   * - `toggle(value: string) => void`: Toggles the selection state of the item with the given value.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--tree-vertical-spacing`: Vertical spacing between adjacent tree items and nested groups. (default: `undefined`)
+   * - `--tree-indentation`: Horizontal indentation applied per nesting level for child items. (default: `undefined`)
+   * - `--tree-background-color`: Background color of the tree container. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `tree-base`: The root container of the tree.
+   */
+  "fui-tree": Partial<FluentTreeProps & BaseProps<FluentTree> & BaseEvents>;
+};
+
+export type CustomElementsSolidJs = {
+  /**
+   * A badge is a small component typically used in user interfaces to convey additional information or status in a compact visual form.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Determines the visual appearance of the badge.
+   * - `color`: Determines the background color of the badge.
+   * - `out-of-office`/`outOfOffice`: Determines presence out-of-office state.
+   * - `shape`: Determines the shape of the badge.
+   * - `size`: Determines the size of the badge.
+   * - `status`: Determines status visual rendering of badge.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content of the badge.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--badge-bg-color`: determines the background color. (default: `undefined`)
+   * - `--badge-border-color`: determines the border color. (default: `undefined`)
+   * - `--badge-border-radius`: override css property `--badge-shape` if customs are needed. (default: `undefined`)
+   * - `--badge-border-style`: determines border style. (default: `undefined`)
+   * - `--badge-border-width`: determines the border. (default: `undefined`)
+   * - `--badge-fg-color`: determines the color of the text. (default: `undefined`)
+   * - `--badge-padding`: determines the padding. (default: `undefined`)
+   * - `--badge-size`: used to size the badge in relation to the font. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `badge-icon`: The status icon of the badge.
+   * - `badge-base`: The component's base wrapper.
+   */
+  "fui-badge": Partial<
+    FluentBadgeProps &
+      FluentBadgeSolidJsProps &
+      BaseProps<FluentBadge> &
+      BaseEvents
+  >;
+
+  /**
+   * Breadcrumb item is meant to be used with breadcrumb. Please refer to breadcrumb for more guidance.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `active`: Defines active state of the breadcrumb.
+   * - `size`: The size of the breadcrumb.
+   * - `autofocus`: Auto focuses the component on page load.
+   * - `current`: Sets `aria-current` on the div.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
+   * instead of a `<button>`.
+   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
+   * Only applies to links.
+   * - `separator`: When true, will render the separator content.
+   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Breadcrumb item's content.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `separator`: A separator between breadcrumb items.
+   * - `start`: A presentational prefix icon or similar element.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--breadcrumb-item-font-size`: The font size of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-font-weight`: The font weight of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-fg-color`: The foreground color of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
+   * - `--breadcrumb-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
+   * - `--breadcrumb-item-active-bg-color`: The background color when active. (default: `undefined`)
+   * - `--breadcrumb-item-active-fg-color`: The foreground color when active. (default: `undefined`)
+   * - `--breadcrumb-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
+   * - `--breadcrumb-item-control-width`: Determines the width of the control. (default: `undefined`)
+   * - `--breadcrumb-item-gap`: Determines margin around start/end slot and separator. (default: `undefined`)
+   * - `--breadcrumb-item-padding`: Determines the padding of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-border-width`: Determines the width of the breadcrumb item border. (default: `undefined`)
+   * - `--breadcrumb-item-bg-color`: Set the background color of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-border-color`: Set the border color of the breadcrumb item. (default: `undefined`)
+   * - `--breadcrumb-item-hover-border-color`: Set the border color of the breadcrumb item when hover. (default: `undefined`)
+   * - `--breadcrumb-item-active-border-color`: Set the border color of the breadcrumb item when active. (default: `undefined`)
+   * - `--breadcrumb-item-focus-bg-color`: Set the background color of the breadcrumb item when focus. (default: `undefined`)
+   * - `--breadcrumb-item-focus-border-color`: Set the border color of the breadcrumb item when focus. (default: `undefined`)
+   * - `--breadcrumb-item-focus-fg-color`: Set the foreground color of the breadcrumb item when focus. (default: `undefined`)
+   * - `--breadcrumb-item-disabled-bg-color`: Set the background color of the breadcrumb item when disabled. (default: `undefined`)
+   * - `--breadcrumb-item-disabled-border-color`: Set the border color of the breadcrumb item when disabled. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `breadcrumb-item-base`: The component's base wrapper.
+   * - `breadcrumb-item-control`: The container for start, default, and end slot.
+   * - `breadcrumb-item-separator`: The separator between breadcrumb items.
+   * - `content`: The container for the default slot.
+   * - `end`: The container for the 'end' slot.
+   * - `start`: The container for the 'start' slot.
+   */
+  "fui-breadcrumb-item": Partial<
+    FluentBreadcrumbItemProps &
+      FluentBreadcrumbItemSolidJsProps &
+      BaseProps<FluentBreadcrumbItem> &
+      BaseEvents
+  >;
+
+  /**
+   * A button triggers an action or event when activated.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Appearance of the button
+   * - `shape`: Shape of the button
+   * - `size`: Size of the button
+   * - `allow-wrap`/`allowWrap`: An optional toggle that allows text to wrap. Helper for longer text scenarios.
+   * - `autofocus`: Auto focuses the component on page load.
+   * - `current`: Sets "aria-current" on the internal button or link.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the component on page load.
+   * - `download`: Downloads the linked file as the filename.
+   * Only used when `href` is set.
+   * - `expanded`: Sets "aria-expanded" on the internal button or link.
+   * - `hides`: referencing a dismissible element's ID, this button will hide it when clicked
+   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
+   * instead of a `<button>`.
+   * - `icon-only`/`iconOnly`: Allows component to render using only the icon as visual element.
+   * Optional, default is false, associated attribute is 'icon-only'
+   * - `name`: An optional name for the button. Ignored when `href` is set.
+   * - `pressed`: Sets "aria-pressed" on the internal button or link.
+   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
+   * Only applies to links.
+   * - `shows`: referencing a dismissible element's ID, this button will show it when clicked
+   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
+   * - `toggle`: Allows a toggling behavior on the component that emits change event if not disabled.
+   * Only when is a button.
+   * - `toggles`: referencing a dismissible element's ID, this button will show/hide it when clicked
+   * - `type`: Allows the component to be treated standalone or part of a form.
+   * The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
+   * value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave.
+   * - `value`: An optional value for the button. Ignored when `href` is set.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `button-compound-change`: Emitted when the compound state of the button changes.
+   * - `blur`: Custom event that indicates when focus is lost.
+   * - `change`: Custom event that indicates the current toggling state through e.target.pressed.
+   * - `focus`: Custom event that indicates when focus is gained.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `subtext`: The subtext of the button.
+   * - `(default)`: The button's content.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `start`: A presentational prefix icon or similar element.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--button-subtext-fg-color`: The foreground color of the subtext. (default: `undefined`)
+   * - `--button-subtext-font-size`: The font size of the subtext. (default: `undefined`)
+   * - `--button-active-bg-color`: Sets the background color of the button when active. (default: `undefined`)
+   * - `--button-active-border-color`: Sets the border color of the button when active. (default: `undefined`)
+   * - `--button-active-fg-color`: Sets button's text color when active. (default: `undefined`)
+   * - `--button-active-shadow`: Sets button's box-shadow when active. (default: `undefined`)
+   * - `--button-bg-color`: Sets the background color of the button. (default: `undefined`)
+   * - `--button-border-color`: Sets the border color of the button. (default: `undefined`)
+   * - `--button-border-radius`: Sets button's border-radius. (default: `undefined`)
+   * - `--button-border-size`: Sets the border width of the button. (default: `undefined`)
+   * - `--button-border-style`: Sets the border style of the button. (default: `undefined`)
+   * - `--button-content-gap`: Determines the spacing between the slots. (default: `undefined`)
+   * - `--button-disabled-bg-color`: Sets the background color of the button when disabled. (default: `undefined`)
+   * - `--button-disabled-border-color`: Sets the border color of the button when disabled. (default: `undefined`)
+   * - `--button-disabled-fg-color`: Sets button's text color when disabled. (default: `undefined`)
+   * - `--button-disabled-shadow`: Sets button's box-shadow when disabled. (default: `undefined`)
+   * - `--button-fg-color`: Sets button's text color. (default: `undefined`)
+   * - `--button-focus-bg-color`: Sets the background color of the button when focused. (default: `undefined`)
+   * - `--button-focus-border-color`: Sets the border color of the button when focused. (default: `undefined`)
+   * - `--button-focus-fg-color`: Sets button's text color when focused. (default: `undefined`)
+   * - `--button-focus-shadow`: Sets button's box-shadow when focused. (default: `undefined`)
+   * - `--button-hover-bg-color`: Sets the background color of the button when hovered. (default: `undefined`)
+   * - `--button-hover-border-color`: Sets the border color of the button when hovered. (default: `undefined`)
+   * - `--button-hover-fg-color`: Sets button's text color when hovered. (default: `undefined`)
+   * - `--button-hover-shadow`: Sets button's box-shadow when hovered. (default: `undefined`)
+   * - `--button-icon-size`: Sets the height and width of the slotted icon and svg. (default: `undefined`)
+   * - `--button-padding-x`: Determines left and right padding. (default: `undefined`)
+   * - `--button-padding-y`: Determines top and bottom padding. (default: `undefined`)
+   * - `--button-shadow`: Sets button's box-shadow. (default: `undefined`)
+   * - `--button-pressed-bg-color`: Sets the background color of the button when toggled. (default: `undefined`)
+   * - `--button-pressed-border`: Sets the border of the button when toggled. (default: `undefined`)
+   * - `--button-pressed-fg-color`: Sets button's text color when toggled. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `subtext`: The subtext of the button.
+   * - `button-control`: The component's base wrapper.
+   * - `content`: The button's label.
+   * - `end`: The container that wraps the suffix.
+   * - `start`: The container that wraps the prefix.
+   */
+  "fui-button": Partial<
+    FluentButtonProps &
+      FluentButtonSolidJsProps &
+      BaseProps<FluentButton> &
+      BaseEvents
+  >;
+
+  /**
+   * A Carousel item component contains the content for a single item within a carousel, including an optional thumbnail for image navigation.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `active`: Whether the carousel item is currently active.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `default`: Default slot contains carousel item content.
+   * - `thumbnail`: Optional thumbnail for image navigation.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--carousel-item-border-radius`: The border radius of the carousel item. (default: `undefined`)
+   * - `--carousel-item-shadow`: The box shadow of the carousel item. * (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `content`: The wrapper for the default slot content.
+   */
+  "fui-carousel-item": Partial<
+    FluentCarouselItemProps &
+      FluentCarouselItemSolidJsProps &
+      BaseProps<FluentCarouselItem> &
+      BaseEvents
+  >;
+
+  /**
+   * A Carousel navigation component contains the controls for navigating through carousel items.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `activeIndex`: undefined
+   * - `goTo`: undefined
+   * - `items`: undefined
+   * - `nav-type`/`navType`: The type of navigation for the carousel.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--nav-background-color`: The background color of the navigation container. (default: `undefined`)
+   * - `--nav-border-radius`: The border radius of the navigation container. (default: `undefined`)
+   * - `--nav-padding`: The padding of the navigation container. (default: `undefined`)
+   * - `--nav-item-gap`: The gap between navigation items. (default: `undefined`)
+   * - `--pip-color`: The color of inactive pip indicators. (default: `undefined`)
+   * - `--pip-active-color`: The color of the active pip indicator. (default: `undefined`)
+   * - `--thumbnail-size`: The width and height of inactive thumbnail indicators. (default: `undefined`)
+   * - `--thumbnail-active-size`: The width and height of the active thumbnail indicator. (default: `undefined`)
+   * - `--thumbnail-border-radius`: The border radius of thumbnail indicators. (default: `undefined`)
+   * - `--token-active-background`: The background color of the active letter/number token and large pip. * (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `nav-container`: The container for the navigation items.
+   */
+  "fui-carousel-nav": Partial<
+    FluentCarouselNavProps &
+      FluentCarouselNavSolidJsProps &
+      BaseProps<FluentCarouselNav> &
+      BaseEvents
+  >;
+
+  /**
+   * Small animated activity indicator used by chain-of-thought and other components.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   */
+  "fui-chain-of-thought-indicator": Partial<
+    FluentChainOfThoughtIndicatorProps &
+      FluentChainOfThoughtIndicatorSolidJsProps &
+      BaseProps<FluentChainOfThoughtIndicator> &
+      BaseEvents
+  >;
+
+  /**
+   * Combobox option group is a child component of combobox that groups related options together.
+   * It functions like the HTML <optgroup> element.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: Whether the option group is disabled
+   * - `label`: The label for the option group
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Default slot for combobox-option children
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `group`: The option group container
+   * - `label`: The group label
+   */
+  "fui-combobox-option-group": Partial<
+    FluentComboboxOptionGroupProps &
+      FluentComboboxOptionGroupSolidJsProps &
+      BaseProps<FluentComboboxOptionGroup> &
+      BaseEvents
+  >;
+
+  /**
+   * Combobox option is a child component of combobox that represents a single selectable option.
+   * It allows arbitrary HTML/component children for rich option content.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: Whether the option is disabled
+   * - `multiple`: Whether the parent combobox is in multiselect mode (set by parent)
+   * - `text`: Optional text label when not using slot content
+   * - `value`/`_internalValue`: The value of the option (what gets selected)
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `value`: Set the value explicitly (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Default slot for option content (rich HTML/components)
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--combobox-option-height`: Height of the option (default: 32px) (default: `undefined`)
+   * - `--combobox-option-hover-bg`: Background color on hover (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `option`: The option container
+   */
+  "fui-combobox-option": Partial<
+    FluentComboboxOptionProps &
+      FluentComboboxOptionSolidJsProps &
+      BaseProps<FluentComboboxOption> &
+      BaseEvents
+  >;
+
+  /**
+   * Divider is a horizontal or vertical rule that separates content.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: A divider can have one of the preset appearances. When not specified, the divider has its default appearance.
+   * - `align-content`/`alignContent`: Determines the alignment of the content within the divider.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `inset`: Adds padding to the beginning and end of the divider.
+   * - `orientation`: The divider's orientation.
+   * - `presentation`: Renders the divider as a presentational element instead of a content separator when set to true.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--fui-divider-border`: The border style of the divider (overrides --divider-border). (default: `undefined`)
+   * - `--divider-border`: The border style of the divider. (default: `undefined`)
+   * - `--divider-padding`: The padding of the divider. (default: `undefined`)
+   * - `--divider-text-gap`: The gap between the divider line and text content. (default: `undefined`)
+   * - `--divider-text-offset`: The offset of the text content from center. (default: `undefined`)
+   * - `--divider-inset`: The padding of the divider in the direction of the inset. (default: `undefined`)
+   * - `--divider-vertical-min-height`: The minimum height of the divider when it is vertical. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `divider-line`: The divider's line.
+   * - `divider-text`: The divider's text.
+   */
+  "fui-divider": Partial<
+    FluentDividerProps &
+      FluentDividerSolidJsProps &
+      BaseProps<FluentDivider> &
+      BaseEvents
+  >;
+
+  /**
+   * feedback-buttons is a component that allows users to provide feedback on a page or component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `buttons`: Which buttons to include.
+   * - `disabled`: Disables the feedback-buttons.
+   * - `dislike-label`/`dislikeLabel`: Label for the "dislike" button for assistive devices. Defaults to text for "Dislike".
+   * - `label`: Label for the feedback buttons group for assistive devices.
+   * - `like-label`/`likeLabel`: Label for the "like" button for assistive devices. Defaults to text for "Like".
+   * - `value`: Current feedback-buttons value.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `feedback-buttons-change`: Event emitted when `value` is changed.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `dislike-icon`: The slot for the icon of the "dislike" feedback item.
+   * - `dislike-icon-active`: The slot for the active icon of the "dislike" feedback item.
+   * - `dislike-label`: The slot for the optional text label next to the "dislike" icon. (Defaults to a visually hidden element with the contents of the `dislike-label` attribute.)
+   * - `like-icon`: The slot for the icon of the "like" feedback item.
+   * - `like-icon-active`: The slot for the active icon of the "like" feedback item.
+   * - `like-label`: The slot for the optional text label next to the "like" icon. (Defaults to a visually hidden element with the contents of the `like-label` attribute.)
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--feedback-buttons-gap`: The gap between the feedback buttons. (default: `undefined`)
+   * - `--feedback-buttons-icon-size`: Size of icons. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `feedback-buttons-dislike-button`: The "dislike" button element.
+   * - `feedback-buttons-dislike-icon`: The default "dislike" icon.
+   * - `feedback-buttons-dislike-icon-active`: The default active "dislike" icon.
+   * - `feedback-buttons-dislike-label`: The "dislike" visually hidden label element.
+   * - `feedback-buttons-like-button`: The "like" button element.
+   * - `feedback-buttons-like-icon`: The default "like" icon.
+   * - `feedback-buttons-like-icon-active`: The default active "like" icon.
+   * - `feedback-buttons-like-label`: The "like" visually hidden label element.
+   */
+  "fui-feedback-buttons": Partial<
+    FluentFeedbackButtonsProps &
+      FluentFeedbackButtonsSolidJsProps &
+      BaseProps<FluentFeedbackButtons> &
+      BaseEvents
+  >;
+
+  /**
+   * Fluent icon component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `selected`: Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set
+   * - `selected-name`/`selectedName`: The name of the selected icon to draw
+   * - `selected-url`/`selectedUrl`: A string that points to a selected icon URL
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `label`: Label of the icon for assertive technologies. This is required for accessibility.
+   * - `name`: The name of the icon to draw.
+   * - `url`: A string that points to an external SVG.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `icon-error`: Emitted when the icon fails to load.
+   * - `icon-load`: Emitted when the icon has loaded.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Default slot for inline SVG content.
+   * - `selected`: Slot for a selected-state icon element.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon-base`: The base wrapper of the icon.
+   */
+  "fui-icon": Partial<
+    FluentIconProps &
+      FluentIconSolidJsProps &
+      BaseProps<FluentIcon> &
+      BaseEvents
+  >;
+
+  /**
+   * Input allows the user to enter and edit text.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Controls the appearance of the input.
+   * - `size`: Controls the size of the input.
+   * - `autocapitalize`: Controls whether and how text input is automatically capitalized as it is entered/edited by the user.
+   * - `autocomplete`: Permission the user agent has to provide automated assistance in filling out form field values and the type of
+   * information expected in the field.
+   * - `autofocus`: Focus on the input on page load.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the input.
+   * - `enterkeyhint`: Used to customize the label or icon of the Enter key on virtual keyboards.
+   * - `error-message`/`errorMessage`: The input's error message.
+   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
+   * - `hide-label`/`hideLabel`: Hides the input label and help text.
+   * - `inputmode`: Hints at the type of data that might be entered by the user while editing the element or its contents.
+   * - `invalid`: This will be true when the control is in an invalid state. Validity is determined by the `required` prop.
+   * - `label`: The input's label. If you need to display HTML, you can use the `label` slot instead.
+   * - `label-position`/`labelPosition`: The position of the label
+   * - `max`: The input's max attribute.
+   * - `maxlength`: The input's maxlength attribute.
+   * - `min`: The input's min attribute.
+   * - `minlength`: The input's minlength attribute.
+   * - `name`: The input's name attribute.
+   * - `pattern`: A pattern to validate input against.
+   * - `placeholder`: The input's placeholder text.
+   * - `readonly`: Makes the input readonly.
+   * - `required`: Makes the input a required field.
+   * - `spellcheck`: Enables spell checking on the input.
+   * - `step`: The input's step attribute.
+   * - `type`: undefined
+   * - `value`: The input's value attribute.
+   * - `validationMessage`: Gets the current validation message, if one exists. (property only) (readonly)
+   * - `validity`: Gets the validity of the input. (property only) (readonly)
+   * - `valueAsDate`: Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. (property only)
+   * - `valueAsNumber`: Gets or sets the current value as a number. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Emitted when an alteration to the control's value is committed by the user.
+   * - `input`: Emitted when the value is being changed by the user.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The options in the datalist.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `label`: The input's label. Alternatively, you can use the label prop.
+   * - `start`: A presentational prefix icon or similar element.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => boolean | undefined`: Checks for validity but doesn't report a validation message when invalid.
+   * - `reportValidity() => boolean | undefined`: Checks for validity and shows the browser's validation message if the control is invalid.
+   * - `setCustomValidity(message = '') => void`: Sets a custom validation message.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--input-focus-border-bottom-width`: The width of the border bottom when the input is focused. (default: `undefined`)
+   * - `--input-border-bottom-radius`: The border radius of the bottom corners of the input. (default: `undefined`)
+   * - `--input-range-active-bg-color`: The background color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
+   * - `--input-range-active-fg-color`: The foreground color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
+   * - `--input-range-disabled-bg-color`: The background color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
+   * - `--input-range-disabled-fg-color`: The foreground color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
+   * - `--input-range-hover-bg-color`: The background color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
+   * - `--input-range-hover-fg-color`: The foreground color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
+   * - `--input-range-progress-color`: The color of the slider's track that represents the selected range. (default: `undefined`)
+   * - `--input-range-thumb-color`: The color of the slider's thumb. (default: `undefined`)
+   * - `--input-range-track-color`: The color of the slider's track. (default: `undefined`)
+   * - `--default-border`: Determines the border of the control. (default: `undefined`)
+   * - `--form-control-bg-color`: Determines the background color for the control. (default: `undefined`)
+   * - `--form-control-border-radius`: Determines the border radius of the control. (default: `undefined`)
+   * - `--form-control-disabled-bg-color`: Determines the disabled input background color. (default: `undefined`)
+   * - `--form-control-disabled-border-color`: Determines the disabled input border color. (default: `undefined`)
+   * - `--form-control-disabled-fg-color`: Determines the disabled input foreground color. (default: `undefined`)
+   * - `--form-control-disabled-opacity`: Determines the disabled input opacity. (default: `undefined`)
+   * - `--form-control-fg-color`: Determines the control text color. (default: `undefined`)
+   * - `--form-control-focus-border-color`: Determines the focused control border color. (default: `undefined`)
+   * - `--form-control-font-size`: Determines the font size. (default: `undefined`)
+   * - `--form-control-help-text-fg-color`: Determines the help text color. (default: `undefined`)
+   * - `--form-control-help-text-font-size`: Determines the help text font size. (default: `undefined`)
+   * - `--form-control-help-text-font-weight`: Determines the help text font weight. (default: `undefined`)
+   * - `--form-control-help-text-gap`: Determines the margin after help text. (default: `undefined`)
+   * - `--form-control-icon-gap`: Determines the margin between start/end icons and the input. (default: `undefined`)
+   * - `--form-control-input-height`: Determines the input height. (default: `undefined`)
+   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
+   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
+   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
+   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
+   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
+   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
+   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
+   * - `--form-control-label-required-indicator-gap`: Determines the margin between the required indicator and the label. (default: `undefined`)
+   * - `--form-control-padding-x`: Determines the inline padding within the input element. (default: `undefined`)
+   * - `--form-control-padding-y`: Determines the input block padding within the input element. (default: `undefined`)
+   * - `--form-control-placeholder-color`: Determines the placeholder text color. (default: `undefined`)
+   * - `--form-control-range-thumb-size`: Determines thumb size when the input type is range. (default: `undefined`)
+   * - `--form-control-range-track-margin-top`: Determines the margin-top of the track when the input type is range. (default: `undefined`)
+   * - `--form-control-range-track-size`: Determines track size when the input type is range. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `end`: Container for end slot.
+   * - `form-control-error-text`: The error message container.
+   * - `form-control-error-text-icon`: The error message icon.
+   * - `form-control-error-text-message`: The error message text.
+   * - `form-control-help-text`: The help text container.
+   * - `input`: The native input element.
+   * - `input-base`: The component's base wrapper.
+   * - `input-control`: The wrapper for start, input, and end.
+   * - `input-label`: The label.
+   * - `start`: Container for start slot.
+   */
+  "fui-input": Partial<
+    FluentInputProps &
+      FluentInputSolidJsProps &
+      BaseProps<FluentInput> &
+      BaseEvents
+  >;
+
+  /**
+   * Menu items are used to compose menus and are intended to be used with the menu component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `checked`: Indicates whether the menu item is checked.
+   * - `current`: Sets `aria-current` on the internal link.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the emitted click event.
+   * - `expanded`: Expands the menu item to reveal a submenu.
+   * - `href`: When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`.
+   * - `role`: The role of the menu item.
+   * - `sub-menu-placement`/`subMenuPlacement`: Controls the placement of the submenu popup.
+   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
+   * - `hasSubmenu`: Indicates whether the menu item contains a submenu. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `expanded-change`: Emitted when the item's expanded state changes.
+   * - `menu-item-change`: Emitted when the menu item is change.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The menu item's content.
+   * - `anchor`: The anchor element when the menu item has a submenu.
+   * - `checkbox-indicator`: The checkbox indicator icon.
+   * - `end`: A presentational suffix icon or similar element.
+   * - `radio-indicator`: The radio indicator icon.
+   * - `start`: A presentational prefix icon or similar element.
+   * - `trigger`: The trigger element when the menu item has a submenu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `click() => void`: Overrides the default click action for the menu item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--menu-item-active-bg-color`: The background color when active. (default: `undefined`)
+   * - `--menu-item-active-fg-color`: The foreground color when active. (default: `undefined`)
+   * - `--menu-item-bg-color`: The background color of the menu item. (default: `undefined`)
+   * - `--menu-item-border-radius`: The border radius of the menu item. (default: `undefined`)
+   * - `--menu-item-disabled-bg-color`: The background color when disabled. (default: `undefined`)
+   * - `--menu-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
+   * - `--menu-item-fg-color`: The foreground color of the menu item. (default: `undefined`)
+   * - `--menu-item-focus-outline-color`: The outline color when focused. (default: `undefined`)
+   * - `--menu-item-focus-outline-offset`: The outline offset when focused. (default: `undefined`)
+   * - `--menu-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
+   * - `--menu-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
+   * - `--menu-item-padding-x`: The horizontal padding of the menu item. (default: `undefined`)
+   * - `--menu-item-padding-y`: The vertical padding of the menu item. (default: `undefined`)
+   * - `--menu-item-submenu-item-icon-size`: Determines the size of the submenu icon. (default: `undefined`)
+   * - `--menu-item-submenu-item-icon-rotation`: Determines the rotation of the submenu icon on expanded. (default: `undefined`)
+   * - `--menu-item-margin-x`: Determines the inline margin of the menu item. (default: `undefined`)
+   * - `--menu-item-input-container-width`: Determines the width of the input container. (default: `undefined`)
+   * - `--menu-item-radio-bg-color`: Determines the background color of the radio indicator. (default: `undefined`)
+   * - `--menu-item-radio-border-color`: Determines the border color of the radio indicator. (default: `undefined`)
+   * - `--menu-item-radio-hover-bg-color`: Determines the background color of the radio indicator when hovered. (default: `undefined`)
+   * - `--menu-item-radio-hover-border-color`: Determines the border color of the radio indicator when hovered. (default: `undefined`)
+   * - `--menu-item-radio-active`: Determines the background color of the radio indicator when active. (default: `undefined`)
+   * - `--menu-item-radio-active-border-color`: Determines the border color of the radio indicator when active. (default: `undefined`)
+   * - `--menu-item-border-color`: -Determines the border color. (default: `undefined`)
+   * - `--menu-item-hover-border-color`: Determines the border color when hovered. (default: `undefined`)
+   * - `--menu-item-active-border-color`: Determines the border color when active. (default: `undefined`)
+   * - `--menu-item-disabled-border-color`: Determines the border color when disabled. (default: `undefined`)
+   * - `--menu-item-checkbox-icon-size`: Determines the size of the checkbox icon. (default: `undefined`)
+   * - `--menu-item-input-size`: Determines the size of the input (checkbox or radio). (default: `undefined`)
+   * - `--menu-item-input-hover-bg-color`: Determines the background color of the input container when hovered. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `menu-item-base`: The control's base.
+   * - `menu-item-checkbox`: The control's checkbox.
+   * - `menu-item-checkbox-container`: The control's checkbox container.
+   * - `menu-item-checkbox-icon`: The control's checkbox icon.
+   * - `menu-item-radio`: The control's radio.
+   * - `menu-item-radio-container`: The control's radio container.
+   * - `menu-item-radio-indicator`: The control's radio indicator.
+   * - `menu-item-submenu-item-icon`: The control's submenu icon.
+   * - `menu-item-submenu-item-icon-expanded`: The control's submenu icon when expanded.
+   */
+  "fui-menu-item": Partial<
+    FluentMenuItemProps &
+      FluentMenuItemSolidJsProps &
+      BaseProps<FluentMenuItem> &
+      BaseEvents
+  >;
+
+  /**
+   * A menu list displays a list of actions. It is usually rendered inside of the Menu component.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `fixed-placement`/`fixedPlacement`: Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `placement`: The placement of the menu.
+   * - `popup`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `menu-after-hide`: Emitted after the menu content closes and transitions are complete.
+   * - `menu-after-show`: Emitted after the menu content is shown and transitions are complete.
+   * - `menu-hide`: Emitted when the menu content closes.
+   * - `menu-request-close`: Emitted when the user attempts to close the menu.
+   * - `menu-show`: Emitted when the menu content is shown.
+   * - `ready`: Emitted when the component has completed its initial render.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The menu items.
+   * - `trigger`: The element which should toggle the menu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `getItems() => Array<HTMLElement>`: Gets the menu items.
+   * - `hide() => void`: Hides/closes the component.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--menu-bg-color`: The background color of the menu. (default: `undefined`)
+   * - `--menu-border-radius`: The border radius of the menu. (default: `undefined`)
+   * - `--menu-border-style`: The border style of the menu. (default: `undefined`)
+   * - `--menu-min-width`: The minimum width of the menu. (default: `undefined`)
+   * - `--menu-max-width`: The maximum width of the menu. (default: `undefined`)
+   * - `--menu-popup-padding`: The padding inside the menu popup. (default: `undefined`)
+   * - `--menu-shadow`: The box shadow of the menu. (default: `undefined`)
+   * - `--menu-border-color`: The border color of the menu. (default: `undefined`)
+   * - `--menu-border-width`: The border width of the menu. (default: `undefined`)
+   * - `--menu-transition`: The transition of the menu. (default: `undefined`)
+   * - `--menu-width`: The width of the menu. (default: `undefined`)
+   * - `--menu-z-index`: The z-index of the menu. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `menu-popup`: The popup's base wrapper.
+   * - `menu-popup-base`: The popup's internal container.
+   */
+  "fui-menu": Partial<
+    FluentMenuProps &
+      FluentMenuSolidJsProps &
+      BaseProps<FluentMenu> &
+      BaseEvents
+  >;
+
+  /**
+   * A popover displays content on top of other content.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Appearance of the pop over.
+   * - `arrow-offset`/`arrowOffset`: The amount of space between the arrow and the edges of the dialog.
+   * - `fixed-placement`/`fixedPlacement`: Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it.
+   * - `heading`: The heading text. Alternatively, you can use the `heading` slot.
+   * - `hide-arrow`/`hideArrow`: Hides the arrow.
+   * - `viewport-threshold`/`viewportThreshold`: The minimum amount of space allowed between the edge of the dialog and the edge of the viewport.
+   * - `anchor`: The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead.
+   * - `arrow`: Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet.
+   * - `arrow-padding`/`arrowPadding`: The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners.
+   * - `arrow-placement`/`arrowPlacement`: The placement of the arrow.
+   * - `auto-size`/`autoSize`: When set, this will cause the popup to automatically resize itself to prevent it from overflowing.
+   * - `auto-size-padding`/`autoSizePadding`: The amount of padding, in pixels, to exceed before the auto-size behavior will occur.
+   * - `content-role`/`contentRole`: Sets the role of the overlay content.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `distance`: The distance in pixels from which to offset the panel away from its anchor.
+   * - `flip`: When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined.
+   * - `flip-fallback-placements`/`flipFallbackPlacements`: If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead.
+   * - `flip-fallback-strategy`/`flipFallbackStrategy`: When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space.
+   * - `flip-padding`/`flipPadding`: The amount of padding, in pixels, to exceed before the flip behavior will occur.
+   * - `flipBoundary`: The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
+   * - `focus-trap`/`focusTrap`: Provides keyboard focus trapping within the overlay content.
+   * - `label`: The `aria-label` of the popup for assistive technologies.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `placement`: The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport.
+   * - `shift`: Moves the popup along the axis to keep it in view when clipped.
+   * - `shift-padding`/`shiftPadding`: The amount of padding, in pixels, to exceed before the shift behavior will occur.
+   * - `shiftBoundary`: The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
+   * - `skidding`: The distance in pixels from which to offset the panel along its anchor.
+   * - `strategy`: Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it.
+   * - `sync`: Syncs the popup's width or height to that of the anchor element.
+   * - `autoSizeBoundary`: The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `pop-over-after-hide`: Emitted after the pop-over is closed and all transitions are complete.
+   * - `pop-over-after-show`: Emitted after the pop-over is visible and all transitions are complete.
+   * - `pop-over-hide`: Emitted when the pop-over closes.
+   * - `pop-over-show`: Emitted when the pop-over is shown.
+   * - `popup-after-hide`: @ignore
+   * - `popup-after-show`: @ignore
+   * - `popup-hide`: @ignore
+   * - `popup-request-close`: Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button.
+   * - `popup-show`: @ignore
+   * - `popup-reposition`: PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content of the dialog.
+   * - `anchor`: The element the pop-over is anchored to. Clicking this element will trigger it's visibility by default.
+   * - `heading`: The pop-over heading text. Alternatively, you can use the `heading` attribute.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `hide() => void`: Hides/closes the component.
+   * - `reposition() => void`: Recalculate and repositions the popup.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--pop-over-arrow-size`: Size of the arrow. (default: `undefined`)
+   * - `--pop-over-border-radius`: Border radius of dialog. (default: `undefined`)
+   * - `--pop-over-box-shadow`: Box shadow of dialog. (default: `undefined`)
+   * - `--pop-over-bg-color`: The background color of the pop-over and arrow. (default: `undefined`)
+   * - `--pop-over-fg-color`: The foreground color of the dialog. (default: `undefined`)
+   * - `--pop-over-padding`: Padding of pop-over. (default: `undefined`)
+   * - `--pop-over-max-height`: Maximum height of pop-over. (default: `undefined`)
+   * - `--pop-over-hide-transition`: Transition for hiding the pop-over. (default: `undefined`)
+   * - `--pop-over-show-transition`: Transition for showing the pop-over. (default: `undefined`)
+   * - `--pop-over-width`: Width of pop-over. (default: `undefined`)
+   * - `--popup-arrow-color`: The color of the arrow. (default: `undefined`)
+   * - `--popup-arrow-size`: The size of the arrow. Note that an arrow won't be shown unless the `arrow` attribute is used. (default: `undefined`)
+   * - `--popup-auto-size-available-height`: A read-only custom property that determines the amount of height the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
+   * - `--popup-auto-size-available-width`: A read-only custom property that determines the amount of width the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
+   * - `--popup-drop-shadow`: The shadow of the popup, using CSS filter drop-shadow approach, enabling shadowing on non-rectangular shapes. (default: `undefined`)
+   * - `--popup-hide-transition`: animation when the overlay is hidden. (default: `undefined`)
+   * - `--popup-show-transition`: animation when the overlay is shown. (default: `undefined`)
+   * - `--popup-z-index`: controls the CSS z-index value for the overlay content. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `pop-over-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
+   * - `pop-over-base`: The component's base container.
+   * - `pop-over-body`: Body content of the pop-over.
+   * - `pop-over-content`: Container with the main content.
+   * - `pop-over-dialog`: The dialog component.
+   * - `pop-over-dialog-wrapper`: The dialog's wrapper.
+   * - `pop-over-heading`: Container of the heading text.
+   * - `pop-over-overlay`: The overlay that covers the screen when the pop-over is open.
+   * - `popup-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
+   * - `popup-base`: The popup's container. Useful for setting a background color, box shadow, etc.
+   */
+  "fui-pop-over": Partial<
+    FluentPopOverProps &
+      FluentPopOverSolidJsProps &
+      BaseProps<FluentPopOver> &
+      BaseEvents
+  >;
+
+  /**
+   * Progress bar is used to visualize a known percentage value (determinate) or to represent an unspecified wait time (indeterminate).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `color`: Defines the color theme of the progress bar.
+   * - `shape`: The shape of the bar and track.
+   * - `thickness`: The thickness of the progress bar.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
+   * - `hide-label`/`hideLabel`: Hides the input label and help text.
+   * - `indeterminate`: When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state.
+   * - `label`: A custom label for the progress bar's aria label.
+   * - `max`: The maximum value, which indicates the task is complete..
+   * - `meter`: Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task.
+   * - `value`: The current progress, 0 to `max` or 100 if max is not defined.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: A label to show inside the indicator when the `label` attribute is not provided.
+   * - `help-text`: The progress bar's help text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--progress-bar-animation`: The animation for the indeterminate state. (default: `undefined`)
+   * - `--progress-bar-border-radius`: The border radius of the progress bar. (default: `undefined`)
+   * - `--progress-bar-height`: The height of the progress bar. (default: `undefined`)
+   * - `--progress-bar-icon-color`: The color of the validation icon. (default: `undefined`)
+   * - `--progress-bar-indicator-color`: The color of the progress indicator. (default: `undefined`)
+   * - `--progress-bar-track-color`: The color of the progress track. (default: `undefined`)
+   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
+   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
+   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
+   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
+   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
+   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
+   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
+   * - `--progress-bar-transition`: The transition for the indicator. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `progress-bar-base`: The component's internal wrapper.
+   * - `progress-bar-help-text`: The progress bar's help text.
+   * - `progress-bar-indicator`: The progress bar indicator.
+   * - `progress-bar-label`: The progress bar label.
+   * - `progress-bar-track`: The progress bar's track.
+   */
+  "fui-progress-bar": Partial<
+    FluentProgressBarProps &
+      FluentProgressBarSolidJsProps &
+      BaseProps<FluentProgressBar> &
+      BaseEvents
+  >;
+
+  /**
+   * Push pane is an inline drawer. Push Panes add a non-overlaying section to a page and are used when all of the page content needs to remain in view. Generally, push panes are used to provide additional context, for example, when combined with a table, a push-pane can be used to toggle additional information about the currently selected item.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: The size of the push pane.
+   * - `close-button-label`/`closeButtonLabel`: The label for the close button.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `heading`: The heading to display at the top of the pane opposite the close button.
+   * - `hide-close-button`/`hideCloseButton`: Hides the close button when it is not focused.
+   * - `no-header`/`noHeader`: Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel.
+   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
+   * - `position`: The layout edge from which the pane opens.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `push-pane-after-hide`: Emitted after the pane closes.
+   * - `push-pane-after-show`: Emitted after the pane opens.
+   * - `push-pane-hide`: Emitted when the pane closes.
+   * - `push-pane-request-close`: Emitted when the pane is requested to close.
+   * - `push-pane-show`: Emitted when the pane opens.
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The default push pane content.
+   * - `actions`: The actions to be displayed in the header of the push pane.
+   * - `footer`: The push pane's footer content.
+   * - `heading`: The push pane's title.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `hide() => void`: Hides/closes the component.
+   * - `show() => void`: Shows/opens the component.
+   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--push-pane-body-margin-bottom`: The bottom margin of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-margin-inline`: The inline margin of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-margin-top`: The top margin of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-padding-x`: The horizontal padding of the push pane body. (default: `undefined`)
+   * - `--push-pane-body-padding-y`: The vertical padding of the push pane body. (default: `undefined`)
+   * - `--push-pane-close-button-active-bg-color`: The close button background color when active. (default: `undefined`)
+   * - `--push-pane-close-button-active-fg-color`: The close button foreground color when active. (default: `undefined`)
+   * - `--push-pane-close-button-bg-color`: The close button background color. (default: `undefined`)
+   * - `--push-pane-close-button-border-color`: The close button border color. (default: `undefined`)
+   * - `--push-pane-close-button-fg-color`: The close button foreground color. (default: `undefined`)
+   * - `--push-pane-close-button-focus-bg-color`: The close button background color when focused. (default: `undefined`)
+   * - `--push-pane-close-button-focus-fg-color`: The close button foreground color when focused. (default: `undefined`)
+   * - `--push-pane-close-button-hover-bg-color`: The close button background color when hovered. (default: `undefined`)
+   * - `--push-pane-close-button-hover-fg-color`: The close button foreground color when hovered. (default: `undefined`)
+   * - `--push-pane-content-margin-top`: The top margin of the push pane content. (default: `undefined`)
+   * - `--push-pane-fg-color`: The foreground color of the push pane. (default: `undefined`)
+   * - `--push-pane-footer-button-gap`: The gap between footer buttons. (default: `undefined`)
+   * - `--push-pane-size`: The current size of the push pane. (default: `undefined`)
+   * - `--push-pane-size-full`: The push pane size when `size` is full. (default: `undefined`)
+   * - `--push-pane-size-large`: The push pane size when `size` is large. (default: `undefined`)
+   * - `--push-pane-size-medium`: The push pane size when `size` is medium. (default: `undefined`)
+   * - `--push-pane-size-small`: The push pane size when `size` is small. (default: `undefined`)
+   * - `--push-pane-toolbar-button-gap`: The gap between toolbar buttons. (default: `undefined`)
+   * - `--push-pane-transition`: The transition applied to the push pane. (default: `undefined`)
+   * - `--push-pane-bg-color`: The background color of the push pane. (default: `undefined`)
+   * - `--push-pane-close-button-active-border-color`: sets close button active border color. (default: `undefined`)
+   * - `--push-pane-close-button-border-radius`: sets close button border radius. (default: `undefined`)
+   * - `--push-pane-close-button-border-width`: sets close button border width. (default: `undefined`)
+   * - `--push-pane-close-button-focus-border-color`: sets close button focus border color. (default: `undefined`)
+   * - `--push-pane-close-button-hover-border-color`: sets close button hover border color. (default: `undefined`)
+   * - `--push-pane-close-button-padding`: sets close button padding. (default: `undefined`)
+   * - `--push-pane-divider-color`: sets the color of the divider. (default: `undefined`)
+   * - `--push-pane-footer-padding-x`: sets block padding for pane footer. (default: `undefined`)
+   * - `--push-pane-footer-padding-y`: sets inline padding for pane footer. (default: `undefined`)
+   * - `--push-pane-header-padding-x`: sets block padding for pane header. (default: `undefined`)
+   * - `--push-pane-header-padding-y`: sets inline padding for pane header. (default: `undefined`)
+   * - `--push-pane-padding-x`: sets block padding for pane component. (default: `undefined`)
+   * - `--push-pane-padding-y`: sets inline padding for pane component. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `push-pane-actions`: The actions container in the footer.
+   * - `push-pane-base`: The base container of the push pane.
+   * - `push-pane-close-button`: The close button in header.
+   * - `push-pane-container`: The push pane wrapper.
+   * - `push-pane-footer`: The footer of the push pane.
+   * - `push-pane-header`: The header of the push pane.
+   * - `push-pane-heading`: The heading of the push pane.
+   * - `push-pane-toolbar`: The toolbar of the push pane.
+   */
+  "fui-push-pane": Partial<
+    FluentPushPaneProps &
+      FluentPushPaneSolidJsProps &
+      BaseProps<FluentPushPane> &
+      BaseEvents
+  >;
+
+  /**
+   * Radio is a component that allows users to select a single option from a list of options and is designed to be used in a Radio Group.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `autofocus`: Focus on the radio on page load.
+   * - `checked`: This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `disabled`: Disables the radio.
+   * - `hide-label`/`hideLabel`: Hides the input label.
+   * - `label`: The input's label. Alternatively, you can use the default slot.
+   * - `readonly`: Makes the input readonly.
+   * - `value`: The radio's value attribute.
+   * - `vertical`: The layout direction of the radio.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `blur`: Emitted when the control loses focus.
+   * - `focus`: Emitted when the control gains focus.
+   * - `ready`: Emitted when the component has completed its initial render.
+   * - `selected`: Emitted when the radio is selected.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The radio's label.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--radio-active-border-color-checked`: The border color when checked and active. (default: `undefined`)
+   * - `--radio-active-border-color-unchecked`: The border color when unchecked and active. (default: `undefined`)
+   * - `--radio-bg-color`: The background color of the radio indicator. (default: `undefined`)
+   * - `--radio-border-color`: The border color of the radio control. (default: `undefined`)
+   * - `--radio-checked-border-color`: The border color when checked. (default: `undefined`)
+   * - `--radio-control-size`: The size of the radio control. (default: `undefined`)
+   * - `--radio-disabled-bg-color`: The background color when disabled. (default: `undefined`)
+   * - `--radio-disabled-border-color`: The border color when disabled. (default: `undefined`)
+   * - `--radio-hover-bg-color`: The background color when hovered. (default: `undefined`)
+   * - `--radio-hover-border-color-checked`: The border color when checked and hovered. (default: `undefined`)
+   * - `--radio-hover-border-color-unchecked`: The border color when unchecked and hovered. (default: `undefined`)
+   * - `--radio-indicator-size`: The size of the radio indicator dot. (default: `undefined`)
+   * - `--radio-label-active-fg-color`: The label foreground color when active. (default: `undefined`)
+   * - `--radio-label-checked-fg-color`: The label foreground color when checked. (default: `undefined`)
+   * - `--radio-label-checked-hover-fg-color`: The label foreground color when checked and hovered. (default: `undefined`)
+   * - `--radio-label-disabled-color`: The label color when disabled. (default: `undefined`)
+   * - `--radio-label-unchecked-hover-fg-color`: The label foreground color when unchecked and hovered. (default: `undefined`)
+   * - `--radio-active-bg-color`: The background color of the radio control when active. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `radio-base`: The component's internal wrapper.
+   * - `radio-checked-icon`: The container the wraps the checked icon.
+   * - `radio-control`: The radio control.
+   * - `radio-label`: The radio label.
+   */
+  "fui-radio": Partial<
+    FluentRadioProps &
+      FluentRadioSolidJsProps &
+      BaseProps<FluentRadio> &
+      BaseEvents
+  >;
+
+  /**
+   * The Skeleton component is a temporary animation placeholder for when a service call takes time to return data and we don't want to block rendering the rest of the UI.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `animation`: The animation type of the skeleton.
+   * - `appearance`: The appearance of the skeleton.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `shape`: The shape of the Skeleton.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--skeleton-bg-color`: The background color of the skeleton. (default: `undefined`)
+   * - `--skeleton-sheen-color`: The color of the skeleton sheen effect. (default: `undefined`)
+   * - `--skeleton-animation`: the animation for the skeleton. (default: `undefined`)
+   * - `--skeleton-bg-size`: the background image size for pulse or wave animations. (default: `undefined`)
+   * - `--skeleton-border-radius`: the border radius for the skeleton. (default: `undefined`)
+   * - `--skeleton-min-height`: minimum height of the skeleton. (default: `undefined`)
+   * - `--skeleton-width`: the width of the skeleton. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `skeleton-base`: the component's base wrapper
+   */
+  "fui-skeleton": Partial<
+    FluentSkeletonProps &
+      FluentSkeletonSolidJsProps &
+      BaseProps<FluentSkeleton> &
+      BaseEvents
+  >;
+
+  /**
+   * A spinner alerts a user that content is being loaded or processed and they should wait for the activity to complete.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `appearance`: Controls the appearance of the spinner.
+   * - `size`: Controls the size of the spinner.
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `label`: A custom label rendered under the progress ring.
+   * - `label-position`/`labelPosition`: The position of the progress label.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: A label to show next to the spinner when the `label` attribute is not provided.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--spinner-gap`: The gap between the spinner and its label. (default: `undefined`)
+   * - `--spinner-image-animation`: The animation for the spinner image. (default: `undefined`)
+   * - `--spinner-indicator-animation`: The animation for the spinner indicator. (default: `undefined`)
+   * - `--spinner-indicator-color`: The color of the spinner indicator. (default: `undefined`)
+   * - `--spinner-label-color`: The color of the spinner label. (default: `undefined`)
+   * - `--spinner-label-font-size`: The font size of the spinner label. (default: `undefined`)
+   * - `--spinner-label-font-weight`: The font weight of the spinner label. (default: `undefined`)
+   * - `--spinner-ring-size`: The size of the spinner ring. (default: `undefined`)
+   * - `--spinner-stroke-dasharray`: The stroke dash array of the spinner. (default: `undefined`)
+   * - `--spinner-stroke-dashoffset`: The stroke dash offset of the spinner. (default: `undefined`)
+   * - `--spinner-track-color`: The color of the spinner track. (default: `undefined`)
+   * - `--spinner-track-width`: The width of the spinner track. (default: `undefined`)
+   * - `--spinner-label-line-height`: Line height of the label text. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `spinner-base`: The component's base wrapper.
+   * - `spinner-container`: The spinner's container.
+   * - `spinner-image`: The spinner's SVG element.
+   * - `spinner-indicator`: The spinner's indicator.
+   * - `spinner-label`: The spinner's label.
+   * - `spinner-track`: The spinner's track.
+   */
+  "fui-spinner": Partial<
+    FluentSpinnerProps &
+      FluentSpinnerSolidJsProps &
+      BaseProps<FluentSpinner> &
+      BaseEvents
+  >;
+
+  /**
    * Tooltips display informative text when users hover over, focus on, or tap an element.
    *
    * ## Attributes & Properties
@@ -9422,7 +11011,10 @@ export type CustomElements = {
    * - `tooltip-base`: The component's base wrapper, a `<ch-popup>` element.
    */
   "fui-tooltip": Partial<
-    FluentTooltipProps & BaseProps<FluentTooltip> & BaseEvents
+    FluentTooltipProps &
+      FluentTooltipSolidJsProps &
+      BaseProps<FluentTooltip> &
+      BaseEvents
   >;
 
   /**
@@ -9514,64 +11106,12 @@ export type CustomElements = {
    * - `tree-item-text`: The text content container.
    */
   "fui-tree-item": Partial<
-    FluentTreeItemProps & BaseProps<FluentTreeItem> & BaseEvents
+    FluentTreeItemProps &
+      FluentTreeItemSolidJsProps &
+      BaseProps<FluentTreeItem> &
+      BaseEvents
   >;
 
-  /**
-   * The Tree component displays a hierarchical list structure for organizing and navigating data.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: The visual appearance of the tree.
-   * - `disabled`: Whether the tree is disabled.
-   * - `selectable`: Which tree items can be selected (`all` items or only `leaf` items).
-   * - `selection-mode`/`selectionMode`: The selection mode for tree items.
-   * - `size`: The size of the tree items.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `isUpdatingSelection`: Flag to prevent re-entrant selection updates during sync operations (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `tree-item`: Automatically slotted tree items. Selection: - Set `selection-mode` to "single" or "multiselect" to enable selection - Set `selectable` to "all" (default) or "leaf" to control which items can be selected - In multiselect mode, parent selection propagates to children and vice versa - Use the selection API methods: select(), deselect(), toggle(), clearSelection(), getSelectedValues() Accessibility and keyboard navigation: - This element renders the tree container with role="tree" and manages top-level ARIA set metadata. - Keyboard navigation and item-level ARIA (e.g., aria-expanded, aria-selected) are managed by individual `fui-tree-item` elements. - In single-select mode, uses aria-selected; in multiselect mode, relies on checkbox semantics
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `clearSelection() => void`: Clears all selections.
-   * - `deselect(value: string) => void`: Deselects the item with the given value.
-   * - `getSelectedValues() => string[]`: Returns the selected values in document order.
-   * - `select(value: string) => void`: Selects the item with the given value.
-   * - `toggle(value: string) => void`: Toggles the selection state of the item with the given value.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--tree-vertical-spacing`: Vertical spacing between adjacent tree items and nested groups. (default: `undefined`)
-   * - `--tree-indentation`: Horizontal indentation applied per nesting level for child items. (default: `undefined`)
-   * - `--tree-background-color`: Background color of the tree container. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `tree-base`: The root container of the tree.
-   */
-  "fui-tree": Partial<FluentTreeProps & BaseProps<FluentTree> & BaseEvents>;
-};
-
-export type CustomElementsSolidJs = {
   /**
    * An accordion item is a single selectable item in an accordion. It is used to create a collapsible section of content.
    *
@@ -9857,138 +11397,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * A badge is a small component typically used in user interfaces to convey additional information or status in a compact visual form.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Determines the visual appearance of the badge.
-   * - `color`: Determines the background color of the badge.
-   * - `out-of-office`/`outOfOffice`: Determines presence out-of-office state.
-   * - `shape`: Determines the shape of the badge.
-   * - `size`: Determines the size of the badge.
-   * - `status`: Determines status visual rendering of badge.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The content of the badge.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--badge-bg-color`: determines the background color. (default: `undefined`)
-   * - `--badge-border-color`: determines the border color. (default: `undefined`)
-   * - `--badge-border-radius`: override css property `--badge-shape` if customs are needed. (default: `undefined`)
-   * - `--badge-border-style`: determines border style. (default: `undefined`)
-   * - `--badge-border-width`: determines the border. (default: `undefined`)
-   * - `--badge-fg-color`: determines the color of the text. (default: `undefined`)
-   * - `--badge-padding`: determines the padding. (default: `undefined`)
-   * - `--badge-size`: used to size the badge in relation to the font. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `badge-icon`: The status icon of the badge.
-   * - `badge-base`: The component's base wrapper.
-   */
-  "fui-badge": Partial<
-    FluentBadgeProps &
-      FluentBadgeSolidJsProps &
-      BaseProps<FluentBadge> &
-      BaseEvents
-  >;
-
-  /**
-   * Breadcrumb item is meant to be used with breadcrumb. Please refer to breadcrumb for more guidance.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `active`: Defines active state of the breadcrumb.
-   * - `size`: The size of the breadcrumb.
-   * - `autofocus`: Auto focuses the component on page load.
-   * - `current`: Sets `aria-current` on the div.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
-   * instead of a `<button>`.
-   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
-   * Only applies to links.
-   * - `separator`: When true, will render the separator content.
-   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Breadcrumb item's content.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `separator`: A separator between breadcrumb items.
-   * - `start`: A presentational prefix icon or similar element.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--breadcrumb-item-font-size`: The font size of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-font-weight`: The font weight of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-fg-color`: The foreground color of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
-   * - `--breadcrumb-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
-   * - `--breadcrumb-item-active-bg-color`: The background color when active. (default: `undefined`)
-   * - `--breadcrumb-item-active-fg-color`: The foreground color when active. (default: `undefined`)
-   * - `--breadcrumb-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
-   * - `--breadcrumb-item-control-width`: Determines the width of the control. (default: `undefined`)
-   * - `--breadcrumb-item-gap`: Determines margin around start/end slot and separator. (default: `undefined`)
-   * - `--breadcrumb-item-padding`: Determines the padding of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-border-width`: Determines the width of the breadcrumb item border. (default: `undefined`)
-   * - `--breadcrumb-item-bg-color`: Set the background color of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-border-color`: Set the border color of the breadcrumb item. (default: `undefined`)
-   * - `--breadcrumb-item-hover-border-color`: Set the border color of the breadcrumb item when hover. (default: `undefined`)
-   * - `--breadcrumb-item-active-border-color`: Set the border color of the breadcrumb item when active. (default: `undefined`)
-   * - `--breadcrumb-item-focus-bg-color`: Set the background color of the breadcrumb item when focus. (default: `undefined`)
-   * - `--breadcrumb-item-focus-border-color`: Set the border color of the breadcrumb item when focus. (default: `undefined`)
-   * - `--breadcrumb-item-focus-fg-color`: Set the foreground color of the breadcrumb item when focus. (default: `undefined`)
-   * - `--breadcrumb-item-disabled-bg-color`: Set the background color of the breadcrumb item when disabled. (default: `undefined`)
-   * - `--breadcrumb-item-disabled-border-color`: Set the border color of the breadcrumb item when disabled. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `breadcrumb-item-base`: The component's base wrapper.
-   * - `breadcrumb-item-control`: The container for start, default, and end slot.
-   * - `breadcrumb-item-separator`: The separator between breadcrumb items.
-   * - `content`: The container for the default slot.
-   * - `end`: The container for the 'end' slot.
-   * - `start`: The container for the 'start' slot.
-   */
-  "fui-breadcrumb-item": Partial<
-    FluentBreadcrumbItemProps &
-      FluentBreadcrumbItemSolidJsProps &
-      BaseProps<FluentBreadcrumbItem> &
-      BaseEvents
-  >;
-
-  /**
    * Breadcrumbs should be used as a navigational aid in your app or site. They indicate the current page’s location within a hierarchy and help the user understand where they are in relation to the rest of that hierarchy.
    *
    * ## Attributes & Properties
@@ -10148,116 +11556,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * A button triggers an action or event when activated.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Appearance of the button
-   * - `shape`: Shape of the button
-   * - `size`: Size of the button
-   * - `allow-wrap`/`allowWrap`: An optional toggle that allows text to wrap. Helper for longer text scenarios.
-   * - `autofocus`: Auto focuses the component on page load.
-   * - `current`: Sets "aria-current" on the internal button or link.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the component on page load.
-   * - `download`: Downloads the linked file as the filename.
-   * Only used when `href` is set.
-   * - `expanded`: Sets "aria-expanded" on the internal button or link.
-   * - `hides`: referencing a dismissible element's ID, this button will hide it when clicked
-   * - `href`: When set, the underlying button will be rendered as an `<a>` with this `href`
-   * instead of a `<button>`.
-   * - `icon-only`/`iconOnly`: Allows component to render using only the icon as visual element.
-   * Optional, default is false, associated attribute is 'icon-only'
-   * - `name`: An optional name for the button. Ignored when `href` is set.
-   * - `pressed`: Sets "aria-pressed" on the internal button or link.
-   * - `referrerpolicy`/`referrerPolicy`: Defining which referrer is sent when fetching the resource.
-   * Only applies to links.
-   * - `shows`: referencing a dismissible element's ID, this button will show it when clicked
-   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
-   * - `toggle`: Allows a toggling behavior on the component that emits change event if not disabled.
-   * Only when is a button.
-   * - `toggles`: referencing a dismissible element's ID, this button will show/hide it when clicked
-   * - `type`: Allows the component to be treated standalone or part of a form.
-   * The type of button. When the type is `submit`, the button will submit the surrounding form. Note that the default
-   * value is `button` instead of `submit`, which is opposite of how native `<button>` elements behave.
-   * - `value`: An optional value for the button. Ignored when `href` is set.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `button-compound-change`: Emitted when the compound state of the button changes.
-   * - `blur`: Custom event that indicates when focus is lost.
-   * - `change`: Custom event that indicates the current toggling state through e.target.pressed.
-   * - `focus`: Custom event that indicates when focus is gained.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `subtext`: The subtext of the button.
-   * - `(default)`: The button's content.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `start`: A presentational prefix icon or similar element.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--button-subtext-fg-color`: The foreground color of the subtext. (default: `undefined`)
-   * - `--button-subtext-font-size`: The font size of the subtext. (default: `undefined`)
-   * - `--button-active-bg-color`: Sets the background color of the button when active. (default: `undefined`)
-   * - `--button-active-border-color`: Sets the border color of the button when active. (default: `undefined`)
-   * - `--button-active-fg-color`: Sets button's text color when active. (default: `undefined`)
-   * - `--button-active-shadow`: Sets button's box-shadow when active. (default: `undefined`)
-   * - `--button-bg-color`: Sets the background color of the button. (default: `undefined`)
-   * - `--button-border-color`: Sets the border color of the button. (default: `undefined`)
-   * - `--button-border-radius`: Sets button's border-radius. (default: `undefined`)
-   * - `--button-border-size`: Sets the border width of the button. (default: `undefined`)
-   * - `--button-border-style`: Sets the border style of the button. (default: `undefined`)
-   * - `--button-content-gap`: Determines the spacing between the slots. (default: `undefined`)
-   * - `--button-disabled-bg-color`: Sets the background color of the button when disabled. (default: `undefined`)
-   * - `--button-disabled-border-color`: Sets the border color of the button when disabled. (default: `undefined`)
-   * - `--button-disabled-fg-color`: Sets button's text color when disabled. (default: `undefined`)
-   * - `--button-disabled-shadow`: Sets button's box-shadow when disabled. (default: `undefined`)
-   * - `--button-fg-color`: Sets button's text color. (default: `undefined`)
-   * - `--button-focus-bg-color`: Sets the background color of the button when focused. (default: `undefined`)
-   * - `--button-focus-border-color`: Sets the border color of the button when focused. (default: `undefined`)
-   * - `--button-focus-fg-color`: Sets button's text color when focused. (default: `undefined`)
-   * - `--button-focus-shadow`: Sets button's box-shadow when focused. (default: `undefined`)
-   * - `--button-hover-bg-color`: Sets the background color of the button when hovered. (default: `undefined`)
-   * - `--button-hover-border-color`: Sets the border color of the button when hovered. (default: `undefined`)
-   * - `--button-hover-fg-color`: Sets button's text color when hovered. (default: `undefined`)
-   * - `--button-hover-shadow`: Sets button's box-shadow when hovered. (default: `undefined`)
-   * - `--button-icon-size`: Sets the height and width of the slotted icon and svg. (default: `undefined`)
-   * - `--button-padding-x`: Determines left and right padding. (default: `undefined`)
-   * - `--button-padding-y`: Determines top and bottom padding. (default: `undefined`)
-   * - `--button-shadow`: Sets button's box-shadow. (default: `undefined`)
-   * - `--button-pressed-bg-color`: Sets the background color of the button when toggled. (default: `undefined`)
-   * - `--button-pressed-border`: Sets the border of the button when toggled. (default: `undefined`)
-   * - `--button-pressed-fg-color`: Sets button's text color when toggled. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `subtext`: The subtext of the button.
-   * - `button-control`: The component's base wrapper.
-   * - `content`: The button's label.
-   * - `end`: The container that wraps the suffix.
-   * - `start`: The container that wraps the prefix.
-   */
-  "fui-button": Partial<
-    FluentButtonProps &
-      FluentButtonSolidJsProps &
-      BaseProps<FluentButton> &
-      BaseEvents
-  >;
-
-  /**
    *
    * A card is a container that holds information and actions related to a single concept or object, like a document or a contact.
    *
@@ -10334,96 +11632,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * A Carousel item component contains the content for a single item within a carousel, including an optional thumbnail for image navigation.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `active`: Whether the carousel item is currently active.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `default`: Default slot contains carousel item content.
-   * - `thumbnail`: Optional thumbnail for image navigation.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--carousel-item-border-radius`: The border radius of the carousel item. (default: `undefined`)
-   * - `--carousel-item-shadow`: The box shadow of the carousel item. * (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `content`: The wrapper for the default slot content.
-   */
-  "fui-carousel-item": Partial<
-    FluentCarouselItemProps &
-      FluentCarouselItemSolidJsProps &
-      BaseProps<FluentCarouselItem> &
-      BaseEvents
-  >;
-
-  /**
-   * A Carousel navigation component contains the controls for navigating through carousel items.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `activeIndex`: undefined
-   * - `goTo`: undefined
-   * - `items`: undefined
-   * - `nav-type`/`navType`: The type of navigation for the carousel.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--nav-background-color`: The background color of the navigation container. (default: `undefined`)
-   * - `--nav-border-radius`: The border radius of the navigation container. (default: `undefined`)
-   * - `--nav-padding`: The padding of the navigation container. (default: `undefined`)
-   * - `--nav-item-gap`: The gap between navigation items. (default: `undefined`)
-   * - `--pip-color`: The color of inactive pip indicators. (default: `undefined`)
-   * - `--pip-active-color`: The color of the active pip indicator. (default: `undefined`)
-   * - `--thumbnail-size`: The width and height of inactive thumbnail indicators. (default: `undefined`)
-   * - `--thumbnail-active-size`: The width and height of the active thumbnail indicator. (default: `undefined`)
-   * - `--thumbnail-border-radius`: The border radius of thumbnail indicators. (default: `undefined`)
-   * - `--token-active-background`: The background color of the active letter/number token and large pip. * (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `nav-container`: The container for the navigation items.
-   */
-  "fui-carousel-nav": Partial<
-    FluentCarouselNavProps &
-      FluentCarouselNavSolidJsProps &
-      BaseProps<FluentCarouselNav> &
-      BaseEvents
-  >;
-
-  /**
    * A Carousel component is a sliding window of elements controlled by previous, next, and direct pagination buttons.
    *
    * ## Attributes & Properties
@@ -10492,28 +11700,6 @@ export type CustomElementsSolidJs = {
     FluentCarouselProps &
       FluentCarouselSolidJsProps &
       BaseProps<FluentCarousel> &
-      BaseEvents
-  >;
-
-  /**
-   * Small animated activity indicator used by chain-of-thought and other components.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   */
-  "fui-chain-of-thought-indicator": Partial<
-    FluentChainOfThoughtIndicatorProps &
-      FluentChainOfThoughtIndicatorSolidJsProps &
-      BaseProps<FluentChainOfThoughtIndicator> &
       BaseEvents
   >;
 
@@ -10748,91 +11934,6 @@ export type CustomElementsSolidJs = {
     FluentCheckboxProps &
       FluentCheckboxSolidJsProps &
       BaseProps<FluentCheckbox> &
-      BaseEvents
-  >;
-
-  /**
-   * Combobox option group is a child component of combobox that groups related options together.
-   * It functions like the HTML <optgroup> element.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `disabled`: Whether the option group is disabled
-   * - `label`: The label for the option group
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Default slot for combobox-option children
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `group`: The option group container
-   * - `label`: The group label
-   */
-  "fui-combobox-option-group": Partial<
-    FluentComboboxOptionGroupProps &
-      FluentComboboxOptionGroupSolidJsProps &
-      BaseProps<FluentComboboxOptionGroup> &
-      BaseEvents
-  >;
-
-  /**
-   * Combobox option is a child component of combobox that represents a single selectable option.
-   * It allows arbitrary HTML/component children for rich option content.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `disabled`: Whether the option is disabled
-   * - `multiple`: Whether the parent combobox is in multiselect mode (set by parent)
-   * - `text`: Optional text label when not using slot content
-   * - `value`/`_internalValue`: The value of the option (what gets selected)
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `value`: Set the value explicitly (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Default slot for option content (rich HTML/components)
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--combobox-option-height`: Height of the option (default: 32px) (default: `undefined`)
-   * - `--combobox-option-hover-bg`: Background color on hover (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `option`: The option container
-   */
-  "fui-combobox-option": Partial<
-    FluentComboboxOptionProps &
-      FluentComboboxOptionSolidJsProps &
-      BaseProps<FluentComboboxOption> &
       BaseEvents
   >;
 
@@ -11166,52 +12267,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * Divider is a horizontal or vertical rule that separates content.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: A divider can have one of the preset appearances. When not specified, the divider has its default appearance.
-   * - `align-content`/`alignContent`: Determines the alignment of the content within the divider.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `inset`: Adds padding to the beginning and end of the divider.
-   * - `orientation`: The divider's orientation.
-   * - `presentation`: Renders the divider as a presentational element instead of a content separator when set to true.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--fui-divider-border`: The border style of the divider (overrides --divider-border). (default: `undefined`)
-   * - `--divider-border`: The border style of the divider. (default: `undefined`)
-   * - `--divider-padding`: The padding of the divider. (default: `undefined`)
-   * - `--divider-text-gap`: The gap between the divider line and text content. (default: `undefined`)
-   * - `--divider-text-offset`: The offset of the text content from center. (default: `undefined`)
-   * - `--divider-inset`: The padding of the divider in the direction of the inset. (default: `undefined`)
-   * - `--divider-vertical-min-height`: The minimum height of the divider when it is vertical. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `divider-line`: The divider's line.
-   * - `divider-text`: The divider's text.
-   */
-  "fui-divider": Partial<
-    FluentDividerProps &
-      FluentDividerSolidJsProps &
-      BaseProps<FluentDivider> &
-      BaseEvents
-  >;
-
-  /**
    * The Drawer gives users a quick entry point to configuration and information. It should be used when retaining context is beneficial to users.
    *
    * ## Attributes & Properties
@@ -11284,243 +12339,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * feedback-buttons is a component that allows users to provide feedback on a page or component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `buttons`: Which buttons to include.
-   * - `disabled`: Disables the feedback-buttons.
-   * - `dislike-label`/`dislikeLabel`: Label for the "dislike" button for assistive devices. Defaults to text for "Dislike".
-   * - `label`: Label for the feedback buttons group for assistive devices.
-   * - `like-label`/`likeLabel`: Label for the "like" button for assistive devices. Defaults to text for "Like".
-   * - `value`: Current feedback-buttons value.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `feedback-buttons-change`: Event emitted when `value` is changed.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `dislike-icon`: The slot for the icon of the "dislike" feedback item.
-   * - `dislike-icon-active`: The slot for the active icon of the "dislike" feedback item.
-   * - `dislike-label`: The slot for the optional text label next to the "dislike" icon. (Defaults to a visually hidden element with the contents of the `dislike-label` attribute.)
-   * - `like-icon`: The slot for the icon of the "like" feedback item.
-   * - `like-icon-active`: The slot for the active icon of the "like" feedback item.
-   * - `like-label`: The slot for the optional text label next to the "like" icon. (Defaults to a visually hidden element with the contents of the `like-label` attribute.)
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--feedback-buttons-gap`: The gap between the feedback buttons. (default: `undefined`)
-   * - `--feedback-buttons-icon-size`: Size of icons. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `feedback-buttons-dislike-button`: The "dislike" button element.
-   * - `feedback-buttons-dislike-icon`: The default "dislike" icon.
-   * - `feedback-buttons-dislike-icon-active`: The default active "dislike" icon.
-   * - `feedback-buttons-dislike-label`: The "dislike" visually hidden label element.
-   * - `feedback-buttons-like-button`: The "like" button element.
-   * - `feedback-buttons-like-icon`: The default "like" icon.
-   * - `feedback-buttons-like-icon-active`: The default active "like" icon.
-   * - `feedback-buttons-like-label`: The "like" visually hidden label element.
-   */
-  "fui-feedback-buttons": Partial<
-    FluentFeedbackButtonsProps &
-      FluentFeedbackButtonsSolidJsProps &
-      BaseProps<FluentFeedbackButtons> &
-      BaseEvents
-  >;
-
-  /**
-   * Fluent icon component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `selected`: Determines if selected icon is displayed - requires slotted `selected` slot or `selectedUrl` to be set
-   * - `selected-name`/`selectedName`: The name of the selected icon to draw
-   * - `selected-url`/`selectedUrl`: A string that points to a selected icon URL
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `label`: Label of the icon for assertive technologies. This is required for accessibility.
-   * - `name`: The name of the icon to draw.
-   * - `url`: A string that points to an external SVG.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `icon-error`: Emitted when the icon fails to load.
-   * - `icon-load`: Emitted when the icon has loaded.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: Default slot for inline SVG content.
-   * - `selected`: Slot for a selected-state icon element.
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `icon-base`: The base wrapper of the icon.
-   */
-  "fui-icon": Partial<
-    FluentIconProps &
-      FluentIconSolidJsProps &
-      BaseProps<FluentIcon> &
-      BaseEvents
-  >;
-
-  /**
-   * Input allows the user to enter and edit text.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Controls the appearance of the input.
-   * - `size`: Controls the size of the input.
-   * - `autocapitalize`: Controls whether and how text input is automatically capitalized as it is entered/edited by the user.
-   * - `autocomplete`: Permission the user agent has to provide automated assistance in filling out form field values and the type of
-   * information expected in the field.
-   * - `autofocus`: Focus on the input on page load.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the input.
-   * - `enterkeyhint`: Used to customize the label or icon of the Enter key on virtual keyboards.
-   * - `error-message`/`errorMessage`: The input's error message.
-   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
-   * - `hide-label`/`hideLabel`: Hides the input label and help text.
-   * - `inputmode`: Hints at the type of data that might be entered by the user while editing the element or its contents.
-   * - `invalid`: This will be true when the control is in an invalid state. Validity is determined by the `required` prop.
-   * - `label`: The input's label. If you need to display HTML, you can use the `label` slot instead.
-   * - `label-position`/`labelPosition`: The position of the label
-   * - `max`: The input's max attribute.
-   * - `maxlength`: The input's maxlength attribute.
-   * - `min`: The input's min attribute.
-   * - `minlength`: The input's minlength attribute.
-   * - `name`: The input's name attribute.
-   * - `pattern`: A pattern to validate input against.
-   * - `placeholder`: The input's placeholder text.
-   * - `readonly`: Makes the input readonly.
-   * - `required`: Makes the input a required field.
-   * - `spellcheck`: Enables spell checking on the input.
-   * - `step`: The input's step attribute.
-   * - `type`: undefined
-   * - `value`: The input's value attribute.
-   * - `validationMessage`: Gets the current validation message, if one exists. (property only) (readonly)
-   * - `validity`: Gets the validity of the input. (property only) (readonly)
-   * - `valueAsDate`: Gets or sets the current value as a `Date` object. Only valid when `type` is `date`. (property only)
-   * - `valueAsNumber`: Gets or sets the current value as a number. (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `change`: Emitted when an alteration to the control's value is committed by the user.
-   * - `input`: Emitted when the value is being changed by the user.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The options in the datalist.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `label`: The input's label. Alternatively, you can use the label prop.
-   * - `start`: A presentational prefix icon or similar element.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `checkValidity() => boolean | undefined`: Checks for validity but doesn't report a validation message when invalid.
-   * - `reportValidity() => boolean | undefined`: Checks for validity and shows the browser's validation message if the control is invalid.
-   * - `setCustomValidity(message = '') => void`: Sets a custom validation message.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--input-focus-border-bottom-width`: The width of the border bottom when the input is focused. (default: `undefined`)
-   * - `--input-border-bottom-radius`: The border radius of the bottom corners of the input. (default: `undefined`)
-   * - `--input-range-active-bg-color`: The background color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
-   * - `--input-range-active-fg-color`: The foreground color of the progress track and thumb when the input is active and the input type is `range`. (default: `undefined`)
-   * - `--input-range-disabled-bg-color`: The background color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
-   * - `--input-range-disabled-fg-color`: The foreground color of the progress track and thumb when the input is disabled and the input type is `range`. (default: `undefined`)
-   * - `--input-range-hover-bg-color`: The background color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
-   * - `--input-range-hover-fg-color`: The foreground color of the progress track and thumb when the input is hovered and the input type is `range`. (default: `undefined`)
-   * - `--input-range-progress-color`: The color of the slider's track that represents the selected range. (default: `undefined`)
-   * - `--input-range-thumb-color`: The color of the slider's thumb. (default: `undefined`)
-   * - `--input-range-track-color`: The color of the slider's track. (default: `undefined`)
-   * - `--default-border`: Determines the border of the control. (default: `undefined`)
-   * - `--form-control-bg-color`: Determines the background color for the control. (default: `undefined`)
-   * - `--form-control-border-radius`: Determines the border radius of the control. (default: `undefined`)
-   * - `--form-control-disabled-bg-color`: Determines the disabled input background color. (default: `undefined`)
-   * - `--form-control-disabled-border-color`: Determines the disabled input border color. (default: `undefined`)
-   * - `--form-control-disabled-fg-color`: Determines the disabled input foreground color. (default: `undefined`)
-   * - `--form-control-disabled-opacity`: Determines the disabled input opacity. (default: `undefined`)
-   * - `--form-control-fg-color`: Determines the control text color. (default: `undefined`)
-   * - `--form-control-focus-border-color`: Determines the focused control border color. (default: `undefined`)
-   * - `--form-control-font-size`: Determines the font size. (default: `undefined`)
-   * - `--form-control-help-text-fg-color`: Determines the help text color. (default: `undefined`)
-   * - `--form-control-help-text-font-size`: Determines the help text font size. (default: `undefined`)
-   * - `--form-control-help-text-font-weight`: Determines the help text font weight. (default: `undefined`)
-   * - `--form-control-help-text-gap`: Determines the margin after help text. (default: `undefined`)
-   * - `--form-control-icon-gap`: Determines the margin between start/end icons and the input. (default: `undefined`)
-   * - `--form-control-input-height`: Determines the input height. (default: `undefined`)
-   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
-   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
-   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
-   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
-   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
-   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
-   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
-   * - `--form-control-label-required-indicator-gap`: Determines the margin between the required indicator and the label. (default: `undefined`)
-   * - `--form-control-padding-x`: Determines the inline padding within the input element. (default: `undefined`)
-   * - `--form-control-padding-y`: Determines the input block padding within the input element. (default: `undefined`)
-   * - `--form-control-placeholder-color`: Determines the placeholder text color. (default: `undefined`)
-   * - `--form-control-range-thumb-size`: Determines thumb size when the input type is range. (default: `undefined`)
-   * - `--form-control-range-track-margin-top`: Determines the margin-top of the track when the input type is range. (default: `undefined`)
-   * - `--form-control-range-track-size`: Determines track size when the input type is range. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `end`: Container for end slot.
-   * - `form-control-error-text`: The error message container.
-   * - `form-control-error-text-icon`: The error message icon.
-   * - `form-control-error-text-message`: The error message text.
-   * - `form-control-help-text`: The help text container.
-   * - `input`: The native input element.
-   * - `input-base`: The component's base wrapper.
-   * - `input-control`: The wrapper for start, input, and end.
-   * - `input-label`: The label.
-   * - `start`: Container for start slot.
-   */
-  "fui-input": Partial<
-    FluentInputProps &
-      FluentInputSolidJsProps &
-      BaseProps<FluentInput> &
-      BaseEvents
-  >;
-
-  /**
    * MenuGroup component that allows grouping of menu items with optional selection behavior.
    *
    * ## Attributes & Properties
@@ -11569,177 +12387,6 @@ export type CustomElementsSolidJs = {
     FluentMenuGroupProps &
       FluentMenuGroupSolidJsProps &
       BaseProps<FluentMenuGroup> &
-      BaseEvents
-  >;
-
-  /**
-   * Menu items are used to compose menus and are intended to be used with the menu component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `checked`: Indicates whether the menu item is checked.
-   * - `current`: Sets `aria-current` on the internal link.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the emitted click event.
-   * - `expanded`: Expands the menu item to reveal a submenu.
-   * - `href`: When set, the underlying menu item will be rendered as an `<a>` with this `href` instead of a `<span>`.
-   * - `role`: The role of the menu item.
-   * - `sub-menu-placement`/`subMenuPlacement`: Controls the placement of the submenu popup.
-   * - `target`: Tells the browser where to open the link. Only used when `href` is set.
-   * - `hasSubmenu`: Indicates whether the menu item contains a submenu. (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `expanded-change`: Emitted when the item's expanded state changes.
-   * - `menu-item-change`: Emitted when the menu item is change.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The menu item's content.
-   * - `anchor`: The anchor element when the menu item has a submenu.
-   * - `checkbox-indicator`: The checkbox indicator icon.
-   * - `end`: A presentational suffix icon or similar element.
-   * - `radio-indicator`: The radio indicator icon.
-   * - `start`: A presentational prefix icon or similar element.
-   * - `trigger`: The trigger element when the menu item has a submenu.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `click() => void`: Overrides the default click action for the menu item.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--menu-item-active-bg-color`: The background color when active. (default: `undefined`)
-   * - `--menu-item-active-fg-color`: The foreground color when active. (default: `undefined`)
-   * - `--menu-item-bg-color`: The background color of the menu item. (default: `undefined`)
-   * - `--menu-item-border-radius`: The border radius of the menu item. (default: `undefined`)
-   * - `--menu-item-disabled-bg-color`: The background color when disabled. (default: `undefined`)
-   * - `--menu-item-disabled-fg-color`: The foreground color when disabled. (default: `undefined`)
-   * - `--menu-item-fg-color`: The foreground color of the menu item. (default: `undefined`)
-   * - `--menu-item-focus-outline-color`: The outline color when focused. (default: `undefined`)
-   * - `--menu-item-focus-outline-offset`: The outline offset when focused. (default: `undefined`)
-   * - `--menu-item-hover-bg-color`: The background color when hovered. (default: `undefined`)
-   * - `--menu-item-hover-fg-color`: The foreground color when hovered. (default: `undefined`)
-   * - `--menu-item-padding-x`: The horizontal padding of the menu item. (default: `undefined`)
-   * - `--menu-item-padding-y`: The vertical padding of the menu item. (default: `undefined`)
-   * - `--menu-item-submenu-item-icon-size`: Determines the size of the submenu icon. (default: `undefined`)
-   * - `--menu-item-submenu-item-icon-rotation`: Determines the rotation of the submenu icon on expanded. (default: `undefined`)
-   * - `--menu-item-margin-x`: Determines the inline margin of the menu item. (default: `undefined`)
-   * - `--menu-item-input-container-width`: Determines the width of the input container. (default: `undefined`)
-   * - `--menu-item-radio-bg-color`: Determines the background color of the radio indicator. (default: `undefined`)
-   * - `--menu-item-radio-border-color`: Determines the border color of the radio indicator. (default: `undefined`)
-   * - `--menu-item-radio-hover-bg-color`: Determines the background color of the radio indicator when hovered. (default: `undefined`)
-   * - `--menu-item-radio-hover-border-color`: Determines the border color of the radio indicator when hovered. (default: `undefined`)
-   * - `--menu-item-radio-active`: Determines the background color of the radio indicator when active. (default: `undefined`)
-   * - `--menu-item-radio-active-border-color`: Determines the border color of the radio indicator when active. (default: `undefined`)
-   * - `--menu-item-border-color`: -Determines the border color. (default: `undefined`)
-   * - `--menu-item-hover-border-color`: Determines the border color when hovered. (default: `undefined`)
-   * - `--menu-item-active-border-color`: Determines the border color when active. (default: `undefined`)
-   * - `--menu-item-disabled-border-color`: Determines the border color when disabled. (default: `undefined`)
-   * - `--menu-item-checkbox-icon-size`: Determines the size of the checkbox icon. (default: `undefined`)
-   * - `--menu-item-input-size`: Determines the size of the input (checkbox or radio). (default: `undefined`)
-   * - `--menu-item-input-hover-bg-color`: Determines the background color of the input container when hovered. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `menu-item-base`: The control's base.
-   * - `menu-item-checkbox`: The control's checkbox.
-   * - `menu-item-checkbox-container`: The control's checkbox container.
-   * - `menu-item-checkbox-icon`: The control's checkbox icon.
-   * - `menu-item-radio`: The control's radio.
-   * - `menu-item-radio-container`: The control's radio container.
-   * - `menu-item-radio-indicator`: The control's radio indicator.
-   * - `menu-item-submenu-item-icon`: The control's submenu icon.
-   * - `menu-item-submenu-item-icon-expanded`: The control's submenu icon when expanded.
-   */
-  "fui-menu-item": Partial<
-    FluentMenuItemProps &
-      FluentMenuItemSolidJsProps &
-      BaseProps<FluentMenuItem> &
-      BaseEvents
-  >;
-
-  /**
-   * A menu list displays a list of actions. It is usually rendered inside of the Menu component.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `fixed-placement`/`fixedPlacement`: Prevents the menu from being clipped when the component is placed inside a container with `overflow` of 'auto', 'hidden' , or 'scroll'.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `placement`: The placement of the menu.
-   * - `popup`: undefined (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `menu-after-hide`: Emitted after the menu content closes and transitions are complete.
-   * - `menu-after-show`: Emitted after the menu content is shown and transitions are complete.
-   * - `menu-hide`: Emitted when the menu content closes.
-   * - `menu-request-close`: Emitted when the user attempts to close the menu.
-   * - `menu-show`: Emitted when the menu content is shown.
-   * - `ready`: Emitted when the component has completed its initial render.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The menu items.
-   * - `trigger`: The element which should toggle the menu.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `getItems() => Array<HTMLElement>`: Gets the menu items.
-   * - `hide() => void`: Hides/closes the component.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--menu-bg-color`: The background color of the menu. (default: `undefined`)
-   * - `--menu-border-radius`: The border radius of the menu. (default: `undefined`)
-   * - `--menu-border-style`: The border style of the menu. (default: `undefined`)
-   * - `--menu-min-width`: The minimum width of the menu. (default: `undefined`)
-   * - `--menu-max-width`: The maximum width of the menu. (default: `undefined`)
-   * - `--menu-popup-padding`: The padding inside the menu popup. (default: `undefined`)
-   * - `--menu-shadow`: The box shadow of the menu. (default: `undefined`)
-   * - `--menu-border-color`: The border color of the menu. (default: `undefined`)
-   * - `--menu-border-width`: The border width of the menu. (default: `undefined`)
-   * - `--menu-transition`: The transition of the menu. (default: `undefined`)
-   * - `--menu-width`: The width of the menu. (default: `undefined`)
-   * - `--menu-z-index`: The z-index of the menu. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `menu-popup`: The popup's base wrapper.
-   * - `menu-popup-base`: The popup's internal container.
-   */
-  "fui-menu": Partial<
-    FluentMenuProps &
-      FluentMenuSolidJsProps &
-      BaseProps<FluentMenu> &
       BaseEvents
   >;
 
@@ -12088,298 +12735,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * A popover displays content on top of other content.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Appearance of the pop over.
-   * - `arrow-offset`/`arrowOffset`: The amount of space between the arrow and the edges of the dialog.
-   * - `fixed-placement`/`fixedPlacement`: Set the popup to use a fixed position strategy. The default strategy works well in most cases, but if overflow is clipped, using a fixed position strategy can often workaround it.
-   * - `heading`: The heading text. Alternatively, you can use the `heading` slot.
-   * - `hide-arrow`/`hideArrow`: Hides the arrow.
-   * - `viewport-threshold`/`viewportThreshold`: The minimum amount of space allowed between the edge of the dialog and the edge of the viewport.
-   * - `anchor`: The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide its `id` or a reference to it here. If the anchor lives inside the popup, use the `anchor` slot instead.
-   * - `arrow`: Attaches an arrow to the popup. The arrow's size and color can be customized using the `--popup-arrow-size` and `--popup-arrow-color` custom properties. For additional customizations, you can also target the arrow using `::part(arrow)` in your stylesheet.
-   * - `arrow-padding`/`arrowPadding`: The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example, this will prevent it from overflowing the corners.
-   * - `arrow-placement`/`arrowPlacement`: The placement of the arrow.
-   * - `auto-size`/`autoSize`: When set, this will cause the popup to automatically resize itself to prevent it from overflowing.
-   * - `auto-size-padding`/`autoSizePadding`: The amount of padding, in pixels, to exceed before the auto-size behavior will occur.
-   * - `content-role`/`contentRole`: Sets the role of the overlay content.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `distance`: The distance in pixels from which to offset the panel away from its anchor.
-   * - `flip`: When set, placement of the popup will flip to the opposite site to keep it in view. You can use `flipFallbackPlacements` to further configure how the fallback placement is determined.
-   * - `flip-fallback-placements`/`flipFallbackPlacements`: If the preferred placement doesn't fit, popup will be tested in these fallback placements until one fits. Must be a string of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip fallback strategy will be used instead.
-   * - `flip-fallback-strategy`/`flipFallbackStrategy`: When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether the popup should be positioned as it was initially preferred or using the best available fit based on available space.
-   * - `flip-padding`/`flipPadding`: The amount of padding, in pixels, to exceed before the flip behavior will occur.
-   * - `flipBoundary`: The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
-   * - `focus-trap`/`focusTrap`: Provides keyboard focus trapping within the overlay content.
-   * - `label`: The `aria-label` of the popup for assistive technologies.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `placement`: The preferred placement of the popup. Note that the actual placement will vary as configured to keep the panel inside of the viewport.
-   * - `shift`: Moves the popup along the axis to keep it in view when clipped.
-   * - `shift-padding`/`shiftPadding`: The amount of padding, in pixels, to exceed before the shift behavior will occur.
-   * - `shiftBoundary`: The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property.
-   * - `skidding`: The distance in pixels from which to offset the panel along its anchor.
-   * - `strategy`: Determines how the popup is positioned. The `absolute` strategy works well in most cases, but if overflow is clipped, using a `fixed` position strategy can often workaround it.
-   * - `sync`: Syncs the popup's width or height to that of the anchor element.
-   * - `autoSizeBoundary`: The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By default, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can change the boundary by passing a reference to one or more elements to this property. (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `pop-over-after-hide`: Emitted after the pop-over is closed and all transitions are complete.
-   * - `pop-over-after-show`: Emitted after the pop-over is visible and all transitions are complete.
-   * - `pop-over-hide`: Emitted when the pop-over closes.
-   * - `pop-over-show`: Emitted when the pop-over is shown.
-   * - `popup-after-hide`: @ignore
-   * - `popup-after-show`: @ignore
-   * - `popup-hide`: @ignore
-   * - `popup-request-close`: Emitted before the pop-over is closed. This may occur by clicking the document outside of the pop-over, clicking the trigger button, pressing the escape key, or clicking the close button.
-   * - `popup-show`: @ignore
-   * - `popup-reposition`: PopupRepositionEvent. Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The content of the dialog.
-   * - `anchor`: The element the pop-over is anchored to. Clicking this element will trigger it's visibility by default.
-   * - `heading`: The pop-over heading text. Alternatively, you can use the `heading` attribute.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `hide() => void`: Hides/closes the component.
-   * - `reposition() => void`: Recalculate and repositions the popup.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--pop-over-arrow-size`: Size of the arrow. (default: `undefined`)
-   * - `--pop-over-border-radius`: Border radius of dialog. (default: `undefined`)
-   * - `--pop-over-box-shadow`: Box shadow of dialog. (default: `undefined`)
-   * - `--pop-over-bg-color`: The background color of the pop-over and arrow. (default: `undefined`)
-   * - `--pop-over-fg-color`: The foreground color of the dialog. (default: `undefined`)
-   * - `--pop-over-padding`: Padding of pop-over. (default: `undefined`)
-   * - `--pop-over-max-height`: Maximum height of pop-over. (default: `undefined`)
-   * - `--pop-over-hide-transition`: Transition for hiding the pop-over. (default: `undefined`)
-   * - `--pop-over-show-transition`: Transition for showing the pop-over. (default: `undefined`)
-   * - `--pop-over-width`: Width of pop-over. (default: `undefined`)
-   * - `--popup-arrow-color`: The color of the arrow. (default: `undefined`)
-   * - `--popup-arrow-size`: The size of the arrow. Note that an arrow won't be shown unless the `arrow` attribute is used. (default: `undefined`)
-   * - `--popup-auto-size-available-height`: A read-only custom property that determines the amount of height the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
-   * - `--popup-auto-size-available-width`: A read-only custom property that determines the amount of width the popup can be before overflowing. Useful for positioning child elements that need to overflow. This property is only available when using `auto-size`. (default: `undefined`)
-   * - `--popup-drop-shadow`: The shadow of the popup, using CSS filter drop-shadow approach, enabling shadowing on non-rectangular shapes. (default: `undefined`)
-   * - `--popup-hide-transition`: animation when the overlay is hidden. (default: `undefined`)
-   * - `--popup-show-transition`: animation when the overlay is shown. (default: `undefined`)
-   * - `--popup-z-index`: controls the CSS z-index value for the overlay content. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `pop-over-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
-   * - `pop-over-base`: The component's base container.
-   * - `pop-over-body`: Body content of the pop-over.
-   * - `pop-over-content`: Container with the main content.
-   * - `pop-over-dialog`: The dialog component.
-   * - `pop-over-dialog-wrapper`: The dialog's wrapper.
-   * - `pop-over-heading`: Container of the heading text.
-   * - `pop-over-overlay`: The overlay that covers the screen when the pop-over is open.
-   * - `popup-arrow`: The arrow's container. Avoid setting `top|bottom|left|right` properties, as these values are assigned dynamically as the popup moves. This is most useful for applying a background color to match the popup, and maybe a border or box shadow.
-   * - `popup-base`: The popup's container. Useful for setting a background color, box shadow, etc.
-   */
-  "fui-pop-over": Partial<
-    FluentPopOverProps &
-      FluentPopOverSolidJsProps &
-      BaseProps<FluentPopOver> &
-      BaseEvents
-  >;
-
-  /**
-   * Progress bar is used to visualize a known percentage value (determinate) or to represent an unspecified wait time (indeterminate).
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `color`: Defines the color theme of the progress bar.
-   * - `shape`: The shape of the bar and track.
-   * - `thickness`: The thickness of the progress bar.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `help-text`/`helpText`: The input's help text. Alternatively, you can use the help-text slot.
-   * - `hide-label`/`hideLabel`: Hides the input label and help text.
-   * - `indeterminate`: When true, percentage is ignored, the label is hidden, and the progress bar is drawn in an indeterminate state.
-   * - `label`: A custom label for the progress bar's aria label.
-   * - `max`: The maximum value, which indicates the task is complete..
-   * - `meter`: Update the role of the progress bar from 'progressbar' to 'meter' to indicate that it measures a specific value instead of progress towards a specific task.
-   * - `value`: The current progress, 0 to `max` or 100 if max is not defined.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: A label to show inside the indicator when the `label` attribute is not provided.
-   * - `help-text`: The progress bar's help text.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--progress-bar-animation`: The animation for the indeterminate state. (default: `undefined`)
-   * - `--progress-bar-border-radius`: The border radius of the progress bar. (default: `undefined`)
-   * - `--progress-bar-height`: The height of the progress bar. (default: `undefined`)
-   * - `--progress-bar-icon-color`: The color of the validation icon. (default: `undefined`)
-   * - `--progress-bar-indicator-color`: The color of the progress indicator. (default: `undefined`)
-   * - `--progress-bar-track-color`: The color of the progress track. (default: `undefined`)
-   * - `--form-control-invalid-border-color`: Determines the error border color. (default: `undefined`)
-   * - `--form-control-invalid-message-fg-color`: Determines the error text color. (default: `undefined`)
-   * - `--form-control-invalid-message-font-size`: Determines the error message font size. (default: `undefined`)
-   * - `--form-control-label-fg-color`: Determines the label color. (default: `undefined`)
-   * - `--form-control-label-font-size`: Determines the label font size. (default: `undefined`)
-   * - `--form-control-label-font-weight`: Determines the label font weight. (default: `undefined`)
-   * - `--form-control-label-gap`: Determines the margin between label and the control. (default: `undefined`)
-   * - `--progress-bar-transition`: The transition for the indicator. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `progress-bar-base`: The component's internal wrapper.
-   * - `progress-bar-help-text`: The progress bar's help text.
-   * - `progress-bar-indicator`: The progress bar indicator.
-   * - `progress-bar-label`: The progress bar label.
-   * - `progress-bar-track`: The progress bar's track.
-   */
-  "fui-progress-bar": Partial<
-    FluentProgressBarProps &
-      FluentProgressBarSolidJsProps &
-      BaseProps<FluentProgressBar> &
-      BaseEvents
-  >;
-
-  /**
-   * Push pane is an inline drawer. Push Panes add a non-overlaying section to a page and are used when all of the page content needs to remain in view. Generally, push panes are used to provide additional context, for example, when combined with a table, a push-pane can be used to toggle additional information about the currently selected item.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `size`: The size of the push pane.
-   * - `close-button-label`/`closeButtonLabel`: The label for the close button.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `heading`: The heading to display at the top of the pane opposite the close button.
-   * - `hide-close-button`/`hideCloseButton`: Hides the close button when it is not focused.
-   * - `no-header`/`noHeader`: Removes the header. This will also remove the default close button. If using prevent default on he-fly-in-request-close please provide a way for the user to close the fly-in-panel.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `position`: The layout edge from which the pane opens.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `push-pane-after-hide`: Emitted after the pane closes.
-   * - `push-pane-after-show`: Emitted after the pane opens.
-   * - `push-pane-hide`: Emitted when the pane closes.
-   * - `push-pane-request-close`: Emitted when the pane is requested to close.
-   * - `push-pane-show`: Emitted when the pane opens.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The default push pane content.
-   * - `actions`: The actions to be displayed in the header of the push pane.
-   * - `footer`: The push pane's footer content.
-   * - `heading`: The push pane's title.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `hide() => void`: Hides/closes the component.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--push-pane-body-margin-bottom`: The bottom margin of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-margin-inline`: The inline margin of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-margin-top`: The top margin of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-padding-x`: The horizontal padding of the push pane body. (default: `undefined`)
-   * - `--push-pane-body-padding-y`: The vertical padding of the push pane body. (default: `undefined`)
-   * - `--push-pane-close-button-active-bg-color`: The close button background color when active. (default: `undefined`)
-   * - `--push-pane-close-button-active-fg-color`: The close button foreground color when active. (default: `undefined`)
-   * - `--push-pane-close-button-bg-color`: The close button background color. (default: `undefined`)
-   * - `--push-pane-close-button-border-color`: The close button border color. (default: `undefined`)
-   * - `--push-pane-close-button-fg-color`: The close button foreground color. (default: `undefined`)
-   * - `--push-pane-close-button-focus-bg-color`: The close button background color when focused. (default: `undefined`)
-   * - `--push-pane-close-button-focus-fg-color`: The close button foreground color when focused. (default: `undefined`)
-   * - `--push-pane-close-button-hover-bg-color`: The close button background color when hovered. (default: `undefined`)
-   * - `--push-pane-close-button-hover-fg-color`: The close button foreground color when hovered. (default: `undefined`)
-   * - `--push-pane-content-margin-top`: The top margin of the push pane content. (default: `undefined`)
-   * - `--push-pane-fg-color`: The foreground color of the push pane. (default: `undefined`)
-   * - `--push-pane-footer-button-gap`: The gap between footer buttons. (default: `undefined`)
-   * - `--push-pane-size`: The current size of the push pane. (default: `undefined`)
-   * - `--push-pane-size-full`: The push pane size when `size` is full. (default: `undefined`)
-   * - `--push-pane-size-large`: The push pane size when `size` is large. (default: `undefined`)
-   * - `--push-pane-size-medium`: The push pane size when `size` is medium. (default: `undefined`)
-   * - `--push-pane-size-small`: The push pane size when `size` is small. (default: `undefined`)
-   * - `--push-pane-toolbar-button-gap`: The gap between toolbar buttons. (default: `undefined`)
-   * - `--push-pane-transition`: The transition applied to the push pane. (default: `undefined`)
-   * - `--push-pane-bg-color`: The background color of the push pane. (default: `undefined`)
-   * - `--push-pane-close-button-active-border-color`: sets close button active border color. (default: `undefined`)
-   * - `--push-pane-close-button-border-radius`: sets close button border radius. (default: `undefined`)
-   * - `--push-pane-close-button-border-width`: sets close button border width. (default: `undefined`)
-   * - `--push-pane-close-button-focus-border-color`: sets close button focus border color. (default: `undefined`)
-   * - `--push-pane-close-button-hover-border-color`: sets close button hover border color. (default: `undefined`)
-   * - `--push-pane-close-button-padding`: sets close button padding. (default: `undefined`)
-   * - `--push-pane-divider-color`: sets the color of the divider. (default: `undefined`)
-   * - `--push-pane-footer-padding-x`: sets block padding for pane footer. (default: `undefined`)
-   * - `--push-pane-footer-padding-y`: sets inline padding for pane footer. (default: `undefined`)
-   * - `--push-pane-header-padding-x`: sets block padding for pane header. (default: `undefined`)
-   * - `--push-pane-header-padding-y`: sets inline padding for pane header. (default: `undefined`)
-   * - `--push-pane-padding-x`: sets block padding for pane component. (default: `undefined`)
-   * - `--push-pane-padding-y`: sets inline padding for pane component. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `push-pane-actions`: The actions container in the footer.
-   * - `push-pane-base`: The base container of the push pane.
-   * - `push-pane-close-button`: The close button in header.
-   * - `push-pane-container`: The push pane wrapper.
-   * - `push-pane-footer`: The footer of the push pane.
-   * - `push-pane-header`: The header of the push pane.
-   * - `push-pane-heading`: The heading of the push pane.
-   * - `push-pane-toolbar`: The toolbar of the push pane.
-   */
-  "fui-push-pane": Partial<
-    FluentPushPaneProps &
-      FluentPushPaneSolidJsProps &
-      BaseProps<FluentPushPane> &
-      BaseEvents
-  >;
-
-  /**
    * A radio group is a set of radio buttons, which can have no more than one button selected at a time.
    *
    * ## Attributes & Properties
@@ -12482,77 +12837,6 @@ export type CustomElementsSolidJs = {
     FluentRadioGroupProps &
       FluentRadioGroupSolidJsProps &
       BaseProps<FluentRadioGroup> &
-      BaseEvents
-  >;
-
-  /**
-   * Radio is a component that allows users to select a single option from a list of options and is designed to be used in a Radio Group.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `autofocus`: Focus on the radio on page load.
-   * - `checked`: This toggles the selected status for the radio and is for use when a radio button is used outside of a radio group. When used within a radio group, this value be overridden by the radio group's value.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables the radio.
-   * - `hide-label`/`hideLabel`: Hides the input label.
-   * - `label`: The input's label. Alternatively, you can use the default slot.
-   * - `readonly`: Makes the input readonly.
-   * - `value`: The radio's value attribute.
-   * - `vertical`: The layout direction of the radio.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `blur`: Emitted when the control loses focus.
-   * - `focus`: Emitted when the control gains focus.
-   * - `ready`: Emitted when the component has completed its initial render.
-   * - `selected`: Emitted when the radio is selected.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The radio's label.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--radio-active-border-color-checked`: The border color when checked and active. (default: `undefined`)
-   * - `--radio-active-border-color-unchecked`: The border color when unchecked and active. (default: `undefined`)
-   * - `--radio-bg-color`: The background color of the radio indicator. (default: `undefined`)
-   * - `--radio-border-color`: The border color of the radio control. (default: `undefined`)
-   * - `--radio-checked-border-color`: The border color when checked. (default: `undefined`)
-   * - `--radio-control-size`: The size of the radio control. (default: `undefined`)
-   * - `--radio-disabled-bg-color`: The background color when disabled. (default: `undefined`)
-   * - `--radio-disabled-border-color`: The border color when disabled. (default: `undefined`)
-   * - `--radio-hover-bg-color`: The background color when hovered. (default: `undefined`)
-   * - `--radio-hover-border-color-checked`: The border color when checked and hovered. (default: `undefined`)
-   * - `--radio-hover-border-color-unchecked`: The border color when unchecked and hovered. (default: `undefined`)
-   * - `--radio-indicator-size`: The size of the radio indicator dot. (default: `undefined`)
-   * - `--radio-label-active-fg-color`: The label foreground color when active. (default: `undefined`)
-   * - `--radio-label-checked-fg-color`: The label foreground color when checked. (default: `undefined`)
-   * - `--radio-label-checked-hover-fg-color`: The label foreground color when checked and hovered. (default: `undefined`)
-   * - `--radio-label-disabled-color`: The label color when disabled. (default: `undefined`)
-   * - `--radio-label-unchecked-hover-fg-color`: The label foreground color when unchecked and hovered. (default: `undefined`)
-   * - `--radio-active-bg-color`: The background color of the radio control when active. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `radio-base`: The component's internal wrapper.
-   * - `radio-checked-icon`: The container the wraps the checked icon.
-   * - `radio-control`: The radio control.
-   * - `radio-label`: The radio label.
-   */
-  "fui-radio": Partial<
-    FluentRadioProps &
-      FluentRadioSolidJsProps &
-      BaseProps<FluentRadio> &
       BaseEvents
   >;
 
@@ -12893,49 +13177,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * The Skeleton component is a temporary animation placeholder for when a service call takes time to return data and we don't want to block rendering the rest of the UI.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `animation`: The animation type of the skeleton.
-   * - `appearance`: The appearance of the skeleton.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `shape`: The shape of the Skeleton.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--skeleton-bg-color`: The background color of the skeleton. (default: `undefined`)
-   * - `--skeleton-sheen-color`: The color of the skeleton sheen effect. (default: `undefined`)
-   * - `--skeleton-animation`: the animation for the skeleton. (default: `undefined`)
-   * - `--skeleton-bg-size`: the background image size for pulse or wave animations. (default: `undefined`)
-   * - `--skeleton-border-radius`: the border radius for the skeleton. (default: `undefined`)
-   * - `--skeleton-min-height`: minimum height of the skeleton. (default: `undefined`)
-   * - `--skeleton-width`: the width of the skeleton. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `skeleton-base`: the component's base wrapper
-   */
-  "fui-skeleton": Partial<
-    FluentSkeletonProps &
-      FluentSkeletonSolidJsProps &
-      BaseProps<FluentSkeleton> &
-      BaseEvents
-  >;
-
-  /**
    * A Slider represents an input that allows user to choose a value from within a specific range.
    *
    * ## Attributes & Properties
@@ -13068,67 +13309,6 @@ export type CustomElementsSolidJs = {
     FluentSliderProps &
       FluentSliderSolidJsProps &
       BaseProps<FluentSlider> &
-      BaseEvents
-  >;
-
-  /**
-   * A spinner alerts a user that content is being loaded or processed and they should wait for the activity to complete.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: Controls the appearance of the spinner.
-   * - `size`: Controls the size of the spinner.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `label`: A custom label rendered under the progress ring.
-   * - `label-position`/`labelPosition`: The position of the progress label.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: A label to show next to the spinner when the `label` attribute is not provided.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--spinner-gap`: The gap between the spinner and its label. (default: `undefined`)
-   * - `--spinner-image-animation`: The animation for the spinner image. (default: `undefined`)
-   * - `--spinner-indicator-animation`: The animation for the spinner indicator. (default: `undefined`)
-   * - `--spinner-indicator-color`: The color of the spinner indicator. (default: `undefined`)
-   * - `--spinner-label-color`: The color of the spinner label. (default: `undefined`)
-   * - `--spinner-label-font-size`: The font size of the spinner label. (default: `undefined`)
-   * - `--spinner-label-font-weight`: The font weight of the spinner label. (default: `undefined`)
-   * - `--spinner-ring-size`: The size of the spinner ring. (default: `undefined`)
-   * - `--spinner-stroke-dasharray`: The stroke dash array of the spinner. (default: `undefined`)
-   * - `--spinner-stroke-dashoffset`: The stroke dash offset of the spinner. (default: `undefined`)
-   * - `--spinner-track-color`: The color of the spinner track. (default: `undefined`)
-   * - `--spinner-track-width`: The width of the spinner track. (default: `undefined`)
-   * - `--spinner-label-line-height`: Line height of the label text. (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `spinner-base`: The component's base wrapper.
-   * - `spinner-container`: The spinner's container.
-   * - `spinner-image`: The spinner's SVG element.
-   * - `spinner-indicator`: The spinner's indicator.
-   * - `spinner-label`: The spinner's label.
-   * - `spinner-track`: The spinner's track.
-   */
-  "fui-spinner": Partial<
-    FluentSpinnerProps &
-      FluentSpinnerSolidJsProps &
-      BaseProps<FluentSpinner> &
       BaseEvents
   >;
 
@@ -13875,186 +14055,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * Tooltips display informative text when users hover over, focus on, or tap an element.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `appearance`: The tooltip's visual appearance.
-   * - `anchor`: When the anchor element is separate from the popup, provide its ID or a reference to the anchor element.
-   * - `arrow`: Attaches an arrow pointing to the tooltip.
-   * - `content`: The content to display inside the tooltip. You can use `content` slot instead if you need text formatting.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `disabled`: Disables/enables the tooltip
-   * - `distance`: The distance in pixels from which to offset the tooltip away from its target.
-   * - `fixed-placement`/`fixedPlacement`: Enable this option to prevent the tooltip from being clipped when the component is placed inside a container with `overflow: auto|hidden|scroll`.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `placement`: The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip inside of the viewport.
-   * - `skidding`: The distance in pixels from which to offset the tooltip along its target.
-   * - `trigger`: Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple options can be passed by separating them with a space. When manual is used, the tooltip must be activated programmatically.
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `ready`: Emitted when the component has completed its initial render.
-   * - `tooltip-after-hide`: Emitted after the tooltip has hidden and all animations are complete.
-   * - `tooltip-after-show`: Emitted after the tooltip has shown and all animations are complete.
-   * - `tooltip-hide`: Emitted when the tooltip begins to hide.
-   * - `tooltip-show`: Emitted when the tooltip begins to show.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The element to anchor the tooltip to.
-   * - `content`: The tooltip's content. You can also use the `content` attribute.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `hide() => void`: Hides/closes the component.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--tooltip-arrow-border-color`: The border color of the tooltip arrow. (default: `undefined`)
-   * - `--tooltip-arrow-size`: The size of the tooltip arrow. (default: `undefined`)
-   * - `--tooltip-bg-color`: The background color of the tooltip. (default: `undefined`)
-   * - `--tooltip-border-color`: The border color of the tooltip. (default: `undefined`)
-   * - `--tooltip-border-radius`: The border radius of the tooltip. (default: `undefined`)
-   * - `--tooltip-drop-shadow`: The drop shadow of the tooltip. (default: `undefined`)
-   * - `--tooltip-fg-color`: The foreground color of the tooltip. (default: `undefined`)
-   * - `--tooltip-hide-delay`: The delay before the tooltip hides. (default: `undefined`)
-   * - `--tooltip-max-width`: The maximum width of the tooltip. (default: `undefined`)
-   * - `--tooltip-padding`: The padding of the tooltip. (default: `undefined`)
-   * - `--tooltip-padding-x`: The horizontal padding of the tooltip. (default: `undefined`)
-   * - `--tooltip-padding-y`: The vertical padding of the tooltip. (default: `undefined`)
-   * - `--tooltip-show-delay`: The delay before the tooltip shows. (default: `undefined`)
-   * - `--tooltip-transition-in`: The transition for showing the tooltip. (default: `undefined`)
-   * - `--tooltip-transition-out`: The transition for hiding the tooltip. (default: `undefined`)
-   * - `--tooltip-border-style`: The border style of the tooltip (default: `undefined`)
-   * - `--tooltip-border-width`: The border width of the tooltip (default: `undefined`)
-   * - `--tooltip-box-shadow`: The box shadow of the tooltip (default: `undefined`)
-   * - `--tooltip-show-transition`: The transition effect when opening the tooltip (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `body`: The tooltip's body.
-   * - `popup-arrow`: The popup's `arrow` part. Use this to target the tooltip's arrow.
-   * - `popup-base`: The popup's `popup` part. Use this to target the tooltip's popup container.
-   * - `tooltip-base`: The component's base wrapper, a `<ch-popup>` element.
-   */
-  "fui-tooltip": Partial<
-    FluentTooltipProps &
-      FluentTooltipSolidJsProps &
-      BaseProps<FluentTooltip> &
-      BaseEvents
-  >;
-
-  /**
-   * The TreeItem component represents a single item in a tree structure.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `disabled`: Whether the tree item is disabled.
-   * - `layout`: The layout style of the tree item.
-   * - `lazy`: Whether the tree item defers loading its children until expansion.
-   * - `loading`: True while an async lazy load is in progress.
-   * - `selected`: Whether the tree item is selected.
-   * - `tertiary-text`/`tertiaryText`: The tertiary text (ignored in default layout).
-   * - `unread`: Whether a persona tree item is unread
-   * - `value`: Stable identifier for this item.
-   * If omitted, a deterministic path-based id is generated (for example: "0/2/1").
-   * The path is derived from the index at each level of slotted siblings.
-   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
-   * - `open`: Indicates whether or not the component is open. Can be used in lieu of show/hide methods.
-   * - `isLeaf`: Whether this is a leaf node (has no children).
-   * Used for selectable='leaf' logic. (property only) (readonly)
-   * - `suppressSelectedEvent`: Internal flag used by the owning tree to suppress 'tree-item-selected-change'
-   * when the tree is programmatically syncing selection state. (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `tree-item-lazy-load`: Emitted when a lazy tree item needs to load its children.
-   * - `tree-item-open-change`: Emitted when the open state changes.
-   * - `tree-item-selected-change`: Emitted when the selected state changes.
-   * - `ready`: Emitted when the component is ready.
-   *
-   * ## Slots
-   *
-   * Areas where markup can be added to the component.
-   *
-   * - `(default)`: The default slot for text content.
-   * - `after`: Optional icons after content.
-   * - `before`: Optional icon/avatar before content.
-   * - `end`: Optional right-aligned elements (badges, tags).
-   * - `subtext`: Optional subtext content (persona layout only).
-   * - `tree-item`: Automatically slotted for nested tree items.
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `focus() => void`: Focuses the inner container to present the correct focus visuals and
-   * support keyboard interaction.
-   * - `hide() => void`: Hides/closes the component.
-   * - `show() => void`: Shows/opens the component.
-   * - `toggle() => void`: Shows or hides the component depending on whether it is currently visible.
-   *
-   * ## CSS Custom Properties
-   *
-   * CSS variables available for styling the component.
-   *
-   * - `--tree-item-height`: Minimum height of a tree item row. (default: `undefined`)
-   * - `--tree-item-padding-inline`: Inline (left/right) padding for a tree item. (default: `undefined`)
-   * - `--tree-item-padding-block`: Block (top/bottom) padding for a tree item. (default: `undefined`)
-   * - `--tree-item-border-radius`: Border radius of the tree item container. (default: `undefined`)
-   * - `--tree-item-content-gap`: Gap between parts of the item (chevron, icon, text, after/end). (default: `undefined`)
-   * - `--tree-item-chevron-color`: Color of the chevron icon. (default: `undefined`)
-   * - `--tree-item-text-font`: Shorthand font for the primary text (weight, size, family). (default: `undefined`)
-   * - `--tree-item-text-color`: Color of the primary text. (default: `undefined`)
-   * - `--tree-item-secondary-font`: Shorthand font for secondary text (weight, size, family). (default: `undefined`)
-   * - `--tree-item-secondary-color`: Color of the secondary text. (default: `undefined`)
-   * - `--tree-item-tertiary-font`: Shorthand font for tertiary text (persona layout) (weight, size, family). (default: `undefined`)
-   * - `--tree-item-tertiary-color`: Color of the tertiary text (persona layout). (default: `undefined`)
-   * - `--tree-item-level`: The nesting level of the item (automatically set). (default: `undefined`)
-   * - `--tree-item-persona-subtext-height`: Height for persona layout with subtext (automatically referenced). (default: `undefined`)
-   *
-   * ## CSS Parts
-   *
-   * Custom selectors for styling elements within the component.
-   *
-   * - `tree-item-after`: The after slot container.
-   * - `tree-item-avatar`: The avatar container.
-   * - `tree-item-before`: The before slot container.
-   * - `tree-item-chevron`: The chevron icon.
-   * - `tree-item-container`: The container element.
-   * - `tree-item-end`: The end slot container.
-   * - `tree-item-secondary-text`: The secondary text container.
-   * - `tree-item-select`: The selection control (checkbox/radio).
-   * - `tree-item-tertiary-text`: The tertiary text container.
-   * - `tree-item-text`: The text content container.
-   */
-  "fui-tree-item": Partial<
-    FluentTreeItemProps &
-      FluentTreeItemSolidJsProps &
-      BaseProps<FluentTreeItem> &
-      BaseEvents
-  >;
-
-  /**
    * The Tree component displays a hierarchical list structure for organizing and navigating data.
    *
    * ## Attributes & Properties
@@ -14114,104 +14114,6 @@ export type CustomElementsSolidJs = {
 };
 
 export type CustomCssProperties = {
-  /** The foreground color when the accordion item is disabled. */
-  "--accordion-item-disabled-fg-color"?: string;
-  /** The foreground color of the accordion item. */
-  "--accordion-item-fg-color"?: string;
-  /** The border color when the accordion item is focused. */
-  "--accordion-item-focus-border-color"?: string;
-  /** The transform applied to the expand/collapse icon. */
-  "--accordion-item-icon-down-start-transform"?: string;
-  /** Sets border width. */
-  "--accordion-item-border-width"?: string;
-  /** Sets focus width. */
-  "--accordion-item-focus-width"?: string;
-  /** Sets font size. */
-  "--accordion-item-font-size"?: string;
-  /** Sets font weight. */
-  "--accordion-item-font-weight"?: string;
-  /** Sets the line height of accordion-item. */
-  "--accordion-item-line-height"?: string;
-  /** Sets vertical padding. */
-  "--accordion-item-padding-y"?: string;
-  /** Sets horizontal padding. */
-  "--accordion-item-padding-x"?: string;
-  /** Sets background color. */
-  "--accordion-item-bg-color"?: string;
-  /** Sets border color. */
-  "--accordion-item-border-color"?: string;
-  /** Sets background color of accordion-item when disabled. */
-  "--accordion-item-disabled-bg-color"?: string;
-  /** Sets border color of accordion-item when disabled. */
-  "--accordion-item-disabled-border-color"?: string;
-  /** Sets background color of accordion-item when hovered. */
-  "--accordion-item-hover-bg-color"?: string;
-  /** Sets border color of accordion-item when hovered. */
-  "--accordion-item-hover-border-color"?: string;
-  /** Sets foreground color of accordion-item when hovered. */
-  "--accordion-item-hover-fg-color"?: string;
-  /** Sets background color of accordion-item when focused. */
-  "--accordion-item-focus-bg-color"?: string;
-  /** Sets foreground color of accordion-item when focused. */
-  "--accordion-item-focus-fg-color"?: string;
-  /** Sets background color of accordion-item when active. */
-  "--accordion-item-active-bg-color"?: string;
-  /** Sets border color of accordion-item when active. */
-  "--accordion-item-active-border-color"?: string;
-  /** Sets foreground color of accordion-item when active. */
-  "--accordion-item-active-fg-color"?: string;
-  /** Transition for the icon when opening an accordion item */
-  "--accordion-item-indicator-open-transition"?: string;
-  /** Transition for the icon when closing an accordion item */
-  "--accordion-item-indicator-close-transition"?: string;
-  /** Transition for the content when opening an accordion item */
-  "--accordion-item-open-transition"?: string;
-  /** Transition for the content when closing an accordion item */
-  "--accordion-item-close-transition"?: string;
-  /** Sets the transform for the orientation of the icon when collapsed. */
-  "--accordion-item-icon-collapsed-transform"?: string;
-  /** Sets the transform for the orientation of the icon when expanded. */
-  "--accordion-item-icon-expanded-transform"?: string;
-  /** The bottom border color of the accordion item. */
-  "--accordion-item-bottom-border-color"?: string;
-  /** The duration of the accordion item animation. */
-  "--accordion-item-animation-duration"?: string;
-  /** The timing function of the accordion item animation. */
-  "--accordion-item-animation-timing-function"?: string;
-  /** The transition for the icon when the state changes. */
-  "--accordion-item-icon-transition"?: string;
-  /** The starting transform for the down icon when the icon position is 'end'. */
-  "--accordion-item-icon-down-end-transform"?: string;
-  /** Sets the border top color of the accordion. */
-  "--accordion-top-border-color"?: string;
-  /** Determines the avatar font size. */
-  "--avatar-font-size"?: string;
-  /** The color used for the active state indicator. */
-  "--avatar-active-color"?: string;
-  /** The color of the active ring around the avatar. */
-  "--avatar-active-ring-color"?: string;
-  /** The background color of the status indicator. */
-  "--avatar-indicator-background-color"?: string;
-  /** The border width of the status indicator. */
-  "--avatar-indicator-border-width"?: string;
-  /** The border color of the status indicator. */
-  "--avatar-indicator-border-color"?: string;
-  /** The border radius of the status indicator. */
-  "--avatar-indicator-border-radius"?: string;
-  /** determine the background color. */
-  "--avatar-bg-color"?: string;
-  /** determine the avatar size. */
-  "--avatar-size"?: string;
-  /** determine a round or square shape of the avatar. */
-  "--avatar-border-radius"?: string;
-  /** determine the background color of the status indicator. */
-  "--avatar-indicator-bg-color"?: string;
-  /** determine the color of the status indicator. */
-  "--avatar-indicator-color"?: string;
-  /** determine the size of the status indicator. */
-  "--avatar-indicator-size"?: string;
-  /** determine the padding of the status indicator. */
-  "--avatar-indicator-padding"?: string;
   /** determines the background color. */
   "--badge-bg-color"?: string;
   /** determines the border color. */
@@ -14270,38 +14172,6 @@ export type CustomCssProperties = {
   "--breadcrumb-item-disabled-bg-color"?: string;
   /** Set the border color of the breadcrumb item when disabled. */
   "--breadcrumb-item-disabled-border-color"?: string;
-  /** Sets the gap between items in the overflow container. */
-  "--overflow-item-gap"?: string;
-  /** Sets the display property of the collapsing container. */
-  "--overflow-collapsing-container-display"?: string;
-  /** The color of dividers between buttons in the group. */
-  "--button-group-divider-color"?: string;
-  /** Sets the divider height when the button is in a button group, defaults to 100% for horizontal button groups, 1px for vertical groups. */
-  "--button-group-divider-height"?: string;
-  /** Sets the divider width when the button is in a button group, defaults to 100% for vertical button groups, 1px for horizontal groups. */
-  "--button-group-divider-width"?: string;
-  /** Sets the gap between each button. */
-  "--button-group-gap"?: string;
-  /** Sets the pressed background color of each button. */
-  "--button-pressed-bg-color"?: string;
-  /** Sets the pressed border of each button. */
-  "--button-pressed-border"?: string;
-  /** Sets the background color of the button group when split. */
-  "--button-bg-color"?: string;
-  /** Sets the border color of the button group when split. */
-  "--button-border-color"?: string;
-  /** Sets border radius for the button group when split. */
-  "--button-border-radius"?: string;
-  /** Sets the border width of the button group when split. */
-  "--button-border-size"?: string;
-  /** Sets the border style of the button group when split. */
-  "--button-border-style"?: string;
-  /** Sets the border color when focused and split. */
-  "--button-focus-border-color"?: string;
-  /** Sets the border color when hovered and split. */
-  "--button-hover-border-color"?: string;
-  /** Sets the border color when disabled and split. */
-  "--button-disabled-border-color"?: string;
   /** The foreground color of the subtext. */
   "--button-subtext-fg-color"?: string;
   /** The font size of the subtext. */
@@ -14314,10 +14184,22 @@ export type CustomCssProperties = {
   "--button-active-fg-color"?: string;
   /** Sets button's box-shadow when active. */
   "--button-active-shadow"?: string;
+  /** Sets the background color of the button. */
+  "--button-bg-color"?: string;
+  /** Sets the border color of the button. */
+  "--button-border-color"?: string;
+  /** Sets button's border-radius. */
+  "--button-border-radius"?: string;
+  /** Sets the border width of the button. */
+  "--button-border-size"?: string;
+  /** Sets the border style of the button. */
+  "--button-border-style"?: string;
   /** Determines the spacing between the slots. */
   "--button-content-gap"?: string;
   /** Sets the background color of the button when disabled. */
   "--button-disabled-bg-color"?: string;
+  /** Sets the border color of the button when disabled. */
+  "--button-disabled-border-color"?: string;
   /** Sets button's text color when disabled. */
   "--button-disabled-fg-color"?: string;
   /** Sets button's box-shadow when disabled. */
@@ -14326,12 +14208,16 @@ export type CustomCssProperties = {
   "--button-fg-color"?: string;
   /** Sets the background color of the button when focused. */
   "--button-focus-bg-color"?: string;
+  /** Sets the border color of the button when focused. */
+  "--button-focus-border-color"?: string;
   /** Sets button's text color when focused. */
   "--button-focus-fg-color"?: string;
   /** Sets button's box-shadow when focused. */
   "--button-focus-shadow"?: string;
   /** Sets the background color of the button when hovered. */
   "--button-hover-bg-color"?: string;
+  /** Sets the border color of the button when hovered. */
+  "--button-hover-border-color"?: string;
   /** Sets button's text color when hovered. */
   "--button-hover-fg-color"?: string;
   /** Sets button's box-shadow when hovered. */
@@ -14344,48 +14230,12 @@ export type CustomCssProperties = {
   "--button-padding-y"?: string;
   /** Sets button's box-shadow. */
   "--button-shadow"?: string;
+  /** Sets the background color of the button when toggled. */
+  "--button-pressed-bg-color"?: string;
+  /** Sets the border of the button when toggled. */
+  "--button-pressed-border"?: string;
   /** Sets button's text color when toggled. */
   "--button-pressed-fg-color"?: string;
-  /** The background color of the card. */
-  "--card-bg-color"?: string;
-  /** The border radius of the card. */
-  "--card-border-radius"?: string;
-  /** The box shadow of the card. */
-  "--card-box-shadow"?: string;
-  /** The gap between content sections in the card. */
-  "--card-content-gap"?: string;
-  /** The font size of the card heading. */
-  "--card-heading-size"?: string;
-  /** The font weight of the card heading. */
-  "--card-heading-weight"?: string;
-  /** The padding of the card. */
-  "--card-padding"?: string;
-  /** The font size of the card subheading. */
-  "--card-subheading-size"?: string;
-  /** Controls the horizontal padding of the card body. */
-  "--card-body-padding-x"?: string;
-  /** Controls the vertical padding of the card body. */
-  "--card-body-padding-y"?: string;
-  /** Sets the border color for the card. */
-  "--card-border-color"?: string;
-  /** Sets the border width for the card. */
-  "--card-border-size"?: string;
-  /** Sets the border style for the card. */
-  "--card-border-style"?: string;
-  /** Sets the foreground color (text color) for the card. */
-  "--card-fg-color"?: string;
-  /** Controls the horizontal padding of the card footer. */
-  "--card-footer-padding-x"?: string;
-  /** Controls the vertical padding of the card footer. */
-  "--card-footer-padding-y"?: string;
-  /** Controls the gap between the heading and subheading. */
-  "--card-heading-gap"?: string;
-  /** Controls the horizontal padding of the card heading. */
-  "--card-heading-padding-x"?: string;
-  /** Controls the vertical padding of the card heading. */
-  "--card-heading-padding-y"?: string;
-  /** Controls the font weight of the subheading. */
-  "--card-subheading-weight"?: string;
   /** The border radius of the carousel item. */
   "--carousel-item-border-radius"?: string;
   /** The box shadow of the carousel item. * */
@@ -14410,72 +14260,50 @@ export type CustomCssProperties = {
   "--thumbnail-border-radius"?: string;
   /** The background color of the active letter/number token and large pip. * */
   "--token-active-background"?: string;
-  /** The height of the carousel. */
-  "--carousel-height"?: string;
-  /** The gap between items in the navigation bar. */
-  "--carousel-nav-gap"?: string;
-  /** The background color of the navigation bar in overlay mode. */
-  "--carousel-nav-background"?: string;
-  /** The font size of the carousel heading. */
-  "--carousel-heading-font-size"?: string;
-  /** The font size of the carousel description. */
-  "--carousel-description-font-size"?: string;
-  /** The border radius of the chevron buttons. */
-  "--chevron-border-radius"?: string;
-  /** The horizontal padding of the chevron buttons. */
-  "--chevron-padding-x"?: string;
-  /** The vertical padding of the chevron buttons. */
-  "--chevron-padding-y"?: string;
-  /** The background color when checked and active. */
-  "--checkbox-active-bg-color-checked"?: string;
-  /** The border color when checked and active. */
-  "--checkbox-active-border-color-checked"?: string;
-  /** The border color when unchecked and active. */
-  "--checkbox-active-border-color-unchecked"?: string;
-  /** The foreground color when active. */
-  "--checkbox-active-fg-color"?: string;
-  /** The background color of the checkbox. */
-  "--checkbox-bg-color"?: string;
-  /** The background color when checked. */
-  "--checkbox-bg-color-checked"?: string;
-  /** The border color when checked. */
-  "--checkbox-border-color-checked"?: string;
-  /** The border radius of the checkbox. */
-  "--checkbox-border-radius"?: string;
-  /** The border color when disabled. */
-  "--checkbox-disabled-border-color"?: string;
-  /** The foreground color when disabled. */
-  "--checkbox-disabled-fg-color"?: string;
-  /** The foreground color of the checkbox. */
-  "--checkbox-fg-color"?: string;
-  /** The foreground color when checked. */
-  "--checkbox-fg-color-checked"?: string;
-  /** The background color when checked and hovered. */
-  "--checkbox-hover-bg-color-checked"?: string;
-  /** The border color when checked and hovered. */
-  "--checkbox-hover-border-color-checked"?: string;
-  /** The border color when unchecked and hovered. */
-  "--checkbox-hover-border-color-unchecked"?: string;
-  /** The foreground color when hovered. */
-  "--checkbox-hover-fg-color"?: string;
-  /** The size of the checkbox icon. */
-  "--checkbox-icon-size"?: string;
-  /** The size of the checkbox control. */
-  "--checkbox-size"?: string;
-  /** Background color when unchecked and active. */
-  "--checkbox-active-bg-color-unchecked"?: string;
-  /** Border color of checkbox when active. */
-  "--checkbox-active-border-color"?: string;
-  /** The background color of the checkbox when unchecked. */
-  "--checkbox-bg-color-unchecked"?: string;
-  /** Background color of checkbox when checked and disabled. */
-  "--checkbox-disabled-bg-color-checked"?: string;
-  /** Background color of checkbox when unchecked and disabled. */
-  "--checkbox-disabled-bg-color-unchecked"?: string;
-  /** Background color when unchecked and hovered over. */
-  "--checkbox-hover-bg-color-unchecked"?: string;
-  /** Border color of checkbox while being hovered over. */
-  "--checkbox-hover-border-color"?: string;
+  /** Height of the option (default: 32px) */
+  "--combobox-option-height"?: string;
+  /** Background color on hover */
+  "--combobox-option-hover-bg"?: string;
+  /** The border style of the divider (overrides --divider-border). */
+  "--fui-divider-border"?: string;
+  /** The border style of the divider. */
+  "--divider-border"?: string;
+  /** The padding of the divider. */
+  "--divider-padding"?: string;
+  /** The gap between the divider line and text content. */
+  "--divider-text-gap"?: string;
+  /** The offset of the text content from center. */
+  "--divider-text-offset"?: string;
+  /** The padding of the divider in the direction of the inset. */
+  "--divider-inset"?: string;
+  /** The minimum height of the divider when it is vertical. */
+  "--divider-vertical-min-height"?: string;
+  /** The gap between the feedback buttons. */
+  "--feedback-buttons-gap"?: string;
+  /** Size of icons. */
+  "--feedback-buttons-icon-size"?: string;
+  /** The width of the border bottom when the input is focused. */
+  "--input-focus-border-bottom-width"?: string;
+  /** The border radius of the bottom corners of the input. */
+  "--input-border-bottom-radius"?: string;
+  /** The background color of the progress track and thumb when the input is active and the input type is `range`. */
+  "--input-range-active-bg-color"?: string;
+  /** The foreground color of the progress track and thumb when the input is active and the input type is `range`. */
+  "--input-range-active-fg-color"?: string;
+  /** The background color of the progress track and thumb when the input is disabled and the input type is `range`. */
+  "--input-range-disabled-bg-color"?: string;
+  /** The foreground color of the progress track and thumb when the input is disabled and the input type is `range`. */
+  "--input-range-disabled-fg-color"?: string;
+  /** The background color of the progress track and thumb when the input is hovered and the input type is `range`. */
+  "--input-range-hover-bg-color"?: string;
+  /** The foreground color of the progress track and thumb when the input is hovered and the input type is `range`. */
+  "--input-range-hover-fg-color"?: string;
+  /** The color of the slider's track that represents the selected range. */
+  "--input-range-progress-color"?: string;
+  /** The color of the slider's thumb. */
+  "--input-range-thumb-color"?: string;
+  /** The color of the slider's track. */
+  "--input-range-track-color"?: string;
   /** Determines the border of the control. */
   "--default-border"?: string;
   /** Determines the background color for the control. */
@@ -14536,208 +14364,6 @@ export type CustomCssProperties = {
   "--form-control-range-track-margin-top"?: string;
   /** Determines track size when the input type is range. */
   "--form-control-range-track-size"?: string;
-  /** Height of the option (default: 32px) */
-  "--combobox-option-height"?: string;
-  /** Background color on hover */
-  "--combobox-option-hover-bg"?: string;
-  /** Maximum height of the dropdown listbox (default: 300px) */
-  "--combobox-listbox-max-height"?: string;
-  /** Background color of the listbox */
-  "--combobox-listbox-bg-color"?: string;
-  /** Border color of the listbox */
-  "--combobox-listbox-border-color"?: string;
-  /** Padding of each option */
-  "--combobox-option-padding"?: string;
-  /** Background color of selected option */
-  "--combobox-option-selected-bg"?: string;
-  /** Background color of highlighted option (keyboard navigation) */
-  "--combobox-option-highlighted-bg"?: string;
-  /** Text color of options */
-  "--combobox-option-fg-color"?: string;
-  /** Text color of selected options */
-  "--combobox-option-selected-fg-color"?: string;
-  /** The backdrop overlay color. */
-  "--dialog-backdrop-color"?: string;
-  /** The background color of the dialog. */
-  "--dialog-bg-color"?: string;
-  /** The border color of the dialog. */
-  "--dialog-border-color"?: string;
-  /** The border radius of the dialog. */
-  "--dialog-border-radius"?: string;
-  /** The close button background color when active. */
-  "--dialog-close-button-active-bg-color"?: string;
-  /** The close button foreground color when active. */
-  "--dialog-close-button-active-fg-color"?: string;
-  /** The close button background color. */
-  "--dialog-close-button-bg-color"?: string;
-  /** The close button border color. */
-  "--dialog-close-button-border-color"?: string;
-  /** The close button border radius. */
-  "--dialog-close-button-border-radius"?: string;
-  /** The close button foreground color. */
-  "--dialog-close-button-fg-color"?: string;
-  /** The close button background color when focused. */
-  "--dialog-close-button-focus-bg-color"?: string;
-  /** The close button foreground color when focused. */
-  "--dialog-close-button-focus-fg-color"?: string;
-  /** The close button background color when hovered. */
-  "--dialog-close-button-hover-bg-color"?: string;
-  /** The close button foreground color when hovered. */
-  "--dialog-close-button-hover-fg-color"?: string;
-  /** The foreground color of the dialog. */
-  "--dialog-fg-color"?: string;
-  /** The maximum width of the dialog. */
-  "--dialog-max-width"?: string;
-  /** The horizontal padding of the dialog. */
-  "--dialog-padding-x"?: string;
-  /** The vertical padding of the dialog. */
-  "--dialog-padding-y"?: string;
-  /** The box shadow of the dialog. */
-  "--dialog-shadow"?: string;
-  /** The current size of the dialog. */
-  "--dialog-size"?: string;
-  /** The size of the dialog when the `size` is full. */
-  "--dialog-size-full"?: string;
-  /** The size of the dialog when the `size` is large. */
-  "--dialog-size-large"?: string;
-  /** The size of the dialog when the `size` is medium. */
-  "--dialog-size-medium"?: string;
-  /** The size of the dialog when the `size` is small. */
-  "--dialog-size-small"?: string;
-  /** The transition applied to the dialog. */
-  "--dialog-transition"?: string;
-  /** border width of the dialog element. */
-  "--dialog-border-width"?: string;
-  /** determines close button active border color. */
-  "--dialog-close-button-active-border-color"?: string;
-  /** determines close button border width. */
-  "--dialog-close-button-border-width"?: string;
-  /** determines close button focus border color. */
-  "--dialog-close-button-focus-border-color"?: string;
-  /** determines close button hover border color. */
-  "--dialog-close-button-hover-border-color"?: string;
-  /** determines close X button padding. */
-  "--dialog-close-button-padding"?: string;
-  /** determines gap between buttons in the footer slot. */
-  "--dialog-footer-button-gap"?: string;
-  /** determines gap between dialog header items. */
-  "--dialog-header-toolbar-gap"?: string;
-  /** determines dialog's top margin when it has a header or footer. */
-  "--dialog-margin-top"?: string;
-  /** determines dialog's max height. */
-  "--dialog-max-height"?: string;
-  /** determines gap between buttons in the actions slot. */
-  "--dialog-toolbar-button-gap"?: string;
-  /** determines dialog's transform when position is set. */
-  "--dialog-position-transition"?: string;
-  /** controls the space between the trigger and the expandable content. */
-  "--disclosure-gap"?: string;
-  /** controls the border styles of expanded region. */
-  "--disclosure-content-border"?: string;
-  /** controls the border styles of expanded region. */
-  "--disclosure-content-border-radius"?: string;
-  /** controls the background color of the expanded region. */
-  "--disclosure-bg-color"?: string;
-  /** controls the text color of the expanded region. */
-  "--disclosure-fg-color"?: string;
-  /** controls the height of the collapsed region when it's closed (default is 0). */
-  "--disclosure-closed-max-height"?: string;
-  /** controls the height of the collapsed region when it's opened. */
-  "--disclosure-opened-max-height"?: string;
-  /** Transition for the content when opening. */
-  "--disclosure-open-transition"?: string;
-  /** Transition for the content when closing, */
-  "--disclosure-close-transition"?: string;
-  /** The border style of the divider (overrides --divider-border). */
-  "--fui-divider-border"?: string;
-  /** The border style of the divider. */
-  "--divider-border"?: string;
-  /** The padding of the divider. */
-  "--divider-padding"?: string;
-  /** The gap between the divider line and text content. */
-  "--divider-text-gap"?: string;
-  /** The offset of the text content from center. */
-  "--divider-text-offset"?: string;
-  /** The padding of the divider in the direction of the inset. */
-  "--divider-inset"?: string;
-  /** The minimum height of the divider when it is vertical. */
-  "--divider-vertical-min-height"?: string;
-  /** The flex direction of the dialog header. */
-  "--drawer-dialog-header-flex-direction"?: string;
-  /** The padding on the x-axis of the drawer. */
-  "--drawer-padding-x"?: string;
-  /** The padding on the y-axis of the drawer. */
-  "--drawer-padding-y"?: string;
-  /** The background color of the drawer. */
-  "--drawer-bg-color"?: string;
-  /** The foreground color of the drawer. */
-  "--drawer-fg-color"?: string;
-  /** The font size of the drawer body. */
-  "--drawer-body-font-size"?: string;
-  /** The font weight of the drawer body. */
-  "--drawer-body-font-weight"?: string;
-  /** The height of the drawer body. */
-  "--drawer-body-height"?: string;
-  /** The line height of the drawer body. */
-  "--drawer-body-line-height"?: string;
-  /** The font size of the drawer header. */
-  "--drawer-header-font-size"?: string;
-  /** The font weight of the drawer header. */
-  "--drawer-header-font-weight"?: string;
-  /** The line height of the drawer header. */
-  "--drawer-header-line-height"?: string;
-  /** Spacing between drawer header and body. */
-  "--drawer-body-spacing-top"?: string;
-  /** The height of the dialog toolbar. */
-  "--drawer-dialog-toolbar-height"?: string;
-  /** The margin on the inline axis of the push pane body. */
-  "--drawer-push-pane-body-margin-inline"?: string;
-  /** The display of the push pane close button. */
-  "--drawer-push-pane-closed-button"?: string;
-  /** The backdrop color of the dialog. */
-  "--drawer-dialog-backdrop-color"?: string;
-  /** The gap between the feedback buttons. */
-  "--feedback-buttons-gap"?: string;
-  /** Size of icons. */
-  "--feedback-buttons-icon-size"?: string;
-  /** The width of the border bottom when the input is focused. */
-  "--input-focus-border-bottom-width"?: string;
-  /** The border radius of the bottom corners of the input. */
-  "--input-border-bottom-radius"?: string;
-  /** The background color of the progress track and thumb when the input is active and the input type is `range`. */
-  "--input-range-active-bg-color"?: string;
-  /** The foreground color of the progress track and thumb when the input is active and the input type is `range`. */
-  "--input-range-active-fg-color"?: string;
-  /** The background color of the progress track and thumb when the input is disabled and the input type is `range`. */
-  "--input-range-disabled-bg-color"?: string;
-  /** The foreground color of the progress track and thumb when the input is disabled and the input type is `range`. */
-  "--input-range-disabled-fg-color"?: string;
-  /** The background color of the progress track and thumb when the input is hovered and the input type is `range`. */
-  "--input-range-hover-bg-color"?: string;
-  /** The foreground color of the progress track and thumb when the input is hovered and the input type is `range`. */
-  "--input-range-hover-fg-color"?: string;
-  /** The color of the slider's track that represents the selected range. */
-  "--input-range-progress-color"?: string;
-  /** The color of the slider's thumb. */
-  "--input-range-thumb-color"?: string;
-  /** The color of the slider's track. */
-  "--input-range-track-color"?: string;
-  /** The horizontal padding of the menu group heading. */
-  "--menu-group-heading-padding-x"?: string;
-  /** The vertical padding of the menu group heading. */
-  "--menu-group-heading-padding-y"?: string;
-  /** The font size of the menu group heading. */
-  "--menu-group-heading-size"?: string;
-  /** The font weight of the menu group heading. */
-  "--menu-group-heading-weight"?: string;
-  /** The line height of the menu group heading. */
-  "--menu-group-heading-line-height"?: string;
-  /** The margin of the menu group heading. */
-  "--menu-group-heading-margin"?: string;
-  /** The horizontal padding of the menu group base. */
-  "--menu-group-base-padding-x"?: string;
-  /** The vertical padding of the menu group base. */
-  "--menu-group-base-padding-y"?: string;
   /** The background color when active. */
   "--menu-item-active-bg-color"?: string;
   /** The foreground color when active. */
@@ -14822,126 +14448,6 @@ export type CustomCssProperties = {
   "--menu-width"?: string;
   /** The z-index of the menu. */
   "--menu-z-index"?: string;
-  /** The gap between the message bar actions. */
-  "--message-bar-actions-gap"?: string;
-  /** The background color of the message bar. */
-  "--message-bar-bg-color"?: string;
-  /** The border of the message bar. */
-  "--message-bar-border"?: string;
-  /** The background color of the message bar button. */
-  "--message-bar-button-bg-color"?: string;
-  /** The background color of the message bar button on hover. */
-  "--message-bar-button-hover-bg-color"?: string;
-  /** The background color of the message bar button when active. */
-  "--message-bar-button-active-bg-color"?: string;
-  /** The border of the message bar button. */
-  "--message-bar-button-border"?: string;
-  /** The font size of the message bar button. */
-  "--message-bar-button-font-size"?: string;
-  /** The padding of the message bar button. */
-  "--message-bar-button-padding"?: string;
-  /** The foreground color of the message bar. */
-  "--message-bar-fg-color"?: string;
-  /** The font size of the message bar. */
-  "--message-bar-font-size"?: string;
-  /** The font weight of the message bar. */
-  "--message-bar-font-weight"?: string;
-  /** The font size of the message bar heading. */
-  "--message-bar-heading-font-size"?: string;
-  /** The font weight of the message bar heading. */
-  "--message-bar-heading-font-weight"?: string;
-  /** The foreground color of the message bar icon. */
-  "--message-bar-icon-fg-color"?: string;
-  /** The margin of the message bar icon. */
-  "--message-bar-icon-margin"?: string;
-  /** The size of the message bar icon. */
-  "--message-bar-icon-size"?: string;
-  /** The margin of the message bar message. */
-  "--message-bar-message-margin"?: string;
-  /** The padding of the message bar. */
-  "--message-bar-padding"?: string;
-  /** The transition of the message bar. */
-  "--message-bar-transition"?: string;
-  /** The minimum height of the message bar. */
-  "--message-bar-min-height"?: string;
-  /** The border radius of the message bar. */
-  "--message-bar-border-radius"?: string;
-  /** The start of the y translation of the message bar. */
-  "--message-bar-translate-y-start"?: string;
-  /** The end of the y translation of the message bar. */
-  "--message-bar-translate-y-end"?: string;
-  /** The gap between the actions buttons. */
-  "--alert-actions-gap"?: string;
-  /** The background color of the alert container. */
-  "--alert-bg-color"?: string;
-  /** The border of the alert container. */
-  "--alert-border"?: string;
-  /** The background color of the dismiss button. */
-  "--alert-button-bg-color"?: string;
-  /** The border of the dismiss button. */
-  "--alert-button-border"?: string;
-  /** The font size of the dismiss button. */
-  "--alert-button-font-size"?: string;
-  /** The padding of the dismiss button. */
-  "--alert-button-padding"?: string;
-  /** The foreground color of the alert container. */
-  "--alert-fg-color"?: string;
-  /** The font size of the alert. */
-  "--alert-font-size"?: string;
-  /** The font weight of the alert. */
-  "--alert-font-weight"?: string;
-  /** The font size of the heading. */
-  "--alert-heading-font-size"?: string;
-  /** The font weight of the heading. */
-  "--alert-heading-font-weight"?: string;
-  /** The foreground color of the icon. */
-  "--alert-icon-fg-color"?: string;
-  /** The margin of the icon. */
-  "--alert-icon-margin"?: string;
-  /** The size of the icon. */
-  "--alert-icon-size"?: string;
-  /** The margin of the alert's message container. */
-  "--alert-message-margin"?: string;
-  /** The padding of the alert container. */
-  "--alert-padding"?: string;
-  /** The transition of the alert. */
-  "--alert-transition"?: string;
-  /** The color of the nav heading. */
-  "--nav-heading-color"?: string;
-  /** The font size of the nav heading. */
-  "--nav-heading-font-size"?: string;
-  /** The font weight of the nav heading. */
-  "--nav-heading-font-weight"?: string;
-  /** The line height of the nav heading. */
-  "--nav-heading-line-height"?: string;
-  /** The width of the nav item. */
-  "--nav-item-width"?: string;
-  /** The height of the nav item. */
-  "--nav-item-height"?: string;
-  /** The color of the active indicator of the nav item. */
-  "--nav-item-indicator-color"?: string;
-  /** The transition of the nav item indicator. */
-  "--nav-item-indicator-transition"?: string;
-  /** The transition of the nav item. */
-  "--nav-item-transition"?: string;
-  /** The background color of the nav item. */
-  "--nav-item-bg-color"?: string;
-  /** The foreground color of the nav item. */
-  "--nav-item-fg-color"?: string;
-  /** The background color of the nav item when hovered. */
-  "--nav-item-hover-bg-color"?: string;
-  /** The foreground color of the nav item when hovered. */
-  "--nav-item-hover-fg-color"?: string;
-  /** The background color of the nav item when active. */
-  "--nav-item-active-bg-color"?: string;
-  /** The foreground color of the nav item when active. */
-  "--nav-item-active-fg-color"?: string;
-  /** The size of the icon of the nav item. */
-  "--nav-item-icon-size"?: string;
-  /** The horizontal spacing between the persona image and the text. */
-  "--persona-image-spacing-x"?: string;
-  /** The vertical spacing between the persona image and the text. */
-  "--persona-image-spacing-y"?: string;
   /** Size of the arrow. */
   "--pop-over-arrow-size"?: string;
   /** Border radius of dialog. */
@@ -15068,8 +14574,6 @@ export type CustomCssProperties = {
   "--push-pane-padding-x"?: string;
   /** sets inline padding for pane component. */
   "--push-pane-padding-y"?: string;
-  /** The gap between radio buttons in the group. */
-  "--radio-group-radio-gap"?: string;
   /** The border color when checked and active. */
   "--radio-active-border-color-checked"?: string;
   /** The border color when unchecked and active. */
@@ -15106,20 +14610,6 @@ export type CustomCssProperties = {
   "--radio-label-unchecked-hover-fg-color"?: string;
   /** The background color of the radio control when active. */
   "--radio-active-bg-color"?: string;
-  /** sets the color for placeholder text. */
-  "--select-placeholder-fg-color"?: string;
-  /** Determines the chevron size. */
-  "--select-icon-size"?: string;
-  /** Determines the background color of the options. */
-  "--select-option-bg-color"?: string;
-  /** Determines the foreground color of the options. */
-  "--select-option-fg-color"?: string;
-  /** The background color of the side nav component. */
-  "--side-nav-bg-color"?: string;
-  /** The foreground color of the side nav component. */
-  "--side-nav-fg-color"?: string;
-  /** The padding of the side nav component. */
-  "--side-nav-padding"?: string;
   /** The background color of the skeleton. */
   "--skeleton-bg-color"?: string;
   /** The color of the skeleton sheen effect. */
@@ -15134,12 +14624,6 @@ export type CustomCssProperties = {
   "--skeleton-min-height"?: string;
   /** the width of the skeleton. */
   "--skeleton-width"?: string;
-  /** The thickness of the slider's ticks. */
-  "--slider-ticks-thickness"?: string;
-  /** The outline of the slider's thumb. */
-  "--slider-thumb-outline"?: string;
-  /** Slider height in vertical orientation. */
-  "--vertical-slider-height"?: string;
   /** The gap between the spinner and its label. */
   "--spinner-gap"?: string;
   /** The animation for the spinner image. */
@@ -15166,6 +14650,588 @@ export type CustomCssProperties = {
   "--spinner-track-width"?: string;
   /** Line height of the label text. */
   "--spinner-label-line-height"?: string;
+  /** The border color of the tooltip arrow. */
+  "--tooltip-arrow-border-color"?: string;
+  /** The size of the tooltip arrow. */
+  "--tooltip-arrow-size"?: string;
+  /** The background color of the tooltip. */
+  "--tooltip-bg-color"?: string;
+  /** The border color of the tooltip. */
+  "--tooltip-border-color"?: string;
+  /** The border radius of the tooltip. */
+  "--tooltip-border-radius"?: string;
+  /** The drop shadow of the tooltip. */
+  "--tooltip-drop-shadow"?: string;
+  /** The foreground color of the tooltip. */
+  "--tooltip-fg-color"?: string;
+  /** The delay before the tooltip hides. */
+  "--tooltip-hide-delay"?: string;
+  /** The maximum width of the tooltip. */
+  "--tooltip-max-width"?: string;
+  /** The padding of the tooltip. */
+  "--tooltip-padding"?: string;
+  /** The horizontal padding of the tooltip. */
+  "--tooltip-padding-x"?: string;
+  /** The vertical padding of the tooltip. */
+  "--tooltip-padding-y"?: string;
+  /** The delay before the tooltip shows. */
+  "--tooltip-show-delay"?: string;
+  /** The transition for showing the tooltip. */
+  "--tooltip-transition-in"?: string;
+  /** The transition for hiding the tooltip. */
+  "--tooltip-transition-out"?: string;
+  /** The border style of the tooltip */
+  "--tooltip-border-style"?: string;
+  /** The border width of the tooltip */
+  "--tooltip-border-width"?: string;
+  /** The box shadow of the tooltip */
+  "--tooltip-box-shadow"?: string;
+  /** The transition effect when opening the tooltip */
+  "--tooltip-show-transition"?: string;
+  /** Minimum height of a tree item row. */
+  "--tree-item-height"?: string;
+  /** Inline (left/right) padding for a tree item. */
+  "--tree-item-padding-inline"?: string;
+  /** Block (top/bottom) padding for a tree item. */
+  "--tree-item-padding-block"?: string;
+  /** Border radius of the tree item container. */
+  "--tree-item-border-radius"?: string;
+  /** Gap between parts of the item (chevron, icon, text, after/end). */
+  "--tree-item-content-gap"?: string;
+  /** Color of the chevron icon. */
+  "--tree-item-chevron-color"?: string;
+  /** Shorthand font for the primary text (weight, size, family). */
+  "--tree-item-text-font"?: string;
+  /** Color of the primary text. */
+  "--tree-item-text-color"?: string;
+  /** Shorthand font for secondary text (weight, size, family). */
+  "--tree-item-secondary-font"?: string;
+  /** Color of the secondary text. */
+  "--tree-item-secondary-color"?: string;
+  /** Shorthand font for tertiary text (persona layout) (weight, size, family). */
+  "--tree-item-tertiary-font"?: string;
+  /** Color of the tertiary text (persona layout). */
+  "--tree-item-tertiary-color"?: string;
+  /** The nesting level of the item (automatically set). */
+  "--tree-item-level"?: string;
+  /** Height for persona layout with subtext (automatically referenced). */
+  "--tree-item-persona-subtext-height"?: string;
+  /** The foreground color when the accordion item is disabled. */
+  "--accordion-item-disabled-fg-color"?: string;
+  /** The foreground color of the accordion item. */
+  "--accordion-item-fg-color"?: string;
+  /** The border color when the accordion item is focused. */
+  "--accordion-item-focus-border-color"?: string;
+  /** The transform applied to the expand/collapse icon. */
+  "--accordion-item-icon-down-start-transform"?: string;
+  /** Sets border width. */
+  "--accordion-item-border-width"?: string;
+  /** Sets focus width. */
+  "--accordion-item-focus-width"?: string;
+  /** Sets font size. */
+  "--accordion-item-font-size"?: string;
+  /** Sets font weight. */
+  "--accordion-item-font-weight"?: string;
+  /** Sets the line height of accordion-item. */
+  "--accordion-item-line-height"?: string;
+  /** Sets vertical padding. */
+  "--accordion-item-padding-y"?: string;
+  /** Sets horizontal padding. */
+  "--accordion-item-padding-x"?: string;
+  /** Sets background color. */
+  "--accordion-item-bg-color"?: string;
+  /** Sets border color. */
+  "--accordion-item-border-color"?: string;
+  /** Sets background color of accordion-item when disabled. */
+  "--accordion-item-disabled-bg-color"?: string;
+  /** Sets border color of accordion-item when disabled. */
+  "--accordion-item-disabled-border-color"?: string;
+  /** Sets background color of accordion-item when hovered. */
+  "--accordion-item-hover-bg-color"?: string;
+  /** Sets border color of accordion-item when hovered. */
+  "--accordion-item-hover-border-color"?: string;
+  /** Sets foreground color of accordion-item when hovered. */
+  "--accordion-item-hover-fg-color"?: string;
+  /** Sets background color of accordion-item when focused. */
+  "--accordion-item-focus-bg-color"?: string;
+  /** Sets foreground color of accordion-item when focused. */
+  "--accordion-item-focus-fg-color"?: string;
+  /** Sets background color of accordion-item when active. */
+  "--accordion-item-active-bg-color"?: string;
+  /** Sets border color of accordion-item when active. */
+  "--accordion-item-active-border-color"?: string;
+  /** Sets foreground color of accordion-item when active. */
+  "--accordion-item-active-fg-color"?: string;
+  /** Transition for the icon when opening an accordion item */
+  "--accordion-item-indicator-open-transition"?: string;
+  /** Transition for the icon when closing an accordion item */
+  "--accordion-item-indicator-close-transition"?: string;
+  /** Transition for the content when opening an accordion item */
+  "--accordion-item-open-transition"?: string;
+  /** Transition for the content when closing an accordion item */
+  "--accordion-item-close-transition"?: string;
+  /** Sets the transform for the orientation of the icon when collapsed. */
+  "--accordion-item-icon-collapsed-transform"?: string;
+  /** Sets the transform for the orientation of the icon when expanded. */
+  "--accordion-item-icon-expanded-transform"?: string;
+  /** The bottom border color of the accordion item. */
+  "--accordion-item-bottom-border-color"?: string;
+  /** The duration of the accordion item animation. */
+  "--accordion-item-animation-duration"?: string;
+  /** The timing function of the accordion item animation. */
+  "--accordion-item-animation-timing-function"?: string;
+  /** The transition for the icon when the state changes. */
+  "--accordion-item-icon-transition"?: string;
+  /** The starting transform for the down icon when the icon position is 'end'. */
+  "--accordion-item-icon-down-end-transform"?: string;
+  /** Sets the border top color of the accordion. */
+  "--accordion-top-border-color"?: string;
+  /** Determines the avatar font size. */
+  "--avatar-font-size"?: string;
+  /** The color used for the active state indicator. */
+  "--avatar-active-color"?: string;
+  /** The color of the active ring around the avatar. */
+  "--avatar-active-ring-color"?: string;
+  /** The background color of the status indicator. */
+  "--avatar-indicator-background-color"?: string;
+  /** The border width of the status indicator. */
+  "--avatar-indicator-border-width"?: string;
+  /** The border color of the status indicator. */
+  "--avatar-indicator-border-color"?: string;
+  /** The border radius of the status indicator. */
+  "--avatar-indicator-border-radius"?: string;
+  /** determine the background color. */
+  "--avatar-bg-color"?: string;
+  /** determine the avatar size. */
+  "--avatar-size"?: string;
+  /** determine a round or square shape of the avatar. */
+  "--avatar-border-radius"?: string;
+  /** determine the background color of the status indicator. */
+  "--avatar-indicator-bg-color"?: string;
+  /** determine the color of the status indicator. */
+  "--avatar-indicator-color"?: string;
+  /** determine the size of the status indicator. */
+  "--avatar-indicator-size"?: string;
+  /** determine the padding of the status indicator. */
+  "--avatar-indicator-padding"?: string;
+  /** Sets the gap between items in the overflow container. */
+  "--overflow-item-gap"?: string;
+  /** Sets the display property of the collapsing container. */
+  "--overflow-collapsing-container-display"?: string;
+  /** The color of dividers between buttons in the group. */
+  "--button-group-divider-color"?: string;
+  /** Sets the divider height when the button is in a button group, defaults to 100% for horizontal button groups, 1px for vertical groups. */
+  "--button-group-divider-height"?: string;
+  /** Sets the divider width when the button is in a button group, defaults to 100% for vertical button groups, 1px for horizontal groups. */
+  "--button-group-divider-width"?: string;
+  /** Sets the gap between each button. */
+  "--button-group-gap"?: string;
+  /** The background color of the card. */
+  "--card-bg-color"?: string;
+  /** The border radius of the card. */
+  "--card-border-radius"?: string;
+  /** The box shadow of the card. */
+  "--card-box-shadow"?: string;
+  /** The gap between content sections in the card. */
+  "--card-content-gap"?: string;
+  /** The font size of the card heading. */
+  "--card-heading-size"?: string;
+  /** The font weight of the card heading. */
+  "--card-heading-weight"?: string;
+  /** The padding of the card. */
+  "--card-padding"?: string;
+  /** The font size of the card subheading. */
+  "--card-subheading-size"?: string;
+  /** Controls the horizontal padding of the card body. */
+  "--card-body-padding-x"?: string;
+  /** Controls the vertical padding of the card body. */
+  "--card-body-padding-y"?: string;
+  /** Sets the border color for the card. */
+  "--card-border-color"?: string;
+  /** Sets the border width for the card. */
+  "--card-border-size"?: string;
+  /** Sets the border style for the card. */
+  "--card-border-style"?: string;
+  /** Sets the foreground color (text color) for the card. */
+  "--card-fg-color"?: string;
+  /** Controls the horizontal padding of the card footer. */
+  "--card-footer-padding-x"?: string;
+  /** Controls the vertical padding of the card footer. */
+  "--card-footer-padding-y"?: string;
+  /** Controls the gap between the heading and subheading. */
+  "--card-heading-gap"?: string;
+  /** Controls the horizontal padding of the card heading. */
+  "--card-heading-padding-x"?: string;
+  /** Controls the vertical padding of the card heading. */
+  "--card-heading-padding-y"?: string;
+  /** Controls the font weight of the subheading. */
+  "--card-subheading-weight"?: string;
+  /** The height of the carousel. */
+  "--carousel-height"?: string;
+  /** The gap between items in the navigation bar. */
+  "--carousel-nav-gap"?: string;
+  /** The background color of the navigation bar in overlay mode. */
+  "--carousel-nav-background"?: string;
+  /** The font size of the carousel heading. */
+  "--carousel-heading-font-size"?: string;
+  /** The font size of the carousel description. */
+  "--carousel-description-font-size"?: string;
+  /** The border radius of the chevron buttons. */
+  "--chevron-border-radius"?: string;
+  /** The horizontal padding of the chevron buttons. */
+  "--chevron-padding-x"?: string;
+  /** The vertical padding of the chevron buttons. */
+  "--chevron-padding-y"?: string;
+  /** The background color when checked and active. */
+  "--checkbox-active-bg-color-checked"?: string;
+  /** The border color when checked and active. */
+  "--checkbox-active-border-color-checked"?: string;
+  /** The border color when unchecked and active. */
+  "--checkbox-active-border-color-unchecked"?: string;
+  /** The foreground color when active. */
+  "--checkbox-active-fg-color"?: string;
+  /** The background color of the checkbox. */
+  "--checkbox-bg-color"?: string;
+  /** The background color when checked. */
+  "--checkbox-bg-color-checked"?: string;
+  /** The border color when checked. */
+  "--checkbox-border-color-checked"?: string;
+  /** The border radius of the checkbox. */
+  "--checkbox-border-radius"?: string;
+  /** The border color when disabled. */
+  "--checkbox-disabled-border-color"?: string;
+  /** The foreground color when disabled. */
+  "--checkbox-disabled-fg-color"?: string;
+  /** The foreground color of the checkbox. */
+  "--checkbox-fg-color"?: string;
+  /** The foreground color when checked. */
+  "--checkbox-fg-color-checked"?: string;
+  /** The background color when checked and hovered. */
+  "--checkbox-hover-bg-color-checked"?: string;
+  /** The border color when checked and hovered. */
+  "--checkbox-hover-border-color-checked"?: string;
+  /** The border color when unchecked and hovered. */
+  "--checkbox-hover-border-color-unchecked"?: string;
+  /** The foreground color when hovered. */
+  "--checkbox-hover-fg-color"?: string;
+  /** The size of the checkbox icon. */
+  "--checkbox-icon-size"?: string;
+  /** The size of the checkbox control. */
+  "--checkbox-size"?: string;
+  /** Background color when unchecked and active. */
+  "--checkbox-active-bg-color-unchecked"?: string;
+  /** Border color of checkbox when active. */
+  "--checkbox-active-border-color"?: string;
+  /** The background color of the checkbox when unchecked. */
+  "--checkbox-bg-color-unchecked"?: string;
+  /** Background color of checkbox when checked and disabled. */
+  "--checkbox-disabled-bg-color-checked"?: string;
+  /** Background color of checkbox when unchecked and disabled. */
+  "--checkbox-disabled-bg-color-unchecked"?: string;
+  /** Background color when unchecked and hovered over. */
+  "--checkbox-hover-bg-color-unchecked"?: string;
+  /** Border color of checkbox while being hovered over. */
+  "--checkbox-hover-border-color"?: string;
+  /** Maximum height of the dropdown listbox (default: 300px) */
+  "--combobox-listbox-max-height"?: string;
+  /** Background color of the listbox */
+  "--combobox-listbox-bg-color"?: string;
+  /** Border color of the listbox */
+  "--combobox-listbox-border-color"?: string;
+  /** Padding of each option */
+  "--combobox-option-padding"?: string;
+  /** Background color of selected option */
+  "--combobox-option-selected-bg"?: string;
+  /** Background color of highlighted option (keyboard navigation) */
+  "--combobox-option-highlighted-bg"?: string;
+  /** Text color of options */
+  "--combobox-option-fg-color"?: string;
+  /** Text color of selected options */
+  "--combobox-option-selected-fg-color"?: string;
+  /** The backdrop overlay color. */
+  "--dialog-backdrop-color"?: string;
+  /** The background color of the dialog. */
+  "--dialog-bg-color"?: string;
+  /** The border color of the dialog. */
+  "--dialog-border-color"?: string;
+  /** The border radius of the dialog. */
+  "--dialog-border-radius"?: string;
+  /** The close button background color when active. */
+  "--dialog-close-button-active-bg-color"?: string;
+  /** The close button foreground color when active. */
+  "--dialog-close-button-active-fg-color"?: string;
+  /** The close button background color. */
+  "--dialog-close-button-bg-color"?: string;
+  /** The close button border color. */
+  "--dialog-close-button-border-color"?: string;
+  /** The close button border radius. */
+  "--dialog-close-button-border-radius"?: string;
+  /** The close button foreground color. */
+  "--dialog-close-button-fg-color"?: string;
+  /** The close button background color when focused. */
+  "--dialog-close-button-focus-bg-color"?: string;
+  /** The close button foreground color when focused. */
+  "--dialog-close-button-focus-fg-color"?: string;
+  /** The close button background color when hovered. */
+  "--dialog-close-button-hover-bg-color"?: string;
+  /** The close button foreground color when hovered. */
+  "--dialog-close-button-hover-fg-color"?: string;
+  /** The foreground color of the dialog. */
+  "--dialog-fg-color"?: string;
+  /** The maximum width of the dialog. */
+  "--dialog-max-width"?: string;
+  /** The horizontal padding of the dialog. */
+  "--dialog-padding-x"?: string;
+  /** The vertical padding of the dialog. */
+  "--dialog-padding-y"?: string;
+  /** The box shadow of the dialog. */
+  "--dialog-shadow"?: string;
+  /** The current size of the dialog. */
+  "--dialog-size"?: string;
+  /** The size of the dialog when the `size` is full. */
+  "--dialog-size-full"?: string;
+  /** The size of the dialog when the `size` is large. */
+  "--dialog-size-large"?: string;
+  /** The size of the dialog when the `size` is medium. */
+  "--dialog-size-medium"?: string;
+  /** The size of the dialog when the `size` is small. */
+  "--dialog-size-small"?: string;
+  /** The transition applied to the dialog. */
+  "--dialog-transition"?: string;
+  /** border width of the dialog element. */
+  "--dialog-border-width"?: string;
+  /** determines close button active border color. */
+  "--dialog-close-button-active-border-color"?: string;
+  /** determines close button border width. */
+  "--dialog-close-button-border-width"?: string;
+  /** determines close button focus border color. */
+  "--dialog-close-button-focus-border-color"?: string;
+  /** determines close button hover border color. */
+  "--dialog-close-button-hover-border-color"?: string;
+  /** determines close X button padding. */
+  "--dialog-close-button-padding"?: string;
+  /** determines gap between buttons in the footer slot. */
+  "--dialog-footer-button-gap"?: string;
+  /** determines gap between dialog header items. */
+  "--dialog-header-toolbar-gap"?: string;
+  /** determines dialog's top margin when it has a header or footer. */
+  "--dialog-margin-top"?: string;
+  /** determines dialog's max height. */
+  "--dialog-max-height"?: string;
+  /** determines gap between buttons in the actions slot. */
+  "--dialog-toolbar-button-gap"?: string;
+  /** determines dialog's transform when position is set. */
+  "--dialog-position-transition"?: string;
+  /** controls the space between the trigger and the expandable content. */
+  "--disclosure-gap"?: string;
+  /** controls the border styles of expanded region. */
+  "--disclosure-content-border"?: string;
+  /** controls the border styles of expanded region. */
+  "--disclosure-content-border-radius"?: string;
+  /** controls the background color of the expanded region. */
+  "--disclosure-bg-color"?: string;
+  /** controls the text color of the expanded region. */
+  "--disclosure-fg-color"?: string;
+  /** controls the height of the collapsed region when it's closed (default is 0). */
+  "--disclosure-closed-max-height"?: string;
+  /** controls the height of the collapsed region when it's opened. */
+  "--disclosure-opened-max-height"?: string;
+  /** Transition for the content when opening. */
+  "--disclosure-open-transition"?: string;
+  /** Transition for the content when closing, */
+  "--disclosure-close-transition"?: string;
+  /** The flex direction of the dialog header. */
+  "--drawer-dialog-header-flex-direction"?: string;
+  /** The padding on the x-axis of the drawer. */
+  "--drawer-padding-x"?: string;
+  /** The padding on the y-axis of the drawer. */
+  "--drawer-padding-y"?: string;
+  /** The background color of the drawer. */
+  "--drawer-bg-color"?: string;
+  /** The foreground color of the drawer. */
+  "--drawer-fg-color"?: string;
+  /** The font size of the drawer body. */
+  "--drawer-body-font-size"?: string;
+  /** The font weight of the drawer body. */
+  "--drawer-body-font-weight"?: string;
+  /** The height of the drawer body. */
+  "--drawer-body-height"?: string;
+  /** The line height of the drawer body. */
+  "--drawer-body-line-height"?: string;
+  /** The font size of the drawer header. */
+  "--drawer-header-font-size"?: string;
+  /** The font weight of the drawer header. */
+  "--drawer-header-font-weight"?: string;
+  /** The line height of the drawer header. */
+  "--drawer-header-line-height"?: string;
+  /** Spacing between drawer header and body. */
+  "--drawer-body-spacing-top"?: string;
+  /** The height of the dialog toolbar. */
+  "--drawer-dialog-toolbar-height"?: string;
+  /** The margin on the inline axis of the push pane body. */
+  "--drawer-push-pane-body-margin-inline"?: string;
+  /** The display of the push pane close button. */
+  "--drawer-push-pane-closed-button"?: string;
+  /** The backdrop color of the dialog. */
+  "--drawer-dialog-backdrop-color"?: string;
+  /** The horizontal padding of the menu group heading. */
+  "--menu-group-heading-padding-x"?: string;
+  /** The vertical padding of the menu group heading. */
+  "--menu-group-heading-padding-y"?: string;
+  /** The font size of the menu group heading. */
+  "--menu-group-heading-size"?: string;
+  /** The font weight of the menu group heading. */
+  "--menu-group-heading-weight"?: string;
+  /** The line height of the menu group heading. */
+  "--menu-group-heading-line-height"?: string;
+  /** The margin of the menu group heading. */
+  "--menu-group-heading-margin"?: string;
+  /** The horizontal padding of the menu group base. */
+  "--menu-group-base-padding-x"?: string;
+  /** The vertical padding of the menu group base. */
+  "--menu-group-base-padding-y"?: string;
+  /** The gap between the message bar actions. */
+  "--message-bar-actions-gap"?: string;
+  /** The background color of the message bar. */
+  "--message-bar-bg-color"?: string;
+  /** The border of the message bar. */
+  "--message-bar-border"?: string;
+  /** The background color of the message bar button. */
+  "--message-bar-button-bg-color"?: string;
+  /** The background color of the message bar button on hover. */
+  "--message-bar-button-hover-bg-color"?: string;
+  /** The background color of the message bar button when active. */
+  "--message-bar-button-active-bg-color"?: string;
+  /** The border of the message bar button. */
+  "--message-bar-button-border"?: string;
+  /** The font size of the message bar button. */
+  "--message-bar-button-font-size"?: string;
+  /** The padding of the message bar button. */
+  "--message-bar-button-padding"?: string;
+  /** The foreground color of the message bar. */
+  "--message-bar-fg-color"?: string;
+  /** The font size of the message bar. */
+  "--message-bar-font-size"?: string;
+  /** The font weight of the message bar. */
+  "--message-bar-font-weight"?: string;
+  /** The font size of the message bar heading. */
+  "--message-bar-heading-font-size"?: string;
+  /** The font weight of the message bar heading. */
+  "--message-bar-heading-font-weight"?: string;
+  /** The foreground color of the message bar icon. */
+  "--message-bar-icon-fg-color"?: string;
+  /** The margin of the message bar icon. */
+  "--message-bar-icon-margin"?: string;
+  /** The size of the message bar icon. */
+  "--message-bar-icon-size"?: string;
+  /** The margin of the message bar message. */
+  "--message-bar-message-margin"?: string;
+  /** The padding of the message bar. */
+  "--message-bar-padding"?: string;
+  /** The transition of the message bar. */
+  "--message-bar-transition"?: string;
+  /** The minimum height of the message bar. */
+  "--message-bar-min-height"?: string;
+  /** The border radius of the message bar. */
+  "--message-bar-border-radius"?: string;
+  /** The start of the y translation of the message bar. */
+  "--message-bar-translate-y-start"?: string;
+  /** The end of the y translation of the message bar. */
+  "--message-bar-translate-y-end"?: string;
+  /** The gap between the actions buttons. */
+  "--alert-actions-gap"?: string;
+  /** The background color of the alert container. */
+  "--alert-bg-color"?: string;
+  /** The border of the alert container. */
+  "--alert-border"?: string;
+  /** The background color of the dismiss button. */
+  "--alert-button-bg-color"?: string;
+  /** The border of the dismiss button. */
+  "--alert-button-border"?: string;
+  /** The font size of the dismiss button. */
+  "--alert-button-font-size"?: string;
+  /** The padding of the dismiss button. */
+  "--alert-button-padding"?: string;
+  /** The foreground color of the alert container. */
+  "--alert-fg-color"?: string;
+  /** The font size of the alert. */
+  "--alert-font-size"?: string;
+  /** The font weight of the alert. */
+  "--alert-font-weight"?: string;
+  /** The font size of the heading. */
+  "--alert-heading-font-size"?: string;
+  /** The font weight of the heading. */
+  "--alert-heading-font-weight"?: string;
+  /** The foreground color of the icon. */
+  "--alert-icon-fg-color"?: string;
+  /** The margin of the icon. */
+  "--alert-icon-margin"?: string;
+  /** The size of the icon. */
+  "--alert-icon-size"?: string;
+  /** The margin of the alert's message container. */
+  "--alert-message-margin"?: string;
+  /** The padding of the alert container. */
+  "--alert-padding"?: string;
+  /** The transition of the alert. */
+  "--alert-transition"?: string;
+  /** The color of the nav heading. */
+  "--nav-heading-color"?: string;
+  /** The font size of the nav heading. */
+  "--nav-heading-font-size"?: string;
+  /** The font weight of the nav heading. */
+  "--nav-heading-font-weight"?: string;
+  /** The line height of the nav heading. */
+  "--nav-heading-line-height"?: string;
+  /** The width of the nav item. */
+  "--nav-item-width"?: string;
+  /** The height of the nav item. */
+  "--nav-item-height"?: string;
+  /** The color of the active indicator of the nav item. */
+  "--nav-item-indicator-color"?: string;
+  /** The transition of the nav item indicator. */
+  "--nav-item-indicator-transition"?: string;
+  /** The transition of the nav item. */
+  "--nav-item-transition"?: string;
+  /** The background color of the nav item. */
+  "--nav-item-bg-color"?: string;
+  /** The foreground color of the nav item. */
+  "--nav-item-fg-color"?: string;
+  /** The background color of the nav item when hovered. */
+  "--nav-item-hover-bg-color"?: string;
+  /** The foreground color of the nav item when hovered. */
+  "--nav-item-hover-fg-color"?: string;
+  /** The background color of the nav item when active. */
+  "--nav-item-active-bg-color"?: string;
+  /** The foreground color of the nav item when active. */
+  "--nav-item-active-fg-color"?: string;
+  /** The size of the icon of the nav item. */
+  "--nav-item-icon-size"?: string;
+  /** The horizontal spacing between the persona image and the text. */
+  "--persona-image-spacing-x"?: string;
+  /** The vertical spacing between the persona image and the text. */
+  "--persona-image-spacing-y"?: string;
+  /** The gap between radio buttons in the group. */
+  "--radio-group-radio-gap"?: string;
+  /** sets the color for placeholder text. */
+  "--select-placeholder-fg-color"?: string;
+  /** Determines the chevron size. */
+  "--select-icon-size"?: string;
+  /** Determines the background color of the options. */
+  "--select-option-bg-color"?: string;
+  /** Determines the foreground color of the options. */
+  "--select-option-fg-color"?: string;
+  /** The background color of the side nav component. */
+  "--side-nav-bg-color"?: string;
+  /** The foreground color of the side nav component. */
+  "--side-nav-fg-color"?: string;
+  /** The padding of the side nav component. */
+  "--side-nav-padding"?: string;
+  /** The thickness of the slider's ticks. */
+  "--slider-ticks-thickness"?: string;
+  /** The outline of the slider's thumb. */
+  "--slider-thumb-outline"?: string;
+  /** Slider height in vertical orientation. */
+  "--vertical-slider-height"?: string;
   /** The control border color when active. */
   "--switch-control-active-border-color"?: string;
   /** The background color of the switch control. */
@@ -15450,72 +15516,6 @@ export type CustomCssProperties = {
   "--toolbar-transition-in"?: string;
   /** for floating toolbars, the exit transition */
   "--toolbar-transition-out"?: string;
-  /** The border color of the tooltip arrow. */
-  "--tooltip-arrow-border-color"?: string;
-  /** The size of the tooltip arrow. */
-  "--tooltip-arrow-size"?: string;
-  /** The background color of the tooltip. */
-  "--tooltip-bg-color"?: string;
-  /** The border color of the tooltip. */
-  "--tooltip-border-color"?: string;
-  /** The border radius of the tooltip. */
-  "--tooltip-border-radius"?: string;
-  /** The drop shadow of the tooltip. */
-  "--tooltip-drop-shadow"?: string;
-  /** The foreground color of the tooltip. */
-  "--tooltip-fg-color"?: string;
-  /** The delay before the tooltip hides. */
-  "--tooltip-hide-delay"?: string;
-  /** The maximum width of the tooltip. */
-  "--tooltip-max-width"?: string;
-  /** The padding of the tooltip. */
-  "--tooltip-padding"?: string;
-  /** The horizontal padding of the tooltip. */
-  "--tooltip-padding-x"?: string;
-  /** The vertical padding of the tooltip. */
-  "--tooltip-padding-y"?: string;
-  /** The delay before the tooltip shows. */
-  "--tooltip-show-delay"?: string;
-  /** The transition for showing the tooltip. */
-  "--tooltip-transition-in"?: string;
-  /** The transition for hiding the tooltip. */
-  "--tooltip-transition-out"?: string;
-  /** The border style of the tooltip */
-  "--tooltip-border-style"?: string;
-  /** The border width of the tooltip */
-  "--tooltip-border-width"?: string;
-  /** The box shadow of the tooltip */
-  "--tooltip-box-shadow"?: string;
-  /** The transition effect when opening the tooltip */
-  "--tooltip-show-transition"?: string;
-  /** Minimum height of a tree item row. */
-  "--tree-item-height"?: string;
-  /** Inline (left/right) padding for a tree item. */
-  "--tree-item-padding-inline"?: string;
-  /** Block (top/bottom) padding for a tree item. */
-  "--tree-item-padding-block"?: string;
-  /** Border radius of the tree item container. */
-  "--tree-item-border-radius"?: string;
-  /** Gap between parts of the item (chevron, icon, text, after/end). */
-  "--tree-item-content-gap"?: string;
-  /** Color of the chevron icon. */
-  "--tree-item-chevron-color"?: string;
-  /** Shorthand font for the primary text (weight, size, family). */
-  "--tree-item-text-font"?: string;
-  /** Color of the primary text. */
-  "--tree-item-text-color"?: string;
-  /** Shorthand font for secondary text (weight, size, family). */
-  "--tree-item-secondary-font"?: string;
-  /** Color of the secondary text. */
-  "--tree-item-secondary-color"?: string;
-  /** Shorthand font for tertiary text (persona layout) (weight, size, family). */
-  "--tree-item-tertiary-font"?: string;
-  /** Color of the tertiary text (persona layout). */
-  "--tree-item-tertiary-color"?: string;
-  /** The nesting level of the item (automatically set). */
-  "--tree-item-level"?: string;
-  /** Height for persona layout with subtext (automatically referenced). */
-  "--tree-item-persona-subtext-height"?: string;
   /** Vertical spacing between adjacent tree items and nested groups. */
   "--tree-vertical-spacing"?: string;
   /** Horizontal indentation applied per nesting level for child items. */

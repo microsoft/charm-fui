@@ -12,7 +12,8 @@ export default {
   plugins: [
     esbuildPlugin({ ts: true, json: true, tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)) }),
   ],
-  concurrentBrowsers: 3,
+  concurrentBrowsers: 1,
+  browserStartTimeout: 120000,
   browsers: [
     playwrightLauncher({ product: 'chromium' }),
     playwrightLauncher({ product: 'firefox' }),
