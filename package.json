@@ -37,6 +37,9 @@
     "url": "https://github.com/microsoft/charm-fui/issues"
   },
   "homepage": "https://github.com/microsoft/charm-fui#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
     "react",
