@@ -84,15 +84,18 @@ export default {
   ],
   overrideModuleCreation: ({ ts, globs }) => {
     const program = getTsProgram(ts, globs, 'tsconfig.json');
-    return program.getSourceFiles().filter(sf => globs.find(glob => sf.fileName.includes(glob))).map(sf => {
-      // Normalize fileName to relative path for consistent package paths
-      const relativeFileName = sf.fileName.includes('src/') 
-        ? sf.fileName.substring(sf.fileName.indexOf('src/'))
-        : sf.fileName;
-      return {
-        ...sf,
-        fileName: relativeFileName,
-      };
-    });
+    return program
+      .getSourceFiles()
+      .filter(sf => globs.find(glob => sf.fileName.includes(glob)))
+      .map(sf => {
+        // Normalize fileName to relative path for consistent package paths
+        const relativeFileName = sf.fileName.includes('src/')
+          ? sf.fileName.substring(sf.fileName.indexOf('src/'))
+          : sf.fileName;
+        return {
+          ...sf,
+          fileName: relativeFileName,
+        };
+      });
   },
 };
