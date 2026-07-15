@@ -10,6 +10,9 @@ import ComboboxOption from '../combobox-option/combobox-option.js';
 import ComboboxOptionGroup from '../combobox-option-group/combobox-option-group.js';
 import styles from './combobox.styles.js';
 
+// Incrementing id used to give each combobox instance a unique listbox id.
+let comboboxListboxId = 0;
+
 /**
  * A combobox combines a text field with a dropdown list, allowing users to select from a list of options or enter a custom value.
  *
@@ -57,6 +60,9 @@ export class FluentCombobox extends Input {
   public static override styles = [...super.styles, styles];
   public static override baseName = 'combobox';
 
+  /** Unique id for the listbox element, used for aria-controls / aria-activedescendant linkage. */
+  private readonly listboxId = `${this.scope.tagName('combobox')}-listbox-${++comboboxListboxId}`;
+
   /** Whether the dropdown is open */
   @property({ type: Boolean, reflect: true })
   public open: boolean = false;
@@ -88,6 +94,21 @@ export class FluentCombobox extends Input {
   /** Index of the currently highlighted option for keyboard navigation */
   @state()
   private highlightedIndex: number = -1;
+
+  /**
+   * Text announced by the polite live region whenever the highlighted option
+   * changes. Chromium doesn't reliably surface `aria-activedescendant` across
+   * shadow boundaries (the referenced option lives in the light DOM while
+   * focus stays in our shadow root), so we manually push the option's
+   * accessible text into an aria-live region. When arrow navigation crosses
+   * into a new option-group, the group's label is prepended so screen
+   * readers announce the section change (e.g. "Add numbers, Upload order").
+   */
+  @state()
+  private liveAnnouncement: string = '';
+
+  /** Label of the option-group the previously-highlighted option belonged to (if any). */
+  private previousGroupLabel: string | null = null;
 
   /** Track the search/filter text the user is typing (separate from component value) */
   @state()
@@ -130,6 +151,13 @@ export class FluentCombobox extends Input {
       this.input.addEventListener('click', this.handleInputClick);
       this.input.addEventListener('blur', this.handleInputBlur);
       this.input.addEventListener('keydown', this.handleInputKeyDown);
+
+      // Wire ARIA combobox semantics on the native input so screen readers can
+      // follow keyboard navigation through the listbox.
+      this.input.setAttribute('role', 'combobox');
+      this.input.setAttribute('aria-autocomplete', 'list');
+      this.input.setAttribute('aria-controls', this.listboxId);
+      this.input.setAttribute('aria-expanded', this.open ? 'true' : 'false');
     }
 
     // Close dropdown when window loses focus or document becomes hidden
@@ -784,6 +812,29 @@ export class FluentCombobox extends Input {
     if (this.highlightedIndex >= 0 && this.highlightedIndex < visible.length) {
       const opt = visible[this.highlightedIndex] as HTMLElement;
       opt.classList.add('highlighted');
+      // Ensure the option has an id we can point aria-activedescendant at
+      if (!opt.id) {
+        opt.id = `${this.scope.tagName('combobox')}-${crypto.randomUUID()}`;
+      }
+      this.input?.setAttribute('aria-activedescendant', opt.id);
+
+      // Compose the polite-live announcement. Include the parent group's
+      // label the first time we highlight an option inside that group so
+      // screen readers announce the section change.
+      const groupEl = opt.closest('[role="group"]') as HTMLElement | null;
+      const groupLabel = (groupEl?.getAttribute('aria-label') || groupEl?.getAttribute('label') || '').trim() || null;
+      const optionLabel = (opt.getAttribute('aria-label') || opt.textContent || '').trim();
+
+      const groupChanged = groupLabel !== this.previousGroupLabel;
+      const prefix = groupChanged && groupLabel ? `${groupLabel}, group, ` : '';
+      this.liveAnnouncement = optionLabel
+        ? `${prefix}${optionLabel}, ${this.highlightedIndex + 1} of ${visible.length}`
+        : '';
+      this.previousGroupLabel = groupLabel;
+    } else {
+      this.input?.removeAttribute('aria-activedescendant');
+      this.liveAnnouncement = '';
+      this.previousGroupLabel = null;
     }
   }
 
@@ -898,6 +949,7 @@ export class FluentCombobox extends Input {
       this.searchText = this.input?.value || '';
       this.updateHighlighting();
       this.updateAriaSelected();
+      this.input?.setAttribute('aria-expanded', 'true');
       this.emit('combobox-show');
       requestAnimationFrame(() => {
         this.emit('combobox-after-show');
@@ -915,6 +967,7 @@ export class FluentCombobox extends Input {
       this.highlightedIndex = -1;
       this.validateAndFixInputText();
       this.updateHighlighting();
+      this.input?.setAttribute('aria-expanded', 'false');
       this.emit('combobox-hide');
       requestAnimationFrame(() => {
         this.emit('combobox-after-hide');
@@ -984,6 +1037,7 @@ export class FluentCombobox extends Input {
     const hasOptions = this.getOptionCount() > 0;
     return html`
       <div
+        id=${this.listboxId}
         class="combobox-listbox"
         part="combobox-listbox"
         role="listbox"
@@ -1036,7 +1090,17 @@ export class FluentCombobox extends Input {
         ${this.labelContentTemplate()}
       </label>
 
-      ${this.helpTextTemplate()} ${this.inputControlTemplate()} ${this.listboxTemplate()} ${this.errorMessageTemplate()}
+      ${this.helpTextTemplate()} ${this.inputControlTemplate()} ${this.listboxTemplate()}
+      <div
+        class="combobox-live-region"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;"
+      >
+        ${this.liveAnnouncement}
+      </div>
+      ${this.errorMessageTemplate()}
     </div>`;
   }
 }

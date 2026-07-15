@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "type": "patch",
+      "comment": "a11y(combobox): announce option-group changes via polite live region",
+      "packageName": "@charm-ux/fui",
+      "email": "aorantes@microsoft.com",
+      "dependentChangeType": "patch"
+    }
+  ]
+}

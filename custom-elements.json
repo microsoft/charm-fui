@@ -11199,7 +11199,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Combobox option group is a child component of combobox that groups related options together.\r\nIt functions like the HTML <optgroup> element.",
+          "description": "Combobox option group is a child component of combobox that groups related options together.\nIt functions like the HTML <optgroup> element.",
           "name": "FluentComboboxOptionGroup",
           "cssParts": [
             {
@@ -11358,7 +11358,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Combobox option is a child component of combobox that represents a single selectable option.\r\nIt allows arbitrary HTML/component children for rich option content.",
+          "description": "Combobox option is a child component of combobox that represents a single selectable option.\nIt allows arbitrary HTML/component children for rich option content.",
           "name": "FluentComboboxOption",
           "cssProperties": [
             {
@@ -11439,6 +11439,16 @@
               "description": "Whether the parent combobox is in multiselect mode (set by parent)",
               "attribute": "multiple",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "nextIdCounter",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "static": true,
+              "default": "0"
             },
             {
               "kind": "field",
@@ -11762,7 +11772,7 @@
                   "text": "void"
                 }
               },
-              "description": "Emit a `filter` event with the current `searchText` so external\r\nconsumers can update which options are visible. Call whenever\r\n`searchText` changes programmatically."
+              "description": "Emit a `filter` event with the current `searchText` so external\nconsumers can update which options are visible. Call whenever\n`searchText` changes programmatically."
             },
             {
               "kind": "field",
@@ -11826,7 +11836,7 @@
                   "text": "ComboboxOption[]"
                 }
               },
-              "description": "Return the list of options that are visible and selectable.\r\nThis filters out disabled, hidden, or otherwise non-visible options so\r\nkeyboard navigation and type-ahead operate only on visible items."
+              "description": "Return the list of options that are visible and selectable.\nThis filters out disabled, hidden, or otherwise non-visible options so\nkeyboard navigation and type-ahead operate only on visible items."
             },
             {
               "kind": "field",
@@ -11870,7 +11880,7 @@
               "kind": "field",
               "name": "handleHostClick",
               "privacy": "private",
-              "description": "Handle clicks on the host element\r\nOnly toggle if clicking on the border/label area (not input or chevron)"
+              "description": "Handle clicks on the host element\nOnly toggle if clicking on the border/label area (not input or chevron)"
             },
             {
               "kind": "field",
@@ -11961,7 +11971,7 @@
                   }
                 }
               ],
-              "description": "Find and highlight the first option whose text starts with or contains the search text.\r\nPrefers \"starts with\" matches over \"contains\" matches.\r\nClears highlighting if no match or search text is empty."
+              "description": "Find and highlight the first option whose text starts with or contains the search text.\nPrefers \"starts with\" matches over \"contains\" matches.\nClears highlighting if no match or search text is empty."
             },
             {
               "kind": "method",
@@ -12012,6 +12022,14 @@
               "description": "Track the last time a combobox-internal event changed the open state"
             },
             {
+              "kind": "field",
+              "name": "listboxId",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`${this.scope.tagName('combobox')}-listbox-${++comboboxListboxId}`",
+              "description": "Unique id for the listbox element, used for aria-controls / aria-activedescendant linkage."
+            },
+            {
               "kind": "method",
               "name": "listboxTemplate",
               "privacy": "protected",
@@ -12027,6 +12045,16 @@
               "description": "The number of options visible in the list at one time",
               "attribute": "list-size",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "liveAnnouncement",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "Text announced by the polite live region whenever the highlighted option\nchanges. Chromium doesn't reliably surface `aria-activedescendant` across\nshadow boundaries (the referenced option lives in the light DOM while\nfocus stays in our shadow root), so we manually push the option's\naccessible text into an aria-live region. When arrow navigation crosses\ninto a new option-group, the group's label is prepended so screen\nreaders announce the section change (e.g. \"Add numbers, Upload order\")."
             },
             {
               "kind": "field",
@@ -12070,6 +12098,16 @@
               "privacy": "private",
               "default": "null",
               "description": "Track pending RAF ID for checkbox updates so we can cancel them"
+            },
+            {
+              "kind": "field",
+              "name": "previousGroupLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Label of the option-group the previously-highlighted option belonged to (if any)."
             },
             {
               "kind": "method",
@@ -12181,7 +12219,7 @@
                   "text": "void"
                 }
               },
-              "description": "Validate and fix input text based on freeform mode\r\nIn normal mode: Clear input if it doesn't match any non-disabled option value\r\nIn freeform mode: Save the input text to the value property"
+              "description": "Validate and fix input text based on freeform mode\nIn normal mode: Clear input if it doesn't match any non-disabled option value\nIn freeform mode: Save the input text to the value property"
             }
           ],
           "events": [

@@ -1011,6 +1011,108 @@ export class FluentComboboxTests<T extends FluentCombobox> extends CoreFormContr
               },
             },
           },
+
+          // Accessibility / ARIA wiring tests
+          accessibility: {
+            description: 'accessibility',
+            tests: {
+              inputHasComboboxRole: {
+                description: 'native input has role="combobox"',
+                test: async () => {
+                  const el = this.component as FluentCombobox;
+                  await elementUpdated(el);
+
+                  const input = el.shadowRoot?.querySelector('input') as HTMLInputElement;
+                  expect(input?.getAttribute('role')).to.equal('combobox');
+                },
+              },
+              inputHasAriaAutocompleteList: {
+                description: 'native input has aria-autocomplete="list"',
+                test: async () => {
+                  const el = this.component as FluentCombobox;
+                  await elementUpdated(el);
+
+                  const input = el.shadowRoot?.querySelector('input') as HTMLInputElement;
+                  expect(input?.getAttribute('aria-autocomplete')).to.equal('list');
+                },
+              },
+              inputAriaControlsPointsAtListbox: {
+                description: 'input aria-controls references the listbox id',
+                test: async () => {
+                  const el = this.component as FluentCombobox;
+                  await elementUpdated(el);
+
+                  const input = el.shadowRoot?.querySelector('input') as HTMLInputElement;
+                  const listbox = el.shadowRoot?.querySelector('.combobox-listbox');
+                  const controlsId = input?.getAttribute('aria-controls');
+                  expect(controlsId).to.be.a('string').and.not.empty;
+                  expect(listbox?.id).to.equal(controlsId);
+                },
+              },
+              ariaExpandedReflectsOpenState: {
+                description: 'aria-expanded reflects open state on the input',
+                test: async () => {
+                  const el = this.component as FluentCombobox;
+                  await elementUpdated(el);
+                  const input = el.shadowRoot?.querySelector('input') as HTMLInputElement;
+
+                  expect(input?.getAttribute('aria-expanded')).to.equal('false');
+
+                  (el as FluentCombobox).show();
+                  await elementUpdated(el);
+                  expect(input?.getAttribute('aria-expanded')).to.equal('true');
+
+                  (el as FluentCombobox).hide();
+                  await elementUpdated(el);
+                  expect(input?.getAttribute('aria-expanded')).to.equal('false');
+                },
+              },
+              arrowDownSetsAriaActivedescendant: {
+                description: 'ArrowDown updates aria-activedescendant to the highlighted option id',
+                test: async () => {
+                  const el = this.component as FluentCombobox;
+                  el.open = true;
+                  await elementUpdated(el);
+
+                  const input = el.shadowRoot?.querySelector('input') as HTMLInputElement;
+                  const arrowDownEvent = new KeyboardEvent('keydown', {
+                    key: 'ArrowDown',
+                    bubbles: true,
+                    composed: true,
+                  });
+                  input?.dispatchEvent(arrowDownEvent);
+                  await elementUpdated(el);
+
+                  const options = el.querySelectorAll(this.OPTION_SELECTOR);
+                  const highlighted = options[0] as HTMLElement;
+                  expect(highlighted.id).to.be.a('string').and.not.empty;
+                  expect(input?.getAttribute('aria-activedescendant')).to.equal(highlighted.id);
+                },
+              },
+              hidingDropdownClearsAriaActivedescendant: {
+                description: 'closing the dropdown clears aria-activedescendant',
+                test: async () => {
+                  const el = this.component as FluentCombobox;
+                  el.open = true;
+                  await elementUpdated(el);
+
+                  const input = el.shadowRoot?.querySelector('input') as HTMLInputElement;
+                  const arrowDownEvent = new KeyboardEvent('keydown', {
+                    key: 'ArrowDown',
+                    bubbles: true,
+                    composed: true,
+                  });
+                  input?.dispatchEvent(arrowDownEvent);
+                  await elementUpdated(el);
+                  expect(input?.hasAttribute('aria-activedescendant')).to.be.true;
+
+                  (el as FluentCombobox).hide();
+                  await elementUpdated(el);
+                  expect(input?.hasAttribute('aria-activedescendant')).to.be.false;
+                },
+              },
+            },
+          },
         },
       },
     });
