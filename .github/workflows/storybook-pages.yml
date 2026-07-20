@@ -52,8 +52,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build project assets
+        run: pnpm build
+
       - name: Build Storybook (HTML)
         run: pnpm storybook:build:html
+
+      - name: Verify Storybook output exists
+        run: test -d storybook-static-html && test -f storybook-static-html/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
