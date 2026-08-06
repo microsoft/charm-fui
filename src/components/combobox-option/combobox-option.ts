@@ -26,6 +26,8 @@ export class FluentComboboxOption extends CharmElement {
   public static override styles = [...super.styles, styles];
   public static override baseName = 'combobox-option';
 
+  private static nextIdCounter = 0;
+
   /** The value of the option (what gets selected) */
   @property({ type: String, reflect: true, attribute: 'value' })
   private _internalValue: string | undefined = undefined;
@@ -45,6 +47,16 @@ export class FluentComboboxOption extends CharmElement {
   /** Dependencies for the component. */
   public static override get dependencies(): (typeof CharmElement)[] {
     return [Icon];
+  }
+
+  public override connectedCallback(): void {
+    super.connectedCallback();
+    if (!this.hasAttribute('role')) {
+      this.setAttribute('role', 'option');
+    }
+    if (!this.id) {
+      this.id = `fui-combobox-option-${++FluentComboboxOption.nextIdCounter}`;
+    }
   }
 
   /**

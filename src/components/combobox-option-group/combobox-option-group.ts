@@ -29,10 +29,33 @@ export class FluentComboboxOptionGroup extends CharmElement {
   @property({ type: Boolean, reflect: true })
   public disabled: boolean = false;
 
+  public override connectedCallback(): void {
+    super.connectedCallback();
+    if (!this.hasAttribute('role')) {
+      this.setAttribute('role', 'group');
+    }
+    if (this.label) {
+      this.setAttribute('aria-label', this.label);
+    }
+  }
+
+  protected override updated(changedProperties: Map<string | number | symbol, unknown>): void {
+    super.updated(changedProperties);
+    if (changedProperties.has('label')) {
+      if (this.label) {
+        this.setAttribute('aria-label', this.label);
+      } else {
+        this.removeAttribute('aria-label');
+      }
+    }
+  }
+
   protected override render(): TemplateResult<1> {
     return html`
       <div class="option-group" part="group">
-        ${this.label ? html`<div class="option-group-label" part="label">${this.label}</div>` : html``}
+        ${this.label
+          ? html`<div class="option-group-label" part="label" aria-hidden="true">${this.label}</div>`
+          : html``}
         <slot></slot>
       </div>
     `;

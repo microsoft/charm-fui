@@ -126,6 +126,43 @@ export class FluentComboboxOptionGroupTests<T extends FluentComboboxOptionGroup>
               },
             },
           },
+
+          // Accessibility tests
+          accessibility: {
+            description: 'accessibility',
+            tests: {
+              hostHasGroupRole: {
+                description: 'host element has role="group"',
+                test: async () => {
+                  const el = this.component as FluentComboboxOptionGroup;
+                  await elementUpdated(el);
+
+                  expect(el.getAttribute('role')).to.equal('group');
+                },
+              },
+              hostMirrorsLabelAsAriaLabel: {
+                description: 'host aria-label mirrors the label property',
+                test: async () => {
+                  const el = this.component as FluentComboboxOptionGroup;
+                  el.label = 'Numbers';
+                  await elementUpdated(el);
+
+                  expect(el.getAttribute('aria-label')).to.equal('Numbers');
+                },
+              },
+              labelDivIsAriaHidden: {
+                description: 'the rendered label div is aria-hidden so SRs do not read it twice',
+                test: async () => {
+                  const el = this.component as FluentComboboxOptionGroup;
+                  el.label = 'Numbers';
+                  await elementUpdated(el);
+
+                  const labelDiv = el.shadowRoot?.querySelector('.option-group-label');
+                  expect(labelDiv?.getAttribute('aria-hidden')).to.equal('true');
+                },
+              },
+            },
+          },
         },
       },
     });

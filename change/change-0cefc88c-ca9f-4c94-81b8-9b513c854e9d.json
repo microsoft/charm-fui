@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "type": "patch",
+      "comment": "a11y(combobox): polite live region, aria-labeling, node v22 fix",
+      "packageName": "@charm-ux/fui",
+      "email": "aorantes@microsoft.com",
+      "dependentChangeType": "patch"
+    }
+  ]
+}

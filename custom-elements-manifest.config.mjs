@@ -13,7 +13,7 @@ import { cemInheritancePlugin } from 'custom-elements-manifest-inheritance';
 import { customJSDocTagsPlugin } from 'cem-plugin-custom-jsdoc-tags';
 import { customEsLintRuleGeneratorPlugin } from 'custom-element-eslint-rule-generator';
 import { cemDeprecatorPlugin } from 'custom-elements-manifest-deprecator';
-import coreCEM from '@charm-ux/core/custom-elements.json' assert { type: 'json' };
+import coreCEM from '@charm-ux/core/custom-elements.json' with { type: 'json' };
 
 export default {
   exclude: [
