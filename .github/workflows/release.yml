@@ -26,7 +26,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          registry-url: https://registry.npmjs.org
 
       # npm trusted publishing (OIDC) requires npm >= 11.5.1; the npm bundled
       # with Node 20 is older. Pin the 11.x line to guarantee an OIDC-capable
@@ -55,21 +54,41 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install
 
-      - name: Build package
-        run: pnpm build
+      # Detect changesets and either (a) version + push a branch that
+      # a human opens a PR from, or (b) publish when the version has changed.
+      - name: Check for changesets
+        id: changesets_check
+        run: |
+          COUNT=$(find .changeset -maxdepth 1 -name '*.md' ! -iname 'README.md' 2>/dev/null | wc -l | tr -d ' ')
+          echo "Changeset count: $COUNT"
+          if [ "$COUNT" -gt 0 ]; then
+            echo "has_changesets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changesets=false" >> "$GITHUB_OUTPUT"
+          fi
 
+      # Changesets found: bump versions + changelog, then force-push the
+      # changeset-release/main branch. The release PR is opened manually
+      # (org policy forbids Actions from creating PRs).
+      - name: Version packages and push release branch
+        if: steps.changesets_check.outputs.has_changesets == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pnpm changeset:version
+          git checkout -B changeset-release/main
+          git add -A
+          git commit -m "chore: version packages"
+          git push --force origin changeset-release/main
+
+      # No changesets: the release PR has already been merged. Build and publish.
       # Publishing authenticates via OIDC trusted publishers configured on the
       # npm packages — deliberately no NPM_TOKEN/NODE_AUTH_TOKEN so npm cannot
       # fall back to token auth.
-      - name: Create Release Pull Request or Publish to npm
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          publish: pnpm changeset:publish
-          version: pnpm changeset:version
-          commit: 'chore: version packages'
-          title: 'chore: version packages'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to npm
+        if: steps.changesets_check.outputs.has_changesets == 'false'
+        run: |
+          pnpm build
+          pnpm changeset:publish
