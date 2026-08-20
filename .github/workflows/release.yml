@@ -48,26 +48,40 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install
 
-      - name: Build package
-        run: pnpm build
-
-      - name: Create Release Pull Request
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          version: pnpm changeset:version
-          commit: 'chore: version package'
-          title: 'chore: version package'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # Publish directly with npm so OIDC trusted publishing can authenticate
-      # without relying on nested wrapper tooling.
-      - name: Publish package to npm via OIDC
-        if: steps.changesets.outputs.hasChangesets == 'false'
+      # Detect changesets and either (a) version + push a branch that
+      # a human opens a PR from, or (b) publish when the version has changed.
+      - name: Check for changesets
+        id: changesets_check
         run: |
+          COUNT=$(find .changeset -maxdepth 1 -name '*.md' ! -iname 'README.md' 2>/dev/null | wc -l | tr -d ' ')
+          echo "Changeset count: $COUNT"
+          if [ "$COUNT" -gt 0 ]; then
+            echo "has_changesets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changesets=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Changesets found: bump versions + changelog, then force-push the
+      # changeset-release/main branch. The release PR is opened manually
+      # (org policy forbids Actions from creating PRs).
+      - name: Version packages and push release branch
+        if: steps.changesets_check.outputs.has_changesets == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pnpm changeset:version
+          git checkout -B changeset-release/main
+          git add -A
+          git commit -m "chore: version packages"
+          git push --force origin changeset-release/main
+
+      # No changesets: the release PR has already been merged. Build and publish.
+      - name: Publish to npm
+        if: steps.changesets_check.outputs.has_changesets == 'false'
+        run: |
+          pnpm build
           PKG_NAME=$(node -p "require('./package.json').name")
           PKG_VERSION=$(node -p "require('./package.json').version")
           if npm view "$PKG_NAME@$PKG_VERSION" version >/dev/null 2>&1; then
@@ -75,3 +89,5 @@ jobs:
           else
             npm publish --access public
           fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,6 +1,6 @@
 {
   "name": "@charm-ux/fui",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "author": "Microsoft Corporation",
   "customElements": "custom-elements.json",
@@ -72,7 +72,7 @@
     "lint": "eslint . --max-warnings 0",
     "make-theme": "node ./scripts/make-themes.js",
     "new": "plop",
-    "prepare": "husky && npx playwright install && npx playwright install-deps",
+    "prepare": "husky",
     "prettier": "prettier --log-level warn --write .",
     "prettier:check": "prettier --log-level warn --ignore-unknown --check .",
     "spellcheck": "cspell **/*.{js,ts,md}",
