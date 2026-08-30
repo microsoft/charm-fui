@@ -16,6 +16,7 @@ import type { FluentChainOfThoughtIndicator } from "./react/FluentChainOfThought
 import type { FluentChainOfThoughtItem } from "./react/FluentChainOfThoughtItem.d.ts";
 import type { FluentChainOfThought } from "./react/FluentChainOfThought.d.ts";
 import type { FluentCheckbox } from "./react/FluentCheckbox.d.ts";
+import type { FluentColorPicker } from "./react/FluentColorPicker.d.ts";
 import type { FluentComboboxOptionGroup } from "./react/FluentComboboxOptionGroup.d.ts";
 import type { FluentComboboxOption } from "./react/FluentComboboxOption.d.ts";
 import type { FluentCombobox } from "./react/FluentCombobox.d.ts";
@@ -1432,6 +1433,56 @@ export type FluentCheckboxSolidJsProps = {
   "on:input"?: (e: FluentCheckboxElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentCheckboxElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentColorPicker` component event */
+export type FluentColorPickerElementEvent<E = Event> = TypedEvent<
+  FluentColorPicker,
+  E
+>;
+
+export type FluentColorPickerProps = {
+  /**  */
+  disabled?: FluentColorPicker["disabled"];
+  /**  */
+  shape?: FluentColorPicker["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentColorPicker["dir"];
+  /**  */
+  color?: FluentColorPicker["color"];
+  /**  */
+  defaultColor?: FluentColorPicker["defaultColor"];
+
+  /** Fired on commit and reset. Detail: `{ color, channel? }` */
+  "oncolor-change"?: (e: FluentColorPickerElementEvent) => void;
+  /** Fired continuously during interaction. Detail: `{ color, channel? }` */
+  "oncolor-input"?: (e: FluentColorPickerElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentColorPickerElementEvent) => void;
+};
+
+export type FluentColorPickerSolidJsProps = {
+  /**  */
+  "prop:disabled"?: FluentColorPicker["disabled"];
+  /**  */
+  "prop:shape"?: FluentColorPicker["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentColorPicker["dir"];
+  /**  */
+  "prop:color"?: FluentColorPicker["color"];
+  /**  */
+  "prop:defaultColor"?: FluentColorPicker["defaultColor"];
+  /** Fired on commit and reset. Detail: `{ color, channel? }` */
+  "on:color-change"?: (e: FluentColorPickerElementEvent) => void;
+  /** Fired continuously during interaction. Detail: `{ color, channel? }` */
+  "on:color-input"?: (e: FluentColorPickerElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentColorPickerElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -6344,6 +6395,65 @@ export type CustomElements = {
   >;
 
   /**
+   * Coordinates color subcontrols (area/sliders), owns canonical HSV state,
+   * and emits picker-level color events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   * - `defaultColor`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `color-change`: Fired on commit and reset. Detail: `{ color, channel? }`
+   * - `color-input`: Fired continuously during interaction. Detail: `{ color, channel? }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: One `fui-color-area`, one or more `fui-color-slider`, and optionally one `fui-alpha-slider`.
+   * - `help-text`: Supplementary description rendered below the picker.
+   * - `label`: Accessible label content for the picker group.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `reset() => void`: Restore to defaultColor if set, otherwise restore to initial snapshot.
+   * Emits `color-change` without channel (programmatic origin).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--color-picker-gap`: Spacing between the area and sliders. (default: `undefined`)
+   * - `--color-picker-thumb-outline`: Outline applied to child thumbs. (default: `undefined`)
+   * - `--color-picker-thumb-size`: Diameter of child thumbs. (default: `undefined`)
+   * - `--color-picker-border-radius`: Corner radius when shape is rounded. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `color-picker-base`: Host wrapper.
+   * - `color-picker-body`: Container around area and sliders.
+   * - `color-picker-help-text`: Help-text slot container.
+   * - `color-picker-label`: Label slot container.
+   */
+  "fui-color-picker": Partial<
+    FluentColorPickerProps & BaseProps<FluentColorPicker> & BaseEvents
+  >;
+
+  /**
    * Combobox option group is a child component of combobox that groups related options together.
    * It functions like the HTML <optgroup> element.
    *
@@ -10752,6 +10862,68 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * Coordinates color subcontrols (area/sliders), owns canonical HSV state,
+   * and emits picker-level color events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   * - `defaultColor`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `color-change`: Fired on commit and reset. Detail: `{ color, channel? }`
+   * - `color-input`: Fired continuously during interaction. Detail: `{ color, channel? }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: One `fui-color-area`, one or more `fui-color-slider`, and optionally one `fui-alpha-slider`.
+   * - `help-text`: Supplementary description rendered below the picker.
+   * - `label`: Accessible label content for the picker group.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `reset() => void`: Restore to defaultColor if set, otherwise restore to initial snapshot.
+   * Emits `color-change` without channel (programmatic origin).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--color-picker-gap`: Spacing between the area and sliders. (default: `undefined`)
+   * - `--color-picker-thumb-outline`: Outline applied to child thumbs. (default: `undefined`)
+   * - `--color-picker-thumb-size`: Diameter of child thumbs. (default: `undefined`)
+   * - `--color-picker-border-radius`: Corner radius when shape is rounded. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `color-picker-base`: Host wrapper.
+   * - `color-picker-body`: Container around area and sliders.
+   * - `color-picker-help-text`: Help-text slot container.
+   * - `color-picker-label`: Label slot container.
+   */
+  "fui-color-picker": Partial<
+    FluentColorPickerProps &
+      FluentColorPickerSolidJsProps &
+      BaseProps<FluentColorPicker> &
+      BaseEvents
+  >;
+
+  /**
    * Combobox option group is a child component of combobox that groups related options together.
    * It functions like the HTML <optgroup> element.
    *
@@ -14536,6 +14708,14 @@ export type CustomCssProperties = {
   "--form-control-range-track-margin-top"?: string;
   /** Determines track size when the input type is range. */
   "--form-control-range-track-size"?: string;
+  /** Spacing between the area and sliders. */
+  "--color-picker-gap"?: string;
+  /** Outline applied to child thumbs. */
+  "--color-picker-thumb-outline"?: string;
+  /** Diameter of child thumbs. */
+  "--color-picker-thumb-size"?: string;
+  /** Corner radius when shape is rounded. */
+  "--color-picker-border-radius"?: string;
   /** Height of the option (default: 32px) */
   "--combobox-option-height"?: string;
   /** Background color on hover */

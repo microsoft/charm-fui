@@ -860,7 +860,7 @@
                 "text": "'small' | 'medium' | 'large' | 'extra-large' | undefined"
               },
               "privacy": "public",
-              "description": "Sets the size of the accordion and accepts predefined size values.\nIt reflects its value to the attribute for styling purposes. The available sizes are:\n- 'small': Sets the accordion to a small size.\n- 'medium': Sets the accordion to a medium size. This is the default size.\n- 'large': Sets the accordion to a large size.\n- 'extra-large': Sets the accordion to an extra-large size.",
+              "description": "Sets the size of the accordion and accepts predefined size values.\r\nIt reflects its value to the attribute for styling purposes. The available sizes are:\r\n- 'small': Sets the accordion to a small size.\r\n- 'medium': Sets the accordion to a medium size. This is the default size.\r\n- 'large': Sets the accordion to a large size.\r\n- 'extra-large': Sets the accordion to an extra-large size.",
               "attribute": "size",
               "reflects": true
             },
@@ -965,7 +965,7 @@
               "type": {
                 "text": "'small' | 'medium' | 'large' | 'extra-large' | undefined"
               },
-              "description": "Sets the size of the accordion and accepts predefined size values.\nIt reflects its value to the attribute for styling purposes. The available sizes are:\n- 'small': Sets the accordion to a small size.\n- 'medium': Sets the accordion to a medium size. This is the default size.\n- 'large': Sets the accordion to a large size.\n- 'extra-large': Sets the accordion to an extra-large size.",
+              "description": "Sets the size of the accordion and accepts predefined size values.\r\nIt reflects its value to the attribute for styling purposes. The available sizes are:\r\n- 'small': Sets the accordion to a small size.\r\n- 'medium': Sets the accordion to a medium size. This is the default size.\r\n- 'large': Sets the accordion to a large size.\r\n- 'extra-large': Sets the accordion to an extra-large size.",
               "fieldName": "size",
               "propName": "size"
             },
@@ -7104,7 +7104,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "\nA card is a container that holds information and actions related to a single concept or object, like a document or a contact.",
+          "description": "\r\nA card is a container that holds information and actions related to a single concept or object, like a document or a contact.",
           "name": "FluentCard",
           "cssProperties": [
             {
@@ -8328,7 +8328,7 @@
               },
               "privacy": "private",
               "default": "false",
-              "description": "True while a loop wrap-around transition is in flight (clone → real snap).\nPrevents `updated()` from clobbering the clone track position before the\ntransition fires."
+              "description": "True while a loop wrap-around transition is in flight (clone → real snap).\r\nPrevents `updated()` from clobbering the clone track position before the\r\ntransition fires."
             },
             {
               "kind": "field",
@@ -8338,7 +8338,7 @@
               },
               "privacy": "private",
               "default": "0",
-              "description": "The current track position including clone offsets for loop mode.\n- Normal mode:  0..N-1  (maps 1:1 to activeSlide)\n- Loop mode:    0 = clone-of-last, 1..N = real slides, N+1 = clone-of-first\n\nThis is what drives the CSS `--active-index` variable."
+              "description": "The current track position including clone offsets for loop mode.\r\n- Normal mode:  0..N-1  (maps 1:1 to activeSlide)\r\n- Loop mode:    0 = clone-of-last, 1..N = real slides, N+1 = clone-of-first\r\n\r\nThis is what drives the CSS `--active-index` variable."
             },
             {
               "kind": "field",
@@ -8360,7 +8360,7 @@
                   "text": "void"
                 }
               },
-              "description": "Add a clone of the last item before the first real item, and a clone of the\nfirst item after the last real item for looping. Clones are marked with `data-clone=\"true\"` so they can be removed later."
+              "description": "Add a clone of the last item before the first real item, and a clone of the\r\nfirst item after the last real item for looping. Clones are marked with `data-clone=\"true\"` so they can be removed later."
             },
             {
               "kind": "field",
@@ -8406,7 +8406,7 @@
               },
               "privacy": "public",
               "default": "'edges'",
-              "description": "Chevron placement for carousel navigation:\n- `grouped`: Both chevrons are grouped together on the left and right edges of the carousel.\n- `edges`: Chevrons are placed on the far left and right edges of the carousel  (default).\n- `center`: Both chevrons are centered vertically on the left and right sides of the carousel.\n- `center-overlay`: Both chevrons are centered vertically and horizontally in an overlay on top of the carousel content.",
+              "description": "Chevron placement for carousel navigation:\r\n- `grouped`: Both chevrons are grouped together on the left and right edges of the carousel.\r\n- `edges`: Chevrons are placed on the far left and right edges of the carousel  (default).\r\n- `center`: Both chevrons are centered vertically on the left and right sides of the carousel.\r\n- `center-overlay`: Both chevrons are centered vertically and horizontally in an overlay on top of the carousel content.",
               "attribute": "chevrons",
               "reflects": true
             },
@@ -8472,7 +8472,7 @@
                   }
                 }
               ],
-              "description": "Instantly reposition the track to a given track index without a CSS transition.\nUsed after a loop wrap-around transition completes so the clone snaps back to\nthe real counterpart slide invisibly."
+              "description": "Instantly reposition the track to a given track index without a CSS transition.\r\nUsed after a loop wrap-around transition completes so the clone snaps back to\r\nthe real counterpart slide invisibly."
             },
             {
               "kind": "method",
@@ -8507,7 +8507,7 @@
                   }
                 }
               ],
-              "description": "Navigate to a real (0-based) slide index with a smooth CSS transition.\nThis is the primary navigation method for chevrons, autoplay, and external callers.\n\nIn loop mode, going one past the end animates through the clone-of-first before\nsnapping back; going one before the start animates through the clone-of-last."
+              "description": "Navigate to a real (0-based) slide index with a smooth CSS transition.\r\nThis is the primary navigation method for chevrons, autoplay, and external callers.\r\n\r\nIn loop mode, going one past the end animates through the clone-of-first before\r\nsnapping back; going one before the start animates through the clone-of-last."
             },
             {
               "kind": "method",
@@ -8545,7 +8545,7 @@
                   "text": "void"
                 }
               },
-              "description": "Called when the CSS transition on the track ends.\nIf we just slid into a clone position, snap silently to the real counterpart."
+              "description": "Called when the CSS transition on the track ends.\r\nIf we just slid into a clone position, snap silently to the real counterpart."
             },
             {
               "kind": "field",
@@ -8590,7 +8590,7 @@
                   }
                 }
               ],
-              "description": "Convert a 0-based real slide index to a track index.\nIn loop mode the track has a clone prepended, so all real slides are +1."
+              "description": "Convert a 0-based real slide index to a track index.\r\nIn loop mode the track has a clone prepended, so all real slides are +1."
             },
             {
               "kind": "method",
@@ -8736,7 +8736,7 @@
                 "text": "'grouped' | 'edges' | 'center' | 'center-overlay'"
               },
               "default": "'edges'",
-              "description": "Chevron placement for carousel navigation:\n- `grouped`: Both chevrons are grouped together on the left and right edges of the carousel.\n- `edges`: Chevrons are placed on the far left and right edges of the carousel  (default).\n- `center`: Both chevrons are centered vertically on the left and right sides of the carousel.\n- `center-overlay`: Both chevrons are centered vertically and horizontally in an overlay on top of the carousel content.",
+              "description": "Chevron placement for carousel navigation:\r\n- `grouped`: Both chevrons are grouped together on the left and right edges of the carousel.\r\n- `edges`: Chevrons are placed on the far left and right edges of the carousel  (default).\r\n- `center`: Both chevrons are centered vertically on the left and right sides of the carousel.\r\n- `center-overlay`: Both chevrons are centered vertically and horizontally in an overlay on top of the carousel content.",
               "fieldName": "chevrons",
               "propName": "chevrons"
             },
@@ -8958,7 +8958,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A chain of thought item represents a single step in a chain of thought sequence.\nIt displays an activity icon, header text, content description, and optionally interstitial text.",
+          "description": "A chain of thought item represents a single step in a chain of thought sequence.\r\nIt displays an activity icon, header text, content description, and optionally interstitial text.",
           "name": "FluentChainOfThoughtItem",
           "cssParts": [
             {
@@ -9239,7 +9239,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A chain of thought component that displays a sequence of steps or thoughts.\nIt can be collapsed to show only the current step, or expanded to show all steps.",
+          "description": "A chain of thought component that displays a sequence of steps or thoughts.\r\nIt can be collapsed to show only the current step, or expanded to show all steps.",
           "name": "FluentChainOfThought",
           "cssParts": [
             {
@@ -11195,11 +11195,1534 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/color-picker/alpha-slider/alpha-slider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "FluentAlphaSlider",
+          "members": [
+            {
+              "kind": "field",
+              "name": "_color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "'alpha-slider'"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "public",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitColorEvent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "'input' | 'change'"
+                  }
+                },
+                {
+                  "name": "color",
+                  "type": {
+                    "text": "HsvColor"
+                  },
+                  "parsedType": {
+                    "text": "{ h: number, s: number, v: number, a?: number }"
+                  }
+                },
+                {
+                  "name": "channel",
+                  "type": {
+                    "text": "ColorChannel"
+                  },
+                  "parsedType": {
+                    "text": "'area' | 'hue' | 'saturation' | 'value' | 'alpha'"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "privacy": "public",
+              "default": "'rounded'",
+              "attribute": "shape",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "ColorControlElement",
+            "module": "/src/components/color-picker/color-control.js"
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "default": "'rounded'",
+              "fieldName": "shape",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentAlphaSlider",
+            "module": "src/components/color-picker/alpha-slider/alpha-slider.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentAlphaSlider",
+          "declaration": {
+            "name": "FluentAlphaSlider",
+            "module": "src/components/color-picker/alpha-slider/alpha-slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-picker/color-area/color-area.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "FluentColorArea",
+          "members": [
+            {
+              "kind": "field",
+              "name": "_color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "area",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "'color-area'"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "public",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitColorEvent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "'input' | 'change'"
+                  }
+                },
+                {
+                  "name": "color",
+                  "type": {
+                    "text": "HsvColor"
+                  },
+                  "parsedType": {
+                    "text": "{ h: number, s: number, v: number, a?: number }"
+                  }
+                },
+                {
+                  "name": "channel",
+                  "type": {
+                    "text": "ColorChannel"
+                  },
+                  "parsedType": {
+                    "text": "'area' | 'hue' | 'saturation' | 'value' | 'alpha'"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handlePointer",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "hue",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "public",
+              "default": "0",
+              "attribute": "hue"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "privacy": "public",
+              "default": "'rounded'",
+              "attribute": "shape",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "name": "hue",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "hue"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "default": "'rounded'",
+              "fieldName": "shape",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "ColorControlElement",
+            "module": "/src/components/color-picker/color-control.js"
+          },
+          "events": [
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentColorArea",
+            "module": "src/components/color-picker/color-area/color-area.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentColorArea",
+          "declaration": {
+            "name": "FluentColorArea",
+            "module": "src/components/color-picker/color-area/color-area.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-picker/color-control.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ColorControlElement",
+          "members": [
+            {
+              "kind": "field",
+              "name": "_color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "public",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "emitColorEvent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "'input' | 'change'"
+                  }
+                },
+                {
+                  "name": "color",
+                  "type": {
+                    "text": "HsvColor"
+                  },
+                  "parsedType": {
+                    "text": "{ h: number, s: number, v: number, a?: number }"
+                  }
+                },
+                {
+                  "name": "channel",
+                  "type": {
+                    "text": "ColorChannel"
+                  },
+                  "parsedType": {
+                    "text": "'area' | 'hue' | 'saturation' | 'value' | 'alpha'"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "privacy": "public",
+              "default": "'rounded'",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "default": "'rounded'",
+              "fieldName": "shape"
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "CharmElement",
+            "package": "@charm-ux/core"
+          },
+          "events": [
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ColorControlElement",
+          "declaration": {
+            "name": "ColorControlElement",
+            "module": "src/components/color-picker/color-control.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ColorControlElement",
+            "module": "src/components/color-picker/color-control.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-picker/color-picker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Coordinates color subcontrols (area/sliders), owns canonical HSV state,\r\nand emits picker-level color events.",
+          "name": "FluentColorPicker",
+          "cssProperties": [
+            {
+              "description": "Spacing between the area and sliders.",
+              "name": "--color-picker-gap"
+            },
+            {
+              "description": "Outline applied to child thumbs.",
+              "name": "--color-picker-thumb-outline"
+            },
+            {
+              "description": "Diameter of child thumbs.",
+              "name": "--color-picker-thumb-size"
+            },
+            {
+              "description": "Corner radius when shape is rounded.",
+              "name": "--color-picker-border-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Host wrapper.",
+              "name": "color-picker-base"
+            },
+            {
+              "description": "Container around area and sliders.",
+              "name": "color-picker-body"
+            },
+            {
+              "description": "Help-text slot container.",
+              "name": "color-picker-help-text"
+            },
+            {
+              "description": "Label slot container.",
+              "name": "color-picker-label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "One `fui-color-area`, one or more `fui-color-slider`, and optionally one `fui-alpha-slider`.",
+              "name": ""
+            },
+            {
+              "description": "Supplementary description rendered below the picker.",
+              "name": "help-text"
+            },
+            {
+              "description": "Accessible label content for the picker group.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "_color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_defaultColor",
+              "type": {
+                "text": "HsvColor | undefined"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_initialColorSnapshot",
+              "type": {
+                "text": "HsvColor | undefined"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "'color-picker'"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "public",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "colorChildTags",
+              "privacy": "private",
+              "static": true,
+              "readonly": true,
+              "default": "new Set<ColorChildTag>([ 'fui-color-area', 'fui-color-slider', 'fui-alpha-slider', ])"
+            },
+            {
+              "kind": "field",
+              "name": "defaultColor",
+              "type": {
+                "text": "HsvColor | undefined"
+              },
+              "privacy": "public",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultSlot",
+              "type": {
+                "text": "HTMLSlotElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "extractChannel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ColorChannel | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "ColorControlChangeDetail | ColorPickerChangeDetail"
+                  },
+                  "parsedType": {
+                    "text": "{ color: { h: number, s: number, v: number, a?: number } } | { color: { h: number, s: number, v: number, a?: number }, channel?: ColorChannel | undefined }"
+                  }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getColorChildren",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ColorChildElement[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleChildChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "handleChildColorEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                },
+                {
+                  "name": "outputEventName",
+                  "type": {
+                    "text": "'color-input' | 'color-change'"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleChildInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDefaultSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "inferChannelFromElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ColorChannel | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "isColorChildElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "element is ColorChildElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "privacy": "public",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore to defaultColor if set, otherwise restore to initial snapshot.\r\nEmits `color-change` without channel (programmatic origin).",
+              "type": {
+                "text": "reset() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "privacy": "public",
+              "default": "'rounded'",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "syncChildren",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired on commit and reset. Detail: `{ color, channel? }`",
+              "name": "color-change"
+            },
+            {
+              "description": "Fired continuously during interaction. Detail: `{ color, channel? }`",
+              "name": "color-input"
+            },
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "propName": "disabled"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "default": "'rounded'",
+              "fieldName": "shape",
+              "propName": "shape"
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              },
+              "propName": "dir"
+            }
+          ],
+          "superclass": {
+            "name": "CharmElement",
+            "package": "@charm-ux/core"
+          },
+          "tagName": "fui-color-picker",
+          "customElement": true,
+          "since": {
+            "name": "0.0.0",
+            "description": ""
+          },
+          "modulePath": "src/components/color-picker/color-picker.ts"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentColorPicker",
+            "module": "src/components/color-picker/color-picker.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentColorPicker",
+          "declaration": {
+            "name": "FluentColorPicker",
+            "module": "src/components/color-picker/color-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-picker/color-slider/color-slider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "FluentColorSlider",
+          "members": [
+            {
+              "kind": "field",
+              "name": "_color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "'color-slider'"
+            },
+            {
+              "kind": "field",
+              "name": "channel",
+              "type": {
+                "text": "Exclude<ColorChannel, 'area' | 'alpha'>"
+              },
+              "privacy": "public",
+              "default": "'hue'",
+              "attribute": "channel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "public",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitColorEvent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "'input' | 'change'"
+                  }
+                },
+                {
+                  "name": "color",
+                  "type": {
+                    "text": "HsvColor"
+                  },
+                  "parsedType": {
+                    "text": "{ h: number, s: number, v: number, a?: number }"
+                  }
+                },
+                {
+                  "name": "channel",
+                  "type": {
+                    "text": "ColorChannel"
+                  },
+                  "parsedType": {
+                    "text": "'area' | 'hue' | 'saturation' | 'value' | 'alpha'"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "privacy": "public",
+              "default": "'rounded'",
+              "attribute": "shape",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "valueForChannel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "channel",
+              "type": {
+                "text": "Exclude<ColorChannel, 'area' | 'alpha'>"
+              },
+              "default": "'hue'",
+              "fieldName": "channel"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "default": "'rounded'",
+              "fieldName": "shape",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "ColorControlElement",
+            "module": "/src/components/color-picker/color-control.js"
+          },
+          "events": [
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentColorSlider",
+            "module": "src/components/color-picker/color-slider/color-slider.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentColorSlider",
+          "declaration": {
+            "name": "FluentColorSlider",
+            "module": "src/components/color-picker/color-slider/color-slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-picker/color.types.ts",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-picker/color.utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "clamp",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "clampUnit",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "colorsEqual",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "HsvColor"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "HsvColor"
+              }
+            },
+            {
+              "name": "epsilon",
+              "default": "EPSILON",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "normalizeHsvColor",
+          "return": {
+            "type": {
+              "text": "HsvColor"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "optional": true,
+              "type": {
+                "text": "Partial<HsvColor> | null"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "normalizeHue",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "toFiniteNumber",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "fallback",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "clamp",
+          "declaration": {
+            "name": "clamp",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "clampUnit",
+          "declaration": {
+            "name": "clampUnit",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsEqual",
+          "declaration": {
+            "name": "colorsEqual",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeHsvColor",
+          "declaration": {
+            "name": "normalizeHsvColor",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeHue",
+          "declaration": {
+            "name": "normalizeHue",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toFiniteNumber",
+          "declaration": {
+            "name": "toFiniteNumber",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/combobox-option-group/combobox-option-group.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "Combobox option group is a child component of combobox that groups related options together.\nIt functions like the HTML <optgroup> element.",
+          "description": "Combobox option group is a child component of combobox that groups related options together.\r\nIt functions like the HTML <optgroup> element.",
           "name": "FluentComboboxOptionGroup",
           "cssParts": [
             {
@@ -11358,7 +12881,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Combobox option is a child component of combobox that represents a single selectable option.\nIt allows arbitrary HTML/component children for rich option content.",
+          "description": "Combobox option is a child component of combobox that represents a single selectable option.\r\nIt allows arbitrary HTML/component children for rich option content.",
           "name": "FluentComboboxOption",
           "cssProperties": [
             {
@@ -11772,7 +13295,7 @@
                   "text": "void"
                 }
               },
-              "description": "Emit a `filter` event with the current `searchText` so external\nconsumers can update which options are visible. Call whenever\n`searchText` changes programmatically."
+              "description": "Emit a `filter` event with the current `searchText` so external\r\nconsumers can update which options are visible. Call whenever\r\n`searchText` changes programmatically."
             },
             {
               "kind": "field",
@@ -11836,7 +13359,7 @@
                   "text": "ComboboxOption[]"
                 }
               },
-              "description": "Return the list of options that are visible and selectable.\nThis filters out disabled, hidden, or otherwise non-visible options so\nkeyboard navigation and type-ahead operate only on visible items."
+              "description": "Return the list of options that are visible and selectable.\r\nThis filters out disabled, hidden, or otherwise non-visible options so\r\nkeyboard navigation and type-ahead operate only on visible items."
             },
             {
               "kind": "field",
@@ -11880,7 +13403,7 @@
               "kind": "field",
               "name": "handleHostClick",
               "privacy": "private",
-              "description": "Handle clicks on the host element\nOnly toggle if clicking on the border/label area (not input or chevron)"
+              "description": "Handle clicks on the host element\r\nOnly toggle if clicking on the border/label area (not input or chevron)"
             },
             {
               "kind": "field",
@@ -11971,7 +13494,7 @@
                   }
                 }
               ],
-              "description": "Find and highlight the first option whose text starts with or contains the search text.\nPrefers \"starts with\" matches over \"contains\" matches.\nClears highlighting if no match or search text is empty."
+              "description": "Find and highlight the first option whose text starts with or contains the search text.\r\nPrefers \"starts with\" matches over \"contains\" matches.\r\nClears highlighting if no match or search text is empty."
             },
             {
               "kind": "method",
@@ -12054,7 +13577,7 @@
               },
               "privacy": "private",
               "default": "''",
-              "description": "Text announced by the polite live region whenever the highlighted option\nchanges. Chromium doesn't reliably surface `aria-activedescendant` across\nshadow boundaries (the referenced option lives in the light DOM while\nfocus stays in our shadow root), so we manually push the option's\naccessible text into an aria-live region. When arrow navigation crosses\ninto a new option-group, the group's label is prepended so screen\nreaders announce the section change (e.g. \"Add numbers, Upload order\")."
+              "description": "Text announced by the polite live region whenever the highlighted option\r\nchanges. Chromium doesn't reliably surface `aria-activedescendant` across\r\nshadow boundaries (the referenced option lives in the light DOM while\r\nfocus stays in our shadow root), so we manually push the option's\r\naccessible text into an aria-live region. When arrow navigation crosses\r\ninto a new option-group, the group's label is prepended so screen\r\nreaders announce the section change (e.g. \"Add numbers, Upload order\")."
             },
             {
               "kind": "field",
@@ -12219,7 +13742,7 @@
                   "text": "void"
                 }
               },
-              "description": "Validate and fix input text based on freeform mode\nIn normal mode: Clear input if it doesn't match any non-disabled option value\nIn freeform mode: Save the input text to the value property"
+              "description": "Validate and fix input text based on freeform mode\r\nIn normal mode: Clear input if it doesn't match any non-disabled option value\r\nIn freeform mode: Save the input text to the value property"
             }
           ],
           "events": [
@@ -13739,7 +15262,7 @@
                 "text": "(parentRow: Row, currentChildren: Row[]) => Promise<Row[]>"
               },
               "privacy": "public",
-              "description": "When lazy loading is on, set this function to return a promise that resolves to an array of child rows for the\nprovided parent row."
+              "description": "When lazy loading is on, set this function to return a promise that resolves to an array of child rows for the\r\nprovided parent row."
             },
             {
               "kind": "field",
@@ -24882,7 +26405,7 @@
               "kind": "method",
               "name": "personaAvatarTemplate",
               "privacy": "protected",
-              "description": "Generates the template for the persona avatar, including the presence icon.\nIt conditionally renders the avatar slot based on the presence of the `presence` property. If `presence`\nis set (indicating the user's availability status is specified), the avatar slot will not be rendered, focusing\ninstead on displaying the presence icon."
+              "description": "Generates the template for the persona avatar, including the presence icon.\r\nIt conditionally renders the avatar slot based on the presence of the `presence` property. If `presence`\r\nis set (indicating the user's availability status is specified), the avatar slot will not be rendered, focusing\r\ninstead on displaying the presence icon."
             },
             {
               "kind": "method",
@@ -24894,7 +26417,7 @@
               "kind": "method",
               "name": "personaTextTemplate",
               "privacy": "protected",
-              "description": "This method generates a template that includes slots for primary, secondary, tertiary, and quaternary text content.\nIt is designed to allow easy insertion of text content into the persona component at various levels of hierarchy,\nfacilitating flexible and semantic markup for displaying user information."
+              "description": "This method generates a template that includes slots for primary, secondary, tertiary, and quaternary text content.\r\nIt is designed to allow easy insertion of text content into the persona component at various levels of hierarchy,\r\nfacilitating flexible and semantic markup for displaying user information."
             },
             {
               "kind": "field",
@@ -24934,7 +26457,7 @@
                   }
                 }
               ],
-              "description": "Dynamically generates the appropriate presence icon based on the user's presence status.\nThis method selects an icon to represent the user's current presence status, such as 'available', 'away', 'busy', etc.\nIt also accounts for the 'outOfOffice' property to override the presence icon with an out-of-office icon when this property is true,\nregardless of the actual presence status."
+              "description": "Dynamically generates the appropriate presence icon based on the user's presence status.\r\nThis method selects an icon to represent the user's current presence status, such as 'available', 'away', 'busy', etc.\r\nIt also accounts for the 'outOfOffice' property to override the presence icon with an out-of-office icon when this property is true,\r\nregardless of the actual presence status."
             },
             {
               "kind": "field",
@@ -32843,7 +34366,7 @@
               "kind": "field",
               "name": "appearance",
               "type": {
-                "text": "| 'outline'\n    | 'underline'\n    | 'filled-darker'\n    | 'filled-lighter' | undefined"
+                "text": "| 'outline'\r\n    | 'underline'\r\n    | 'filled-darker'\r\n    | 'filled-lighter' | undefined"
               },
               "privacy": "public",
               "description": "Controls the appearance of the select.",
@@ -33691,7 +35214,7 @@
             {
               "name": "appearance",
               "type": {
-                "text": "| 'outline'\n    | 'underline'\n    | 'filled-darker'\n    | 'filled-lighter' | undefined"
+                "text": "| 'outline'\r\n    | 'underline'\r\n    | 'filled-darker'\r\n    | 'filled-lighter' | undefined"
               },
               "description": "Controls the appearance of the select.",
               "fieldName": "appearance",
@@ -39511,7 +41034,7 @@
                 "text": "'subtle' | 'transparent' | undefined"
               },
               "privacy": "public",
-              "description": "Tabs supports 'transparent' and 'subtle' appearance.\n'subtle': Minimizes emphasis to blend into the background until hovered or focused.\n'transparent': No background and border styling The appearance affects each of the contained tabs.",
+              "description": "Tabs supports 'transparent' and 'subtle' appearance.\r\n'subtle': Minimizes emphasis to blend into the background until hovered or focused.\r\n'transparent': No background and border styling The appearance affects each of the contained tabs.",
               "attribute": "appearance",
               "reflects": true
             },
@@ -39868,7 +41391,7 @@
               "type": {
                 "text": "'subtle' | 'transparent' | undefined"
               },
-              "description": "Tabs supports 'transparent' and 'subtle' appearance.\n'subtle': Minimizes emphasis to blend into the background until hovered or focused.\n'transparent': No background and border styling The appearance affects each of the contained tabs.",
+              "description": "Tabs supports 'transparent' and 'subtle' appearance.\r\n'subtle': Minimizes emphasis to blend into the background until hovered or focused.\r\n'transparent': No background and border styling The appearance affects each of the contained tabs.",
               "fieldName": "appearance",
               "propName": "appearance"
             },
@@ -40555,7 +42078,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A teaching popover displays educational content on top of other content to guide users through new features.\nThis component wraps the existing pop-over component and provides an extensible UI for onboarding.",
+          "description": "A teaching popover displays educational content on top of other content to guide users through new features.\r\nThis component wraps the existing pop-over component and provides an extensible UI for onboarding.",
           "name": "FluentTeachingPopover",
           "cssProperties": [
             {
@@ -46058,7 +47581,7 @@
                 "text": "HTMLSlotElement"
               },
               "privacy": "private",
-              "description": "A reference to the children slot used to render nested `fui-tree-item` elements.\nThis is observed to keep `hasChildren` and child levels in sync."
+              "description": "A reference to the children slot used to render nested `fui-tree-item` elements.\r\nThis is observed to keep `hasChildren` and child levels in sync."
             },
             {
               "kind": "field",
@@ -46067,7 +47590,7 @@
                 "text": "HTMLElement"
               },
               "privacy": "private",
-              "description": "A reference to the inner focusable container that renders the item content.\nFocus is managed on this element to show the proper focus ring and keyboard handling."
+              "description": "A reference to the inner focusable container that renders the item content.\r\nFocus is managed on this element to show the proper focus ring and keyboard handling."
             },
             {
               "kind": "field",
@@ -46095,7 +47618,7 @@
               "kind": "method",
               "name": "focus",
               "privacy": "public",
-              "description": "Focuses the inner container to present the correct focus visuals and\nsupport keyboard interaction.",
+              "description": "Focuses the inner container to present the correct focus visuals and\r\nsupport keyboard interaction.",
               "type": {
                 "text": "focus() => void"
               }
@@ -46198,19 +47721,19 @@
               "kind": "field",
               "name": "handleChevronClick",
               "privacy": "private",
-              "description": "Handles clicks on the chevron toggle. Stops propagation so only\nthe toggle intent is handled, then toggles the open state when applicable."
+              "description": "Handles clicks on the chevron toggle. Stops propagation so only\r\nthe toggle intent is handled, then toggles the open state when applicable."
             },
             {
               "kind": "field",
               "name": "handleContainerClick",
               "privacy": "private",
-              "description": "Handles clicks on the item container. Toggles selection when interactive,\nand also toggles open state if the item has children."
+              "description": "Handles clicks on the item container. Toggles selection when interactive,\r\nand also toggles open state if the item has children."
             },
             {
               "kind": "field",
               "name": "handleKeyDown",
               "privacy": "private",
-              "description": "Keyboard interaction model for navigating and expanding/collapsing items.\n- ArrowRight: expand or move focus to first child\n- ArrowLeft: collapse or move focus to parent\n- ArrowUp/Down: move focus between visible items\n- Home/End: jump to first/last visible item\n- Enter/Space: toggle selection (if selectable) or toggle open"
+              "description": "Keyboard interaction model for navigating and expanding/collapsing items.\r\n- ArrowRight: expand or move focus to first child\r\n- ArrowLeft: collapse or move focus to parent\r\n- ArrowUp/Down: move focus between visible items\r\n- Home/End: jump to first/last visible item\r\n- Enter/Space: toggle selection (if selectable) or toggle open"
             },
             {
               "kind": "field",
@@ -46232,7 +47755,7 @@
               },
               "privacy": "private",
               "default": "false",
-              "description": "Whether this item currently has child tree items assigned to the `tree-item` slot.\nUsed to control chevron visibility and ARIA attributes."
+              "description": "Whether this item currently has child tree items assigned to the `tree-item` slot.\r\nUsed to control chevron visibility and ARIA attributes."
             },
             {
               "kind": "method",
@@ -46263,7 +47786,7 @@
                 "text": "boolean"
               },
               "privacy": "public",
-              "description": "Whether this is a leaf node (has no children).\nUsed for selectable='leaf' logic.",
+              "description": "Whether this is a leaf node (has no children).\r\nUsed for selectable='leaf' logic.",
               "readonly": true
             },
             {
@@ -46366,7 +47889,7 @@
                   }
                 }
               ],
-              "description": "Called when the `open` state changes (from the base dismissible element).\n- Syncs `aria-expanded` for accessibility when there are children\n- Emits a component-specific `tree-item-open-change` event"
+              "description": "Called when the `open` state changes (from the base dismissible element).\r\n- Syncs `aria-expanded` for accessibility when there are children\r\n- Emits a component-specific `tree-item-open-change` event"
             },
             {
               "kind": "method",
@@ -46380,13 +47903,13 @@
                   }
                 }
               ],
-              "description": "Called when the `selected` state changes.\nEmits a component-specific `tree-item-selected-change` event."
+              "description": "Called when the `selected` state changes.\r\nEmits a component-specific `tree-item-selected-change` event."
             },
             {
               "kind": "method",
               "name": "renderChevron",
               "privacy": "private",
-              "description": "Renders a chevron toggle when expandable, an unread indicator for leaf nodes,\nor a spacer to preserve alignment for non-expandable items."
+              "description": "Renders a chevron toggle when expandable, an unread indicator for leaf nodes,\r\nor a spacer to preserve alignment for non-expandable items."
             },
             {
               "kind": "method",
@@ -46398,13 +47921,13 @@
               "kind": "method",
               "name": "renderContent",
               "privacy": "private",
-              "description": "Renders the main item content. In `persona` layout, subtext renders as secondary text and\noptional `tertiaryText` is displayed adjacent to the end slot."
+              "description": "Renders the main item content. In `persona` layout, subtext renders as secondary text and\r\noptional `tertiaryText` is displayed adjacent to the end slot."
             },
             {
               "kind": "method",
               "name": "renderSelectionControl",
               "privacy": "private",
-              "description": "Renders a selection control (checkbox/radio) when selection is enabled,\nor returns empty string if selection is disabled or not applicable."
+              "description": "Renders a selection control (checkbox/radio) when selection is enabled,\r\nor returns empty string if selection is disabled or not applicable."
             },
             {
               "kind": "field",
@@ -46454,7 +47977,7 @@
               },
               "privacy": "public",
               "default": "false",
-              "description": "Internal flag used by the owning tree to suppress 'tree-item-selected-change'\nwhen the tree is programmatically syncing selection state."
+              "description": "Internal flag used by the owning tree to suppress 'tree-item-selected-change'\r\nwhen the tree is programmatically syncing selection state."
             },
             {
               "kind": "field",
@@ -46494,7 +48017,7 @@
               "kind": "method",
               "name": "updateChildren",
               "privacy": "private",
-              "description": "Evaluates slotted child items and syncs related state:\n- Tracks visible children and sets `hasChildren` (considers `lazy` true as expandable).\n- Syncs `aria-expanded` when applicable.\n- Assigns `aria-posinset`/`aria-setsize` to direct children and cascades level updates."
+              "description": "Evaluates slotted child items and syncs related state:\r\n- Tracks visible children and sets `hasChildren` (considers `lazy` true as expandable).\r\n- Syncs `aria-expanded` when applicable.\r\n- Assigns `aria-posinset`/`aria-setsize` to direct children and cascades level updates."
             },
             {
               "kind": "method",
@@ -46515,7 +48038,7 @@
                 "text": "string | undefined"
               },
               "privacy": "public",
-              "description": "Stable identifier for this item.\nIf omitted, a deterministic path-based id is generated (for example: \"0/2/1\").\nThe path is derived from the index at each level of slotted siblings.",
+              "description": "Stable identifier for this item.\r\nIf omitted, a deterministic path-based id is generated (for example: \"0/2/1\").\r\nThe path is derived from the index at each level of slotted siblings.",
               "attribute": "value",
               "reflects": true
             },
@@ -46792,7 +48315,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Stable identifier for this item.\nIf omitted, a deterministic path-based id is generated (for example: \"0/2/1\").\nThe path is derived from the index at each level of slotted siblings.",
+              "description": "Stable identifier for this item.\r\nIf omitted, a deterministic path-based id is generated (for example: \"0/2/1\").\r\nThe path is derived from the index at each level of slotted siblings.",
               "fieldName": "value",
               "propName": "value"
             },
@@ -47264,7 +48787,7 @@
               },
               "privacy": "private",
               "default": "false",
-              "description": "Internal flag indicating ancestor state is being updated.\nWhen true, descendant selection cascade must not be invoked."
+              "description": "Internal flag indicating ancestor state is being updated.\r\nWhen true, descendant selection cascade must not be invoked."
             },
             {
               "kind": "field",
@@ -47429,7 +48952,7 @@
               "kind": "method",
               "name": "updateTopLevelPositions",
               "privacy": "private",
-              "description": "Computes `aria-posinset`, `aria-setsize`, and `aria-level` for direct children of the tree.\nHidden or `aria-hidden` items are excluded from the set to keep metadata accurate for assistive tech."
+              "description": "Computes `aria-posinset`, `aria-setsize`, and `aria-level` for direct children of the tree.\r\nHidden or `aria-hidden` items are excluded from the set to keep metadata accurate for assistive tech."
             },
             {
               "kind": "field",
