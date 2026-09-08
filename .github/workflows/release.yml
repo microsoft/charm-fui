@@ -72,9 +72,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           pnpm changeset:version
+          VERSION=$(node -p "require('./package.json').version")
           git checkout -B changeset-release/main
           git add -A
-          git commit -m "chore: version packages"
+          git commit -m "chore(release): release v${VERSION}"
           git push --force origin changeset-release/main
 
       # No changesets: the release PR has already been merged. Build and publish.
