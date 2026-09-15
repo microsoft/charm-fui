@@ -5,16 +5,19 @@ export default css`
   .area {
     position: relative;
     aspect-ratio: 1;
-    border-radius: var(--color-picker-border-radius, var(--border-radius-medium));
+    border-radius: var(--color-picker-border-radius, var(--border-radius-md));
+    border: 1px solid var(--neutral-stroke1, #d1d1d1);
     background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--color-area-hue) 100% 50%));
     cursor: crosshair;
     touch-action: none;
+    box-sizing: border-box;
   }
   .thumb {
     position: absolute;
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
-    border: var(--color-picker-thumb-outline, 1px solid currentColor);
+    border: 2px solid var(--neutral-background1, #fff);
+    box-shadow: 0 0 0 1px var(--neutral-stroke-accessible, rgba(0, 0, 0, 0.35));
     border-radius: 50%;
     box-sizing: border-box;
     transform: translate(-50%, 50%);

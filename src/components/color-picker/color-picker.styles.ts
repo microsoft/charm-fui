@@ -4,8 +4,8 @@ export default css`
   :host {
     --color-picker-gap: var(--spacing-s-nudge);
     --color-picker-thumb-outline: 1px solid var(--neutral-stroke-accessible);
-    --color-picker-thumb-size: 16px;
-    --color-picker-border-radius: var(--border-radius-medium);
+    --color-picker-thumb-size: 18px;
+    --color-picker-border-radius: var(--border-radius-lg);
 
     display: block;
     font-family: var(--font-family-base);
