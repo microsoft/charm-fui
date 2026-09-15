@@ -1,9 +1,21 @@
 import { query } from 'lit/decorators.js';
 import { html } from 'lit/static-html.js';
 import styles from './alpha-slider.styles.js';
-import ColorControlElement from '../color-control.js';
-import { clampUnit } from '../color.utils.js';
+import ColorControlElement from '../color-picker/color-control.js';
+import { clampUnit } from '../color-picker/color.utils.js';
 
+/**
+ * A range slider for the alpha (transparency) channel. Can be used standalone or nested inside `fui-color-picker`.
+ *
+ * @tag fui-alpha-slider
+ * @since 0.0.0
+ * @status early-release
+ *
+ * @event input - Fired continuously while dragging. Detail: `{ color, channel: 'alpha' }`
+ * @event change - Fired on commit. Detail: `{ color, channel: 'alpha' }`
+ *
+ * @csspart slider - The native range input.
+ */
 export class FluentAlphaSlider extends ColorControlElement {
   public static override styles = [...super.styles, styles];
   public static override baseName = 'alpha-slider';

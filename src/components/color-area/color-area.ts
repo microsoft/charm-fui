@@ -1,9 +1,22 @@
 import { property, query } from 'lit/decorators.js';
 import { html } from 'lit/static-html.js';
 import styles from './color-area.styles.js';
-import ColorControlElement from '../color-control.js';
-import { clampUnit } from '../color.utils.js';
+import ColorControlElement from '../color-picker/color-control.js';
+import { clampUnit } from '../color-picker/color.utils.js';
 
+/**
+ * A 2D saturation/value color picking surface. Can be used standalone or nested inside `fui-color-picker`.
+ *
+ * @tag fui-color-area
+ * @since 0.0.0
+ * @status early-release
+ *
+ * @event input - Fired continuously while dragging. Detail: `{ color, channel: 'area' }`
+ * @event change - Fired on pointer release. Detail: `{ color, channel: 'area' }`
+ *
+ * @csspart color-area - The saturation/value surface.
+ * @csspart thumb - The draggable position indicator.
+ */
 export class FluentColorArea extends ColorControlElement {
   public static override styles = [...super.styles, styles];
   public static override baseName = 'color-area';

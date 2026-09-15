@@ -26,7 +26,7 @@ export default css`
     border-radius: 50%;
     border: 2px solid var(--neutral-background1, #fff);
     box-shadow: 0 0 0 1px var(--neutral-stroke-accessible, rgba(0, 0, 0, 0.35));
-    background: var(--alpha-slider-color, #000);
+    background: transparent;
     cursor: pointer;
   }
 
@@ -36,7 +36,7 @@ export default css`
     border-radius: 50%;
     border: 2px solid var(--neutral-background1, #fff);
     box-shadow: 0 0 0 1px var(--neutral-stroke-accessible, rgba(0, 0, 0, 0.35));
-    background: var(--alpha-slider-color, #000);
+    background: transparent;
     cursor: pointer;
   }
 `;

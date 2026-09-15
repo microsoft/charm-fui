@@ -2644,6 +2644,258 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/alpha-slider/alpha-slider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A range slider for the alpha (transparency) channel. Can be used standalone or nested inside `fui-color-picker`.",
+          "name": "FluentAlphaSlider",
+          "cssParts": [
+            {
+              "description": "The native range input.",
+              "name": "slider"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "_color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "private",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseName",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "static": true,
+              "default": "'alpha-slider'"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "HsvColor"
+              },
+              "privacy": "public",
+              "parsedType": {
+                "text": "{ h: number, s: number, v: number, a?: number }"
+              },
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitColorEvent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "'input' | 'change'"
+                  }
+                },
+                {
+                  "name": "color",
+                  "type": {
+                    "text": "HsvColor"
+                  },
+                  "parsedType": {
+                    "text": "{ h: number, s: number, v: number, a?: number }"
+                  }
+                },
+                {
+                  "name": "channel",
+                  "type": {
+                    "text": "ColorChannel"
+                  },
+                  "parsedType": {
+                    "text": "'area' | 'hue' | 'saturation' | 'value' | 'alpha'"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "privacy": "public",
+              "default": "'rounded'",
+              "attribute": "shape",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "privacy": "public",
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "attribute": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scope",
+              "type": {
+                "text": "any"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired on commit. Detail: `{ color, channel: 'alpha' }`",
+              "name": "change"
+            },
+            {
+              "description": "Fired continuously while dragging. Detail: `{ color, channel: 'alpha' }`",
+              "name": "input"
+            },
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "ColorControlElement",
+            "module": "/src/components/color-picker/color-control.js"
+          },
+          "tagName": "fui-alpha-slider",
+          "customElement": true,
+          "since": {
+            "name": "0.0.0",
+            "description": ""
+          },
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              },
+              "propName": "disabled"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'rounded' | 'square'"
+              },
+              "default": "'rounded'",
+              "fieldName": "shape",
+              "inheritedFrom": {
+                "name": "ColorControlElement",
+                "module": "src/components/color-picker/color-control.ts"
+              },
+              "propName": "shape"
+            },
+            {
+              "name": "dir",
+              "type": {
+                "text": "'ltr' | 'rtl' | 'auto'"
+              },
+              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
+              "fieldName": "dir",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              },
+              "propName": "dir"
+            }
+          ],
+          "modulePath": "src/components/alpha-slider/alpha-slider.ts"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "FluentAlphaSlider",
+            "module": "src/components/alpha-slider/alpha-slider.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FluentAlphaSlider",
+          "declaration": {
+            "name": "FluentAlphaSlider",
+            "module": "src/components/alpha-slider/alpha-slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/avatar/avatar.ts",
       "declarations": [
         {
@@ -11195,240 +11447,22 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/color-picker/alpha-slider/alpha-slider.ts",
+      "path": "src/components/color-area/color-area.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
-          "name": "FluentAlphaSlider",
-          "members": [
-            {
-              "kind": "field",
-              "name": "_color",
-              "type": {
-                "text": "HsvColor"
-              },
-              "privacy": "private",
-              "parsedType": {
-                "text": "{ h: number, s: number, v: number, a?: number }"
-              },
-              "inheritedFrom": {
-                "name": "ColorControlElement",
-                "module": "src/components/color-picker/color-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "baseName",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "public",
-              "static": true,
-              "default": "'alpha-slider'"
-            },
-            {
-              "kind": "field",
-              "name": "color",
-              "type": {
-                "text": "HsvColor"
-              },
-              "privacy": "public",
-              "parsedType": {
-                "text": "{ h: number, s: number, v: number, a?: number }"
-              },
-              "inheritedFrom": {
-                "name": "ColorControlElement",
-                "module": "src/components/color-picker/color-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "public",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "ColorControlElement",
-                "module": "src/components/color-picker/color-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "emitColorEvent",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "type",
-                  "type": {
-                    "text": "'input' | 'change'"
-                  }
-                },
-                {
-                  "name": "color",
-                  "type": {
-                    "text": "HsvColor"
-                  },
-                  "parsedType": {
-                    "text": "{ h: number, s: number, v: number, a?: number }"
-                  }
-                },
-                {
-                  "name": "channel",
-                  "type": {
-                    "text": "ColorChannel"
-                  },
-                  "parsedType": {
-                    "text": "'area' | 'hue' | 'saturation' | 'value' | 'alpha'"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "ColorControlElement",
-                "module": "src/components/color-picker/color-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleInput",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "shape",
-              "type": {
-                "text": "'rounded' | 'square'"
-              },
-              "privacy": "public",
-              "default": "'rounded'",
-              "attribute": "shape",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "ColorControlElement",
-                "module": "src/components/color-picker/color-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "privacy": "public",
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "attribute": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "scope",
-              "type": {
-                "text": "any"
-              },
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "ColorControlElement",
-            "module": "/src/components/color-picker/color-control.js"
-          },
-          "attributes": [
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "ColorControlElement",
-                "module": "src/components/color-picker/color-control.ts"
-              }
-            },
-            {
-              "name": "shape",
-              "type": {
-                "text": "'rounded' | 'square'"
-              },
-              "default": "'rounded'",
-              "fieldName": "shape",
-              "inheritedFrom": {
-                "name": "ColorControlElement",
-                "module": "src/components/color-picker/color-control.ts"
-              }
-            },
-            {
-              "name": "dir",
-              "type": {
-                "text": "'ltr' | 'rtl' | 'auto'"
-              },
-              "description": "The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.",
-              "fieldName": "dir",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the component is ready.",
-              "name": "ready",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "FluentAlphaSlider",
-            "module": "src/components/color-picker/alpha-slider/alpha-slider.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "FluentAlphaSlider",
-          "declaration": {
-            "name": "FluentAlphaSlider",
-            "module": "src/components/color-picker/alpha-slider/alpha-slider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/color-picker/color-area/color-area.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
+          "description": "A 2D saturation/value color picking surface. Can be used standalone or nested inside `fui-color-picker`.",
           "name": "FluentColorArea",
+          "cssParts": [
+            {
+              "description": "The saturation/value surface.",
+              "name": "color-area"
+            },
+            {
+              "description": "The draggable position indicator.",
+              "name": "thumb"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -11588,6 +11622,23 @@
               }
             }
           ],
+          "events": [
+            {
+              "description": "Fired on pointer release. Detail: `{ color, channel: 'area' }`",
+              "name": "change"
+            },
+            {
+              "description": "Fired continuously while dragging. Detail: `{ color, channel: 'area' }`",
+              "name": "input"
+            },
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
           "attributes": [
             {
               "name": "disabled",
@@ -11599,7 +11650,8 @@
               "inheritedFrom": {
                 "name": "ColorControlElement",
                 "module": "src/components/color-picker/color-control.ts"
-              }
+              },
+              "propName": "disabled"
             },
             {
               "name": "hue",
@@ -11607,7 +11659,8 @@
                 "text": "number"
               },
               "default": "0",
-              "fieldName": "hue"
+              "fieldName": "hue",
+              "propName": "hue"
             },
             {
               "name": "shape",
@@ -11619,7 +11672,8 @@
               "inheritedFrom": {
                 "name": "ColorControlElement",
                 "module": "src/components/color-picker/color-control.ts"
-              }
+              },
+              "propName": "shape"
             },
             {
               "name": "dir",
@@ -11630,22 +11684,21 @@
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement"
-              }
+              },
+              "propName": "dir"
             }
           ],
           "superclass": {
             "name": "ColorControlElement",
             "module": "/src/components/color-picker/color-control.js"
           },
-          "events": [
-            {
-              "description": "Emitted when the component is ready.",
-              "name": "ready",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            }
-          ]
+          "tagName": "fui-color-area",
+          "customElement": true,
+          "since": {
+            "name": "0.0.0",
+            "description": ""
+          },
+          "modulePath": "src/components/color-area/color-area.ts"
         }
       ],
       "exports": [
@@ -11654,7 +11707,7 @@
           "name": "default",
           "declaration": {
             "name": "FluentColorArea",
-            "module": "src/components/color-picker/color-area/color-area.ts"
+            "module": "src/components/color-area/color-area.ts"
           }
         },
         {
@@ -11662,7 +11715,7 @@
           "name": "FluentColorArea",
           "declaration": {
             "name": "FluentColorArea",
-            "module": "src/components/color-picker/color-area/color-area.ts"
+            "module": "src/components/color-area/color-area.ts"
           }
         }
       ]
@@ -12265,12 +12318,239 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/color-picker/color-slider/color-slider.ts",
+      "path": "src/components/color-picker/color.types.ts",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-picker/color.utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "clamp",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "clampUnit",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "colorsEqual",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "HsvColor"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "HsvColor"
+              }
+            },
+            {
+              "name": "epsilon",
+              "default": "EPSILON",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "hsvToRgbString",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Partial<HsvColor>"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "normalizeHsvColor",
+          "return": {
+            "type": {
+              "text": "HsvColor"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "optional": true,
+              "type": {
+                "text": "Partial<HsvColor> | null"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "normalizeHue",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "toFiniteNumber",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "fallback",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "clamp",
+          "declaration": {
+            "name": "clamp",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "clampUnit",
+          "declaration": {
+            "name": "clampUnit",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsEqual",
+          "declaration": {
+            "name": "colorsEqual",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hsvToRgbString",
+          "declaration": {
+            "name": "hsvToRgbString",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeHsvColor",
+          "declaration": {
+            "name": "normalizeHsvColor",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeHue",
+          "declaration": {
+            "name": "normalizeHue",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toFiniteNumber",
+          "declaration": {
+            "name": "toFiniteNumber",
+            "module": "src/components/color-picker/color.utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/color-slider/color-slider.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "A single-channel range slider for hue, saturation, or value. Can be used standalone or nested inside `fui-color-picker`.",
           "name": "FluentColorSlider",
+          "cssParts": [
+            {
+              "description": "The native range input.",
+              "name": "slider"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -12408,6 +12688,16 @@
             },
             {
               "kind": "method",
+              "name": "trackBackground",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "valueForChannel",
               "privacy": "private",
               "return": {
@@ -12441,6 +12731,23 @@
               }
             }
           ],
+          "events": [
+            {
+              "description": "Fired on commit. Detail: `{ color, channel }`",
+              "name": "change"
+            },
+            {
+              "description": "Fired continuously while dragging. Detail: `{ color, channel }`",
+              "name": "input"
+            },
+            {
+              "description": "Emitted when the component is ready.",
+              "name": "ready",
+              "inheritedFrom": {
+                "name": "CharmElement"
+              }
+            }
+          ],
           "attributes": [
             {
               "name": "channel",
@@ -12448,7 +12755,8 @@
                 "text": "Exclude<ColorChannel, 'area' | 'alpha'>"
               },
               "default": "'hue'",
-              "fieldName": "channel"
+              "fieldName": "channel",
+              "propName": "channel"
             },
             {
               "name": "disabled",
@@ -12460,7 +12768,8 @@
               "inheritedFrom": {
                 "name": "ColorControlElement",
                 "module": "src/components/color-picker/color-control.ts"
-              }
+              },
+              "propName": "disabled"
             },
             {
               "name": "shape",
@@ -12472,7 +12781,8 @@
               "inheritedFrom": {
                 "name": "ColorControlElement",
                 "module": "src/components/color-picker/color-control.ts"
-              }
+              },
+              "propName": "shape"
             },
             {
               "name": "dir",
@@ -12483,22 +12793,21 @@
               "fieldName": "dir",
               "inheritedFrom": {
                 "name": "CharmElement"
-              }
+              },
+              "propName": "dir"
             }
           ],
           "superclass": {
             "name": "ColorControlElement",
             "module": "/src/components/color-picker/color-control.js"
           },
-          "events": [
-            {
-              "description": "Emitted when the component is ready.",
-              "name": "ready",
-              "inheritedFrom": {
-                "name": "CharmElement"
-              }
-            }
-          ]
+          "tagName": "fui-color-slider",
+          "customElement": true,
+          "since": {
+            "name": "0.0.0",
+            "description": ""
+          },
+          "modulePath": "src/components/color-slider/color-slider.ts"
         }
       ],
       "exports": [
@@ -12507,7 +12816,7 @@
           "name": "default",
           "declaration": {
             "name": "FluentColorSlider",
-            "module": "src/components/color-picker/color-slider/color-slider.ts"
+            "module": "src/components/color-slider/color-slider.ts"
           }
         },
         {
@@ -12515,203 +12824,7 @@
           "name": "FluentColorSlider",
           "declaration": {
             "name": "FluentColorSlider",
-            "module": "src/components/color-picker/color-slider/color-slider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/color-picker/color.types.ts",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/color-picker/color.utils.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "clamp",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "min",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "clampUnit",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "colorsEqual",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "a",
-              "type": {
-                "text": "HsvColor"
-              }
-            },
-            {
-              "name": "b",
-              "type": {
-                "text": "HsvColor"
-              }
-            },
-            {
-              "name": "epsilon",
-              "default": "EPSILON",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "normalizeHsvColor",
-          "return": {
-            "type": {
-              "text": "HsvColor"
-            }
-          },
-          "parameters": [
-            {
-              "name": "input",
-              "optional": true,
-              "type": {
-                "text": "Partial<HsvColor> | null"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "normalizeHue",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "toFiniteNumber",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "unknown"
-              }
-            },
-            {
-              "name": "fallback",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "clamp",
-          "declaration": {
-            "name": "clamp",
-            "module": "src/components/color-picker/color.utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "clampUnit",
-          "declaration": {
-            "name": "clampUnit",
-            "module": "src/components/color-picker/color.utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "colorsEqual",
-          "declaration": {
-            "name": "colorsEqual",
-            "module": "src/components/color-picker/color.utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "normalizeHsvColor",
-          "declaration": {
-            "name": "normalizeHsvColor",
-            "module": "src/components/color-picker/color.utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "normalizeHue",
-          "declaration": {
-            "name": "normalizeHue",
-            "module": "src/components/color-picker/color.utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "toFiniteNumber",
-          "declaration": {
-            "name": "toFiniteNumber",
-            "module": "src/components/color-picker/color.utils.ts"
+            "module": "src/components/color-slider/color-slider.ts"
           }
         }
       ]
