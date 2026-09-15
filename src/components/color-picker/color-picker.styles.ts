@@ -3,7 +3,6 @@ import { css } from 'lit';
 export default css`
   :host {
     --color-picker-gap: var(--spacing-s-nudge);
-    --color-picker-thumb-outline: 1px solid var(--neutral-stroke-accessible);
     --color-picker-thumb-size: 18px;
     --color-picker-border-radius: var(--border-radius-lg);
 

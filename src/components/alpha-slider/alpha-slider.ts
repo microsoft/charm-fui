@@ -34,8 +34,13 @@ export class FluentAlphaSlider extends ColorControlElement {
   };
 
   protected override render() {
-    return html`<input class="slider" part="slider" type="range" min="0" max="1" step="0.01" .value=${String(this.color.a ?? 1)} aria-label="alpha"
-      @input=${(event: Event) => this.handleInput(event, false)} @change=${(event: Event) => this.handleInput(event, true)} />`;
+    return html`
+      <div class="slider-wrapper" part="slider-wrapper">
+        <div class="track" part="track" aria-hidden="true"></div>
+        <input class="slider" part="slider" type="range" min="0" max="1" step="0.01" .value=${String(this.color.a ?? 1)} aria-label="alpha"
+          @input=${(event: Event) => this.handleInput(event, false)} @change=${(event: Event) => this.handleInput(event, true)} />
+      </div>
+    `;
   }
 }
 

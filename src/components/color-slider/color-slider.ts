@@ -26,7 +26,14 @@ export class FluentColorSlider extends ColorControlElement {
   protected override updated(): void {
     if (!this.input) return;
     this.input.value = String(this.valueForChannel());
-    this.input.style.background = this.trackBackground();
+    this.style.setProperty('--color-slider-thumb-color', hsvToRgbString(this.color));
+
+    const background = this.trackBackground();
+    if (background) {
+      this.style.setProperty('--color-slider-track-background', background);
+    } else {
+      this.style.removeProperty('--color-slider-track-background');
+    }
   }
 
   private valueForChannel(): number {
@@ -69,8 +76,13 @@ export class FluentColorSlider extends ColorControlElement {
     const max = this.channel === 'hue' ? 360 : 1;
     const step = this.channel === 'hue' ? 1 : 0.01;
     const value = this.valueForChannel();
-    return html`<input class="slider" part="slider" type="range" min="0" max="${max}" step="${step}" .value=${String(value)} aria-label="${this.channel}"
-      @input=${(event: Event) => this.handleInput(event, false)} @change=${(event: Event) => this.handleInput(event, true)} />`;
+    return html`
+      <div class="slider-wrapper" part="slider-wrapper">
+        <div class="track" part="track" aria-hidden="true"></div>
+        <input class="slider" part="slider" type="range" min="0" max="${max}" step="${step}" .value=${String(value)} aria-label="${this.channel}"
+          @input=${(event: Event) => this.handleInput(event, false)} @change=${(event: Event) => this.handleInput(event, true)} />
+      </div>
+    `;
   }
 }
 

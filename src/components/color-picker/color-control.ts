@@ -1,9 +1,12 @@
 import { CharmElement } from '@charm-ux/core';
 import { property } from 'lit/decorators.js';
+import styles from './color-control.styles.js';
 import type { ColorChannel, HsvColor } from './color.types.js';
 import { colorsEqual, normalizeHsvColor } from './color.utils.js';
 
 export abstract class ColorControlElement extends CharmElement {
+  public static override styles = [...super.styles, styles];
+
   private _color: HsvColor = normalizeHsvColor();
 
   @property({ attribute: false })

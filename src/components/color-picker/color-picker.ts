@@ -35,7 +35,6 @@ type ColorChildElement = HTMLElement & {
  * @csspart color-picker-help-text - Help-text slot container.
  *
  * @cssproperty --color-picker-gap - Spacing between the area and sliders.
- * @cssproperty --color-picker-thumb-outline - Outline applied to child thumbs.
  * @cssproperty --color-picker-thumb-size - Diameter of child thumbs.
  * @cssproperty --color-picker-border-radius - Corner radius when shape is rounded.
  */

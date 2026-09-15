@@ -11928,10 +11928,6 @@
               "name": "--color-picker-gap"
             },
             {
-              "description": "Outline applied to child thumbs.",
-              "name": "--color-picker-thumb-outline"
-            },
-            {
               "description": "Diameter of child thumbs.",
               "name": "--color-picker-thumb-size"
             },
