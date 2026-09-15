@@ -1,0 +1,119 @@
+### Color Picker
+
+Color Picker lets users select a color by adjusting hue, saturation, value, and optional transparency. The `fui-color-picker` owns the shared color state; nest `fui-color-area`, `fui-color-slider`, and `fui-alpha-slider` inside it as interaction surfaces.
+
+<code-bubble>
+
+```html
+<fui-color-picker label="Color picker">
+  <fui-color-area></fui-color-area>
+  <fui-color-slider></fui-color-slider>
+  <fui-alpha-slider></fui-alpha-slider>
+</fui-color-picker>
+```
+
+```jsx
+import { FluentColorPicker, FluentColorArea, FluentColorSlider, FluentAlphaSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentColorPicker label="Color picker">
+      <FluentColorArea />
+      <FluentColorSlider />
+      <FluentAlphaSlider />
+    </FluentColorPicker>
+  );
+};
+```
+
+</code-bubble>
+
+### Without transparency
+
+Omit `fui-alpha-slider` when the consuming surface doesn't need an alpha channel.
+
+<code-bubble>
+
+```html
+<fui-color-picker label="Color picker without transparency">
+  <fui-color-area></fui-color-area>
+  <fui-color-slider></fui-color-slider>
+</fui-color-picker>
+```
+
+```jsx
+import { FluentColorPicker, FluentColorArea, FluentColorSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentColorPicker label="Color picker without transparency">
+      <FluentColorArea />
+      <FluentColorSlider />
+    </FluentColorPicker>
+  );
+};
+```
+
+</code-bubble>
+
+### Saturation and value sliders
+
+`fui-color-slider` accepts a `channel` attribute of `hue` (default), `saturation`, or `value`, so additional 1D sliders can be composed alongside the 2D area.
+
+<code-bubble>
+
+```html
+<fui-color-picker label="Color picker with saturation and value sliders">
+  <fui-color-area></fui-color-area>
+  <fui-color-slider channel="saturation"></fui-color-slider>
+  <fui-color-slider channel="value"></fui-color-slider>
+  <fui-alpha-slider></fui-alpha-slider>
+</fui-color-picker>
+```
+
+```jsx
+import { FluentColorPicker, FluentColorArea, FluentColorSlider, FluentAlphaSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentColorPicker label="Color picker with saturation and value sliders">
+      <FluentColorArea />
+      <FluentColorSlider channel="saturation" />
+      <FluentColorSlider channel="value" />
+      <FluentAlphaSlider />
+    </FluentColorPicker>
+  );
+};
+```
+
+</code-bubble>
+
+### Disabled
+
+A disabled color picker propagates `disabled` to its slotted children and ignores their events.
+
+<code-bubble>
+
+```html
+<fui-color-picker label="Disabled color picker" disabled>
+  <fui-color-area></fui-color-area>
+  <fui-color-slider></fui-color-slider>
+  <fui-alpha-slider></fui-alpha-slider>
+</fui-color-picker>
+```
+
+```jsx
+import { FluentColorPicker, FluentColorArea, FluentColorSlider, FluentAlphaSlider } from '@charm-ux/fui/dist/react';
+
+export default () => {
+  return (
+    <FluentColorPicker label="Disabled color picker" disabled>
+      <FluentColorArea />
+      <FluentColorSlider />
+      <FluentAlphaSlider />
+    </FluentColorPicker>
+  );
+};
+```
+
+</code-bubble>
