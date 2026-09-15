@@ -16,10 +16,11 @@ export default css`
     position: absolute;
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
-    border: 2px solid var(--neutral-background1, #fff);
-    box-shadow: 0 0 0 1px var(--neutral-stroke-accessible, rgba(0, 0, 0, 0.35));
+    border: 3px solid var(--neutral-background1, #fff);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     border-radius: 50%;
     box-sizing: border-box;
+    background: var(--color-area-thumb-color, currentColor);
     transform: translate(-50%, 50%);
     pointer-events: none;
   }

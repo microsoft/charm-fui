@@ -2,7 +2,7 @@ import { property, query } from 'lit/decorators.js';
 import { html } from 'lit/static-html.js';
 import styles from './color-area.styles.js';
 import ColorControlElement from '../color-picker/color-control.js';
-import { clampUnit } from '../color-picker/color.utils.js';
+import { clampUnit, hsvToRgbString } from '../color-picker/color.utils.js';
 
 /**
  * A 2D saturation/value color picking surface. Can be used standalone or nested inside `fui-color-picker`.
@@ -25,6 +25,7 @@ export class FluentColorArea extends ColorControlElement {
 
   protected override updated(): void {
     this.style.setProperty('--color-area-hue', `${this.color.h}`);
+    this.style.setProperty('--color-area-thumb-color', hsvToRgbString(this.color));
   }
 
   private handlePointer = (event: PointerEvent, committed: boolean): void => {
@@ -41,11 +42,17 @@ export class FluentColorArea extends ColorControlElement {
     this.emitColorEvent(committed ? 'change' : 'input', color, 'area');
   };
 
+  // capture the pointer so dragging keeps tracking even once the cursor leaves the area's bounds
+  private handlePointerDown = (event: PointerEvent): void => {
+    (event.currentTarget as Element).setPointerCapture(event.pointerId);
+    this.handlePointer(event, false);
+  };
+
   protected override render() {
     return html`
       <div class="area" part="color-area" role="slider" aria-label="Color area"
         aria-valuemin="0" aria-valuemax="1" aria-valuenow="${this.color.v}"
-        @pointerdown=${(event: PointerEvent) => this.handlePointer(event, false)}
+        @pointerdown=${this.handlePointerDown}
         @pointermove=${(event: PointerEvent) => event.buttons && this.handlePointer(event, false)}
         @pointerup=${(event: PointerEvent) => this.handlePointer(event, true)}>
         <span class="thumb" part="thumb" style="left: ${this.color.s * 100}%; bottom: ${this.color.v * 100}%"></span>

@@ -11574,6 +11574,11 @@
             },
             {
               "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "hue",
               "type": {
                 "text": "number"
