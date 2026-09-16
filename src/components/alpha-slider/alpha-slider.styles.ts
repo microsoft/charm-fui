@@ -5,7 +5,8 @@ export default css`
 
   .slider-wrapper {
     position: relative;
-    width: 100%;
+    width: calc(100% + var(--color-picker-thumb-size, 16px));
+    margin: 0 calc(var(--color-picker-thumb-size, 16px) / -2);
     height: var(--color-picker-thumb-size, 16px);
   }
 
@@ -53,20 +54,22 @@ export default css`
     appearance: none;
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
-    border-radius: 50%;
-    border: 2px solid var(--neutral-background1, #fff);
-    box-shadow: 0 0 0 1px var(--neutral-stroke-accessible, rgba(0, 0, 0, 0.35));
-    background: var(--alpha-slider-color, #000);
+    border-radius: 10000px;
+    border: 1.6px solid rgb(255, 255, 255);
+    box-shadow: 0 0 0 0.8px rgb(112, 112, 112), 0 1px 4px rgba(0, 0, 0, 0.35);
+    background: var(--alpha-slider-thumb-color, #000);
+    box-sizing: border-box;
     cursor: pointer;
   }
 
   .slider::-moz-range-thumb {
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
-    border-radius: 50%;
-    border: 2px solid var(--neutral-background1, #fff);
-    box-shadow: 0 0 0 1px var(--neutral-stroke-accessible, rgba(0, 0, 0, 0.35));
-    background: var(--alpha-slider-color, #000);
+    border-radius: 10000px;
+    border: 1.6px solid rgb(255, 255, 255);
+    box-shadow: 0 0 0 0.8px rgb(112, 112, 112), 0 1px 4px rgba(0, 0, 0, 0.35);
+    background: var(--alpha-slider-thumb-color, #000);
+    box-sizing: border-box;
     cursor: pointer;
   }
 `;

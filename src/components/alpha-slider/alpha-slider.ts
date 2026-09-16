@@ -25,6 +25,10 @@ export class FluentAlphaSlider extends ColorControlElement {
     if (!this.input) return;
     this.input.value = String(this.color.a ?? 1);
     this.style.setProperty('--alpha-slider-color', `hsl(${this.color.h} ${this.color.s * 100}% ${this.color.v * 100}%)`);
+    this.style.setProperty(
+      '--alpha-slider-thumb-color',
+      `hsla(${this.color.h} ${this.color.s * 100}% ${this.color.v * 100}% / ${this.color.a ?? 1})`
+    );
   }
 
   private handleInput = (event: Event, committed: boolean): void => {

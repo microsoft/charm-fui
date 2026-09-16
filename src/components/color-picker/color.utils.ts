@@ -62,7 +62,6 @@ export function colorsEqual(a: HsvColor, b: HsvColor, epsilon: number = EPSILON)
 // convert an HSV color to an rgb() CSS color string, used to render accurate track gradients
 export function hsvToRgbString(input: Partial<HsvColor>): string {
   const { h, s, v } = normalizeHsvColor(input);
-
   const c = v * s;
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
   const m = v - c;

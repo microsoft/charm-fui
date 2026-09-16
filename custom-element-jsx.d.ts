@@ -6647,7 +6647,6 @@ export type CustomElements = {
    * CSS variables available for styling the component.
    *
    * - `--color-picker-gap`: Spacing between the area and sliders. (default: `undefined`)
-   * - `--color-picker-thumb-outline`: Outline applied to child thumbs. (default: `undefined`)
    * - `--color-picker-thumb-size`: Diameter of child thumbs. (default: `undefined`)
    * - `--color-picker-border-radius`: Corner radius when shape is rounded. (default: `undefined`)
    *
@@ -11213,7 +11212,6 @@ export type CustomElementsSolidJs = {
    * CSS variables available for styling the component.
    *
    * - `--color-picker-gap`: Spacing between the area and sliders. (default: `undefined`)
-   * - `--color-picker-thumb-outline`: Outline applied to child thumbs. (default: `undefined`)
    * - `--color-picker-thumb-size`: Diameter of child thumbs. (default: `undefined`)
    * - `--color-picker-border-radius`: Corner radius when shape is rounded. (default: `undefined`)
    *
@@ -15054,8 +15052,6 @@ export type CustomCssProperties = {
   "--form-control-range-track-size"?: string;
   /** Spacing between the area and sliders. */
   "--color-picker-gap"?: string;
-  /** Outline applied to child thumbs. */
-  "--color-picker-thumb-outline"?: string;
   /** Diameter of child thumbs. */
   "--color-picker-thumb-size"?: string;
   /** Corner radius when shape is rounded. */
