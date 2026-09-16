@@ -1,7 +1,10 @@
 import { css } from 'lit';
 
 export default css`
-  :host { display: block; width: min(100%, 280px); }
+  :host {
+    display: block;
+    width: min(100%, 280px);
+  }
 
   .slider-wrapper {
     position: relative;
@@ -17,7 +20,8 @@ export default css`
     right: calc(var(--color-picker-thumb-size, 16px) / 2);
     height: 20px;
     transform: translateY(-50%);
-    background-image: linear-gradient(90deg, transparent, var(--alpha-slider-color, #000)),
+    background-image:
+      linear-gradient(90deg, transparent, var(--alpha-slider-color, #000)),
       repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%);
     background-size:
       100% 100%,
@@ -56,7 +60,9 @@ export default css`
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
     border: 1.6px solid rgb(255, 255, 255);
-    box-shadow: 0 0 0 0.8px rgb(112, 112, 112), 0 1px 4px rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 0 0 0.8px rgb(112, 112, 112),
+      0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--alpha-slider-thumb-color, #000);
     box-sizing: border-box;
     cursor: pointer;
@@ -67,7 +73,9 @@ export default css`
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
     border: 1.6px solid rgb(255, 255, 255);
-    box-shadow: 0 0 0 0.8px rgb(112, 112, 112), 0 1px 4px rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 0 0 0.8px rgb(112, 112, 112),
+      0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--alpha-slider-thumb-color, #000);
     box-sizing: border-box;
     cursor: pointer;

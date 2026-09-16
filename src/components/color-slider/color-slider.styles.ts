@@ -1,7 +1,10 @@
 import { css } from 'lit';
 
 export default css`
-  :host { display: block; width: min(100%, 280px); }
+  :host {
+    display: block;
+    width: min(100%, 280px);
+  }
 
   .slider-wrapper {
     position: relative;
@@ -52,7 +55,9 @@ export default css`
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
     border: 1.6px solid rgb(255, 255, 255);
-    box-shadow: 0 0 0 0.8px rgb(112, 112, 112), 0 1px 4px rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 0 0 0.8px rgb(112, 112, 112),
+      0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--color-slider-thumb-color, currentColor);
     box-sizing: border-box;
     cursor: pointer;
@@ -63,7 +68,9 @@ export default css`
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
     border: 1.6px solid rgb(255, 255, 255);
-    box-shadow: 0 0 0 0.8px rgb(112, 112, 112), 0 1px 4px rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 0 0 0.8px rgb(112, 112, 112),
+      0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--color-slider-thumb-color, currentColor);
     box-sizing: border-box;
     cursor: pointer;

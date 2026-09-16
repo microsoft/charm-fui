@@ -50,11 +50,18 @@ export class FluentColorArea extends ColorControlElement {
 
   protected override render() {
     return html`
-      <div class="area" part="color-area" role="slider" aria-label="Color area"
-        aria-valuemin="0" aria-valuemax="1" aria-valuenow="${this.color.v}"
+      <div
+        class="area"
+        part="color-area"
+        role="slider"
+        aria-label="Color area"
+        aria-valuemin="0"
+        aria-valuemax="1"
+        aria-valuenow="${this.color.v}"
         @pointerdown=${this.handlePointerDown}
         @pointermove=${(event: PointerEvent) => event.buttons && this.handlePointer(event, false)}
-        @pointerup=${(event: PointerEvent) => this.handlePointer(event, true)}>
+        @pointerup=${(event: PointerEvent) => this.handlePointer(event, true)}
+      >
         <span class="thumb" part="thumb" style="left: ${this.color.s * 100}%; bottom: ${this.color.v * 100}%"></span>
       </div>
     `;

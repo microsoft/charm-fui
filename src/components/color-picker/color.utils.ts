@@ -1,6 +1,5 @@
 import type { HsvColor } from './color.types.js';
 
-
 // Purpose: safe fallback when incoming color data is missing or invalid
 const DEFAULT_COLOR: HsvColor = {
   h: 0,
@@ -17,7 +16,7 @@ export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-// used for values like contrast, between 0 and 1, where we want to ensure the value is a valid unit    
+// used for values like contrast, between 0 and 1, where we want to ensure the value is a valid unit
 export function clampUnit(value: number): number {
   return clamp(value, 0, 1);
 }

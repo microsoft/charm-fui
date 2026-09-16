@@ -79,8 +79,18 @@ export class FluentColorSlider extends ColorControlElement {
     return html`
       <div class="slider-wrapper" part="slider-wrapper">
         <div class="track" part="track" aria-hidden="true"></div>
-        <input class="slider" part="slider" type="range" min="0" max="${max}" step="${step}" .value=${String(value)} aria-label="${this.channel}"
-          @input=${(event: Event) => this.handleInput(event, false)} @change=${(event: Event) => this.handleInput(event, true)} />
+        <input
+          class="slider"
+          part="slider"
+          type="range"
+          min="0"
+          max="${max}"
+          step="${step}"
+          .value=${String(value)}
+          aria-label="${this.channel}"
+          @input=${(event: Event) => this.handleInput(event, false)}
+          @change=${(event: Event) => this.handleInput(event, true)}
+        />
       </div>
     `;
   }

@@ -10,9 +10,7 @@ export class FluentColorPickerTests {
   public runTests(template: (config: string) => unknown): void {
     describe('fui-color-picker', () => {
       beforeEach(async () => {
-        this.component = await fixture<FluentColorPicker>(
-          template('') as HTMLElement
-        );
+        this.component = await fixture<FluentColorPicker>(template('') as HTMLElement);
       });
 
       it('starts with the default color', () => {

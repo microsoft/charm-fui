@@ -182,9 +182,7 @@ export class FluentColorPicker extends CharmElement {
     }
 
     const channel = this.extractChannel(detail, source);
-    const outputDetail: ColorPickerChangeDetail = channel
-      ? { color: this._color, channel }
-      : { color: this._color };
+    const outputDetail: ColorPickerChangeDetail = channel ? { color: this._color, channel } : { color: this._color };
 
     this.emit(outputEventName, { detail: outputDetail });
   }

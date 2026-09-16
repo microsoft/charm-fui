@@ -1,13 +1,17 @@
 import { css } from 'lit';
 
 export default css`
-  :host { display: block; width: min(100%, 280px); }
+  :host {
+    display: block;
+    width: min(100%, 280px);
+  }
   .area {
     position: relative;
     aspect-ratio: 1;
     border-radius: var(--color-picker-border-radius, var(--border-radius-md));
     border: 1px solid var(--neutral-stroke1, #d1d1d1);
-    background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--color-area-hue) 100% 50%));
+    background-image:
+      linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--color-area-hue) 100% 50%));
     touch-action: none;
     box-sizing: border-box;
   }
