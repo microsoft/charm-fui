@@ -54,9 +54,9 @@ export default css`
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
-    border: 1.6px solid rgb(255, 255, 255);
+    border: 1.6px solid var(--neutral-background1, #fff);
     box-shadow:
-      0 0 0 0.8px rgb(112, 112, 112),
+      0 0 0 0.8px var(--neutral-stroke-accessible, rgb(112, 112, 112)),
       0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--color-slider-thumb-color, currentColor);
     box-sizing: border-box;
@@ -67,9 +67,9 @@ export default css`
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
-    border: 1.6px solid rgb(255, 255, 255);
+    border: 1.6px solid var(--neutral-background1, #fff);
     box-shadow:
-      0 0 0 0.8px rgb(112, 112, 112),
+      0 0 0 0.8px var(--neutral-stroke-accessible, rgb(112, 112, 112)),
       0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--color-slider-thumb-color, currentColor);
     box-sizing: border-box;

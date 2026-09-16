@@ -22,7 +22,10 @@ export default css`
     transform: translateY(-50%);
     background-image:
       linear-gradient(90deg, transparent, var(--alpha-slider-color, #000)),
-      repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%);
+      repeating-conic-gradient(
+        var(--neutral-background3, #ccc) 0% 25%,
+        var(--neutral-background1, #fff) 0% 50%
+      );
     background-size:
       100% 100%,
       10px 10px;
@@ -59,9 +62,9 @@ export default css`
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
-    border: 1.6px solid rgb(255, 255, 255);
+    border: 1.6px solid var(--neutral-background1, #fff);
     box-shadow:
-      0 0 0 0.8px rgb(112, 112, 112),
+      0 0 0 0.8px var(--neutral-stroke-accessible, rgb(112, 112, 112)),
       0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--alpha-slider-thumb-color, #000);
     box-sizing: border-box;
@@ -72,9 +75,9 @@ export default css`
     width: var(--color-picker-thumb-size, 16px);
     height: var(--color-picker-thumb-size, 16px);
     border-radius: 10000px;
-    border: 1.6px solid rgb(255, 255, 255);
+    border: 1.6px solid var(--neutral-background1, #fff);
     box-shadow:
-      0 0 0 0.8px rgb(112, 112, 112),
+      0 0 0 0.8px var(--neutral-stroke-accessible, rgb(112, 112, 112)),
       0 1px 4px rgba(0, 0, 0, 0.35);
     background: var(--alpha-slider-thumb-color, #000);
     box-sizing: border-box;

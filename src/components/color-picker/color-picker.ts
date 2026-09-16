@@ -10,6 +10,7 @@ type ColorChildTag = 'fui-color-area' | 'fui-color-slider' | 'fui-alpha-slider';
 
 type ColorChildElement = HTMLElement & {
   color?: HsvColor;
+  hue?: number;
   shape?: 'rounded' | 'square';
   disabled?: boolean;
 };
@@ -218,6 +219,9 @@ export class FluentColorPicker extends CharmElement {
 
     for (const child of children) {
       child.color = this._color;
+      if (child.localName === 'fui-color-area') {
+        child.hue = this._color.h;
+      }
       child.shape = this.shape;
       child.disabled = this.disabled;
     }

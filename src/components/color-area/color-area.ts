@@ -34,7 +34,7 @@ export class FluentColorArea extends ColorControlElement {
     if (bounds.width === 0 || bounds.height === 0) return;
     const color = {
       ...this.color,
-      h: this.hue,
+      h: this.hue || this.color.h,
       s: clampUnit((event.clientX - bounds.left) / bounds.width),
       v: clampUnit(1 - (event.clientY - bounds.top) / bounds.height),
     };
