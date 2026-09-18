@@ -25,13 +25,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-
-      # npm trusted publishing (OIDC) requires npm >= 11.5.1; the npm bundled
-      # with Node 20 is older. Pin the 11.x line to guarantee an OIDC-capable
-      # npm without tracking npm@latest.
-      - name: Upgrade npm for OIDC trusted publishing
-        run: npm install -g npm@^11 && npm --version
+          node-version: 24
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -78,17 +72,23 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           pnpm changeset:version
+          VERSION=$(node -p "require('./package.json').version")
           git checkout -B changeset-release/main
           git add -A
-          git commit -m "chore: version packages"
+          git commit -m "chore(release): release v${VERSION}"
           git push --force origin changeset-release/main
 
       # No changesets: the release PR has already been merged. Build and publish.
-      # Publishing authenticates via OIDC trusted publishers configured on the
-      # npm packages — deliberately no NPM_TOKEN/NODE_AUTH_TOKEN so npm cannot
-      # fall back to token auth.
       - name: Publish to npm
         if: steps.changesets_check.outputs.has_changesets == 'false'
         run: |
           pnpm build
-          pnpm changeset:publish
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if npm view "$PKG_NAME@$PKG_VERSION" version >/dev/null 2>&1; then
+            echo "$PKG_NAME@$PKG_VERSION is already published; skipping"
+          else
+            npm publish --access public
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
