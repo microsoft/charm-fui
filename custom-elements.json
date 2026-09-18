@@ -12025,14 +12025,6 @@
             },
             {
               "kind": "field",
-              "name": "colorChildTags",
-              "privacy": "private",
-              "static": true,
-              "readonly": true,
-              "default": "new Set<ColorChildTag>([ 'fui-color-area', 'fui-color-slider', 'fui-alpha-slider', ])"
-            },
-            {
-              "kind": "field",
               "name": "defaultColor",
               "type": {
                 "text": "HsvColor | undefined"
@@ -12082,6 +12074,24 @@
                 },
                 {
                   "name": "source",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getColorChildBaseName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ColorChildBaseName | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
                   "type": {
                     "text": "HTMLElement | null"
                   }

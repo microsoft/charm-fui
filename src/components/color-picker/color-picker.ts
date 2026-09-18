@@ -6,7 +6,9 @@ import styles from './color-picker.styles.js';
 import type { ColorChannel, ColorControlChangeDetail, ColorPickerChangeDetail, HsvColor } from './color.types.js';
 import { colorsEqual, normalizeHsvColor } from './color.utils.js';
 
-type ColorChildTag = 'fui-color-area' | 'fui-color-slider' | 'fui-alpha-slider';
+type ColorChildBaseName = 'color-area' | 'color-slider' | 'alpha-slider';
+
+const COLOR_PICKER_CHILDREN: readonly ColorChildBaseName[] = ['color-area', 'color-slider', 'alpha-slider'];
 
 type ColorChildElement = HTMLElement & {
   color?: HsvColor;
@@ -42,12 +44,6 @@ type ColorChildElement = HTMLElement & {
 export class FluentColorPicker extends CharmElement {
   public static override styles = [...super.styles, styles];
   public static override baseName = 'color-picker';
-
-  private static readonly colorChildTags = new Set<ColorChildTag>([
-    'fui-color-area',
-    'fui-color-slider',
-    'fui-alpha-slider',
-  ]);
 
   private _color: HsvColor = normalizeHsvColor();
   private _defaultColor?: HsvColor;
@@ -197,15 +193,20 @@ export class FluentColorPicker extends CharmElement {
   }
 
   private inferChannelFromElement(source: HTMLElement | null): ColorChannel | undefined {
-    const tag = source?.localName as ColorChildTag | undefined;
-    if (tag === 'fui-color-area') return 'area';
-    if (tag === 'fui-alpha-slider') return 'alpha';
+    const tag = this.getColorChildBaseName(source);
+    if (tag === 'color-area') return 'area';
+    if (tag === 'alpha-slider') return 'alpha';
     return undefined;
   }
 
   private isColorChildElement(element: HTMLElement | null): element is ColorChildElement {
-    if (!element) return false;
-    return FluentColorPicker.colorChildTags.has(element.localName as ColorChildTag);
+    return this.getColorChildBaseName(element) !== undefined;
+  }
+
+  private getColorChildBaseName(element: HTMLElement | null): ColorChildBaseName | undefined {
+    if (!element) return undefined;
+
+    return COLOR_PICKER_CHILDREN.find(baseName => this.scope.tagName(baseName) === element.localName);
   }
 
   private getColorChildren(): ColorChildElement[] {
@@ -219,7 +220,7 @@ export class FluentColorPicker extends CharmElement {
 
     for (const child of children) {
       child.color = this._color;
-      if (child.localName === 'fui-color-area') {
+      if (this.getColorChildBaseName(child) === 'color-area') {
         child.hue = this._color.h;
       }
       child.shape = this.shape;
