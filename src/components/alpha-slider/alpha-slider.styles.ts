@@ -22,10 +22,7 @@ export default css`
     transform: translateY(-50%);
     background-image:
       linear-gradient(90deg, transparent, var(--alpha-slider-color, #000)),
-      repeating-conic-gradient(
-        var(--neutral-background3, #ccc) 0% 25%,
-        var(--neutral-background1, #fff) 0% 50%
-      );
+      repeating-conic-gradient(var(--neutral-background3, #ccc) 0% 25%, var(--neutral-background1, #fff) 0% 50%);
     background-size:
       100% 100%,
       10px 10px;
