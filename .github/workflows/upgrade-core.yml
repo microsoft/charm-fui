@@ -1,0 +1,67 @@
+name: Upgrade @charm-ux/core
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade-core:
+    name: Upgrade @charm-ux/core
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+          run_install: false
+
+      - name: Upgrade @charm-ux/core
+        run: pnpm add "@charm-ux/core@latest"
+
+      - name: Resolve installed version
+        id: resolved
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./node_modules/@charm-ux/core/package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Push upgrade branch
+        id: push
+        shell: bash
+        env:
+          VERSION: ${{ steps.resolved.outputs.version }}
+        run: |
+          BRANCH="deps/charm-ux-core-${VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add package.json pnpm-lock.yaml
+          if git diff --cached --quiet; then
+            echo "No changes; @charm-ux/core is already up to date."
+            exit 0
+          fi
+          git commit -m "chore(deps): upgrade @charm-ux/core to v${VERSION}"
+          git push --force-with-lease origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Print PR link
+        if: steps.push.outputs.branch != ''
+        shell: bash
+        env:
+          BRANCH: ${{ steps.push.outputs.branch }}
+        run: |
+          echo "Branch pushed: $BRANCH"
+          echo "Open a PR here:"
+          echo "${{ github.server_url }}/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...$BRANCH?expand=1"
