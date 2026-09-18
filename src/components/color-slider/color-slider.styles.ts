@@ -39,6 +39,29 @@ export default css`
     cursor: pointer;
   }
 
+  .thumb {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    width: var(--color-picker-thumb-size, 16px);
+    height: var(--color-picker-thumb-size, 16px);
+    transform: translate(-50%, -50%);
+    border-radius: 10000px;
+    border: 1.6px solid var(--neutral-background1, #fff);
+    box-shadow:
+      0 0 0 0.8px var(--neutral-stroke-accessible, rgb(112, 112, 112)),
+      0 1px 4px rgba(0, 0, 0, 0.35);
+    background: var(--color-slider-thumb-color, currentColor);
+    box-sizing: border-box;
+    cursor: pointer;
+    pointer-events: none;
+  }
+
+  .thumb:focus-visible {
+    outline: 2px solid var(--focus-stroke-outer, currentColor);
+    outline-offset: 2px;
+  }
+
   .slider::-webkit-slider-runnable-track {
     height: var(--color-picker-thumb-size, 16px);
     background: transparent;
@@ -51,28 +74,18 @@ export default css`
 
   .slider::-webkit-slider-thumb {
     appearance: none;
-    width: var(--color-picker-thumb-size, 16px);
-    height: var(--color-picker-thumb-size, 16px);
-    border-radius: 10000px;
-    border: 1.6px solid var(--neutral-background1, #fff);
-    box-shadow:
-      0 0 0 0.8px var(--neutral-stroke-accessible, rgb(112, 112, 112)),
-      0 1px 4px rgba(0, 0, 0, 0.35);
-    background: var(--color-slider-thumb-color, currentColor);
-    box-sizing: border-box;
-    cursor: pointer;
+    width: 0;
+    height: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
   }
 
   .slider::-moz-range-thumb {
-    width: var(--color-picker-thumb-size, 16px);
-    height: var(--color-picker-thumb-size, 16px);
-    border-radius: 10000px;
-    border: 1.6px solid var(--neutral-background1, #fff);
-    box-shadow:
-      0 0 0 0.8px var(--neutral-stroke-accessible, rgb(112, 112, 112)),
-      0 1px 4px rgba(0, 0, 0, 0.35);
-    background: var(--color-slider-thumb-color, currentColor);
-    box-sizing: border-box;
-    cursor: pointer;
+    width: 0;
+    height: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
   }
 `;

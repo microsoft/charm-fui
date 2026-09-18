@@ -2759,6 +2759,16 @@
             },
             {
               "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleThumbKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "input",
               "type": {
                 "text": "HTMLInputElement | undefined"
@@ -2778,6 +2788,16 @@
               "inheritedFrom": {
                 "name": "ColorControlElement",
                 "module": "src/components/color-picker/color-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "thumbPosition",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
               }
             },
             {
@@ -11579,6 +11599,11 @@
             },
             {
               "kind": "field",
+              "name": "handleThumbKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "hue",
               "type": {
                 "text": "number"
@@ -12676,6 +12701,16 @@
             },
             {
               "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleThumbKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "input",
               "type": {
                 "text": "HTMLInputElement | undefined"
@@ -12696,6 +12731,30 @@
                 "name": "ColorControlElement",
                 "module": "src/components/color-picker/color-control.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "thumbPosition",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "max",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",

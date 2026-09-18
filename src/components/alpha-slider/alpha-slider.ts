@@ -40,10 +40,46 @@ export class FluentAlphaSlider extends ColorControlElement {
     this.emitColorEvent(committed ? 'change' : 'input', color, 'alpha');
   };
 
+  private handleThumbKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'ArrowUp' && event.key !== 'ArrowDown') {
+      return;
+    }
+
+    event.preventDefault();
+    const direction = event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -1 : 1;
+    const step = event.shiftKey ? 0.1 : 0.01;
+    const input = this.input;
+    if (!input) return;
+    input.value = String(clampUnit(Number(input.value) + direction * step));
+    this.handleInput({ target: input } as unknown as Event, false);
+  };
+
+  private handlePointerDown = (): void => {
+    this.shadowRoot?.querySelector<HTMLElement>('.thumb')?.focus();
+  };
+
+  private thumbPosition(): string {
+    const percent = this.color.a ?? 1;
+    const thumbSize = parseFloat(getComputedStyle(this).getPropertyValue('--color-picker-thumb-size')) || 16;
+    return `calc(${percent * 100}% + ${(0.5 - percent) * thumbSize}px)`;
+  }
+
   protected override render() {
     return html`
       <div class="slider-wrapper" part="slider-wrapper">
         <div class="track" part="track" aria-hidden="true"></div>
+        <span
+          class="thumb"
+          part="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="alpha"
+          aria-valuemin="0"
+          aria-valuemax="1"
+          aria-valuenow="${this.color.a ?? 1}"
+          style="left: ${this.thumbPosition()}"
+          @keydown=${this.handleThumbKeydown}
+        ></span>
         <input
           class="slider"
           part="slider"
@@ -52,7 +88,9 @@ export class FluentAlphaSlider extends ColorControlElement {
           max="1"
           step="0.01"
           .value=${String(this.color.a ?? 1)}
-          aria-label="alpha"
+          tabindex="-1"
+          aria-hidden="true"
+          @pointerdown=${this.handlePointerDown}
           @input=${(event: Event) => this.handleInput(event, false)}
           @change=${(event: Event) => this.handleInput(event, true)}
         />

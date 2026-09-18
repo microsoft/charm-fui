@@ -25,7 +25,7 @@ export default css`
     box-sizing: border-box;
     background: var(--color-area-thumb-color, currentColor);
     transform: translate(-50%, 50%);
-    pointer-events: none;
+    cursor: pointer;
   }
   .thumb::before {
     content: '';
@@ -34,5 +34,10 @@ export default css`
     border: 1.6px solid var(--neutral-background1, #fff);
     border-radius: 10000px;
     box-sizing: border-box;
+  }
+
+  .thumb:focus-visible {
+    outline: 2px solid var(--focus-stroke-outer, currentColor);
+    outline-offset: 2px;
   }
 `;

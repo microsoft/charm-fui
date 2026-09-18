@@ -72,6 +72,31 @@ export class FluentColorSlider extends ColorControlElement {
     this.emitColorEvent(committed ? 'change' : 'input', color, this.channel);
   };
 
+  private handleThumbKeydown = (event: KeyboardEvent): void => {
+    const step = event.shiftKey ? (this.channel === 'hue' ? 10 : 0.1) : this.channel === 'hue' ? 1 : 0.01;
+    let value = this.valueForChannel();
+
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') value -= step;
+    else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') value += step;
+    else return;
+
+    event.preventDefault();
+    const input = this.input;
+    if (!input) return;
+    input.value = String(clamp(value, 0, this.channel === 'hue' ? 360 : 1));
+    this.handleInput({ target: input } as unknown as Event, false);
+  };
+
+  private handlePointerDown = (): void => {
+    this.shadowRoot?.querySelector<HTMLElement>('.thumb')?.focus();
+  };
+
+  private thumbPosition(value: number, max: number): string {
+    const percent = value / max;
+    const thumbSize = parseFloat(getComputedStyle(this).getPropertyValue('--color-picker-thumb-size')) || 16;
+    return `calc(${percent * 100}% + ${(0.5 - percent) * thumbSize}px)`;
+  }
+
   protected override render() {
     const max = this.channel === 'hue' ? 360 : 1;
     const step = this.channel === 'hue' ? 1 : 0.01;
@@ -79,6 +104,18 @@ export class FluentColorSlider extends ColorControlElement {
     return html`
       <div class="slider-wrapper" part="slider-wrapper">
         <div class="track" part="track" aria-hidden="true"></div>
+        <span
+          class="thumb"
+          part="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="${this.channel}"
+          aria-valuemin="0"
+          aria-valuemax="${max}"
+          aria-valuenow="${value}"
+          style="left: ${this.thumbPosition(value, max)}"
+          @keydown=${this.handleThumbKeydown}
+        ></span>
         <input
           class="slider"
           part="slider"
@@ -87,7 +124,9 @@ export class FluentColorSlider extends ColorControlElement {
           max="${max}"
           step="${step}"
           .value=${String(value)}
-          aria-label="${this.channel}"
+          tabindex="-1"
+          aria-hidden="true"
+          @pointerdown=${this.handlePointerDown}
           @input=${(event: Event) => this.handleInput(event, false)}
           @change=${(event: Event) => this.handleInput(event, true)}
         />

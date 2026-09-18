@@ -48,21 +48,52 @@ export class FluentColorArea extends ColorControlElement {
     this.handlePointer(event, false);
   };
 
+  private handleThumbKeydown = (event: KeyboardEvent): void => {
+    if (this.disabled) return;
+
+    const step = event.shiftKey ? 0.1 : 0.01;
+    let saturation = this.color.s;
+    let value = this.color.v;
+
+    if (event.key === 'ArrowLeft') saturation -= step;
+    else if (event.key === 'ArrowRight') saturation += step;
+    else if (event.key === 'ArrowDown') value -= step;
+    else if (event.key === 'ArrowUp') value += step;
+    else return;
+
+    event.preventDefault();
+    const color = {
+      ...this.color,
+      h: this.hue || this.color.h,
+      s: clampUnit(saturation),
+      v: clampUnit(value),
+    };
+    this.color = color;
+    this.emitColorEvent('input', color, 'area');
+  };
+
   protected override render() {
     return html`
       <div
         class="area"
         part="color-area"
-        role="slider"
-        aria-label="Color area"
-        aria-valuemin="0"
-        aria-valuemax="1"
-        aria-valuenow="${this.color.v}"
         @pointerdown=${this.handlePointerDown}
         @pointermove=${(event: PointerEvent) => event.buttons && this.handlePointer(event, false)}
         @pointerup=${(event: PointerEvent) => this.handlePointer(event, true)}
       >
-        <span class="thumb" part="thumb" style="left: ${this.color.s * 100}%; bottom: ${this.color.v * 100}%"></span>
+        <span
+          class="thumb"
+          part="thumb"
+          role="slider"
+          tabindex="0"
+          aria-label="Color area"
+          aria-valuemin="0"
+          aria-valuemax="1"
+          aria-valuenow="${this.color.s}"
+          aria-valuetext="Saturation ${Math.round(this.color.s * 100)}%, value ${Math.round(this.color.v * 100)}%"
+          style="left: ${this.color.s * 100}%; bottom: ${this.color.v * 100}%"
+          @keydown=${this.handleThumbKeydown}
+        ></span>
       </div>
     `;
   }

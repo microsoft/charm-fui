@@ -8,9 +8,10 @@ export class FluentColorAreaTests {
     describe('fui-color-area', () => {
       it('renders a keyboard-accessible color area', async () => {
         const component = await fixture<FluentColorArea>(template() as HTMLElement);
-        const area = component.shadowRoot?.querySelector('[role="slider"]');
-        expect(area).to.exist;
-        expect(area?.getAttribute('aria-label')).to.equal('Color area');
+        const thumb = component.shadowRoot?.querySelector('.thumb[role="slider"]');
+        expect(thumb).to.exist;
+        expect(thumb?.getAttribute('tabindex')).to.equal('0');
+        expect(thumb?.getAttribute('aria-label')).to.equal('Color area');
       });
 
       it('updates its hue property', async () => {
