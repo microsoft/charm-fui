@@ -38,6 +38,22 @@ export const Default: Story = {
   },
 };
 
+export const TrapFocus: Story = {
+  render: args =>
+    html`${template(
+        args,
+        html`<span slot="heading">Focus trap example</span>
+          Dialog content
+          <fui-button slot="actions">Back</fui-button>
+          <fui-button slot="footer" hides="trap-focus-dialog">Cancel</fui-button>
+          <fui-button slot="footer" appearance="primary">Save</fui-button>`
+      )} <fui-button appearance="outline" shows="trap-focus-dialog">Open dialog</fui-button>`,
+  args: {
+    id: 'trap-focus-dialog',
+    'trap-focus': true,
+  },
+};
+
 export const Scroll: Story = {
   render: args =>
     html` ${template(

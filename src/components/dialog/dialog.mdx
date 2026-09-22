@@ -48,6 +48,30 @@ export default () => {
 
 </code-bubble>
 
+### Trapping focus
+
+Set the `trap-focus` attribute to keep keyboard focus within the dialog while it is open. Focus wraps from the last focusable element to the first and from the first to the last when using `Shift+Tab`.
+
+<code-bubble>
+
+```html
+<fui-dialog heading="Focus trap" trap-focus>
+  <p>Focus stays within this dialog while it is open.</p>
+  <fui-button slot="footer">Save</fui-button>
+  <fui-button slot="footer">Cancel</fui-button>
+</fui-dialog>
+```
+
+```jsx
+<FluentDialog heading="Focus trap" trapFocus>
+  <p>Focus stays within this dialog while it is open.</p>
+  <FluentButton slot="footer">Save</FluentButton>
+  <FluentButton slot="footer">Cancel</FluentButton>
+</FluentDialog>
+```
+
+</code-bubble>
+
 ### Scrolling Long Content
 
 Overflowed content in the dialog will be scrollable.

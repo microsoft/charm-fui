@@ -1891,6 +1891,10 @@ export type FluentDialogDialogRequestCloseElementEvent =
 export type FluentDialogProps = {
   /** The size of the dialog when the `position` is not center. */
   size?: FluentDialog["size"];
+  /** Keeps keyboard focus within the dialog while it is open. */
+  "trap-focus"?: FluentDialog["trapFocus"];
+  /** Keeps keyboard focus within the dialog while it is open. */
+  trapFocus?: FluentDialog["trapFocus"];
   /** Indicates whether the dialog can only be closed programmatically or by clicking the close button. */
   alert?: FluentDialog["alert"];
   /** The label for the close button. */
@@ -1933,6 +1937,10 @@ export type FluentDialogProps = {
 export type FluentDialogSolidJsProps = {
   /** The size of the dialog when the `position` is not center. */
   "prop:size"?: FluentDialog["size"];
+  /** Keeps keyboard focus within the dialog while it is open. */
+  "bool:trap-focus"?: FluentDialog["trapFocus"];
+  /** Keeps keyboard focus within the dialog while it is open. */
+  "prop:trapFocus"?: FluentDialog["trapFocus"];
   /** Indicates whether the dialog can only be closed programmatically or by clicking the close button. */
   "prop:alert"?: FluentDialog["alert"];
   /** The label for the close button. */
@@ -6582,6 +6590,7 @@ export type CustomElements = {
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `size`: The size of the dialog when the `position` is not center.
+   * - `trap-focus`/`trapFocus`: Keeps keyboard focus within the dialog while it is open.
    * - `alert`: Indicates whether the dialog can only be closed programmatically or by clicking the close button.
    * - `close-button-label`/`closeButtonLabel`: The label for the close button.
    * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
@@ -11000,6 +11009,7 @@ export type CustomElementsSolidJs = {
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `size`: The size of the dialog when the `position` is not center.
+   * - `trap-focus`/`trapFocus`: Keeps keyboard focus within the dialog while it is open.
    * - `alert`: Indicates whether the dialog can only be closed programmatically or by clicking the close button.
    * - `close-button-label`/`closeButtonLabel`: The label for the close button.
    * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.

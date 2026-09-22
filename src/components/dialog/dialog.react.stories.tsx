@@ -45,6 +45,30 @@ export const Default: Story = {
   },
 };
 
+export const TrapFocus: Story = {
+  render: args => (
+    <div>
+      <FluentDialog {...args} id="trap-focus-dialog">
+        <span slot="heading">Focus trap example</span>
+        Dialog content
+        <FluentButton slot="actions">Back</FluentButton>
+        <FluentButton slot="footer" hides="trap-focus-dialog">
+          Cancel
+        </FluentButton>
+        <FluentButton slot="footer" appearance="primary">
+          Save
+        </FluentButton>
+      </FluentDialog>
+      <FluentButton appearance="outline" shows="trap-focus-dialog">
+        Open dialog
+      </FluentButton>
+    </div>
+  ),
+  args: {
+    trapFocus: true,
+  },
+};
+
 export const Scroll: Story = {
   render: args => {
     return (
