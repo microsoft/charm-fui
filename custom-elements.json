@@ -24970,7 +24970,7 @@
               "attribute": "size",
               "reflects": true,
               "parsedType": {
-                "text": "'medium' | 'large' | 'small' | 'extra-small' | 'extra-large' | 'huge' | undefined"
+                "text": "'medium' | 'large' | 'extra-small' | 'small' | 'extra-large' | 'huge' | undefined"
               }
             },
             {
@@ -24984,7 +24984,7 @@
               "attribute": "text-alignment",
               "reflects": true,
               "parsedType": {
-                "text": "'center' | 'start' | undefined"
+                "text": "'start' | 'center' | undefined"
               }
             },
             {
@@ -25067,7 +25067,7 @@
               "description": "Specifies the size of the persona.",
               "fieldName": "size",
               "parsedType": {
-                "text": "'medium' | 'large' | 'small' | 'extra-small' | 'extra-large' | 'huge' | undefined"
+                "text": "'medium' | 'large' | 'extra-small' | 'small' | 'extra-large' | 'huge' | undefined"
               },
               "propName": "size"
             },
@@ -25079,7 +25079,7 @@
               "description": "Specifies the text alignment of the persona.",
               "fieldName": "textAlignment",
               "parsedType": {
-                "text": "'center' | 'start' | undefined"
+                "text": "'start' | 'center' | undefined"
               },
               "propName": "textAlignment"
             },

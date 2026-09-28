@@ -1,16 +1,11 @@
 import type { ReactiveController } from 'lit';
-
-export interface FocusTrapHost extends HTMLElement {
-  open: boolean;
-  trapFocus: boolean;
-  addController(controller: ReactiveController): void;
-}
+import type { CharmReactiveControllerHost } from '@charm-ux/core';
 
 /**
  * Keeps keyboard focus within a host while it is active.
  */
 export class FocusTrapController implements ReactiveController {
-  public constructor(protected readonly host: FocusTrapHost) {
+  public constructor(protected readonly host: CharmReactiveControllerHost) {
     host.addController(this);
   }
 
