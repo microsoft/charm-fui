@@ -1,7 +1,3 @@
-{/* Import added for FUI storybook */}
-
-import * as ButtonStories from '../../components/button/button.html.stories';
-
 # Installation
 
 This guide covers installing and using the component library.
@@ -37,8 +33,7 @@ To use the theme, you must include the theme stylesheet:
 
 Depending on your build process and any bundler you may be using, you may need to copy the CSS file to a location that your build process can access. For example, you may need to copy the CSS file to a `public` directory and update the `href` path in the `link` tag.
 
-{/* TODO: Uncomment when CDN available */}
-{/* Alternatively, link to the CDN version of the theme: */}
+Prefer not to install via npm? See [CDN Installation](/?path=/docs/docs-getting-started-try-it-out--docs) for using the theme and components directly from a hosted CDN.
 
 {/* ```html */}
 {/* <!-- Theme stylesheet --> */}
@@ -60,7 +55,7 @@ Select "HTML" to view the web component code, or "React" to view the React code.
 ```
 
 ```jsx
-import { FluentButton } from '@charm-ux/fui/dist/react';
+import { FluentButton } from '@charm-ux/fui/react';
 
 export default () => {
   return <FluentButton appearance="primary">My button</FluentButton>;
