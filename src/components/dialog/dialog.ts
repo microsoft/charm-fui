@@ -1,5 +1,7 @@
+import { type PropertyValues } from 'lit';
 import { CharmElement, CoreDialog, DialogRequestCloseEvent } from '@charm-ux/core';
 import { property } from 'lit/decorators.js';
+import { FocusTrapController } from '../../controller/focus-trap.js';
 import FluentIcon from '../icon/icon.js';
 import styles from './dialog.styles.js';
 
@@ -44,8 +46,36 @@ export type { DialogRequestCloseEvent };
 export class FluentDialog extends CoreDialog {
   public static override styles = [...super.styles, styles];
 
+  /** Keeps keyboard focus within the dialog while it is open. */
+  @property({ attribute: 'trap-focus', type: Boolean })
+  public trapFocus = false;
+
+  protected readonly focusTrapController = new FocusTrapController(this);
+
   /** The size of the dialog when the `position` is not center. */
   @property({ reflect: true }) public size?: 'small' | 'medium' | 'large' | 'full';
+
+  protected override onOpenChange(open: boolean) {
+    if (open && this.trapFocus) {
+      this.focusTrapController.activate();
+    } else if (!open) {
+      this.focusTrapController.deactivate();
+    }
+
+    super.onOpenChange(open);
+  }
+
+  protected override updated(changedProperties: PropertyValues) {
+    super.updated(changedProperties);
+
+    if (!this.open || !changedProperties.has('trapFocus')) return;
+
+    if (this.trapFocus) {
+      this.focusTrapController.activate();
+    } else {
+      this.focusTrapController.deactivate();
+    }
+  }
 
   public static override get dependencies(): (typeof CharmElement)[] {
     return [FluentIcon];

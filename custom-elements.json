@@ -15112,6 +15112,26 @@
             },
             {
               "kind": "field",
+              "name": "focusTrapController",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FocusTrapController(this)"
+            },
+            {
+              "kind": "method",
+              "name": "onOpenChange",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
                 "text": "'small' | 'medium' | 'large' | 'full' | undefined"
@@ -15120,6 +15140,17 @@
               "description": "The size of the dialog when the `position` is not center.",
               "attribute": "size",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "trapFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "description": "Keeps keyboard focus within the dialog while it is open.",
+              "attribute": "trap-focus"
             },
             {
               "kind": "field",
@@ -15420,24 +15451,6 @@
               }
             },
             {
-              "kind": "method",
-              "name": "onOpenChange",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "open",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "description": "Additional functionality that happens when `open` changes. Will also run when first updated if `open` is true.",
-              "inheritedFrom": {
-                "name": "CharmDismissibleElement",
-                "module": "src/base/dismissible-element/charm-dismissible-element.ts"
-              }
-            },
-            {
               "kind": "field",
               "name": "open",
               "type": {
@@ -15612,6 +15625,16 @@
               "description": "The size of the dialog when the `position` is not center.",
               "fieldName": "size",
               "propName": "size"
+            },
+            {
+              "name": "trap-focus",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps keyboard focus within the dialog while it is open.",
+              "fieldName": "trapFocus",
+              "propName": "trapFocus"
             },
             {
               "name": "alert",
