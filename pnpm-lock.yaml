@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@charm-ux/core':
-        specifier: 0.4.0
-        version: 0.4.0(@floating-ui/utils@0.2.10)
+        specifier: 0.5.2
+        version: 0.5.2(@floating-ui/utils@0.2.10)
       '@lit/context':
         specifier: ^1.1.6
         version: 1.1.6
@@ -375,8 +375,8 @@ packages:
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
 
-  '@charm-ux/core@0.4.0':
-    resolution: {integrity: sha1-gUAKcy2WBpDfNso1YAaPJKIhCJY=}
+  '@charm-ux/core@0.5.2':
+    resolution: {integrity: sha512-AoRhS1uxROP4MFqU+S95JhOG21W0/0wpvKAqK4QhPqN6h+PNMnZbmciYsmZkquH6libW9j057+T9EpdoYJz7pw==}
 
   '@charm-ux/theming@0.2.0':
     resolution: {integrity: sha512-quG2OeDmGb4vpso45JcxQtPSYiUPOBmSCy1SH/IZ8eSzYMe0Av39ytLIu0csNmrR6r0mZxVWppXIUa0Ue8DIvQ==}
@@ -852,13 +852,13 @@ packages:
     resolution: {integrity: sha1-MITP9+tG10F0n0fzpI273LrzCpI=}
 
   '@floating-ui/core@1.7.3':
-    resolution: {integrity: sha1-Ri1yLwAeI+Rthv0r0NIbdpPMuLc=}
+    resolution: {integrity: sha512-sGnvb5dmrJaKEZ+LDIpguvdX3bDlEllmv4/ClQ9awcmCZrlx5jQyyMWFM5kBI+EyNOCDDiKk8il0zeuX3Zlg/w==}
 
   '@floating-ui/dom@1.7.4':
-    resolution: {integrity: sha1-7mZ1SZmHRcnD4+hGg7kJwx1smnc=}
+    resolution: {integrity: sha512-OOchDgh4F2CchOX94cRVqhvy7b3AFb+/rQXyswmzmGakRfkMgoWVjfnLWkRirfLEfuD4ysVW16eXzwt3jHIzKA==}
 
   '@floating-ui/utils@0.2.10':
-    resolution: {integrity: sha1-oqHjgS0UUl9yXQEac+zrQf71vBw=}
+    resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
 
   '@github/catalyst@1.7.0':
     resolution: {integrity: sha1-Et0Ql6ZiYPDd4dHR9ev+fR9XaoA=}
@@ -2172,7 +2172,7 @@ packages:
     engines: {node: '>= 12.0.0'}
 
   composed-offset-position@0.0.6:
-    resolution: {integrity: sha1-CwJ6iAQB7Vqfd39ZE0/2BrQG0Kc=}
+    resolution: {integrity: sha512-Q7dLompI6lUwd7LWyIcP66r4WcS9u7AL2h8HaeipiRfCRPLMWqRx8fYsjb4OHi6UQFifO7XtNC2IlEJ1ozIFxw==}
     peerDependencies:
       '@floating-ui/utils': ^0.2.5
 
@@ -4914,7 +4914,7 @@ snapshots:
       human-id: 4.1.3
       prettier: 2.8.8
 
-  '@charm-ux/core@0.4.0(@floating-ui/utils@0.2.10)':
+  '@charm-ux/core@0.5.2(@floating-ui/utils@0.2.10)':
     dependencies:
       '@floating-ui/dom': 1.7.4
       composed-offset-position: 0.0.6(@floating-ui/utils@0.2.10)
