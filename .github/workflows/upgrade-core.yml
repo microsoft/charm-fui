@@ -52,6 +52,16 @@ jobs:
             echo "No changes; @charm-ux/core is already up to date."
             exit 0
           fi
+          CHANGESET=".changeset/upgrade-charm-ux-core-${VERSION}.md"
+          printf '%s\n' \
+            '---' \
+            "'@charm-ux/fui': patch" \
+            '---' \
+            '' \
+            "Upgrade @charm-ux/core to ${VERSION}." \
+            > "$CHANGESET"
+
+          git add "$CHANGESET"
           git commit -m "chore(deps): upgrade @charm-ux/core to v${VERSION}"
           git push --force-with-lease origin "$BRANCH"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
