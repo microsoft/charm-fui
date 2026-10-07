@@ -33189,6 +33189,15 @@
             },
             {
               "kind": "method",
+              "name": "getOptionNodes",
+              "privacy": "protected",
+              "description": "Gets the direct option and optgroup children for the select.",
+              "inheritedFrom": {
+                "name": "CoreSelect"
+              }
+            },
+            {
+              "kind": "method",
               "name": "getOptions",
               "privacy": "protected",
               "description": "Gets all the options for the select.",
@@ -33479,6 +33488,18 @@
             },
             {
               "kind": "field",
+              "name": "optionNodes",
+              "type": {
+                "text": "Array<SelectChildElement> | undefined"
+              },
+              "privacy": "protected",
+              "default": "[]",
+              "inheritedFrom": {
+                "name": "CoreSelect"
+              }
+            },
+            {
+              "kind": "field",
               "name": "options",
               "type": {
                 "text": "Array<HTMLOptionElement> | undefined"
@@ -33502,6 +33523,41 @@
               "inheritedFrom": {
                 "name": "CharmFormControlElement",
                 "module": "src/base/form-control-element/charm-form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderOption",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "HTMLOptionElement"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CoreSelect"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderOptionNode",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "SelectChildElement"
+                  },
+                  "parsedType": {
+                    "text": "HTMLOptionElement | HTMLOptGroupElement"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CoreSelect"
               }
             },
             {
