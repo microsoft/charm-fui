@@ -29,6 +29,8 @@ export default [
   ...markdown.configs.recommended,
   {
     files: ['**/*.md'],
+    // commonmark doesn't support GFM task lists, causing "- [ ]" to be misread as a link reference
+    language: 'markdown/gfm',
     rules: {
       'no-irregular-whitespace': 'off',
     },
