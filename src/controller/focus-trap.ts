@@ -80,6 +80,19 @@ export class FocusTrapController implements ReactiveController {
     return Array.from(element.children);
   }
 
+  protected isInert(element: Element): boolean {
+    let current: Element | null = element;
+
+    while (current) {
+      if (current.hasAttribute('inert')) return true;
+
+      const root = current.getRootNode();
+      current = current.assignedSlot ?? current.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+    }
+
+    return false;
+  }
+
   protected getFocusableElements(): HTMLElement[] {
     const elements: HTMLElement[] = [];
     const selector =
@@ -100,7 +113,7 @@ export class FocusTrapController implements ReactiveController {
     const dialog = this.host.shadowRoot?.querySelector('dialog');
     if (dialog) walk(dialog);
 
-    return elements.filter(element => this.isVisible(element));
+    return elements.filter(element => !this.isInert(element) && this.isVisible(element));
   }
 
   protected matchesFocusableElement(activeEl: Element | null, targetEl: HTMLElement): boolean {
