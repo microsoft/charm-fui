@@ -1,6 +1,7 @@
 import type { FluentAccordionItem } from "./react/FluentAccordionItem.d.ts";
 import type { FluentAccordion } from "./react/FluentAccordion.d.ts";
 import type { FluentAiChat } from "./react/FluentAiChat.d.ts";
+import type { FluentAlphaSlider } from "./react/FluentAlphaSlider.d.ts";
 import type { FluentAvatar } from "./react/FluentAvatar.d.ts";
 import type { FluentBadge } from "./react/FluentBadge.d.ts";
 import type { FluentBreadcrumbItem } from "./react/FluentBreadcrumbItem.d.ts";
@@ -16,6 +17,9 @@ import type { FluentChainOfThoughtIndicator } from "./react/FluentChainOfThought
 import type { FluentChainOfThoughtItem } from "./react/FluentChainOfThoughtItem.d.ts";
 import type { FluentChainOfThought } from "./react/FluentChainOfThought.d.ts";
 import type { FluentCheckbox } from "./react/FluentCheckbox.d.ts";
+import type { FluentColorArea } from "./react/FluentColorArea.d.ts";
+import type { FluentColorPicker } from "./react/FluentColorPicker.d.ts";
+import type { FluentColorSlider } from "./react/FluentColorSlider.d.ts";
 import type { FluentComboboxOptionGroup } from "./react/FluentComboboxOptionGroup.d.ts";
 import type { FluentComboboxOption } from "./react/FluentComboboxOption.d.ts";
 import type { FluentCombobox } from "./react/FluentCombobox.d.ts";
@@ -458,6 +462,52 @@ export type FluentAiChatSolidJsProps = {
   "on:ai-chat-regenerate"?: (e: FluentAiChatElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentAiChatElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentAlphaSlider` component event */
+export type FluentAlphaSliderElementEvent<E = Event> = TypedEvent<
+  FluentAlphaSlider,
+  E
+>;
+
+export type FluentAlphaSliderProps = {
+  /**  */
+  disabled?: FluentAlphaSlider["disabled"];
+  /**  */
+  shape?: FluentAlphaSlider["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentAlphaSlider["dir"];
+  /**  */
+  color?: FluentAlphaSlider["color"];
+
+  /** Fired on commit. Detail: `{ color, channel: 'alpha' }` */
+  onchange?: (e: FluentAlphaSliderElementEvent) => void;
+  /** Fired continuously while dragging. Detail: `{ color, channel: 'alpha' }` */
+  oninput?: (e: FluentAlphaSliderElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentAlphaSliderElementEvent) => void;
+};
+
+export type FluentAlphaSliderSolidJsProps = {
+  /**  */
+  "prop:disabled"?: FluentAlphaSlider["disabled"];
+  /**  */
+  "prop:shape"?: FluentAlphaSlider["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentAlphaSlider["dir"];
+  /**  */
+  "prop:color"?: FluentAlphaSlider["color"];
+  /** Fired on commit. Detail: `{ color, channel: 'alpha' }` */
+  "on:change"?: (e: FluentAlphaSliderElementEvent) => void;
+  /** Fired continuously while dragging. Detail: `{ color, channel: 'alpha' }` */
+  "on:input"?: (e: FluentAlphaSliderElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentAlphaSliderElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -1432,6 +1482,156 @@ export type FluentCheckboxSolidJsProps = {
   "on:input"?: (e: FluentCheckboxElementEvent) => void;
   /** Emitted when the component is ready. */
   "on:ready"?: (e: FluentCheckboxElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentColorArea` component event */
+export type FluentColorAreaElementEvent<E = Event> = TypedEvent<
+  FluentColorArea,
+  E
+>;
+
+export type FluentColorAreaProps = {
+  /**  */
+  disabled?: FluentColorArea["disabled"];
+  /**  */
+  hue?: FluentColorArea["hue"];
+  /**  */
+  shape?: FluentColorArea["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentColorArea["dir"];
+  /**  */
+  color?: FluentColorArea["color"];
+
+  /** Fired on pointer release. Detail: `{ color, channel: 'area' }` */
+  onchange?: (e: FluentColorAreaElementEvent) => void;
+  /** Fired continuously while dragging. Detail: `{ color, channel: 'area' }` */
+  oninput?: (e: FluentColorAreaElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentColorAreaElementEvent) => void;
+};
+
+export type FluentColorAreaSolidJsProps = {
+  /**  */
+  "prop:disabled"?: FluentColorArea["disabled"];
+  /**  */
+  "prop:hue"?: FluentColorArea["hue"];
+  /**  */
+  "prop:shape"?: FluentColorArea["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentColorArea["dir"];
+  /**  */
+  "prop:color"?: FluentColorArea["color"];
+  /** Fired on pointer release. Detail: `{ color, channel: 'area' }` */
+  "on:change"?: (e: FluentColorAreaElementEvent) => void;
+  /** Fired continuously while dragging. Detail: `{ color, channel: 'area' }` */
+  "on:input"?: (e: FluentColorAreaElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentColorAreaElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentColorPicker` component event */
+export type FluentColorPickerElementEvent<E = Event> = TypedEvent<
+  FluentColorPicker,
+  E
+>;
+
+export type FluentColorPickerProps = {
+  /**  */
+  disabled?: FluentColorPicker["disabled"];
+  /**  */
+  shape?: FluentColorPicker["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentColorPicker["dir"];
+  /**  */
+  color?: FluentColorPicker["color"];
+  /**  */
+  defaultColor?: FluentColorPicker["defaultColor"];
+
+  /** Fired on commit and reset. Detail: `{ color, channel? }` */
+  "oncolor-change"?: (e: FluentColorPickerElementEvent) => void;
+  /** Fired continuously during interaction. Detail: `{ color, channel? }` */
+  "oncolor-input"?: (e: FluentColorPickerElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentColorPickerElementEvent) => void;
+};
+
+export type FluentColorPickerSolidJsProps = {
+  /**  */
+  "prop:disabled"?: FluentColorPicker["disabled"];
+  /**  */
+  "prop:shape"?: FluentColorPicker["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentColorPicker["dir"];
+  /**  */
+  "prop:color"?: FluentColorPicker["color"];
+  /**  */
+  "prop:defaultColor"?: FluentColorPicker["defaultColor"];
+  /** Fired on commit and reset. Detail: `{ color, channel? }` */
+  "on:color-change"?: (e: FluentColorPickerElementEvent) => void;
+  /** Fired continuously during interaction. Detail: `{ color, channel? }` */
+  "on:color-input"?: (e: FluentColorPickerElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentColorPickerElementEvent) => void;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string;
+  /** Set the textContent of the element */
+  textContent?: string | number;
+};
+
+/** `FluentColorSlider` component event */
+export type FluentColorSliderElementEvent<E = Event> = TypedEvent<
+  FluentColorSlider,
+  E
+>;
+
+export type FluentColorSliderProps = {
+  /**  */
+  channel?: FluentColorSlider["channel"];
+  /**  */
+  disabled?: FluentColorSlider["disabled"];
+  /**  */
+  shape?: FluentColorSlider["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  dir?: FluentColorSlider["dir"];
+  /**  */
+  color?: FluentColorSlider["color"];
+
+  /** Fired on commit. Detail: `{ color, channel }` */
+  onchange?: (e: FluentColorSliderElementEvent) => void;
+  /** Fired continuously while dragging. Detail: `{ color, channel }` */
+  oninput?: (e: FluentColorSliderElementEvent) => void;
+  /** Emitted when the component is ready. */
+  onready?: (e: FluentColorSliderElementEvent) => void;
+};
+
+export type FluentColorSliderSolidJsProps = {
+  /**  */
+  "prop:channel"?: FluentColorSlider["channel"];
+  /**  */
+  "prop:disabled"?: FluentColorSlider["disabled"];
+  /**  */
+  "prop:shape"?: FluentColorSlider["shape"];
+  /** The dir global attribute is an enumerated attribute that indicates the directionality of the element's text. */
+  "prop:dir"?: FluentColorSlider["dir"];
+  /**  */
+  "prop:color"?: FluentColorSlider["color"];
+  /** Fired on commit. Detail: `{ color, channel }` */
+  "on:change"?: (e: FluentColorSliderElementEvent) => void;
+  /** Fired continuously while dragging. Detail: `{ color, channel }` */
+  "on:input"?: (e: FluentColorSliderElementEvent) => void;
+  /** Emitted when the component is ready. */
+  "on:ready"?: (e: FluentColorSliderElementEvent) => void;
 
   /** Set the innerHTML of the element */
   innerHTML?: string;
@@ -5431,6 +5631,36 @@ export type CustomElements = {
   >;
 
   /**
+   * A range slider for the alpha (transparency) channel. Can be used standalone or nested inside `fui-color-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fired on commit. Detail: `{ color, channel: 'alpha' }`
+   * - `input`: Fired continuously while dragging. Detail: `{ color, channel: 'alpha' }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `slider`: The native range input.
+   */
+  "fui-alpha-slider": Partial<
+    FluentAlphaSliderProps & BaseProps<FluentAlphaSlider> & BaseEvents
+  >;
+
+  /**
    * An Avatar is a graphical representation of the user, team, or entity. Avatar component can support images, icons, or letters, as well as various sizes and shapes.
    *
    * ## Attributes & Properties
@@ -6349,6 +6579,127 @@ export type CustomElements = {
    */
   "fui-checkbox": Partial<
     FluentCheckboxProps & BaseProps<FluentCheckbox> & BaseEvents
+  >;
+
+  /**
+   * A 2D saturation/value color picking surface. Can be used standalone or nested inside `fui-color-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `hue`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fired on pointer release. Detail: `{ color, channel: 'area' }`
+   * - `input`: Fired continuously while dragging. Detail: `{ color, channel: 'area' }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `color-area`: The saturation/value surface.
+   * - `thumb`: The draggable position indicator.
+   */
+  "fui-color-area": Partial<
+    FluentColorAreaProps & BaseProps<FluentColorArea> & BaseEvents
+  >;
+
+  /**
+   * Coordinates color subcontrols (area/sliders), owns canonical HSV state,
+   * and emits picker-level color events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   * - `defaultColor`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `color-change`: Fired on commit and reset. Detail: `{ color, channel? }`
+   * - `color-input`: Fired continuously during interaction. Detail: `{ color, channel? }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: One `fui-color-area`, one or more `fui-color-slider`, and optionally one `fui-alpha-slider`.
+   * - `help-text`: Supplementary description rendered below the picker.
+   * - `label`: Accessible label content for the picker group.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `reset() => void`: Restore to defaultColor if set, otherwise restore to initial snapshot.
+   * Emits `color-change` without channel (programmatic origin).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--color-picker-gap`: Spacing between the area and sliders. (default: `undefined`)
+   * - `--color-picker-thumb-size`: Diameter of child thumbs. (default: `undefined`)
+   * - `--color-picker-border-radius`: Corner radius when shape is rounded. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `color-picker-base`: Host wrapper.
+   * - `color-picker-body`: Container around area and sliders.
+   * - `color-picker-help-text`: Help-text slot container.
+   * - `color-picker-label`: Label slot container.
+   */
+  "fui-color-picker": Partial<
+    FluentColorPickerProps & BaseProps<FluentColorPicker> & BaseEvents
+  >;
+
+  /**
+   * A single-channel range slider for hue, saturation, or value. Can be used standalone or nested inside `fui-color-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `channel`: undefined
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fired on commit. Detail: `{ color, channel }`
+   * - `input`: Fired continuously while dragging. Detail: `{ color, channel }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `slider`: The native range input.
+   */
+  "fui-color-slider": Partial<
+    FluentColorSliderProps & BaseProps<FluentColorSlider> & BaseEvents
   >;
 
   /**
@@ -9797,6 +10148,39 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A range slider for the alpha (transparency) channel. Can be used standalone or nested inside `fui-color-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fired on commit. Detail: `{ color, channel: 'alpha' }`
+   * - `input`: Fired continuously while dragging. Detail: `{ color, channel: 'alpha' }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `slider`: The native range input.
+   */
+  "fui-alpha-slider": Partial<
+    FluentAlphaSliderProps &
+      FluentAlphaSliderSolidJsProps &
+      BaseProps<FluentAlphaSlider> &
+      BaseEvents
+  >;
+
+  /**
    * An Avatar is a graphical representation of the user, team, or entity. Avatar component can support images, icons, or letters, as well as various sizes and shapes.
    *
    * ## Attributes & Properties
@@ -10757,6 +11141,136 @@ export type CustomElementsSolidJs = {
     FluentCheckboxProps &
       FluentCheckboxSolidJsProps &
       BaseProps<FluentCheckbox> &
+      BaseEvents
+  >;
+
+  /**
+   * A 2D saturation/value color picking surface. Can be used standalone or nested inside `fui-color-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `hue`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fired on pointer release. Detail: `{ color, channel: 'area' }`
+   * - `input`: Fired continuously while dragging. Detail: `{ color, channel: 'area' }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `color-area`: The saturation/value surface.
+   * - `thumb`: The draggable position indicator.
+   */
+  "fui-color-area": Partial<
+    FluentColorAreaProps &
+      FluentColorAreaSolidJsProps &
+      BaseProps<FluentColorArea> &
+      BaseEvents
+  >;
+
+  /**
+   * Coordinates color subcontrols (area/sliders), owns canonical HSV state,
+   * and emits picker-level color events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   * - `defaultColor`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `color-change`: Fired on commit and reset. Detail: `{ color, channel? }`
+   * - `color-input`: Fired continuously during interaction. Detail: `{ color, channel? }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: One `fui-color-area`, one or more `fui-color-slider`, and optionally one `fui-alpha-slider`.
+   * - `help-text`: Supplementary description rendered below the picker.
+   * - `label`: Accessible label content for the picker group.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `reset() => void`: Restore to defaultColor if set, otherwise restore to initial snapshot.
+   * Emits `color-change` without channel (programmatic origin).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--color-picker-gap`: Spacing between the area and sliders. (default: `undefined`)
+   * - `--color-picker-thumb-size`: Diameter of child thumbs. (default: `undefined`)
+   * - `--color-picker-border-radius`: Corner radius when shape is rounded. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `color-picker-base`: Host wrapper.
+   * - `color-picker-body`: Container around area and sliders.
+   * - `color-picker-help-text`: Help-text slot container.
+   * - `color-picker-label`: Label slot container.
+   */
+  "fui-color-picker": Partial<
+    FluentColorPickerProps &
+      FluentColorPickerSolidJsProps &
+      BaseProps<FluentColorPicker> &
+      BaseEvents
+  >;
+
+  /**
+   * A single-channel range slider for hue, saturation, or value. Can be used standalone or nested inside `fui-color-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `channel`: undefined
+   * - `disabled`: undefined
+   * - `shape`: undefined
+   * - `dir`: The dir global attribute is an enumerated attribute that indicates the directionality of the element's text.
+   * - `color`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fired on commit. Detail: `{ color, channel }`
+   * - `input`: Fired continuously while dragging. Detail: `{ color, channel }`
+   * - `ready`: Emitted when the component is ready.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `slider`: The native range input.
+   */
+  "fui-color-slider": Partial<
+    FluentColorSliderProps &
+      FluentColorSliderSolidJsProps &
+      BaseProps<FluentColorSlider> &
       BaseEvents
   >;
 
@@ -14546,6 +15060,12 @@ export type CustomCssProperties = {
   "--form-control-range-track-margin-top"?: string;
   /** Determines track size when the input type is range. */
   "--form-control-range-track-size"?: string;
+  /** Spacing between the area and sliders. */
+  "--color-picker-gap"?: string;
+  /** Diameter of child thumbs. */
+  "--color-picker-thumb-size"?: string;
+  /** Corner radius when shape is rounded. */
+  "--color-picker-border-radius"?: string;
   /** Height of the option (default: 32px) */
   "--combobox-option-height"?: string;
   /** Background color on hover */
