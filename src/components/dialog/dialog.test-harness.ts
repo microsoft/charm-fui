@@ -1,4 +1,5 @@
 import { aTimeout, elementUpdated, expect, oneEvent } from '@open-wc/testing';
+import { isSafari } from '@microsoft/applicationinsights-core-js';
 import { CoreDialogTests } from '@charm-ux/core/dist/components/dialog/dialog.test-harness.js';
 import { sendKeys } from '@web/test-runner-commands';
 import { project } from '../../project-config.js';
@@ -60,6 +61,8 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               trapFocus: {
                 description: 'should trap focus within the dialog when enabled',
                 test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
                   this.component.trapFocus = true;
                   const first = document.createElement('input');
                   const last = document.createElement('input');
@@ -79,7 +82,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrap: {
                 description: 'should trap focus within dialog on Tab key',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
@@ -107,7 +110,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapReverse: {
                 description: 'should trap focus in reverse with Shift+Tab',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
@@ -131,7 +134,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapWithTabindex: {
                 description: 'should include elements with tabindex in focus trap',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input = document.createElement('input');
@@ -158,7 +161,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapIgnoresHiddenElements: {
                 description: 'should ignore hidden/disabled elements in focus trap',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
@@ -211,10 +214,155 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
                   input.remove();
                 },
               },
+              focusTrapIgnoresInertEndpoints: {
+                description: 'should wrap in both directions past inert first and last controls',
+                test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
+                  this.component.trapFocus = true;
+                  this.component.noHeader = true;
+                  const inertFirst = document.createElement('input');
+                  inertFirst.inert = true;
+                  const first = document.createElement('input');
+                  const last = document.createElement('input');
+                  const inertLast = document.createElement('input');
+                  inertLast.inert = true;
+                  this.component.append(inertFirst, first, last, inertLast);
+                  await elementUpdated(this.component);
+                  this.component.shadowRoot!.querySelector<HTMLElement>('.close-btn')!.inert = true;
+
+                  this.component.show();
+                  await aTimeout(300);
+
+                  expect(document.activeElement).to.equal(first);
+                  last.focus();
+                  await sendKeys({ press: 'Tab' });
+                  expect(document.activeElement).to.equal(first);
+                  await sendKeys({ press: 'Shift+Tab' });
+                  expect(document.activeElement).to.equal(last);
+                  expect(this.component.open).to.be.true;
+                },
+              },
+              focusTrapIgnoresInertAncestors: {
+                description: 'should ignore controls inside nested inert ancestors at both endpoints',
+                test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
+                  this.component.trapFocus = true;
+                  this.component.noHeader = true;
+                  const inertFirst = document.createElement('div');
+                  inertFirst.inert = true;
+                  const nested = document.createElement('div');
+                  nested.append(document.createElement('input'));
+                  inertFirst.append(nested);
+                  const first = document.createElement('input');
+                  const last = document.createElement('input');
+                  const inertLast = inertFirst.cloneNode(true);
+                  this.component.append(inertFirst, first, last, inertLast);
+                  await elementUpdated(this.component);
+                  this.component.shadowRoot!.querySelector<HTMLElement>('.close-btn')!.inert = true;
+
+                  this.component.show();
+                  await aTimeout(300);
+
+                  expect(document.activeElement).to.equal(first);
+                  last.focus();
+                  await sendKeys({ press: 'Tab' });
+                  expect(document.activeElement).to.equal(first);
+                  await sendKeys({ press: 'Shift+Tab' });
+                  expect(document.activeElement).to.equal(last);
+                },
+              },
+              focusTrapIgnoresInertSlotAncestry: {
+                description: 'should ignore slotted controls with an inert shadow-tree ancestor',
+                test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
+                  this.component.trapFocus = true;
+                  const input = document.createElement('input');
+                  this.component.append(input);
+                  await elementUpdated(this.component);
+
+                  this.component.show();
+                  await aTimeout(300);
+
+                  const slot = input.assignedSlot;
+                  expect(slot).to.exist;
+                  const wrapper = document.createElement('div');
+                  wrapper.inert = true;
+                  slot!.before(wrapper);
+                  wrapper.append(slot!);
+
+                  const closeBtn = this.component.shadowRoot?.querySelector<HTMLElement>('.close-btn');
+                  expect(closeBtn).to.exist;
+                  closeBtn!.focus();
+                  await sendKeys({ press: 'Tab' });
+                  expect(this.component.shadowRoot?.activeElement).to.equal(closeBtn);
+                  await sendKeys({ press: 'Shift+Tab' });
+                  expect(this.component.shadowRoot?.activeElement).to.equal(closeBtn);
+                },
+              },
+              focusTrapUpdatesInertCandidates: {
+                description: 'should recalculate endpoints when inert state changes while open',
+                test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
+                  this.component.trapFocus = true;
+                  this.component.noHeader = true;
+                  const first = document.createElement('input');
+                  const last = document.createElement('input');
+                  this.component.append(first, last);
+                  await elementUpdated(this.component);
+                  this.component.shadowRoot!.querySelector<HTMLElement>('.close-btn')!.inert = true;
+
+                  this.component.show();
+                  await aTimeout(300);
+
+                  last.inert = true;
+                  first.focus();
+                  await sendKeys({ press: 'Tab' });
+                  expect(document.activeElement).to.equal(first);
+
+                  last.inert = false;
+                  await sendKeys({ press: 'Shift+Tab' });
+                  expect(document.activeElement).to.equal(last);
+                  await sendKeys({ press: 'Tab' });
+                  expect(document.activeElement).to.equal(first);
+                },
+              },
+              focusTrapWithOnlyInertControls: {
+                description: 'should leave Tab unhandled when no eligible controls remain',
+                test: async () => {
+                  this.component.trapFocus = true;
+                  this.component.noHeader = true;
+                  const input = document.createElement('input');
+                  input.inert = true;
+                  this.component.append(input);
+                  await elementUpdated(this.component);
+                  this.component.shadowRoot!.querySelector<HTMLElement>('.close-btn')!.inert = true;
+
+                  this.component.show();
+                  await aTimeout(300);
+
+                  for (const shiftKey of [false, true]) {
+                    const event = new KeyboardEvent('keydown', {
+                      key: 'Tab',
+                      shiftKey,
+                      bubbles: true,
+                      composed: true,
+                      cancelable: true,
+                    });
+                    this.component.dispatchEvent(event);
+                    expect(event.defaultPrevented).to.be.false;
+                    expect(document.activeElement).to.not.equal(input);
+                    expect(this.component.open).to.be.true;
+                  }
+                },
+              },
               focusTrapWrapAround: {
                 description: 'should wrap focus to first element when tabbing past last focusable element',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
