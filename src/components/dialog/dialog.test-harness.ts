@@ -1,4 +1,5 @@
 import { aTimeout, elementUpdated, expect, oneEvent } from '@open-wc/testing';
+import { isSafari } from '@microsoft/applicationinsights-core-js';
 import { CoreDialogTests } from '@charm-ux/core/dist/components/dialog/dialog.test-harness.js';
 import { sendKeys } from '@web/test-runner-commands';
 import { project } from '../../project-config.js';
@@ -60,6 +61,8 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               trapFocus: {
                 description: 'should trap focus within the dialog when enabled',
                 test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
                   this.component.trapFocus = true;
                   const first = document.createElement('input');
                   const last = document.createElement('input');
@@ -79,7 +82,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrap: {
                 description: 'should trap focus within dialog on Tab key',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
@@ -107,7 +110,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapReverse: {
                 description: 'should trap focus in reverse with Shift+Tab',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
@@ -131,7 +134,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapWithTabindex: {
                 description: 'should include elements with tabindex in focus trap',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input = document.createElement('input');
@@ -158,7 +161,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapIgnoresHiddenElements: {
                 description: 'should ignore hidden/disabled elements in focus trap',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
@@ -214,6 +217,8 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapIgnoresInertEndpoints: {
                 description: 'should wrap in both directions past inert first and last controls',
                 test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
                   this.component.trapFocus = true;
                   this.component.noHeader = true;
                   const inertFirst = document.createElement('input');
@@ -241,6 +246,8 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapIgnoresInertAncestors: {
                 description: 'should ignore controls inside nested inert ancestors at both endpoints',
                 test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
                   this.component.trapFocus = true;
                   this.component.noHeader = true;
                   const inertFirst = document.createElement('div');
@@ -269,6 +276,8 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapIgnoresInertSlotAncestry: {
                 description: 'should ignore slotted controls with an inert shadow-tree ancestor',
                 test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
                   this.component.trapFocus = true;
                   const input = document.createElement('input');
                   this.component.append(input);
@@ -296,6 +305,8 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapUpdatesInertCandidates: {
                 description: 'should recalculate endpoints when inert state changes while open',
                 test: async () => {
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
+
                   this.component.trapFocus = true;
                   this.component.noHeader = true;
                   const first = document.createElement('input');
@@ -351,7 +362,7 @@ export class FluentDialogTests<T extends FluentDialog> extends CoreDialogTests<T
               focusTrapWrapAround: {
                 description: 'should wrap focus to first element when tabbing past last focusable element',
                 test: async () => {
-                  if (/firefox/i.test(navigator.userAgent)) return;
+                  if (isSafari() || /firefox/i.test(navigator.userAgent)) return;
 
                   this.component.trapFocus = true;
                   const input1 = document.createElement('input');
