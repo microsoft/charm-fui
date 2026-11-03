@@ -52,6 +52,8 @@ export default () => {
 
 Set the `trap-focus` attribute to keep keyboard focus within the dialog while it is open. Focus wraps from the last focusable element to the first and from the first to the last when using `Shift+Tab`.
 
+Inert controls and controls within inert ancestors (including slot and shadow-tree ancestors) are excluded from the focus trap. Changing inert state while the dialog is open updates the focus endpoints on the next Tab key press.
+
 <code-bubble>
 
 ```html
