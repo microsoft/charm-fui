@@ -145,6 +145,33 @@ describe('combobox active option relationships', () => {
     expectActiveOption(options[2]);
   });
 
+  for (const invalidation of ['hidden', 'aria-hidden', 'display', 'visibility', 'class']) {
+    it(`clears options in a group hidden through ${invalidation} and excludes them from navigation`, async () => {
+      await press('ArrowDown');
+      const group = options[0].parentElement!;
+      if (invalidation === 'display') {
+        group.style.display = 'none';
+      } else if (invalidation === 'visibility') {
+        group.style.visibility = 'hidden';
+      } else if (invalidation === 'class') {
+        const style = document.createElement('style');
+        style.textContent = '.test-hidden-combobox-group { display: none; }';
+        combobox.append(style);
+        group.classList.add('test-hidden-combobox-group');
+      } else {
+        group.setAttribute(invalidation, invalidation === 'aria-hidden' ? 'true' : '');
+      }
+      await elementUpdated(combobox);
+      expectActiveOption(null);
+      await type('app');
+      expectActiveOption(null);
+      await press('ArrowDown');
+      expectActiveOption(options[2]);
+      expect(options[0].classList.contains('highlighted')).to.equal(false);
+      expect(options[1].classList.contains('highlighted')).to.equal(false);
+    });
+  }
+
   it('does not expose an active option for an empty list or a closed freeform combobox', async () => {
     combobox.freeform = true;
     await elementUpdated(combobox);
@@ -154,6 +181,15 @@ describe('combobox active option relationships', () => {
     options.forEach(option => option.remove());
     await press('ArrowDown');
     expectActiveOption(null);
+  });
+
+  it('preserves options explicitly made visible inside a visibility-hidden group', async () => {
+    options[0].parentElement!.style.visibility = 'hidden';
+    options[0].style.visibility = 'visible';
+    await press('ArrowDown');
+    expectActiveOption(options[0]);
+    await press('ArrowDown');
+    expectActiveOption(options[2]);
   });
 
   it('preserves grouped multiple selection and pointer activation', async () => {

@@ -786,17 +786,10 @@ export class FluentCombobox extends Input {
     return options.filter(opt => {
       if (!opt) return false;
       if (opt.disabled) return false;
-      if (opt.hasAttribute('hidden')) return false;
-      if (opt.getAttribute('aria-hidden') === 'true') return false;
-
-      // Check computed style to skip elements hidden via CSS (display:none, visibility:hidden)
-      try {
-        const el = opt as HTMLElement;
+      for (let el: HTMLElement | null = opt; el && el !== this; el = el.parentElement) {
+        if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') return false;
         const style = window.getComputedStyle(el);
-        if (!style) return true;
-        if (style.display === 'none' || style.visibility === 'hidden') return false;
-      } catch {
-        // If computed style isn't available, assume visible
+        if (style.display === 'none' || (el === opt && style.visibility === 'hidden')) return false;
       }
 
       return true;
