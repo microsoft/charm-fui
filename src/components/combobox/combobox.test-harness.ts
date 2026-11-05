@@ -1068,7 +1068,7 @@ export class FluentComboboxTests<T extends FluentCombobox> extends CoreFormContr
                 },
               },
               arrowDownSetsAriaActivedescendant: {
-                description: 'ArrowDown updates aria-activedescendant to the highlighted option id',
+                description: 'ArrowDown links the input to the highlighted option',
                 test: async () => {
                   const el = this.component as FluentCombobox;
                   el.open = true;
@@ -1086,7 +1086,12 @@ export class FluentComboboxTests<T extends FluentCombobox> extends CoreFormContr
                   const options = el.querySelectorAll(this.OPTION_SELECTOR);
                   const highlighted = options[0] as HTMLElement;
                   expect(highlighted.id).to.be.a('string').and.not.empty;
-                  expect(input?.getAttribute('aria-activedescendant')).to.equal(highlighted.id);
+                  if (Reflect.has(input, 'ariaActiveDescendantElement')) {
+                    expect(input.ariaActiveDescendantElement).to.equal(highlighted);
+                    expect(el.shadowRoot?.querySelector('.combobox-live-region')?.textContent?.trim()).to.equal('');
+                  } else {
+                    expect(input?.getAttribute('aria-activedescendant')).to.equal(highlighted.id);
+                  }
                 },
               },
               hidingDropdownClearsAriaActivedescendant: {
@@ -1104,11 +1109,18 @@ export class FluentComboboxTests<T extends FluentCombobox> extends CoreFormContr
                   });
                   input?.dispatchEvent(arrowDownEvent);
                   await elementUpdated(el);
-                  expect(input?.hasAttribute('aria-activedescendant')).to.be.true;
+                  if (Reflect.has(input, 'ariaActiveDescendantElement')) {
+                    expect(input.ariaActiveDescendantElement).to.equal(el.querySelector(this.OPTION_SELECTOR));
+                  } else {
+                    expect(input?.hasAttribute('aria-activedescendant')).to.be.true;
+                  }
 
                   (el as FluentCombobox).hide();
                   await elementUpdated(el);
                   expect(input?.hasAttribute('aria-activedescendant')).to.be.false;
+                  if (Reflect.has(input, 'ariaActiveDescendantElement')) {
+                    expect(input.ariaActiveDescendantElement).to.be.null;
+                  }
                 },
               },
             },

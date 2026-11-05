@@ -13,6 +13,10 @@ import styles from './combobox.styles.js';
 // Incrementing id used to give each combobox instance a unique listbox id.
 let comboboxListboxId = 0;
 
+function supportsActiveDescendantElement(input: HTMLInputElement): boolean {
+  return 'ariaActiveDescendantElement' in input;
+}
+
 /**
  * A combobox combines a text field with a dropdown list, allowing users to select from a list of options or enter a custom value.
  *
@@ -95,12 +99,13 @@ export class FluentCombobox extends Input {
   @state()
   private highlightedIndex: number = -1;
 
+  private highlightedOption: ComboboxOption | null = null;
+
   /**
    * Text announced by the polite live region whenever the highlighted option
-   * changes. Chromium doesn't reliably surface `aria-activedescendant` across
-   * shadow boundaries (the referenced option lives in the light DOM while
-   * focus stays in our shadow root), so we manually push the option's
-   * accessible text into an aria-live region. When arrow navigation crosses
+   * changes on browsers without element-reference ARIA support. ID references
+   * cannot cross from the shadow input to light-DOM options, so those browsers
+   * use an aria-live fallback. When arrow navigation crosses
    * into a new option-group, the group's label is prepended so screen
    * readers announce the section change (e.g. "Add numbers, Upload order").
    */
@@ -169,6 +174,13 @@ export class FluentCombobox extends Input {
 
     // Set up MutationObserver to detect when option elements are added/removed
     this.optionMutationObserver = new MutationObserver(() => {
+      if (this.highlightedOption) {
+        const index = this.getVisibleOptions().indexOf(this.highlightedOption);
+        if (index !== this.highlightedIndex) {
+          this.highlightedIndex = index;
+          this.updateHighlighting();
+        }
+      }
       this.requestUpdate();
     });
 
@@ -176,7 +188,17 @@ export class FluentCombobox extends Input {
       childList: true,
       subtree: true,
       characterData: false,
+      attributes: true,
+      attributeFilter: ['hidden', 'disabled', 'aria-hidden', 'style', 'class'],
     });
+  }
+
+  protected override willUpdate(changedProperties: PropertyValues): void {
+    super.willUpdate(changedProperties);
+    if (changedProperties.has('open') && !this.open) {
+      this.highlightedIndex = -1;
+      this.updateHighlighting();
+    }
   }
 
   protected override updated(changedProperties: PropertyValues): void {
@@ -764,17 +786,10 @@ export class FluentCombobox extends Input {
     return options.filter(opt => {
       if (!opt) return false;
       if (opt.disabled) return false;
-      if (opt.hasAttribute('hidden')) return false;
-      if (opt.getAttribute('aria-hidden') === 'true') return false;
-
-      // Check computed style to skip elements hidden via CSS (display:none, visibility:hidden)
-      try {
-        const el = opt as HTMLElement;
+      for (let el: HTMLElement | null = opt; el && el !== this; el = el.parentElement) {
+        if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') return false;
         const style = window.getComputedStyle(el);
-        if (!style) return true;
-        if (style.display === 'none' || style.visibility === 'hidden') return false;
-      } catch {
-        // If computed style isn't available, assume visible
+        if (style.display === 'none' || (el === opt && style.visibility === 'hidden')) return false;
       }
 
       return true;
@@ -806,12 +821,21 @@ export class FluentCombobox extends Input {
     const visible = this.getVisibleOptions();
 
     // Clear highlighted class from all options first
+    this.highlightedOption?.classList.remove('highlighted');
     options.forEach(option => option.classList.remove('highlighted'));
 
     // Apply highlighted to the visible option at highlightedIndex
-    if (this.highlightedIndex >= 0 && this.highlightedIndex < visible.length) {
-      const opt = visible[this.highlightedIndex] as HTMLElement;
+    if (this.open && this.highlightedIndex >= 0 && this.highlightedIndex < visible.length) {
+      const opt = visible[this.highlightedIndex];
+      this.highlightedOption = opt;
       opt.classList.add('highlighted');
+      if (this.input && supportsActiveDescendantElement(this.input)) {
+        this.input.ariaActiveDescendantElement = opt;
+        this.liveAnnouncement = '';
+        this.previousGroupLabel = null;
+        return;
+      }
+
       // Ensure the option has an id we can point aria-activedescendant at
       if (!opt.id) {
         opt.id = `${this.scope.tagName('combobox')}-${crypto.randomUUID()}`;
@@ -832,6 +856,10 @@ export class FluentCombobox extends Input {
         : '';
       this.previousGroupLabel = groupLabel;
     } else {
+      this.highlightedOption = null;
+      if (this.input && supportsActiveDescendantElement(this.input)) {
+        this.input.ariaActiveDescendantElement = null;
+      }
       this.input?.removeAttribute('aria-activedescendant');
       this.liveAnnouncement = '';
       this.previousGroupLabel = null;

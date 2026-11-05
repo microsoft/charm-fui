@@ -2,6 +2,8 @@
 
 Combobox combines a text field with a dropdown list, allowing users to select from a list of options or optionally enter a custom value.
 
+Keyboard navigation keeps DOM focus on the input. Browsers supporting `ariaActiveDescendantElement` link that input directly to the highlighted option across the shadow boundary, without an additional live-region option announcement. Older browsers retain the `aria-activedescendant` ID and polite live-region fallback.
+
 <code-bubble>
 
 ```html
