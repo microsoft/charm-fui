@@ -1,6 +1,7 @@
 /// <reference types="mocha" />
 import { aTimeout, elementUpdated, expect, fixture, html } from '@open-wc/testing';
 import { sendKeys, sendMouse } from '@web/test-runner-commands';
+import { spy } from 'sinon';
 import './index.js';
 import { FluentCombobox } from './combobox.js';
 import { FluentComboboxOption } from '../combobox-option/combobox-option.js';
@@ -90,6 +91,67 @@ describe('combobox active option relationships', () => {
       authored.append(option);
       expect(option.getAttribute('tabindex')).to.equal(tabindex);
     }
+  });
+
+  it('handles primary mousedown directly on grouped option hosts without bubbling', async () => {
+    const dispatch = (option: HTMLElement, button = 0) =>
+      option.dispatchEvent(new MouseEvent('mousedown', { button, bubbles: false, cancelable: true }));
+    expect(dispatch(options[0])).to.equal(false);
+    expect(dispatch(options[0], 2)).to.equal(true);
+    options[0].disabled = true;
+    await elementUpdated(options[0]);
+    expect(dispatch(options[0])).to.equal(true);
+    options[0].disabled = false;
+    options[0].hidden = true;
+    expect(dispatch(options[0])).to.equal(true);
+    expect(dispatch(options[1])).to.equal(false);
+    combobox.readonly = true;
+    expect(dispatch(options[1])).to.equal(true);
+    combobox.readonly = false;
+    combobox.disabled = true;
+    expect(dispatch(options[1])).to.equal(true);
+  });
+
+  it('updates direct option listeners for grouped additions, removals, and reconnection', async () => {
+    const added = document.createElement('fui-combobox-option') as FluentComboboxOption;
+    added.textContent = 'Pear';
+    options[0].parentElement!.append(added);
+    await elementUpdated(combobox);
+    const dispatch = () => added.dispatchEvent(new MouseEvent('mousedown', { cancelable: true }));
+    expect(dispatch()).to.equal(false);
+    const removeListener = spy(added, 'removeEventListener');
+    try {
+      added.remove();
+      await elementUpdated(combobox);
+      expect(removeListener.calledWith('mousedown')).to.equal(true);
+      expect(dispatch()).to.equal(true);
+      options[0].parentElement!.append(added);
+      await elementUpdated(combobox);
+      expect(dispatch()).to.equal(false);
+      const parent = combobox.parentElement!;
+      combobox.remove();
+      expect(dispatch()).to.equal(true);
+      parent.append(combobox);
+      await elementUpdated(combobox);
+      expect(dispatch()).to.equal(false);
+      const later = document.createElement('fui-combobox-option');
+      later.textContent = 'Plum';
+      added.parentElement!.append(later);
+      await elementUpdated(combobox);
+      expect(later.dispatchEvent(new MouseEvent('mousedown', { cancelable: true }))).to.equal(false);
+    } finally {
+      removeListener.restore();
+    }
+  });
+
+  it('does not prevent mousedown on multiple-selection checkboxes', async () => {
+    combobox.multiple = true;
+    await elementUpdated(combobox);
+    await aTimeout(60);
+    const checkbox = options[0].querySelector('[checkbox]')!;
+    expect(checkbox).not.to.equal(null);
+    expect(checkbox.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))).to.equal(true);
+    expect(options[0].dispatchEvent(new MouseEvent('mousedown', { cancelable: true }))).to.equal(false);
   });
 
   it('keeps input focus through a real pointer selection and supports keyboard continuation', async () => {

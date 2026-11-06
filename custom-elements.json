@@ -12120,6 +12120,13 @@
             },
             {
               "kind": "field",
+              "name": "optionMouseDownTargets",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<ComboboxOption>()"
+            },
+            {
+              "kind": "field",
               "name": "optionMutationObserver",
               "type": {
                 "text": "MutationObserver | undefined"
@@ -12247,6 +12254,16 @@
                 }
               },
               "description": "Update highlighting on option elements"
+            },
+            {
+              "kind": "method",
+              "name": "updateOptionMouseDownListeners",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",

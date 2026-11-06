@@ -131,6 +131,8 @@ export class FluentCombobox extends Input {
   /** MutationObserver for detecting changes to option elements */
   private optionMutationObserver?: MutationObserver;
 
+  private readonly optionMouseDownTargets = new Set<ComboboxOption>();
+
   /** Constructor for the component class. */
   public constructor() {
     super();
@@ -141,6 +143,29 @@ export class FluentCombobox extends Input {
   /** Dependencies for the component. */
   public static override get dependencies(): (typeof CharmElement)[] {
     return [Icon, Checkbox, ComboboxOption, ComboboxOptionGroup];
+  }
+
+  public override connectedCallback(): void {
+    super.connectedCallback();
+    this.updateOptionMouseDownListeners();
+    this.optionMutationObserver ??= new MutationObserver(() => {
+      this.updateOptionMouseDownListeners();
+      if (this.highlightedOption) {
+        const index = this.getVisibleOptions().indexOf(this.highlightedOption);
+        if (index !== this.highlightedIndex) {
+          this.highlightedIndex = index;
+          this.updateHighlighting();
+        }
+      }
+      this.requestUpdate();
+    });
+    this.optionMutationObserver.observe(this, {
+      childList: true,
+      subtree: true,
+      characterData: false,
+      attributes: true,
+      attributeFilter: ['hidden', 'disabled', 'aria-hidden', 'style', 'class'],
+    });
   }
 
   protected override firstUpdated(): void {
@@ -172,25 +197,7 @@ export class FluentCombobox extends Input {
     // Close dropdown on outside clicks
     document.addEventListener('click', this.handleDocumentClick);
 
-    // Set up MutationObserver to detect when option elements are added/removed
-    this.optionMutationObserver = new MutationObserver(() => {
-      if (this.highlightedOption) {
-        const index = this.getVisibleOptions().indexOf(this.highlightedOption);
-        if (index !== this.highlightedIndex) {
-          this.highlightedIndex = index;
-          this.updateHighlighting();
-        }
-      }
-      this.requestUpdate();
-    });
-
-    this.optionMutationObserver.observe(this, {
-      childList: true,
-      subtree: true,
-      characterData: false,
-      attributes: true,
-      attributeFilter: ['hidden', 'disabled', 'aria-hidden', 'style', 'class'],
-    });
+    this.updateOptionMouseDownListeners();
   }
 
   protected override willUpdate(changedProperties: PropertyValues): void {
@@ -349,6 +356,7 @@ export class FluentCombobox extends Input {
    * Handle slot change to update checkboxes in multiple mode
    */
   protected override handleSlotChange = () => {
+    this.updateOptionMouseDownListeners();
     // Set multiple attribute on options
     const options = Array.from(this.querySelectorAll('[combobox-option]')) as ComboboxOption[];
     options.forEach(option => {
@@ -362,6 +370,8 @@ export class FluentCombobox extends Input {
 
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.optionMouseDownTargets.forEach(option => option.removeEventListener('mousedown', this.handleOptionMouseDown));
+    this.optionMouseDownTargets.clear();
     this.removeEventListener('click', this.handleHostClick);
 
     // Remove input listener if it exists
@@ -932,6 +942,27 @@ export class FluentCombobox extends Input {
     return this.getVisibleOptions().includes(option) ? option : null;
   }
 
+  private updateOptionMouseDownListeners(): void {
+    const options = new Set(
+      Array.from(this.querySelectorAll<ComboboxOption>('[combobox-option]')).filter(
+        option => option.closest('[combobox]') === this
+      )
+    );
+    this.optionMouseDownTargets.forEach(option => {
+      if (!options.has(option)) {
+        option.removeEventListener('mousedown', this.handleOptionMouseDown);
+        this.optionMouseDownTargets.delete(option);
+      }
+    });
+    options.forEach(option => {
+      if (!this.optionMouseDownTargets.has(option)) {
+        // Keep this listener on the host for cross-shadow accessibility activation.
+        option.addEventListener('mousedown', this.handleOptionMouseDown);
+        this.optionMouseDownTargets.add(option);
+      }
+    });
+  }
+
   private handleOptionMouseDown = (event: MouseEvent) => {
     if (this.disabled || this.readonly || event.button !== 0) return;
     if (this.multiple && event.target instanceof Element && event.target.closest('[checkbox]')) return;
@@ -1100,7 +1131,6 @@ export class FluentCombobox extends Input {
         role="listbox"
         ?hidden=${!this.open}
         @focusout=${this.handleOptionFocusOut}
-        @mousedown=${this.handleOptionMouseDown}
         @click=${this.handleOptionClick}
         @slotchange=${this.handleSlotChange}
       >
