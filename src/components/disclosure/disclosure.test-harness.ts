@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreDisclosureTests } from '@charm-ux/core/dist/components/disclosure/disclosure.test-harness.js';
 import type { FluentDisclosure } from './index.js';
 

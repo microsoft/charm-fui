@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreTabsTests, CoreDisabledTabsTests } from '@charm-ux/core/dist/components/tabs/tabs.test-harness.js';
 import type { FluentTabs } from './index.js';

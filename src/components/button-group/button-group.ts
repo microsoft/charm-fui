@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreButtonGroup } from '@charm-ux/core';
 import styles from './button-group.styles.js';
 

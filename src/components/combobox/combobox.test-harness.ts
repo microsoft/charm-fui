@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreFormControlTests } from '@charm-ux/core/dist/base/form-control-element/charm-form-control-element.test-harness.js';
 import { elementUpdated, expect } from '@open-wc/testing';
 import { FluentCombobox } from './combobox.js';

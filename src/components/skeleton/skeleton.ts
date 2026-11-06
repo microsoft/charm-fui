@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreSkeleton } from '@charm-ux/core';
 import { property } from 'lit/decorators.js';
 import styles from './skeleton.styles.js';

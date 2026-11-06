@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreMenu, type MenuRequestCloseEvent } from '@charm-ux/core';
 import styles from './menu.styles.js';
 

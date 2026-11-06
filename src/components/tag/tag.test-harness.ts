@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { FocusableElementTests } from '@charm-ux/core/dist/base/focusable-element/focusable-element.test-harness.js';
 import sinon from 'sinon';

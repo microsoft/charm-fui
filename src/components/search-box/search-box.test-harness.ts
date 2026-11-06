@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import CharmFormControlElement from '@charm-ux/core/dist/base/form-control-element/charm-form-control-element.js';
 import { CoreFormControlTests } from '@charm-ux/core/dist/base/form-control-element/charm-form-control-element.test-harness.js';
 import sinon from 'sinon';

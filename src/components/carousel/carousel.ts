@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { html } from 'lit/static-html.js';
 import { property, queryAssignedElements, state } from 'lit/decorators.js';
 import { CharmElement } from '@charm-ux/core';

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { css } from 'lit';
 import { SystemColors } from '@charm-ux/core';
 

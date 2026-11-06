@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreCard } from '@charm-ux/core';
 import { property } from 'lit/decorators.js';
 import { html } from 'lit';

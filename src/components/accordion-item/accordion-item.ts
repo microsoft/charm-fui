@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreAccordionItem } from '@charm-ux/core';
 import styles from './accordion-item.styles.js';
 

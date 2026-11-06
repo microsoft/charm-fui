@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { type PropertyValues } from 'lit';
 import { CharmElement, CoreDialog, DialogRequestCloseEvent } from '@charm-ux/core';
 import { property } from 'lit/decorators.js';

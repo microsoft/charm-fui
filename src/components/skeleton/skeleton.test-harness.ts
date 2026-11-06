@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreSkeletonTests } from '@charm-ux/core/dist/components/skeleton/skeleton.test-harness.js';
 import type { FluentSkeleton } from './index.js';

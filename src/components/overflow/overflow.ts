@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CharmElement, CoreOverflow } from '@charm-ux/core';
 import Button from '../button/button.js';
 import Icon from '../icon/icon.js';

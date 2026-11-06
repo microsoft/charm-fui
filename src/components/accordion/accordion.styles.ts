@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { css } from 'lit';
 import { altColor, color } from '../../themes/fluent/token-helpers.js';
 

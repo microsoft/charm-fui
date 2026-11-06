@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreSpinnerTests } from '@charm-ux/core/dist/components/spinner/spinner.test-harness.js';
 import type { FluentSpinner } from './index.js';

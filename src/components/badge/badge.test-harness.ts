@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreBadgeTests } from '@charm-ux/core/dist/components/badge/badge.test-harness.js';
 import type { FluentBadge } from './index.js';

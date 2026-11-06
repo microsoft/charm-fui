@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 /// <reference types="mocha" />
 import { elementUpdated, expect, fixture, html } from '@open-wc/testing';
 import './index.js';

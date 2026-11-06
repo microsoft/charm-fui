@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { html, literal } from 'lit/static-html.js';
 import { LitElement } from 'lit';
 import CharmElement from '@charm-ux/core/dist/base/charm-element/charm-element.js';

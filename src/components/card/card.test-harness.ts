@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreCardTests } from '@charm-ux/core/dist/components/card/card.test-harness.js';
 import { elementUpdated, expect } from '@open-wc/testing';
 import type { FluentCard } from './index.js';

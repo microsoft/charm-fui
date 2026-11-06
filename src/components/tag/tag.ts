@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { html } from 'lit/static-html.js';
 import { property } from 'lit/decorators.js';
 import CharmFocusableElement from '@charm-ux/core/dist/base/focusable-element/charm-focusable-element.js';

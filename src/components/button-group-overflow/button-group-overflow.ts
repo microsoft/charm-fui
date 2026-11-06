@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreButtonGroupOverflow } from '@charm-ux/core';
 import styles from './button-group-overflow.styles.js';
 

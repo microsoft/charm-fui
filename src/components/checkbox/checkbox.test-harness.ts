@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreCheckboxTests } from '@charm-ux/core/dist/components/checkbox/checkbox.test-harness.js';
 import type { FluentCheckbox } from './index.js';

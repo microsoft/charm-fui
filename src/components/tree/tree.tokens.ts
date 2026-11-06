@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 export type TreeAppearance = 'subtle' | 'subtle-alpha' | 'transparent';
 export type TreeSize = 'medium' | 'small';
 

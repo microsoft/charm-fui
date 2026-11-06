@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CharmElementTests } from '@charm-ux/core/dist/base/charm-element/charm-element.test-harness.js';
 import type { FluentTreeItem } from './tree-item.js';

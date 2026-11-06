@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreMenuGroupTests } from '@charm-ux/core/dist/components/menu-group/menu-group.test-harness.js';
 import type { FluentMenuGroup } from './index.js';
 

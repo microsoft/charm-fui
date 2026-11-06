@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreIcon, IconErrorEvent } from '@charm-ux/core';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { property } from 'lit/decorators.js';
 import { CoreInput } from '@charm-ux/core';
 import { html } from 'lit/static-html.js';

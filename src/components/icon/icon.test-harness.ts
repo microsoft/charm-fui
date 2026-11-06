@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreIconTests } from '@charm-ux/core/dist/components/icon/icon.test-harness.js';
 import { elementUpdated, expect } from '@open-wc/testing';
 import type { FluentIcon } from './index.js';

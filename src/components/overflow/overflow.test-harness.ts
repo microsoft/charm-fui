@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { aTimeout, elementUpdated, expect } from '@open-wc/testing';
 import { setViewport } from '@web/test-runner-commands';
 import { CoreOverflowTests } from '@charm-ux/core/dist/components/overflow/overflow.test-harness.js';

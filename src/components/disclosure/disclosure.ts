@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreDisclosure } from '@charm-ux/core';
 import styles from './disclosure.styles.js';
 

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { aTimeout, elementUpdated, expect, fixture, html } from '@open-wc/testing';
 import { CoreBreadcrumbTests } from '@charm-ux/core/dist/components/breadcrumb/breadcrumb.test-harness.js';
 import { customElement } from 'lit/decorators.js';

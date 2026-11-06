@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { FluentElementTests } from '../../base/fluent-element/fluent-element.test-harness.js';
 import type { FluentMenu } from './index.js';

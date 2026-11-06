@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { html } from '@open-wc/testing';
 import { LitElement, TemplateResult } from 'lit';
 import { customElement } from 'lit/decorators.js';

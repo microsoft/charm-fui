@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreAccordionTests } from '@charm-ux/core/dist/components/accordion/accordion.test-harness.js';
 import { elementUpdated, expect } from '@open-wc/testing';
 import type { FluentAccordion } from './index.js';

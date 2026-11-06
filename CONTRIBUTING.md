@@ -50,3 +50,7 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
 
 By contributing, you agree that your contributions will be licensed under the
 [MIT License](./LICENSE).
+
+## Copyright headers
+
+Preserve all existing copyright notices.
