@@ -131,6 +131,7 @@ export class FluentCombobox extends Input {
   /** MutationObserver for detecting changes to option elements */
   private optionMutationObserver?: MutationObserver;
 
+  /** Option hosts registered for direct accessibility activation and listener cleanup. */
   private readonly optionMouseDownTargets = new Set<ComboboxOption>();
 
   /** Constructor for the component class. */
@@ -145,6 +146,7 @@ export class FluentCombobox extends Input {
     return [Icon, Checkbox, ComboboxOption, ComboboxOptionGroup];
   }
 
+  /** Synchronize owned option listeners and resume observation on connection. */
   public override connectedCallback(): void {
     super.connectedCallback();
     this.updateOptionMouseDownListeners();
@@ -942,6 +944,7 @@ export class FluentCombobox extends Input {
     return this.getVisibleOptions().includes(option) ? option : null;
   }
 
+  /** Keep option-host activation listeners synchronized with slotted ownership. */
   private updateOptionMouseDownListeners(): void {
     const options = new Set(
       Array.from(this.querySelectorAll<ComboboxOption>('[combobox-option]')).filter(
@@ -963,6 +966,7 @@ export class FluentCombobox extends Input {
     });
   }
 
+  /** Preserve input focus without interfering with checkbox or non-primary actions. */
   private handleOptionMouseDown = (event: MouseEvent) => {
     if (this.disabled || this.readonly || event.button !== 0) return;
     if (this.multiple && event.target instanceof Element && event.target.closest('[checkbox]')) return;
@@ -971,6 +975,7 @@ export class FluentCombobox extends Input {
     }
   };
 
+  /** Dismiss when assistive-technology focus leaves an owned option for an outside target. */
   private handleOptionFocusOut = (event: FocusEvent) => {
     if (!this.getSelectableOption(event.target) || event.relatedTarget === this.input) return;
     this.handleInputBlur(event);

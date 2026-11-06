@@ -93,6 +93,148 @@ describe('combobox active option relationships', () => {
     }
   });
 
+  for (const tabindex of ['', 'invalid', '1.5', '999999999999999999999999']) {
+    it(`preserves an authored tabindex of "${tabindex}" without breaking selection`, async () => {
+      const option = document.createElement('fui-combobox-option') as FluentComboboxOption;
+      option.setAttribute('tabindex', tabindex);
+      option.value = 'pear';
+      option.textContent = 'Pear';
+      combobox.append(option);
+      await elementUpdated(combobox);
+      expect(option.getAttribute('tabindex')).to.equal(tabindex);
+      await press('ArrowDown');
+      option.click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('pear');
+      expect(option.getAttribute('aria-selected')).to.equal('true');
+      expect(combobox.open).to.equal(false);
+    });
+  }
+
+  it('respects native tabindex edits and removals, supplying the default only on connection', async () => {
+    const option = options[0];
+    option.tabIndex = 0;
+    await elementUpdated(option);
+    expect(option.getAttribute('tabindex')).to.equal('0');
+    option.removeAttribute('tabindex');
+    await elementUpdated(option);
+    expect(option.hasAttribute('tabindex')).to.equal(false);
+    const parent = option.parentElement!;
+    option.remove();
+    parent.append(option);
+    await elementUpdated(combobox);
+    expect(option.getAttribute('tabindex')).to.equal('-1');
+  });
+
+  for (const attribute of ['disabled', 'readonly'] as const) {
+    it(`honors Boolean ${attribute} attribute presence, removal, and property changes`, async () => {
+      combobox.setAttribute(attribute, 'false');
+      await elementUpdated(combobox);
+      expect(combobox[attribute]).to.equal(true);
+      options[0].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('');
+      combobox.removeAttribute(attribute);
+      await elementUpdated(combobox);
+      expect(combobox[attribute]).to.equal(false);
+      options[0].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('apple');
+      combobox[attribute] = true;
+      await elementUpdated(combobox);
+      expect(combobox.hasAttribute(attribute)).to.equal(true);
+      options[1].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('apple');
+      combobox[attribute] = false;
+      await elementUpdated(combobox);
+      expect(combobox.hasAttribute(attribute)).to.equal(false);
+      options[1].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('apricot');
+    });
+  }
+
+  it('honors option disabled attribute removal and property reflection', async () => {
+    options[0].setAttribute('disabled', 'false');
+    await elementUpdated(options[0]);
+    expect(options[0].disabled).to.equal(true);
+    options[0].click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('');
+    options[0].removeAttribute('disabled');
+    await elementUpdated(options[0]);
+    expect(options[0].disabled).to.equal(false);
+    options[0].click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('apple');
+    options[0].disabled = true;
+    await elementUpdated(options[0]);
+    expect(options[0].hasAttribute('disabled')).to.equal(true);
+    options[0].disabled = false;
+    await elementUpdated(options[0]);
+    expect(options[0].hasAttribute('disabled')).to.equal(false);
+  });
+
+  it('honors multiple attribute presence and removal without changing single-selection behavior', async () => {
+    combobox.setAttribute('multiple', 'false');
+    await elementUpdated(combobox);
+    await press('ArrowDown');
+    options[0].click();
+    await elementUpdated(combobox);
+    expect(combobox.multiple).to.equal(true);
+    expect(combobox.selectedOptions).to.deep.equal(['apple']);
+    expect(combobox.open).to.equal(true);
+    combobox.removeAttribute('multiple');
+    await elementUpdated(combobox);
+    expect(combobox.multiple).to.equal(false);
+    options[1].click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('apricot');
+    expect(combobox.open).to.equal(false);
+  });
+
+  it('handles empty, newline-separated, rich, and dynamically populated option slots', async () => {
+    combobox.replaceChildren();
+    await elementUpdated(combobox);
+    await press('ArrowDown');
+    expect(combobox.shadowRoot?.querySelector('.combobox-no-options')?.textContent).to.equal('No options available');
+    expectActiveOption(null);
+    const option = document.createElement('fui-combobox-option') as FluentComboboxOption;
+    option.value = 'rich';
+    option.innerHTML = '<strong>Rich</strong>\n<span>option</span>';
+    combobox.append('\n', option, '\n', ...options, '\n');
+    await elementUpdated(combobox);
+    await elementUpdated(option);
+    expect(combobox.shadowRoot?.querySelector('.combobox-no-options')).to.equal(null);
+    expect(combobox.shadowRoot?.querySelector<HTMLSlotElement>('slot:not([name])')?.assignedElements()).to.have.length(
+      4
+    );
+    expect(option.textContent?.trim()).to.equal('Rich\noption');
+    expect(option.dispatchEvent(new MouseEvent('mousedown', { cancelable: true }))).to.equal(false);
+    option.click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('rich');
+    expect(option.getAttribute('aria-selected')).to.equal('true');
+  });
+
+  for (const grouped of [false, true]) {
+    it(`passes automated accessibility checks through ${grouped ? 'grouped' : 'flat'} single-selection state changes`, async () => {
+      if (!grouped) await useFlatOptions();
+      await expect(combobox).to.be.accessible();
+      await press('ArrowDown');
+      await expect(combobox).to.be.accessible();
+      await press('ArrowDown');
+      expectActiveOption(options[1]);
+      await expect(combobox).to.be.accessible();
+      await press('Enter');
+      await expect(combobox).to.be.accessible();
+      combobox.errorMessage = 'Choose a fruit';
+      await elementUpdated(combobox);
+      await expect(combobox).to.be.accessible();
+    });
+  }
+
   it('handles primary mousedown directly on grouped option hosts without bubbling', async () => {
     const dispatch = (option: HTMLElement, button = 0) =>
       option.dispatchEvent(new MouseEvent('mousedown', { button, bubbles: false, cancelable: true }));

@@ -53,6 +53,28 @@ export const Default: Story = {
   ),
 };
 
+export const Grouped: Story = {
+  render: args => (
+    <>
+      <style>{commonStyles}</style>
+      <div className="container">
+        <FluentCombobox {...args} label="Select a Fruit" placeholder="Choose a grouped option" listSize={4}>
+          <FluentComboboxOptionGroup label="Favorites">
+            <FluentComboboxOption value="apple">Apple</FluentComboboxOption>
+            <FluentComboboxOption value="banana">Banana</FluentComboboxOption>
+          </FluentComboboxOptionGroup>
+          <FluentComboboxOptionGroup label="More fruit">
+            <FluentComboboxOption value="orange">Orange</FluentComboboxOption>
+            <FluentComboboxOption value="strawberry">Strawberry</FluentComboboxOption>
+            <FluentComboboxOption value="blueberry">Blueberry</FluentComboboxOption>
+            <FluentComboboxOption value="pineapple">Pineapple</FluentComboboxOption>
+          </FluentComboboxOptionGroup>
+        </FluentCombobox>
+      </div>
+    </>
+  ),
+};
+
 export const Appearance: Story = {
   render: args => {
     const bgStyles = `

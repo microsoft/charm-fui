@@ -11934,12 +11934,14 @@
             {
               "kind": "field",
               "name": "handleOptionFocusOut",
-              "privacy": "private"
+              "privacy": "private",
+              "description": "Dismiss when assistive-technology focus leaves an owned option for an outside target."
             },
             {
               "kind": "field",
               "name": "handleOptionMouseDown",
-              "privacy": "private"
+              "privacy": "private",
+              "description": "Preserve input focus without interfering with checkbox or non-primary actions."
             },
             {
               "kind": "field",
@@ -12123,7 +12125,8 @@
               "name": "optionMouseDownTargets",
               "privacy": "private",
               "readonly": true,
-              "default": "new Set<ComboboxOption>()"
+              "default": "new Set<ComboboxOption>()",
+              "description": "Option hosts registered for direct accessibility activation and listener cleanup."
             },
             {
               "kind": "field",
@@ -12263,7 +12266,8 @@
                 "type": {
                   "text": "void"
                 }
-              }
+              },
+              "description": "Keep option-host activation listeners synchronized with slotted ownership."
             },
             {
               "kind": "method",

@@ -4,7 +4,7 @@ Combobox combines a text field with a dropdown list, allowing users to select fr
 
 Keyboard navigation keeps DOM focus on the input. Browsers supporting `ariaActiveDescendantElement` link that input directly to the highlighted option across the shadow boundary, without an additional live-region option announcement. Older browsers retain the `aria-activedescendant` ID and polite live-region fallback.
 
-Options default to `tabindex="-1"` so assistive technologies can target them without adding Tab stops. Author-provided `tabindex` attributes are preserved. Pointer selection keeps focus on the input; if an assistive technology focuses an option before activating it, single selection returns focus to the input for continued keyboard navigation.
+Options default to `tabindex="-1"` when they connect so assistive technologies can target them without adding Tab stops. Author-provided `tabindex` attributes and subsequent native attribute/property edits are preserved. Pointer selection keeps focus on the input; if an assistive technology focuses an option before activating it, single selection returns focus to the input for continued keyboard navigation.
 
 <code-bubble>
 
