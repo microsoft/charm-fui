@@ -1,9 +1,13 @@
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { FluentCombobox, FluentIcon, FluentButton } from '../../../react/index.js';
-import { FluentComboboxOption, FluentComboboxOptionGroup } from '../../../react/index.js';
-import { FluentPersona, FluentAvatar } from '../../../react/index.js';
+import { FluentCombobox } from '../../../react/FluentCombobox.js';
+import { FluentComboboxOption } from '../../../react/FluentComboboxOption.js';
+import { FluentComboboxOptionGroup } from '../../../react/FluentComboboxOptionGroup.js';
+import { FluentIcon } from '../../../react/FluentIcon.js';
+import { FluentButton } from '../../../react/FluentButton.js';
+import { FluentPersona } from '../../../react/FluentPersona.js';
+import { FluentAvatar } from '../../../react/FluentAvatar.js';
 
 const { args, reactArgTypes, events } = getStorybookHelpers('fui-combobox');
 

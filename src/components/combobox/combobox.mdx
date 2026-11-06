@@ -6,6 +6,8 @@ Keyboard navigation keeps DOM focus on the input. Browsers supporting `ariaActiv
 
 Options default to `tabindex="-1"` when they connect so assistive technologies can target them without adding Tab stops. Author-provided `tabindex` attributes and subsequent native attribute/property edits are preserved. Pointer selection keeps focus on the input; if an assistive technology focuses an option before activating it, single selection returns focus to the input for continued keyboard navigation.
 
+The HTML and React Storybooks both include **Default** and **Grouped** examples under **Components / Combobox**. Run `pnpm storybook:dev` for HTML or `pnpm storybook:react` for React to exercise the local build without publishing or exporting a StackBlitz project.
+
 <code-bubble>
 
 ```html
