@@ -53,4 +53,4 @@ By contributing, you agree that your contributions will be licensed under the
 
 ## Copyright headers
 
-Preserve all existing copyright notices.
+- Contributors can add their own copyright header to their original contributions, as well as to files they modify and contribute back to the Microsoft OSS project.
