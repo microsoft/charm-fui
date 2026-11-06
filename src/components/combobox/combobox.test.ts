@@ -232,6 +232,49 @@ describe('combobox active option relationships', () => {
       combobox.errorMessage = 'Choose a fruit';
       await elementUpdated(combobox);
       await expect(combobox).to.be.accessible();
+      combobox.errorMessage = '';
+      await elementUpdated(combobox);
+      await press('ArrowDown');
+      options[1].focus();
+      await elementUpdated(combobox);
+      expect(combobox.open).to.equal(true);
+      await expect(combobox).to.be.accessible();
+      options[1].click();
+      await elementUpdated(combobox);
+      expect(combobox.shadowRoot?.activeElement === input).to.equal(true);
+      expectActiveOption(null);
+      await expect(combobox).to.be.accessible();
+      await press('ArrowDown');
+      await expect(combobox).to.be.accessible();
+      await press('Escape');
+      expectActiveOption(null);
+      await expect(combobox).to.be.accessible();
+    });
+
+    it(`keeps ${grouped ? 'grouped' : 'flat'} decorative icons hidden and the clear action named`, async () => {
+      if (!grouped) await useFlatOptions();
+      combobox.clearable = true;
+      await elementUpdated(combobox);
+      for (const option of options) {
+        const icon = option.shadowRoot!.querySelector('[part="check-icon"]')!;
+        expect(icon.getAttribute('aria-hidden')).to.equal('true');
+      }
+      const chevron = combobox.shadowRoot!.querySelector<HTMLElement>('[part="combobox-chevron"]')!;
+      await elementUpdated(chevron);
+      expect(chevron.shadowRoot!.querySelector('[part="icon-base"]')!.getAttribute('aria-hidden')).to.equal('true');
+      await press('ArrowDown');
+      await press('Enter');
+      const clear = combobox.shadowRoot!.querySelector<HTMLButtonElement>('[part="clear-button"]')!;
+      expect(clear.getAttribute('aria-label')).to.equal('Clear input');
+      const dismiss = clear.querySelector<HTMLElement>('[part="dismiss-icon"]')!;
+      await elementUpdated(dismiss);
+      expect(dismiss.shadowRoot!.querySelector('[part="icon-base"]')!.getAttribute('aria-hidden')).to.equal('true');
+      await expect(combobox).to.be.accessible();
+      clear.click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('');
+      expect(combobox.shadowRoot!.querySelector('[part="clear-button"]')).to.equal(null);
+      await expect(combobox).to.be.accessible();
     });
   }
 
