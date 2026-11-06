@@ -11358,7 +11358,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Combobox option is a child component of combobox that represents a single selectable option.\r\nIt allows arbitrary HTML/component children for rich option content.",
+          "description": "Combobox option is a child component of combobox that represents a single selectable option.\nIt allows arbitrary HTML/component children for rich option content.",
           "name": "FluentComboboxOption",
           "cssProperties": [
             {
@@ -11829,6 +11829,25 @@
             },
             {
               "kind": "method",
+              "name": "getSelectableOption",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ComboboxOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ],
+              "description": "Get a selectable option owned by this combobox from an event target."
+            },
+            {
+              "kind": "method",
               "name": "getVisibleOptions",
               "privacy": "private",
               "return": {
@@ -11911,6 +11930,16 @@
               "name": "handleOptionClick",
               "privacy": "private",
               "description": "Handle option click event"
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionMouseDown",
+              "privacy": "private"
             },
             {
               "kind": "field",

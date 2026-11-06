@@ -453,8 +453,10 @@ export class FluentCombobox extends Input {
   /**
    * Handle blur on the input element - close dropdown and validate input text
    */
-  private handleInputBlur = () => {
+  private handleInputBlur = (event: FocusEvent) => {
     if (this.disabled || this.readonly) return;
+    // Voice Access can focus an option before dispatching its activation click.
+    if (this.open && this.getSelectableOption(event.relatedTarget)) return;
     // If a combobox-internal state change just happened (within 50ms), don't close yet
     // This prevents the dropdown from closing when the chevron click blurs the input
     if (Date.now() - this.lastInternalStateChange < 50) return;
@@ -921,9 +923,33 @@ export class FluentCombobox extends Input {
   }
 
   /**
+   * Get a selectable option owned by this combobox from an event target.
+   */
+  private getSelectableOption(target: EventTarget | null): ComboboxOption | null {
+    if (!(target instanceof Element)) return null;
+    const option = target.closest<ComboboxOption>('[combobox-option]');
+    if (!option || option.closest('[combobox]') !== this) return null;
+    return this.getVisibleOptions().includes(option) ? option : null;
+  }
+
+  private handleOptionMouseDown = (event: MouseEvent) => {
+    if (this.disabled || this.readonly || event.button !== 0) return;
+    if (this.multiple && event.target instanceof Element && event.target.closest('[checkbox]')) return;
+    if (this.getSelectableOption(event.target)) {
+      event.preventDefault();
+    }
+  };
+
+  private handleOptionFocusOut = (event: FocusEvent) => {
+    if (!this.getSelectableOption(event.target) || event.relatedTarget === this.input) return;
+    this.handleInputBlur(event);
+  };
+
+  /**
    * Handle option click event
    */
   private handleOptionClick = (event: MouseEvent) => {
+    if (this.disabled || this.readonly) return;
     const target = event.target as HTMLElement;
 
     // In multiple mode, if the click is on a checkbox, skip it - let the change event handle it
@@ -931,8 +957,8 @@ export class FluentCombobox extends Input {
       return;
     }
 
-    const optionEl = target.closest('[combobox-option]') as ComboboxOption | null;
-    if (!optionEl || optionEl.disabled) return;
+    const optionEl = this.getSelectableOption(target);
+    if (!optionEl) return;
 
     event.stopPropagation();
 
@@ -961,6 +987,9 @@ export class FluentCombobox extends Input {
       }
       this.updateAriaSelected();
       this.hide();
+      if (optionEl.matches(':focus-within')) {
+        this.input?.focus({ preventScroll: true });
+      }
       this.emitChange();
     }
   };
@@ -1070,6 +1099,8 @@ export class FluentCombobox extends Input {
         part="combobox-listbox"
         role="listbox"
         ?hidden=${!this.open}
+        @focusout=${this.handleOptionFocusOut}
+        @mousedown=${this.handleOptionMouseDown}
         @click=${this.handleOptionClick}
         @slotchange=${this.handleSlotChange}
       >
