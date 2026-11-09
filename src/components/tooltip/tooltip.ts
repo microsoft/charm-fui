@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { property } from 'lit/decorators.js';
 import { CoreTooltip } from '@charm-ux/core';
 import styles from './tooltip.styles.js';

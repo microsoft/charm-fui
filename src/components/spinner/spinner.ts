@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreSpinner } from '@charm-ux/core';
 import { property } from 'lit/decorators.js';
 import styles from './spinner.styles.js';

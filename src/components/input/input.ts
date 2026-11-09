@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { property } from 'lit/decorators.js';
 import { CharmElement, CoreInput } from '@charm-ux/core';
 import FluentIcon from '../icon/icon.js';

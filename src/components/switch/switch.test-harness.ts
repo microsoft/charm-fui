@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreSwitchTests } from '@charm-ux/core/dist/components/switch/switch.test-harness.js';
 import type { FluentSwitch } from './index.js';
 

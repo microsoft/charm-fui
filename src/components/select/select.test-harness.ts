@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreSelectTests } from '@charm-ux/core/dist/components/select/select.test-harness.js';
 import type { FluentSelect } from './index.js';

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreTextAreaTests } from '@charm-ux/core/dist/components/text-area/text-area.test-harness.js';
 import type { FluentTextArea } from './index.js';

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreAccordionItemTests } from '@charm-ux/core/dist/components/accordion-item/accordion-item.test-harness.js';
 import type { FluentAccordionItem } from './index.js';
 

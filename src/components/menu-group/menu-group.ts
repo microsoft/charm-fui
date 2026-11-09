@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CharmElement, CoreMenuGroup, CoreMenuItem } from '@charm-ux/core';
 import { FluentMenu } from '../menu/menu.js';
 import { FluentMenuItem } from '../menu-item/menu-item.js';

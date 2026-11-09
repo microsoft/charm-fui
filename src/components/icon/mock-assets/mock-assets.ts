@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { html } from 'lit';
 
 export const successIcon = html`<svg

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 export const TREE_SELECTOR = 'fui-tree, cui-tree';
 export const TREE_ITEM_SELECTOR = 'fui-tree-item, cui-tree-item';
 

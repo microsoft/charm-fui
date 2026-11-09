@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { expect } from '@open-wc/testing';
 import { CoreBreadcrumbItemTests } from '@charm-ux/core/dist/components/breadcrumb-item/breadcrumb-item.test-harness.js';
 import type { FluentBreadcrumbItem } from './index.js';

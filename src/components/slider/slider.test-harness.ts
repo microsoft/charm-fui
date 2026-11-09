@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import CharmFormControlElement from '@charm-ux/core/dist/base/form-control-element/charm-form-control-element.js';
 import { CoreFormControlTests } from '@charm-ux/core/dist/base/form-control-element/charm-form-control-element.test-harness.js';

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { html } from '@open-wc/testing';
 import '../menu-item/index.js';
 import '../menu-group/index.js';

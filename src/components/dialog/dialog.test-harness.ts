@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { aTimeout, elementUpdated, expect, oneEvent } from '@open-wc/testing';
 import { isSafari } from '@microsoft/applicationinsights-core-js';
 import { CoreDialogTests } from '@charm-ux/core/dist/components/dialog/dialog.test-harness.js';

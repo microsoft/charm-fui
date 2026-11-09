@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreDividerTests } from '@charm-ux/core/dist/components/divider/divider.test-harness.js';
 import type { FluentDivider } from './index.js';

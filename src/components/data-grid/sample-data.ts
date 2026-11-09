@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { Column, Row } from './data-grid.js';
 
 const demoData = Array.from({ length: 5 }, (_x, i) => i + 1); // [1, 2, 3, 4, 5]

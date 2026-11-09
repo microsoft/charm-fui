@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreTabPanel } from '@charm-ux/core';
 import styles from './tab-panel.styles.js';
 

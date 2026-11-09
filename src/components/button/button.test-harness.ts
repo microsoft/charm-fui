@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreButtonTests } from '@charm-ux/core/dist/components/button/button.test-harness.js';
 import sinon from 'sinon';

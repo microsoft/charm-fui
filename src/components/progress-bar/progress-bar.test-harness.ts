@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreProgressBarTests } from '@charm-ux/core/dist/components/progress-bar/progress-bar.test-harness.js';
 import type { FluentProgressBar } from './index.js';

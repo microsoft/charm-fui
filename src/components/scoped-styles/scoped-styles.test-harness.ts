@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreScopedStylesTests } from '@charm-ux/core/dist/components/scoped-styles/scoped-styles.test-harness.js';
 import type { FluentScopedStyles } from './index.js';
 

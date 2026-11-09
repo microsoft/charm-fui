@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreRadioGroupTests } from '@charm-ux/core/dist/components/radio-group/radio-group.test-harness.js';
 import type { FluentRadioGroup } from './index.js';
 

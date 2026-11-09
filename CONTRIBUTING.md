@@ -50,3 +50,7 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
 
 By contributing, you agree that your contributions will be licensed under the
 [MIT License](./LICENSE).
+
+## Copyright headers
+
+- Contributors can add their own copyright header to their original contributions, as well as to files they modify and contribute back to the Microsoft OSS project.

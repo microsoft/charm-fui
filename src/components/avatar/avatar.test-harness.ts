@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CoreAvatarTests } from '@charm-ux/core/dist/components/avatar/avatar.test-harness.js';
 import { elementUpdated, expect } from '@open-wc/testing';
 import { project } from '../../project-config.js';

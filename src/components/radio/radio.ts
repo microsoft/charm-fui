@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { CharmElement, CoreRadio } from '@charm-ux/core';
 import FluentIcon from '../icon/icon.js';
 import styles from './radio.styles.js';

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { property, queryAssignedElements } from 'lit/decorators.js';
 import { CharmElement, CoreBreadcrumb } from '@charm-ux/core';
 import { FluentBreadcrumbItem } from '../breadcrumb-item/index.js';

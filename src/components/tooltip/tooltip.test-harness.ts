@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { elementUpdated, expect } from '@open-wc/testing';
 import { CoreTooltipTests } from '@charm-ux/core/dist/components/tooltip/tooltip.test-harness.js';
 import type { FluentTooltip } from './index.js';

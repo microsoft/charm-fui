@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { html, PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
 import { CoreAvatar } from '@charm-ux/core';

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import type { TemplateResult } from 'lit';
 import { html } from 'lit/static-html.js';
 import { property } from 'lit/decorators.js';

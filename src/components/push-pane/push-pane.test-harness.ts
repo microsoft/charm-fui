@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 import { expect } from '@open-wc/testing';
 import { CorePushPaneTests } from '@charm-ux/core/dist/components/push-pane/push-pane.test-harness.js';
 import type { FluentPushPane } from './index.js';
