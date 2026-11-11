@@ -1142,60 +1142,6 @@ export const fluentThemeConfig: ThemeConfiguration = {
       },
     },
   },
-  extendedResetStyles: `
-    @font-face {
-      font-family: Segoe UI;
-      src: url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.eot?');
-      src:
-        local('Segoe UI Semilight'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.eot?#iefix')
-          format('embedded-opentype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.woff') format('woff'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.ttf') format('truetype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semilight/latest.svg#web') format('svg');
-      font-weight: 300;
-      font-style: normal;
-    }
-    @font-face {
-      font-family: Segoe UI;
-      src: url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.eot?');
-      src:
-        local('Segoe UI'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.eot?#iefix')
-          format('embedded-opentype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.woff') format('woff'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.ttf') format('truetype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/normal/latest.svg#web') format('svg');
-      font-weight: 400;
-      font-style: normal;
-    }
-    @font-face {
-      font-family: Segoe UI;
-      src: url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.eot?');
-      src:
-        local('Segoe UI Semibold'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.eot?#iefix')
-          format('embedded-opentype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.woff') format('woff'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.ttf') format('truetype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/semibold/latest.svg#web') format('svg');
-      font-weight: 600;
-      font-style: normal;
-    }
-    @font-face {
-      font-family: Segoe UI;
-      src: url('https://c.s-microsoft.com/fonts/segoe-ui/west-european/bold/latest.eot?');
-      src:
-        local('Segoe UI Bold'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.eot?#iefix')
-          format('embedded-opentype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.woff') format('woff'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.ttf') format('truetype'),
-        url('https://c.s-microsoft.com/static/fonts/segoe-ui/west-european/bold/latest.svg#web') format('svg');
-      font-weight: 700;
-      font-style: normal;
-    }
-  `,
   extendedTokenHelpers: `
 // TYPOGRAPHY MIXINS
 

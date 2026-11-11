@@ -166,10 +166,7 @@ A SearchBox supports a custom element such as an icon or a button before the inp
   </fui-search-box>
 
   <fui-search-box label="Search by voice">
-    <fui-icon
-      slot="end"
-      url="https://iconcloud.design/api/iconlibraryfont/downloadicons?masterFontName=Fluent%20System%20Library&iconKeys=3c953e32e-3821b375b&fileExtension=svg&resizeTo=20"
-    ></fui-icon>
+    <fui-icon slot="end" name="mic"></fui-icon>
   </fui-search-box>
 
   <fui-search-box label="Search with filter">
@@ -201,15 +198,12 @@ export default () => {
   return (
     <>
       <FluentSearchBox label="Search by name">
-        <FluentIcon
-          slot="start"
-          url="https://iconcloud.design/api/iconlibraryfont/downloadicons?masterFontName=Fluent%20System%20Library&iconKeys=7357cc442-3821b375b&fileExtension=svg&resizeTo=20"
-        ></FluentIcon>
+        <FluentIcon slot="start" name="person"></FluentIcon>
       </FluentSearchBox>
       <br />
       <FluentSearchBox label="Search by voice">
         <FluentButton iconOnly appearance="subtle" slot="end">
-          <FluentIcon url="https://iconcloud.design/api/iconlibraryfont/downloadicons?masterFontName=Fluent%20System%20Library&iconKeys=3c953e32e-3821b375b&fileExtension=svg&resizeTo=20"></FluentIcon>
+          <FluentIcon name="mic"></FluentIcon>
         </FluentButton>
       </FluentSearchBox>
       <br />

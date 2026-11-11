@@ -26,6 +26,12 @@ To include the reset, add the following link tag to your HTML _prior to_ the the
 
 _You may need a slightly different path depending on your project setup or bundler capabilities._
 
+### Fonts
+
+The theme and reset do not bundle or download fonts. The existing font stacks use locally installed fonts, including Segoe UI when available, followed by platform fallbacks. Text metrics and available weights may vary by device.
+
+Applications that need a web font must supply their own appropriately licensed font files and loading rules. Override `--font-family-base`, `--font-family-numeric`, or `--font-family-monospace` to customize the stacks.
+
 ## Light and dark mode support
 
 A benefit of using the theme system is automatic light and dark mode support. This is offered both in response to user preference, as well as via classes.

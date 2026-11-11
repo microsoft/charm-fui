@@ -84,19 +84,19 @@ export const Size: Story = {
             className="br-md"
             width="32"
             height="32"
-            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo.svg"
+            src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23334155%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M6%2018h12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"
             alt="Application one logo"
           />
           <img
             className="br-md"
             width="32"
             height="32"
-            src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/logo2.svg"
+            src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%2364748b%22%2F%3E%3Cpath%20d%3D%22M6%206h12v12H6z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"
             alt="Application two logo"
           />
         </div>
-        <div slot="heading">Alert in Teams when a new document is uploaded in channel</div>
-        <div slot="subheading">By Microsoft</div>
+        <div slot="heading">Notify the team when a document is uploaded</div>
+        <div slot="subheading">By Example Developer</div>
         <div slot="footer" className="d-flex align-center space-between">
           <div>Automated</div>
           <div>3290</div>
@@ -124,7 +124,7 @@ export const Appearance: Story = {
                 className="br-md me-md"
                 width="44"
                 height="44"
-                src="https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-card/stories/src/assets/app_logo.svg"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23475569%22%2F%3E%3Cpath%20d%3D%22m12%205%207%2012H5z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E"
                 alt="About us Chapter 1"
               />
               <div>

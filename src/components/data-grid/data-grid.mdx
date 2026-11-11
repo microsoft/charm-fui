@@ -1552,11 +1552,7 @@ There may be instances where additional context is needed for a user to understa
 <fui-data-grid id="tooltip-example" label="Tooltip Example">
   <fui-pop-over slot="field1-column-header" heading="Field1 callout" fixed-placement>
     <fui-button slot="anchor" appearance="link">
-      <fui-icon
-        label="More info"
-        style="font-size: 14px;"
-        url="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/info.svg"
-      ></fui-icon>
+      <fui-icon label="More info" style="font-size: 14px;" name="info"></fui-icon>
     </fui-button>
 
     <p>
@@ -1566,11 +1562,7 @@ There may be instances where additional context is needed for a user to understa
   </fui-pop-over>
   <fui-pop-over slot="field3-column-header" heading="Field3 callout" fixed-placement>
     <fui-button slot="anchor" appearance="link">
-      <fui-icon
-        label="More info"
-        style="font-size: 14px;"
-        url="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/info.svg"
-      ></fui-icon>
+      <fui-icon label="More info" style="font-size: 14px;" name="info"></fui-icon>
     </fui-button>
 
     <p>
@@ -1629,13 +1621,11 @@ const rows = demoData.map(x => {
 });
 
 export default () => {
-  const sampleIcon = 'https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/info.svg';
-
   return (
     <FluentDataGrid rows={rows} columns={columns} label="Tooltip Example">
       <FluentPopOver slot="field1-column-header" heading="Field1 callout" fixed-placement>
         <FluentButton slot="anchor" appearance="link">
-          <FluentIcon url={sampleIcon} label="More info" style={{ fontSize: '14px' }}></FluentIcon>
+          <FluentIcon name="info" label="More info" style={{ fontSize: '14px' }}></FluentIcon>
         </FluentButton>
 
         <p>
@@ -1645,7 +1635,7 @@ export default () => {
       </FluentPopOver>
       <FluentPopOver slot="field3-column-header" heading="Field3 callout" fixed-placement>
         <FluentButton slot="anchor" appearance="link">
-          <FluentIcon url={sampleIcon} label="More info" style={{ fontSize: '14px' }}></FluentIcon>
+          <FluentIcon name="info" label="More info" style={{ fontSize: '14px' }}></FluentIcon>
         </FluentButton>
 
         <p>

@@ -148,14 +148,18 @@ export default () => {
 You can choose to use an icon CDN URL, or host icons alongside your application and use the local URL. Use the `url` and `selected-url` property with no `name` property. `name` will override `url`.
 Use the `selected` attribute on Icon to toggle between the two URL assets.
 
+The examples use self-contained SVG data URLs so they work without an external asset service. An application can also supply URLs to its own appropriately licensed SVG files.
+
+Other examples reference [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (copyright (c) 2020 Microsoft Corporation, [MIT](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE)) and [Material Symbols](https://github.com/google/material-design-icons) ([Apache-2.0](https://github.com/google/material-design-icons/blob/master/LICENSE)). Generic UI icons and product logos have different licensing considerations; verify the terms for any assets you supply.
+
 <code-bubble>
 
 ```html
 <div class="d-flex flex-column gap-sm">
   <fui-icon
     id="urlIcon"
-    url="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/errorbadge.svg"
-    selected-url="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/completed.svg"
+    url="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m8%208%208%208M16%208l-8%208%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"
+    selected-url="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m7%2012%203%203%207-7%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"
   ></fui-icon>
   <fui-switch id="urlSwitch" label="Selected" label-position="end"></fui-switch>
 </div>
@@ -182,8 +186,8 @@ export default () => {
     <div className="d-flex flex-column gap-sm">
       <FluentIcon
         selected={selected}
-        url="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/errorbadge.svg"
-        selectedUrl="https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/completed.svg"
+        url="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m8%208%208%208M16%208l-8%208%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"
+        selectedUrl="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m7%2012%203%203%207-7%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"
       />
       <FluentSwitch
         onChange={handleSwitchChange}

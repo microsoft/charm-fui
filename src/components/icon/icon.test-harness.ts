@@ -4,6 +4,7 @@
 import { CoreIconTests } from '@charm-ux/core/dist/components/icon/icon.test-harness.js';
 import { elementUpdated, expect } from '@open-wc/testing';
 import type { FluentIcon } from './index.js';
+import { errorBadgeUrl } from './mock-assets/mock-assets.js';
 
 export class FluentIconTests<T extends FluentIcon> extends CoreIconTests<T> {
   public constructor() {
@@ -48,7 +49,7 @@ export class FluentIconTests<T extends FluentIcon> extends CoreIconTests<T> {
               const el = this.component;
 
               el.name = 'dismiss';
-              el.url = 'https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/errorbadge.svg';
+              el.url = errorBadgeUrl;
               el.selectedUrl = undefined;
               el.setAttribute('selected', '');
               await elementUpdated(el);

@@ -84,3 +84,11 @@ disclosure guidance in [`SECURITY.md`](./SECURITY.md).
 ## License
 
 [MIT](./LICENSE) © Microsoft Corporation
+
+### Example assets
+
+The theme does not bundle or download fonts; it uses locally installed fonts and platform fallbacks. Applications are responsible for licensing any web fonts they add.
+
+The self-contained document, spreadsheet, application, and URL-icon example graphics are original SVG illustrations licensed with this project. They do not represent product logos.
+
+Examples also reference [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), copyright (c) 2020 Microsoft Corporation, under the [MIT license](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE), and [Material Symbols](https://github.com/google/material-design-icons) under [Apache-2.0](https://github.com/google/material-design-icons/blob/master/LICENSE). Product names and branding are not licensed by the project's MIT license; review the applicable brand terms before using product artwork.

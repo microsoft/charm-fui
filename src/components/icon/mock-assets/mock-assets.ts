@@ -29,6 +29,18 @@ export const filledSuccessIcon = html`<svg
   />
 </svg>`;
 
-export const errorBadgeUrl = 'https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/errorbadge.svg';
-export const successUrl = 'https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/completed.svg';
-export const contactUrl = 'https://harmony.azureedge.net/npm/@harmony/enablers/6.3.1/icons/contact.svg';
+function svgUrl(body: string) {
+  return `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${body}</svg>`
+  )}`;
+}
+
+export const errorBadgeUrl = svgUrl(
+  '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 8 8 8M16 8l-8 8" stroke="currentColor" stroke-width="2"/>'
+);
+export const successUrl = svgUrl(
+  '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7 12 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/>'
+);
+export const contactUrl = svgUrl(
+  '<circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z" fill="currentColor"/>'
+);

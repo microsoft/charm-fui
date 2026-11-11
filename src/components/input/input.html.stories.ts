@@ -93,21 +93,21 @@ export const ContentBeforeOrAfter: Story = {
         ...args,
         label: 'Content Before',
         'start-slot': `<fui-icon slot="start"
-            url="https://iconcloud.design/api/iconlibraryfont/downloadicons?masterFontName=Fluent%20System%20Library&iconKeys=7357cc442-3821b375b&fileExtension=svg&resizeTo=20"
+            name="person"
           ></fui-icon>`,
       })}
       ${template({
         ...args,
         label: 'Content After',
         'end-slot': `<fui-icon slot="start"
-            url="https://iconcloud.design/api/iconlibraryfont/downloadicons?masterFontName=Fluent%20System%20Library&iconKeys=7357cc442-3821b375b&fileExtension=svg&resizeTo=20"
+            name="person"
           ></fui-icon>`,
       })}
       ${template({
         ...args,
         label: 'Amount to pay',
         'start-slot': `<fui-icon slot="start"
-            url="https://iconcloud.design/api/iconlibraryfont/downloadicons?masterFontName=Fluent%20System%20Library&iconKeys=7357cc442-3821b375b&fileExtension=svg&resizeTo=20"
+            name="person"
           ></fui-icon>`,
         'end-slot': `<span slot="end">.00</span>`,
       })}

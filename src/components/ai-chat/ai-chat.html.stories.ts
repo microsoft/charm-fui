@@ -410,8 +410,8 @@ export const PromptGuide: Story = {
         </fui-card>
       </div>
 
-      <fui-button slot="footer" appearance="link" href="http://bing.com" target="_blank">
-        Go to Copilot Lab
+      <fui-button slot="footer" appearance="link" href="https://example.com/" target="_blank">
+        Explore example prompts
         <fui-icon name="open-in-new-window" slot="end"></fui-icon>
       </fui-button>
     </fui-dialog>
@@ -500,8 +500,8 @@ export const PromptGuideWithSuggestion: Story = {
         </fui-card>
       </div>
 
-      <fui-button slot="footer" appearance="link" href="http://bing.com" target="_blank">
-        Go to Copilot Lab
+      <fui-button slot="footer" appearance="link" href="https://example.com/" target="_blank">
+        Explore example prompts
         <fui-icon name="open-in-new-window" slot="end"></fui-icon>
       </fui-button>
     </fui-dialog>
@@ -662,7 +662,8 @@ export const ResponseCitation: Story = {
             tertiaryText: 'tertiary',
             excerpt:
               '“...Summit Center is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023…”',
-            graphicURL: 'https://res-1.cdn.office.net/files/fabric-cdn-prod_20221209.001/assets/item-types/16/docx.svg',
+            graphicURL:
+              'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%2214%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%23eef2f6%22%20stroke%3D%22%23334155%22%2F%3E%3Cpath%20d%3D%22M8%208h8M8%2012h8M8%2016h5%22%20fill%3D%22none%22%20stroke%3D%22%23334155%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E',
             name: 'DOCX file type',
           },
           {
@@ -671,7 +672,8 @@ export const ResponseCitation: Story = {
             secondaryText: 'secondary',
             excerpt:
               '“...Summit Center is set to start pre-construction planning and site preparation for the new arena in Atlanta April 2023…”',
-            graphicURL: 'https://res-1.cdn.office.net/files/fabric-cdn-prod_20221209.001/assets/item-types/24/xlsx.svg',
+            graphicURL:
+              'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%23eef2f6%22%20stroke%3D%22%23334155%22%2F%3E%3Cpath%20d%3D%22M3%209h18M3%2015h18M9%203v18M15%203v18%22%20stroke%3D%22%23334155%22%2F%3E%3C%2Fsvg%3E',
             name: 'XLSX file type',
           },
           {
