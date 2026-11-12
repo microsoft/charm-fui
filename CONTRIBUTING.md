@@ -40,6 +40,9 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
    your PR.
 6. Push your branch and open a pull request against `main`.
 
+The CI test job is pinned to Ubuntu 24.04 for compatibility with the locked
+Playwright version. Check Playwright OS support before upgrading this runner.
+
 ## Reporting issues
 
 - **Bugs / feature requests**: open a [GitHub issue](https://github.com/microsoft/charm-fui/issues).
