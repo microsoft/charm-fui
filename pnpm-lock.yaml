@@ -4,6 +4,10 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  basic-ftp@<5.2.1: 5.2.1
+  shell-quote@<1.11.0: 1.11.0
+
 importers:
 
   .:
@@ -2256,8 +2260,8 @@ packages:
     resolution: {integrity: sha1-2IALcTmceDyxvyBowrzDts/XiSw=}
     hasBin: true
 
-  basic-ftp@5.0.5:
-    resolution: {integrity: sha1-FKR09f/+zKH09AbxwmsY+AAiWsA=}
+  basic-ftp@5.2.1:
+    resolution: {integrity: sha1-gYuhduDlKp50boV2Mx9+lHS5Rmg=}
     engines: {node: '>=10.0.0'}
 
   better-path-resolve@1.0.0:
@@ -4455,8 +4459,8 @@ packages:
     resolution: {integrity: sha1-rhbxZE2HPsrYQ7AwexQzYtTEIXI=}
     engines: {node: '>=8'}
 
-  shell-quote@1.8.3:
-    resolution: {integrity: sha1-VeQO8zz1xomQI1Oj2M0aZyXwi0s=}
+  shell-quote@1.11.0:
+    resolution: {integrity: sha512-JdxDPD0DBTyu08pq0kPC0xSNet/qsU07qT6IsX1AS8oO2ICNRY4ldNa8OAI6PuwAH8tG3lxEhbqmyp4Dw4036g==}
     engines: {node: '>= 0.4'}
 
   side-channel-list@1.0.1:
@@ -7224,7 +7228,7 @@ snapshots:
 
   baseline-browser-mapping@2.8.29: {}
 
-  basic-ftp@5.0.5: {}
+  basic-ftp@5.2.1: {}
 
   better-path-resolve@1.0.0:
     dependencies:
@@ -7492,7 +7496,7 @@ snapshots:
     dependencies:
       chalk: 4.1.2
       rxjs: 7.8.2
-      shell-quote: 1.8.3
+      shell-quote: 1.11.0
       supports-color: 8.1.1
       tree-kill: 1.2.2
       yargs: 17.7.2
@@ -8193,7 +8197,7 @@ snapshots:
 
   get-uri@6.0.5:
     dependencies:
-      basic-ftp: 5.0.5
+      basic-ftp: 5.2.1
       data-uri-to-buffer: 6.0.2
       debug: 4.4.3
     transitivePeerDependencies:
@@ -9839,7 +9843,7 @@ snapshots:
 
   shebang-regex@3.0.0: {}
 
-  shell-quote@1.8.3: {}
+  shell-quote@1.11.0: {}
 
   side-channel-list@1.0.1:
     dependencies:
