@@ -53,8 +53,8 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0(supports-color@8.1.1)
       '@playwright/test':
-        specifier: ^1.46.1
-        version: 1.56.1
+        specifier: 1.65.0
+        version: 1.65.0
       '@rollup/plugin-multi-entry':
         specifier: ^7.1.0
         version: 7.1.0(rollup@4.53.3)
@@ -1286,9 +1286,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@playwright/test@1.56.1':
-    resolution: {integrity: sha1-bjvz0MkMXPlL9kvbVv0VqAXIvT8=}
-    engines: {node: '>=18'}
+  '@playwright/test@1.65.0':
+    resolution: {integrity: sha512-iGURLGuKDLakSEl7Pgfv8h7f+XLT+V861Wfhz0zlEl5nyFuKUopdkFBPKqTllTUp06aOwPuH8iuUEb3yp3MpbQ==}
+    engines: {node: '>=20'}
     hasBin: true
 
   '@prettier/sync@0.5.5':
@@ -4193,14 +4193,14 @@ packages:
     resolution: {integrity: sha512-uB80kBFb/tfd68bVleG9T5GGsGPjJrLAUpR5PZIrhBnIaRTQRjqdJSsIKkOP6OAIFbj7GOrcudc5pNjZ+geV2g==}
     engines: {node: '>=6'}
 
-  playwright-core@1.56.1:
-    resolution: {integrity: sha1-JKZkgeXNM6BFYyIwqixPDLax2z0=}
-    engines: {node: '>=18'}
+  playwright-core@1.65.0:
+    resolution: {integrity: sha512-vNSKgH6YqtN7cdT/L334zo0a+YwkrpicyrHJlWWPIm/Q+Nn2SWInil01oT0mbu96U4GgoRtCYQD9CzJQgju+lA==}
+    engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.56.1:
-    resolution: {integrity: sha1-YuO5nd6+0NR15ZNqFSyI5ovlX78=}
-    engines: {node: '>=18'}
+  playwright@1.65.0:
+    resolution: {integrity: sha512-F3AMWcR44qMBt4kq+6Kb6mX7bjGXshktKFOPULd7reED6ZJWevjbNRqysP7q+AATE9kdPEZBibex1BYsvpVoeA==}
+    engines: {node: '>=20'}
     hasBin: true
 
   plop@4.0.4:
@@ -6103,9 +6103,9 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.21.2':
     optional: true
 
-  '@playwright/test@1.56.1':
+  '@playwright/test@1.65.0':
     dependencies:
-      playwright: 1.56.1
+      playwright: 1.65.0
 
   '@prettier/sync@0.5.5(prettier@3.7.3)':
     dependencies:
@@ -7025,7 +7025,7 @@ snapshots:
     dependencies:
       '@web/test-runner-core': 0.13.4(supports-color@8.1.1)
       '@web/test-runner-coverage-v8': 0.8.0(supports-color@8.1.1)
-      playwright: 1.56.1
+      playwright: 1.65.0
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -9484,13 +9484,11 @@ snapshots:
 
   pify@4.0.1: {}
 
-  playwright-core@1.56.1: {}
+  playwright-core@1.65.0: {}
 
-  playwright@1.56.1:
+  playwright@1.65.0:
     dependencies:
-      playwright-core: 1.56.1
-    optionalDependencies:
-      fsevents: 2.3.2
+      playwright-core: 1.65.0
 
   plop@4.0.4(@types/node@24.10.1):
     dependencies:
