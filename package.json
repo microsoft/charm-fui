@@ -91,7 +91,7 @@
   "dependencies": {
     "@charm-ux/core": "0.5.2",
     "@lit/context": "^1.1.6",
-    "lit": "^3.2.1",
+    "lit": "^3.3.3",
     "marked": "^14.1.2"
   },
   "devDependencies": {
@@ -123,7 +123,7 @@
     "@wc-toolkit/jsx-types": "^1.5.2",
     "@wc-toolkit/lazy-loader": "^1.0.1",
     "@wc-toolkit/react-wrappers": "^1.2.1",
-    "@wc-toolkit/storybook-helpers": "^10.0.0",
+    "@wc-toolkit/storybook-helpers": "^10.7.7",
     "@wc-toolkit/type-parser": "^1.2.0",
     "@web/dev-server-esbuild": "^1.0.2",
     "@web/test-runner": "^0.20.2",
