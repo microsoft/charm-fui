@@ -12094,7 +12094,7 @@
               },
               "privacy": "private",
               "default": "''",
-              "description": "Text announced by the polite live region whenever the highlighted option\nchanges on browsers without element-reference ARIA support. ID references\ncannot cross from the shadow input to light-DOM options, so those browsers\nuse an aria-live fallback. When arrow navigation crosses\ninto a new option-group, the group's label is prepended so screen\nreaders announce the section change (e.g. \"Add numbers, Upload order\")."
+              "description": "Text announced by the polite live region whenever the highlighted option\nchanges in WebKit or browsers without element-reference ARIA support.\nID references cannot cross from the shadow input to light-DOM options.\nWebKit retains element references alongside its aria-live fallback.\nWhen arrow navigation crosses\ninto a new option-group, the group's label is prepended so screen\nreaders announce the section change (e.g. \"Add numbers, Upload order\")."
             },
             {
               "kind": "field",

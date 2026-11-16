@@ -1,7 +1,7 @@
 /// <reference types="mocha" />
 import { aTimeout, elementUpdated, expect, fixture, html } from '@open-wc/testing';
 import { sendKeys, sendMouse } from '@web/test-runner-commands';
-import { spy } from 'sinon';
+import { spy, stub } from 'sinon';
 import './index.js';
 import { FluentCombobox } from './combobox.js';
 import { FluentComboboxOption } from '../combobox-option/combobox-option.js';
@@ -24,9 +24,10 @@ describe('combobox active option relationships', () => {
 
   const liveText = () => combobox.shadowRoot?.querySelector('.combobox-live-region')?.textContent?.trim();
   const expectActiveOption = (option: FluentComboboxOption | null) => {
+    const isWebKit = navigator.userAgent.includes('AppleWebKit/') && !navigator.userAgent.includes('Chrome/');
     if (Reflect.has(input, 'ariaActiveDescendantElement')) {
-      expect(input.ariaActiveDescendantElement).to.equal(option);
-      expect(liveText()).to.equal('');
+      expect(input.ariaActiveDescendantElement === option).to.equal(true);
+      if (!isWebKit) expect(liveText()).to.equal('');
     } else {
       expect(input.getAttribute('aria-activedescendant')).to.equal(option?.id ?? null);
     }
@@ -527,7 +528,7 @@ describe('combobox active option relationships', () => {
     expect(combobox.shadowRoot?.activeElement).to.equal(input);
   });
 
-  it('uses the actual slotted option across shadow roots without moving input focus', async () => {
+  it('tracks the slotted highlight across shadow roots without moving input focus', async () => {
     await press('ArrowDown');
     expectActiveOption(options[0]);
     expect(input.getRootNode()).not.to.equal(options[0].getRootNode());
@@ -686,6 +687,97 @@ describe('combobox active option relationships', () => {
     await elementUpdated(combobox);
     expectActiveOption(null);
   });
+
+  for (const { browser, userAgent, liveRegion } of [
+    {
+      browser: 'Safari',
+      userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15',
+      liveRegion: true,
+    },
+    {
+      browser: 'iOS WebKit',
+      userAgent:
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 CriOS/140.0 Mobile/15E148 Safari/604.1',
+      liveRegion: true,
+    },
+    {
+      browser: 'Chrome',
+      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/157.0.0.0 Safari/537.36',
+      liveRegion: false,
+    },
+    {
+      browser: 'Edge',
+      userAgent:
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0',
+      liveRegion: false,
+    },
+    {
+      browser: 'Firefox',
+      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0',
+      liveRegion: false,
+    },
+  ]) {
+    it(`uses ${liveRegion ? 'live announcements' : 'element references without live announcements'} in ${browser}`, async () => {
+      const userAgentStub = stub(navigator, 'userAgent').get(() => userAgent);
+      try {
+        await press('ArrowDown');
+        expectActiveOption(options[0]);
+        expect(liveText()).to.equal(liveRegion ? 'Favorites, group, Red apple, 1 of 3' : '');
+        await press('ArrowDown');
+        expectActiveOption(options[1]);
+        expect(liveText()).to.equal(liveRegion ? 'Apricot, 2 of 3' : '');
+        await press('Escape');
+        expectActiveOption(null);
+        expect(liveText()).to.equal('');
+        expect(combobox.shadowRoot?.activeElement).to.equal(input);
+      } finally {
+        userAgentStub.restore();
+      }
+    });
+  }
+
+  for (const grouped of [false, true]) {
+    it(`keeps WebKit ${grouped ? 'grouped' : 'flat'} announcements through navigation, type-ahead, filtering, and reopening`, async () => {
+      const userAgentStub = stub(navigator, 'userAgent').get(
+        () => 'Mozilla/5.0 AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15'
+      );
+      try {
+        if (!grouped) await useFlatOptions();
+        await press('ArrowDown');
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
+        await press('ArrowDown');
+        expect(liveText()).to.equal('Apricot, 2 of 3');
+        await press('ArrowDown');
+        expect(liveText()).to.equal(`${grouped ? 'More fruit, group, ' : ''}Banana, 3 of 3`);
+        await press('ArrowUp');
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Apricot, 2 of 3`);
+        await type('app');
+        expectActiveOption(options[0]);
+        expect(liveText()).to.equal('Red apple, 1 of 3');
+        options[1].hidden = true;
+        await type('ban');
+        expectActiveOption(options[2]);
+        expect(liveText()).to.equal(`${grouped ? 'More fruit, group, ' : ''}Banana, 2 of 2`);
+        await type('no match');
+        expectActiveOption(null);
+        expect(liveText()).to.equal('');
+        await type('');
+        options[1].hidden = false;
+        await press('Escape');
+        await press('ArrowDown');
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
+        await press('Enter');
+        expect(combobox.value).to.equal('apple');
+        expect(liveText()).to.equal('');
+        await press('ArrowDown');
+        expectActiveOption(options[0]);
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
+        expect(combobox.shadowRoot?.activeElement).to.equal(input);
+      } finally {
+        userAgentStub.restore();
+      }
+    });
+  }
 
   it('keeps ID and group/option/position announcements when element references are unsupported', async () => {
     const descriptors: { owner: object; descriptor: PropertyDescriptor }[] = [];

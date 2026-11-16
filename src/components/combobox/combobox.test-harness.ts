@@ -1086,11 +1086,17 @@ export class FluentComboboxTests<T extends FluentCombobox> extends CoreFormContr
                   const options = el.querySelectorAll(this.OPTION_SELECTOR);
                   const highlighted = options[0] as HTMLElement;
                   expect(highlighted.id).to.be.a('string').and.not.empty;
+                  const isWebKit =
+                    navigator.userAgent.includes('AppleWebKit/') && !navigator.userAgent.includes('Chrome/');
                   if (Reflect.has(input, 'ariaActiveDescendantElement')) {
-                    expect(input.ariaActiveDescendantElement).to.equal(highlighted);
-                    expect(el.shadowRoot?.querySelector('.combobox-live-region')?.textContent?.trim()).to.equal('');
+                    expect(input.ariaActiveDescendantElement === highlighted).to.equal(true);
                   } else {
                     expect(input?.getAttribute('aria-activedescendant')).to.equal(highlighted.id);
+                  }
+                  if (Reflect.has(input, 'ariaActiveDescendantElement') && !isWebKit) {
+                    expect(el.shadowRoot?.querySelector('.combobox-live-region')?.textContent?.trim()).to.equal('');
+                  } else {
+                    expect(el.shadowRoot?.querySelector('.combobox-live-region')?.textContent?.trim()).not.to.equal('');
                   }
                 },
               },
@@ -1110,7 +1116,7 @@ export class FluentComboboxTests<T extends FluentCombobox> extends CoreFormContr
                   input?.dispatchEvent(arrowDownEvent);
                   await elementUpdated(el);
                   if (Reflect.has(input, 'ariaActiveDescendantElement')) {
-                    expect(input.ariaActiveDescendantElement).to.equal(el.querySelector(this.OPTION_SELECTOR));
+                    expect(input.ariaActiveDescendantElement === el.querySelector(this.OPTION_SELECTOR)).to.equal(true);
                   } else {
                     expect(input?.hasAttribute('aria-activedescendant')).to.be.true;
                   }

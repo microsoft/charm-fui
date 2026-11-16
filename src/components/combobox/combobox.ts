@@ -13,8 +13,12 @@ import styles from './combobox.styles.js';
 // Incrementing id used to give each combobox instance a unique listbox id.
 let comboboxListboxId = 0;
 
-function supportsActiveDescendantElement(input: HTMLInputElement): boolean {
-  return 'ariaActiveDescendantElement' in input;
+function needsWebKitLiveAnnouncements(): boolean {
+  const userAgent = navigator.userAgent;
+  // WebKit exposes the property, but VoiceOver misses slotted-option changes.
+  // Keep its live-region fallback rather than inferring speech support from the API.
+  const isWebKit = /AppleWebKit\//.test(userAgent) && !/(?:Chrome|Chromium|Edg|OPR)\//.test(userAgent);
+  return isWebKit;
 }
 
 /**
@@ -103,9 +107,10 @@ export class FluentCombobox extends Input {
 
   /**
    * Text announced by the polite live region whenever the highlighted option
-   * changes on browsers without element-reference ARIA support. ID references
-   * cannot cross from the shadow input to light-DOM options, so those browsers
-   * use an aria-live fallback. When arrow navigation crosses
+   * changes in WebKit or browsers without element-reference ARIA support.
+   * ID references cannot cross from the shadow input to light-DOM options.
+   * WebKit retains element references alongside its aria-live fallback.
+   * When arrow navigation crosses
    * into a new option-group, the group's label is prepended so screen
    * readers announce the section change (e.g. "Add numbers, Upload order").
    */
@@ -843,18 +848,20 @@ export class FluentCombobox extends Input {
       const opt = visible[this.highlightedIndex];
       this.highlightedOption = opt;
       opt.classList.add('highlighted');
-      if (this.input && supportsActiveDescendantElement(this.input)) {
+      if (this.input && Reflect.has(this.input, 'ariaActiveDescendantElement')) {
         this.input.ariaActiveDescendantElement = opt;
-        this.liveAnnouncement = '';
-        this.previousGroupLabel = null;
-        return;
+        if (!needsWebKitLiveAnnouncements()) {
+          this.liveAnnouncement = '';
+          this.previousGroupLabel = null;
+          return;
+        }
+      } else {
+        // Ensure the option has an id we can point aria-activedescendant at
+        if (!opt.id) {
+          opt.id = `${this.scope.tagName('combobox')}-${crypto.randomUUID()}`;
+        }
+        this.input?.setAttribute('aria-activedescendant', opt.id);
       }
-
-      // Ensure the option has an id we can point aria-activedescendant at
-      if (!opt.id) {
-        opt.id = `${this.scope.tagName('combobox')}-${crypto.randomUUID()}`;
-      }
-      this.input?.setAttribute('aria-activedescendant', opt.id);
 
       // Compose the polite-live announcement. Include the parent group's
       // label the first time we highlight an option inside that group so
@@ -871,7 +878,7 @@ export class FluentCombobox extends Input {
       this.previousGroupLabel = groupLabel;
     } else {
       this.highlightedOption = null;
-      if (this.input && supportsActiveDescendantElement(this.input)) {
+      if (this.input && 'ariaActiveDescendantElement' in this.input) {
         this.input.ariaActiveDescendantElement = null;
       }
       this.input?.removeAttribute('aria-activedescendant');
