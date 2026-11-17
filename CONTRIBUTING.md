@@ -54,3 +54,10 @@ By contributing, you agree that your contributions will be licensed under the
 ## Copyright headers
 
 - Contributors can add their own copyright header to their original contributions, as well as to files they modify and contribute back to the Microsoft OSS project.
+
+## GitHub Actions maintenance
+
+Pin actions to full commit SHAs with readable version comments. When updating a
+pin, verify the commit in the action's upstream repository and check any nested
+action references. The Pages uploader must also pin its nested artifact action;
+review archive behavior changes when upgrading it.
