@@ -6,6 +6,9 @@ on:
       - main
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
+permissions:
+  contents: read
+
 jobs:
   changeset-check:
     name: Check for Changeset

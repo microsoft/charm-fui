@@ -40,6 +40,24 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
    your PR.
 6. Push your branch and open a pull request against `main`.
 
+### Workflow permissions
+
+CI and changeset checks use a read-only `GITHUB_TOKEN` (`contents: read`).
+Keep these pull-request workflows read-only. Workflows that need additional
+permissions must declare only the scopes required by their jobs:
+
+- CodeQL retains its analysis/upload permissions, including access needed for
+  this private repository.
+- Release needs `contents: write` to push the release branch and `id-token: write`
+  for npm trusted publishing; release pull requests are opened manually.
+- Storybook builds use `contents: read` and `pages: read` to retrieve Pages
+  metadata; only the Pages deployment job receives `pages: write` and
+  `id-token: write`.
+- The manually dispatched core-upgrade workflow needs `contents: write` to push
+  an upgrade branch.
+
+Action-pinning compliance is tracked in [#37](https://github.com/microsoft/charm-fui/issues/37).
+
 ## Reporting issues
 
 - **Bugs / feature requests**: open a [GitHub issue](https://github.com/microsoft/charm-fui/issues).
