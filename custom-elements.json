@@ -11730,6 +11730,17 @@
             },
             {
               "kind": "method",
+              "name": "cancelPendingWebKitHighlight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Discard an opening announcement after closing, clearing, or invalidating the highlight."
+            },
+            {
+              "kind": "method",
               "name": "chevronTemplate",
               "privacy": "protected",
               "description": "Generate the dropdown chevron icon template"
@@ -12146,6 +12157,26 @@
               "privacy": "private",
               "default": "null",
               "description": "Track pending RAF ID for checkbox updates so we can cancel them"
+            },
+            {
+              "kind": "field",
+              "name": "pendingWebKitHighlight",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Defer WebKit's opening highlight announcement until the popup has rendered."
+            },
+            {
+              "kind": "field",
+              "name": "pendingWebKitHighlightRafId",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Cancel the deferred opening announcement when its highlight is cleared."
             },
             {
               "kind": "field",

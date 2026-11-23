@@ -130,6 +130,12 @@ export class FluentCombobox extends Input {
   /** Track pending RAF ID for checkbox updates so we can cancel them */
   private pendingCheckboxUpdateRafId: number | null = null;
 
+  /** Defer WebKit's opening highlight announcement until the popup has rendered. */
+  private pendingWebKitHighlight = false;
+
+  /** Cancel the deferred opening announcement when its highlight is cleared. */
+  private pendingWebKitHighlightRafId: number | null = null;
+
   /** Track the last time a combobox-internal event changed the open state */
   private lastInternalStateChange: number = 0;
 
@@ -217,6 +223,15 @@ export class FluentCombobox extends Input {
 
   protected override updated(changedProperties: PropertyValues): void {
     super.updated(changedProperties);
+
+    if (this.pendingWebKitHighlight && this.pendingWebKitHighlightRafId === null && this.open && this.isConnected) {
+      this.pendingWebKitHighlightRafId = requestAnimationFrame(() => {
+        this.pendingWebKitHighlightRafId = null;
+        this.pendingWebKitHighlight = false;
+        // Read the current highlight, not the option from the opening key.
+        this.updateHighlighting();
+      });
+    }
 
     // Update listbox max-height based on listSize when it opens or when listSize changes
     if ((changedProperties.has('listSize') || changedProperties.has('open')) && this.open) {
@@ -377,6 +392,7 @@ export class FluentCombobox extends Input {
 
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.cancelPendingWebKitHighlight();
     this.optionMouseDownTargets.forEach(option => option.removeEventListener('mousedown', this.handleOptionMouseDown));
     this.optionMouseDownTargets.clear();
     this.removeEventListener('click', this.handleHostClick);
@@ -849,6 +865,14 @@ export class FluentCombobox extends Input {
       this.highlightedOption = opt;
       opt.classList.add('highlighted');
       if (this.input && Reflect.has(this.input, 'ariaActiveDescendantElement')) {
+        if (
+          needsWebKitLiveAnnouncements() &&
+          (this.pendingWebKitHighlight || this.shadowRoot?.querySelector('.combobox-listbox')?.hasAttribute('hidden'))
+        ) {
+          this.pendingWebKitHighlight = true;
+          this.requestUpdate();
+          return;
+        }
         this.input.ariaActiveDescendantElement = opt;
         if (!needsWebKitLiveAnnouncements()) {
           this.liveAnnouncement = '';
@@ -877,6 +901,7 @@ export class FluentCombobox extends Input {
         : '';
       this.previousGroupLabel = groupLabel;
     } else {
+      this.cancelPendingWebKitHighlight();
       this.highlightedOption = null;
       if (this.input && 'ariaActiveDescendantElement' in this.input) {
         this.input.ariaActiveDescendantElement = null;
@@ -885,6 +910,15 @@ export class FluentCombobox extends Input {
       this.liveAnnouncement = '';
       this.previousGroupLabel = null;
     }
+  }
+
+  /** Discard an opening announcement after closing, clearing, or invalidating the highlight. */
+  private cancelPendingWebKitHighlight(): void {
+    if (this.pendingWebKitHighlightRafId !== null) {
+      cancelAnimationFrame(this.pendingWebKitHighlightRafId);
+      this.pendingWebKitHighlightRafId = null;
+    }
+    this.pendingWebKitHighlight = false;
   }
 
   /**

@@ -4,6 +4,8 @@ Combobox combines a text field with a dropdown list, allowing users to select fr
 
 Keyboard navigation keeps DOM focus on the input. Browsers supporting `ariaActiveDescendantElement` link that input directly to the highlighted option across the shadow boundary. Safari/WebKit also uses a polite live-region fallback for option names, positions, and group changes: VoiceOver testing found silent highlighted-option changes despite API support. Other supporting browsers omit the additional live-region announcement to avoid duplicate speech. Browsers lacking the API retain the `aria-activedescendant` ID and live-region fallback.
 
+On supporting Safari/WebKit, opening highlights the option visually immediately but publishes its active reference and live announcement on the next animation frame after the popup renders. Closing or clearing the highlight cancels pending publication; navigation before publication uses the latest highlighted option. This ordering is a compatibility experiment, not confirmed VoiceOver speech acceptance, and requires a real Mac retest.
+
 Options default to `tabindex="-1"` when they connect so assistive technologies can target them without adding Tab stops. Author-provided `tabindex` attributes and subsequent native attribute/property edits are preserved. Pointer selection keeps focus on the input; if an assistive technology focuses an option before activating it, single selection returns focus to the input for continued keyboard navigation.
 
 The HTML and React Storybooks both include **Default** and **Grouped** examples under **Components / Combobox**. Run `pnpm storybook:dev` for HTML or `pnpm storybook:react` for React to exercise the local build without publishing or exporting a StackBlitz project.
