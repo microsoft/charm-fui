@@ -224,6 +224,17 @@ export class FluentCombobox extends Input {
   protected override updated(changedProperties: PropertyValues): void {
     super.updated(changedProperties);
 
+    if (
+      changedProperties.has('open') &&
+      this.isConnected &&
+      this.input &&
+      Reflect.has(this.input, 'ariaActiveDescendantElement') &&
+      needsWebKitLiveAnnouncements()
+    ) {
+      // Expose the popup before notifying WebKit that the combobox expanded.
+      this.input.setAttribute('aria-expanded', this.open ? 'true' : 'false');
+    }
+
     if (this.pendingWebKitHighlight && this.pendingWebKitHighlightRafId === null && this.open && this.isConnected) {
       this.pendingWebKitHighlightRafId = requestAnimationFrame(() => {
         this.pendingWebKitHighlightRafId = null;
@@ -1083,7 +1094,9 @@ export class FluentCombobox extends Input {
       this.searchText = this.input?.value || '';
       this.updateHighlighting();
       this.updateAriaSelected();
-      this.input?.setAttribute('aria-expanded', 'true');
+      if (!this.input || !Reflect.has(this.input, 'ariaActiveDescendantElement') || !needsWebKitLiveAnnouncements()) {
+        this.input?.setAttribute('aria-expanded', 'true');
+      }
       this.emit('combobox-show');
       requestAnimationFrame(() => {
         this.emit('combobox-after-show');

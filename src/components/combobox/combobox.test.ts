@@ -729,7 +729,10 @@ describe('combobox active option relationships', () => {
       const userAgentStub = stub(navigator, 'userAgent').get(() => userAgent);
       try {
         input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
-        if (!liveRegion) expectActiveOption(options[0]);
+        if (!liveRegion) {
+          expectActiveOption(options[0]);
+          expect(input.getAttribute('aria-expanded')).to.equal('true');
+        }
         await settleHighlight();
         expectActiveOption(options[0]);
         expect(liveText()).to.equal(liveRegion ? 'Favorites, group, Red apple, 1 of 3' : '');
@@ -760,8 +763,10 @@ describe('combobox active option relationships', () => {
         expect(input.ariaActiveDescendantElement).to.equal(null);
         expect(liveText()).to.equal('');
         expect(listbox.hasAttribute('hidden')).to.equal(true);
+        expect(input.getAttribute('aria-expanded')).to.equal('false');
         await elementUpdated(combobox);
         expect(listbox.hasAttribute('hidden')).to.equal(false);
+        expect(input.getAttribute('aria-expanded')).to.equal('true');
         expect(input.ariaActiveDescendantElement).to.equal(null);
         expect(liveText()).to.equal('');
         await nextFrame();
@@ -769,6 +774,63 @@ describe('combobox active option relationships', () => {
         expectActiveOption(options[0]);
         expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
         expect(combobox.shadowRoot!.activeElement === input).to.equal(true);
+      } finally {
+        userAgentStub.restore();
+      }
+    });
+  }
+
+  it('publishes WebKit expansion after typed opening renders and before the matching option announcement', async () => {
+    const userAgentStub = stub(navigator, 'userAgent').get(
+      () => 'Mozilla/5.0 AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15'
+    );
+    try {
+      input.value = 'b';
+      input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+      expect(combobox.open).to.equal(true);
+      expect(input.value).to.equal('b');
+      expect(options[2].classList.contains('highlighted')).to.equal(true);
+      expect(input.getAttribute('aria-expanded')).to.equal('false');
+      expect(input.ariaActiveDescendantElement).to.equal(null);
+      await elementUpdated(combobox);
+      expect(combobox.shadowRoot!.querySelector('.combobox-listbox')!.hasAttribute('hidden')).to.equal(false);
+      expect(input.getAttribute('aria-expanded')).to.equal('true');
+      expect(input.ariaActiveDescendantElement).to.equal(null);
+      expect(liveText()).to.equal('');
+      await nextFrame();
+      await elementUpdated(combobox);
+      expectActiveOption(options[2]);
+      expect(liveText()).to.equal('More fruit, group, Banana, 3 of 3');
+      expect(input.value).to.equal('b');
+      expect(combobox.shadowRoot!.activeElement === input).to.equal(true);
+    } finally {
+      userAgentStub.restore();
+    }
+  });
+
+  for (const reopen of [false, true]) {
+    it(`keeps WebKit expansion current when opening and closing${reopen ? ' and reopening' : ''} before render`, async () => {
+      const userAgentStub = stub(navigator, 'userAgent').get(
+        () => 'Mozilla/5.0 AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15'
+      );
+      try {
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+        expect(input.getAttribute('aria-expanded')).to.equal('false');
+        if (reopen) {
+          input.value = 'b';
+          input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+        }
+        expect(input.getAttribute('aria-expanded')).to.equal('false');
+        await elementUpdated(combobox);
+        expect(input.getAttribute('aria-expanded')).to.equal(String(reopen));
+        expect(combobox.shadowRoot!.querySelector('.combobox-listbox')!.hasAttribute('hidden')).to.equal(!reopen);
+        expect(input.ariaActiveDescendantElement).to.equal(null);
+        expect(liveText()).to.equal('');
+        await nextFrame();
+        await elementUpdated(combobox);
+        expectActiveOption(reopen ? options[2] : null);
+        expect(liveText()).to.equal(reopen ? 'More fruit, group, Banana, 3 of 3' : '');
       } finally {
         userAgentStub.restore();
       }
@@ -815,6 +877,7 @@ describe('combobox active option relationships', () => {
           input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
         } else {
           input.dispatchEvent(new KeyboardEvent('keydown', { key: cancellation, bubbles: true, composed: true }));
+          expect(input.getAttribute('aria-expanded')).to.equal('false');
         }
         await nextFrame();
         await elementUpdated(combobox);
@@ -888,7 +951,9 @@ describe('combobox active option relationships', () => {
         }
       }
       expect('ariaActiveDescendantElement' in input).to.equal(false);
-      await press('ArrowDown');
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+      expect(input.getAttribute('aria-expanded')).to.equal('true');
+      await settleHighlight();
       expectActiveOption(options[0]);
       expect(liveText()).to.equal('Favorites, group, Red apple, 1 of 3');
       await press('ArrowDown');
