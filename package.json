@@ -103,7 +103,7 @@
     "@eslint/markdown": "^6.2.1",
     "@microsoft/applicationinsights-core-js": "^3.3.3",
     "@open-wc/lit-helpers": "^0.7.0",
-    "@open-wc/testing": "^4.0.0",
+    "@open-wc/testing": "^5.0.0",
     "@playwright/test": "1.65.0",
     "@rollup/plugin-multi-entry": "^7.1.0",
     "@rollup/plugin-node-resolve": "^15.3.0",
