@@ -58,6 +58,28 @@ permissions must declare only the scopes required by their jobs:
 
 Action-pinning compliance is tracked in [#37](https://github.com/microsoft/charm-fui/issues/37).
 
+### Dependency updates
+
+Dependabot checks npm dependencies weekly, with up to six open version-update
+pull requests. To reduce competing changes to `pnpm-lock.yaml`, its configuration
+in [`.github/dependabot.yml`](./.github/dependabot.yml) follows
+[Fluent UI's grouping approach](https://github.com/microsoft/fluentui/blob/master/.github/dependabot.yml):
+
+- Storybook packages stay in their existing coordinated group, including major
+  upgrades. Keep this rule before the broader development-dependency group:
+  Dependabot uses the first matching group.
+- Other development dependencies share one group for minor and patch updates;
+  major upgrades remain individual pull requests.
+- Minor and patch security updates share a separate group across development and
+  production dependencies. Major security updates remain individual.
+- Routine production-dependency updates remain enabled as individual pull
+  requests, unlike Fluent UI's production-update policy.
+
+Grouping reduces lockfile conflicts but cannot eliminate them. If a dependency
+pull request conflicts after another update merges, comment `@dependabot rebase`
+on the affected pull request and merge updates sequentially. Avoid hand-merging
+the generated lockfile or resolving conflicts by taking an entire side.
+
 ## Reporting issues
 
 - **Bugs / feature requests**: open a [GitHub issue](https://github.com/microsoft/charm-fui/issues).
