@@ -4,9 +4,13 @@
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { FluentCombobox, FluentIcon, FluentButton } from '../../../react/index.js';
-import { FluentComboboxOption, FluentComboboxOptionGroup } from '../../../react/index.js';
-import { FluentPersona, FluentAvatar } from '../../../react/index.js';
+import { FluentCombobox } from '../../../react/FluentCombobox.js';
+import { FluentComboboxOption } from '../../../react/FluentComboboxOption.js';
+import { FluentComboboxOptionGroup } from '../../../react/FluentComboboxOptionGroup.js';
+import { FluentIcon } from '../../../react/FluentIcon.js';
+import { FluentButton } from '../../../react/FluentButton.js';
+import { FluentPersona } from '../../../react/FluentPersona.js';
+import { FluentAvatar } from '../../../react/FluentAvatar.js';
 
 const { args, reactArgTypes, events } = getStorybookHelpers('fui-combobox');
 
@@ -50,6 +54,28 @@ export const Default: Story = {
           <FluentComboboxOption>Banana</FluentComboboxOption>
           <FluentComboboxOption>Orange</FluentComboboxOption>
           <FluentComboboxOption>Strawberry</FluentComboboxOption>
+        </FluentCombobox>
+      </div>
+    </>
+  ),
+};
+
+export const Grouped: Story = {
+  render: args => (
+    <>
+      <style>{commonStyles}</style>
+      <div className="container">
+        <FluentCombobox {...args} label="Select a Fruit" placeholder="Choose a grouped option" listSize={4}>
+          <FluentComboboxOptionGroup label="Favorites">
+            <FluentComboboxOption value="apple">Apple</FluentComboboxOption>
+            <FluentComboboxOption value="banana">Banana</FluentComboboxOption>
+          </FluentComboboxOptionGroup>
+          <FluentComboboxOptionGroup label="More fruit">
+            <FluentComboboxOption value="orange">Orange</FluentComboboxOption>
+            <FluentComboboxOption value="strawberry">Strawberry</FluentComboboxOption>
+            <FluentComboboxOption value="blueberry">Blueberry</FluentComboboxOption>
+            <FluentComboboxOption value="pineapple">Pineapple</FluentComboboxOption>
+          </FluentComboboxOptionGroup>
         </FluentCombobox>
       </div>
     </>

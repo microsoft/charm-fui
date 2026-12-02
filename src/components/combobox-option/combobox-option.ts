@@ -57,6 +57,9 @@ export class FluentComboboxOption extends CharmElement {
     if (!this.hasAttribute('role')) {
       this.setAttribute('role', 'option');
     }
+    if (!this.hasAttribute('tabindex')) {
+      this.tabIndex = -1;
+    }
     if (!this.id) {
       this.id = `fui-combobox-option-${++FluentComboboxOption.nextIdCounter}`;
     }

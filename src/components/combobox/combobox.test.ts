@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 /// <reference types="mocha" />
-import { elementUpdated, expect, fixture, html } from '@open-wc/testing';
+import { aTimeout, elementUpdated, expect, fixture, html } from '@open-wc/testing';
+import { sendKeys, sendMouse } from '@web/test-runner-commands';
+import { spy, stub } from 'sinon';
 import './index.js';
 import { FluentCombobox } from './combobox.js';
 import { FluentComboboxOption } from '../combobox-option/combobox-option.js';
@@ -24,10 +26,19 @@ describe('combobox active option relationships', () => {
   let options: FluentComboboxOption[];
 
   const liveText = () => combobox.shadowRoot?.querySelector('.combobox-live-region')?.textContent?.trim();
+  const nextFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+  const settleHighlight = async () => {
+    await elementUpdated(combobox);
+    if (navigator.userAgent.includes('AppleWebKit/') && !navigator.userAgent.includes('Chrome/')) {
+      await nextFrame();
+      await elementUpdated(combobox);
+    }
+  };
   const expectActiveOption = (option: FluentComboboxOption | null) => {
+    const isWebKit = navigator.userAgent.includes('AppleWebKit/') && !navigator.userAgent.includes('Chrome/');
     if (Reflect.has(input, 'ariaActiveDescendantElement')) {
-      expect(input.ariaActiveDescendantElement).to.equal(option);
-      expect(liveText()).to.equal('');
+      expect(input.ariaActiveDescendantElement === option).to.equal(true);
+      if (!isWebKit) expect(liveText()).to.equal('');
     } else {
       expect(input.getAttribute('aria-activedescendant')).to.equal(option?.id ?? null);
     }
@@ -35,11 +46,15 @@ describe('combobox active option relationships', () => {
   };
   const press = async (key: string) => {
     input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, composed: true }));
-    await elementUpdated(combobox);
+    await settleHighlight();
   };
   const type = async (text: string) => {
     input.value = text;
     input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+    await settleHighlight();
+  };
+  const useFlatOptions = async () => {
+    combobox.replaceChildren(...options);
     await elementUpdated(combobox);
   };
 
@@ -60,7 +75,471 @@ describe('combobox active option relationships', () => {
     input.focus();
   });
 
-  it('uses the actual slotted option across shadow roots without moving input focus', async () => {
+  it('gives option hosts an explicit negative tabindex without adding Tab stops', async () => {
+    options.forEach(option => expect(option.getAttribute('tabindex')).to.equal('-1'));
+    const after = document.createElement('button');
+    after.textContent = 'After combobox';
+    combobox.after(after);
+    try {
+      await press('ArrowDown');
+      await sendKeys({ press: 'Tab' });
+      expect(document.activeElement).to.equal(after);
+    } finally {
+      after.remove();
+    }
+  });
+
+  it('preserves author tabindex attributes on initial connection and reconnection', async () => {
+    const authored = await fixture<FluentCombobox>(html`
+      <fui-combobox label="Authored focus">
+        <fui-combobox-option tabindex="0">First</fui-combobox-option>
+        <fui-combobox-option tabindex="-1">Second</fui-combobox-option>
+        <fui-combobox-option tabindex="2">Third</fui-combobox-option>
+      </fui-combobox>
+    `);
+    for (const option of authored.querySelectorAll('[combobox-option]')) {
+      const tabindex = option.getAttribute('tabindex');
+      option.remove();
+      authored.append(option);
+      expect(option.getAttribute('tabindex')).to.equal(tabindex);
+    }
+  });
+
+  for (const tabindex of ['', 'invalid', '1.5', '999999999999999999999999']) {
+    it(`preserves an authored tabindex of "${tabindex}" without breaking selection`, async () => {
+      const option = document.createElement('fui-combobox-option') as FluentComboboxOption;
+      option.setAttribute('tabindex', tabindex);
+      option.value = 'pear';
+      option.textContent = 'Pear';
+      combobox.append(option);
+      await elementUpdated(combobox);
+      expect(option.getAttribute('tabindex')).to.equal(tabindex);
+      await press('ArrowDown');
+      option.click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('pear');
+      expect(option.getAttribute('aria-selected')).to.equal('true');
+      expect(combobox.open).to.equal(false);
+    });
+  }
+
+  it('respects native tabindex edits and removals, supplying the default only on connection', async () => {
+    const option = options[0];
+    option.tabIndex = 0;
+    await elementUpdated(option);
+    expect(option.getAttribute('tabindex')).to.equal('0');
+    option.removeAttribute('tabindex');
+    await elementUpdated(option);
+    expect(option.hasAttribute('tabindex')).to.equal(false);
+    const parent = option.parentElement!;
+    option.remove();
+    parent.append(option);
+    await elementUpdated(combobox);
+    expect(option.getAttribute('tabindex')).to.equal('-1');
+  });
+
+  for (const attribute of ['disabled', 'readonly'] as const) {
+    it(`honors Boolean ${attribute} attribute presence, removal, and property changes`, async () => {
+      combobox.setAttribute(attribute, 'false');
+      await elementUpdated(combobox);
+      expect(combobox[attribute]).to.equal(true);
+      options[0].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('');
+      combobox.removeAttribute(attribute);
+      await elementUpdated(combobox);
+      expect(combobox[attribute]).to.equal(false);
+      options[0].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('apple');
+      combobox[attribute] = true;
+      await elementUpdated(combobox);
+      expect(combobox.hasAttribute(attribute)).to.equal(true);
+      options[1].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('apple');
+      combobox[attribute] = false;
+      await elementUpdated(combobox);
+      expect(combobox.hasAttribute(attribute)).to.equal(false);
+      options[1].click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('apricot');
+    });
+  }
+
+  it('honors option disabled attribute removal and property reflection', async () => {
+    options[0].setAttribute('disabled', 'false');
+    await elementUpdated(options[0]);
+    expect(options[0].disabled).to.equal(true);
+    options[0].click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('');
+    options[0].removeAttribute('disabled');
+    await elementUpdated(options[0]);
+    expect(options[0].disabled).to.equal(false);
+    options[0].click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('apple');
+    options[0].disabled = true;
+    await elementUpdated(options[0]);
+    expect(options[0].hasAttribute('disabled')).to.equal(true);
+    options[0].disabled = false;
+    await elementUpdated(options[0]);
+    expect(options[0].hasAttribute('disabled')).to.equal(false);
+  });
+
+  it('honors multiple attribute presence and removal without changing single-selection behavior', async () => {
+    combobox.setAttribute('multiple', 'false');
+    await elementUpdated(combobox);
+    await press('ArrowDown');
+    options[0].click();
+    await elementUpdated(combobox);
+    expect(combobox.multiple).to.equal(true);
+    expect(combobox.selectedOptions).to.deep.equal(['apple']);
+    expect(combobox.open).to.equal(true);
+    combobox.removeAttribute('multiple');
+    await elementUpdated(combobox);
+    expect(combobox.multiple).to.equal(false);
+    options[1].click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('apricot');
+    expect(combobox.open).to.equal(false);
+  });
+
+  it('handles empty, newline-separated, rich, and dynamically populated option slots', async () => {
+    combobox.replaceChildren();
+    await elementUpdated(combobox);
+    await press('ArrowDown');
+    expect(combobox.shadowRoot?.querySelector('.combobox-no-options')?.textContent).to.equal('No options available');
+    expectActiveOption(null);
+    const option = document.createElement('fui-combobox-option') as FluentComboboxOption;
+    option.value = 'rich';
+    option.innerHTML = '<strong>Rich</strong>\n<span>option</span>';
+    combobox.append('\n', option, '\n', ...options, '\n');
+    await elementUpdated(combobox);
+    await elementUpdated(option);
+    expect(combobox.shadowRoot?.querySelector('.combobox-no-options')).to.equal(null);
+    expect(combobox.shadowRoot?.querySelector<HTMLSlotElement>('slot:not([name])')?.assignedElements()).to.have.length(
+      4
+    );
+    expect(option.textContent?.trim()).to.equal('Rich\noption');
+    expect(option.dispatchEvent(new MouseEvent('mousedown', { cancelable: true }))).to.equal(false);
+    option.click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('rich');
+    expect(option.getAttribute('aria-selected')).to.equal('true');
+  });
+
+  for (const grouped of [false, true]) {
+    it(`passes automated accessibility checks through ${grouped ? 'grouped' : 'flat'} single-selection state changes`, async () => {
+      if (!grouped) await useFlatOptions();
+      await expect(combobox).to.be.accessible();
+      await press('ArrowDown');
+      await expect(combobox).to.be.accessible();
+      await press('ArrowDown');
+      expectActiveOption(options[1]);
+      await expect(combobox).to.be.accessible();
+      await press('Enter');
+      await expect(combobox).to.be.accessible();
+      combobox.errorMessage = 'Choose a fruit';
+      await elementUpdated(combobox);
+      await expect(combobox).to.be.accessible();
+      combobox.errorMessage = '';
+      await elementUpdated(combobox);
+      await press('ArrowDown');
+      options[1].focus();
+      await elementUpdated(combobox);
+      expect(combobox.open).to.equal(true);
+      await expect(combobox).to.be.accessible();
+      options[1].click();
+      await elementUpdated(combobox);
+      expect(combobox.shadowRoot?.activeElement === input).to.equal(true);
+      expectActiveOption(null);
+      await expect(combobox).to.be.accessible();
+      await press('ArrowDown');
+      await expect(combobox).to.be.accessible();
+      await press('Escape');
+      expectActiveOption(null);
+      await expect(combobox).to.be.accessible();
+    });
+
+    it(`keeps ${grouped ? 'grouped' : 'flat'} decorative icons hidden and the clear action named`, async () => {
+      if (!grouped) await useFlatOptions();
+      combobox.clearable = true;
+      await elementUpdated(combobox);
+      for (const option of options) {
+        const icon = option.shadowRoot!.querySelector('[part="check-icon"]')!;
+        expect(icon.getAttribute('aria-hidden')).to.equal('true');
+      }
+      const chevron = combobox.shadowRoot!.querySelector<HTMLElement>('[part="combobox-chevron"]')!;
+      await elementUpdated(chevron);
+      expect(chevron.shadowRoot!.querySelector('[part="icon-base"]')!.getAttribute('aria-hidden')).to.equal('true');
+      await press('ArrowDown');
+      await press('Enter');
+      const clear = combobox.shadowRoot!.querySelector<HTMLButtonElement>('[part="clear-button"]')!;
+      expect(clear.getAttribute('aria-label')).to.equal('Clear input');
+      const dismiss = clear.querySelector<HTMLElement>('[part="dismiss-icon"]')!;
+      await elementUpdated(dismiss);
+      expect(dismiss.shadowRoot!.querySelector('[part="icon-base"]')!.getAttribute('aria-hidden')).to.equal('true');
+      await expect(combobox).to.be.accessible();
+      clear.click();
+      await elementUpdated(combobox);
+      expect(combobox.value).to.equal('');
+      expect(combobox.shadowRoot!.querySelector('[part="clear-button"]')).to.equal(null);
+      await expect(combobox).to.be.accessible();
+    });
+  }
+
+  it('handles primary mousedown directly on grouped option hosts without bubbling', async () => {
+    const dispatch = (option: HTMLElement, button = 0) =>
+      option.dispatchEvent(new MouseEvent('mousedown', { button, bubbles: false, cancelable: true }));
+    expect(dispatch(options[0])).to.equal(false);
+    expect(dispatch(options[0], 2)).to.equal(true);
+    options[0].disabled = true;
+    await elementUpdated(options[0]);
+    expect(dispatch(options[0])).to.equal(true);
+    options[0].disabled = false;
+    options[0].hidden = true;
+    expect(dispatch(options[0])).to.equal(true);
+    expect(dispatch(options[1])).to.equal(false);
+    combobox.readonly = true;
+    expect(dispatch(options[1])).to.equal(true);
+    combobox.readonly = false;
+    combobox.disabled = true;
+    expect(dispatch(options[1])).to.equal(true);
+  });
+
+  it('updates direct option listeners for grouped additions, removals, and reconnection', async () => {
+    const added = document.createElement('fui-combobox-option') as FluentComboboxOption;
+    added.textContent = 'Pear';
+    options[0].parentElement!.append(added);
+    await elementUpdated(combobox);
+    const dispatch = () => added.dispatchEvent(new MouseEvent('mousedown', { cancelable: true }));
+    expect(dispatch()).to.equal(false);
+    const removeListener = spy(added, 'removeEventListener');
+    try {
+      added.remove();
+      await elementUpdated(combobox);
+      expect(removeListener.calledWith('mousedown')).to.equal(true);
+      expect(dispatch()).to.equal(true);
+      options[0].parentElement!.append(added);
+      await elementUpdated(combobox);
+      expect(dispatch()).to.equal(false);
+      const parent = combobox.parentElement!;
+      combobox.remove();
+      expect(dispatch()).to.equal(true);
+      parent.append(combobox);
+      await elementUpdated(combobox);
+      expect(dispatch()).to.equal(false);
+      const later = document.createElement('fui-combobox-option');
+      later.textContent = 'Plum';
+      added.parentElement!.append(later);
+      await elementUpdated(combobox);
+      expect(later.dispatchEvent(new MouseEvent('mousedown', { cancelable: true }))).to.equal(false);
+    } finally {
+      removeListener.restore();
+    }
+  });
+
+  it('does not prevent mousedown on multiple-selection checkboxes', async () => {
+    combobox.multiple = true;
+    await elementUpdated(combobox);
+    await aTimeout(60);
+    const checkbox = options[0].querySelector('[checkbox]')!;
+    expect(checkbox).not.to.equal(null);
+    expect(checkbox.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))).to.equal(true);
+    expect(options[0].dispatchEvent(new MouseEvent('mousedown', { cancelable: true }))).to.equal(false);
+  });
+
+  it('keeps input focus through a real pointer selection and supports keyboard continuation', async () => {
+    await useFlatOptions();
+    await press('ArrowDown');
+    await aTimeout(60);
+    const rect = options[0].getBoundingClientRect();
+    await sendMouse({
+      type: 'click',
+      position: [Math.round(rect.x + rect.width / 2), Math.round(rect.y + rect.height / 2)],
+    });
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('apple');
+    expect(combobox.open).to.equal(false);
+    expect(combobox.shadowRoot?.activeElement).to.equal(input);
+    await sendKeys({ press: 'ArrowDown' });
+    await settleHighlight();
+    expect(combobox.open).to.equal(true);
+    expectActiveOption(options[0]);
+    await sendKeys({ press: 'Escape' });
+    await elementUpdated(combobox);
+    expect(combobox.open).to.equal(false);
+  });
+
+  it('allows owned-option focus before activation and restores input focus after committing', async () => {
+    let changes = 0;
+    combobox.addEventListener('change', () => changes++);
+    await press('ArrowDown');
+    await aTimeout(60);
+    options[0].focus();
+    await elementUpdated(combobox);
+    expect(document.activeElement === options[0]).to.equal(true);
+    expect(combobox.open).to.equal(true);
+    expect(combobox.value).to.equal('');
+    options[0].click();
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('apple');
+    expect(options[0].getAttribute('aria-selected')).to.equal('true');
+    expect(changes).to.equal(1);
+    expect(combobox.open).to.equal(false);
+    expect(combobox.shadowRoot?.activeElement).to.equal(input);
+    await sendKeys({ press: 'ArrowDown' });
+    await settleHighlight();
+    expect(combobox.open).to.equal(true);
+    expectActiveOption(options[0]);
+  });
+
+  it('gives grouped option hosts usable bounds and focus without changing row or label layout', async () => {
+    await press('ArrowDown');
+    const rect = (element: Element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    };
+    const layout = () => ({
+      rows: options.map(option => rect(option.shadowRoot!.querySelector('.option')!)),
+      labels: Array.from(combobox.querySelectorAll('[combobox-option-group]')).map(group =>
+        rect(group.shadowRoot!.querySelector('.option-group-label')!)
+      ),
+    });
+
+    // Compare against the previous boxless host layout, not arbitrary dimensions.
+    options.forEach(option => (option.style.display = 'contents'));
+    const before = layout();
+    options[0].focus();
+    expect(document.activeElement === options[0]).to.equal(false);
+    options.forEach(option => option.style.removeProperty('display'));
+    await elementUpdated(combobox);
+    expect(layout()).to.deep.equal(before);
+    options.forEach(option => {
+      expect(getComputedStyle(option).display).to.equal('block');
+      expect(option.getAttribute('tabindex')).to.equal('-1');
+      expect(rect(option).width).to.be.greaterThan(0);
+      expect(rect(option).height).to.be.greaterThan(0);
+      expect(rect(option)).to.deep.equal(rect(option.shadowRoot!.querySelector('.option')!));
+    });
+    await aTimeout(60);
+    options[0].focus();
+    expect(document.activeElement === options[0]).to.equal(true);
+    expect(combobox.open).to.equal(true);
+    expect(options[0].closest('[role="group"]')?.getAttribute('aria-label')).to.equal('Favorites');
+  });
+
+  it('supports real pointer selection of grouped options and subsequent keyboard navigation', async () => {
+    await press('ArrowDown');
+    await aTimeout(60);
+    const rect = options[0].getBoundingClientRect();
+    await sendMouse({
+      type: 'click',
+      position: [Math.round(rect.x + rect.width / 2), Math.round(rect.y + rect.height / 2)],
+    });
+    await elementUpdated(combobox);
+    expect(combobox.value).to.equal('apple');
+    expect(combobox.open).to.equal(false);
+    expect(combobox.shadowRoot?.activeElement === input).to.equal(true);
+    await sendKeys({ press: 'ArrowDown' });
+    await settleHighlight();
+    expectActiveOption(options[0]);
+  });
+
+  for (const invalidTarget of ['disabled', 'hidden', 'foreign', 'external']) {
+    it(`does not suppress input blur for a ${invalidTarget} target`, async () => {
+      await press('ArrowDown');
+      await aTimeout(60);
+      let target: HTMLElement = options[0];
+      if (invalidTarget === 'disabled') {
+        options[0].disabled = true;
+        await elementUpdated(options[0]);
+      } else if (invalidTarget === 'hidden') {
+        options[0].hidden = true;
+      } else if (invalidTarget === 'foreign') {
+        const other = await fixture<FluentCombobox>(html`
+          <fui-combobox label="Other"><fui-combobox-option>Other option</fui-combobox-option></fui-combobox>
+        `);
+        target = other.querySelector<HTMLElement>('[combobox-option]')!;
+      } else {
+        target = document.createElement('button');
+      }
+      input.dispatchEvent(new FocusEvent('blur', { relatedTarget: target }));
+      await elementUpdated(combobox);
+      expect(combobox.open).to.equal(false);
+      expect(combobox.value).to.equal('');
+    });
+  }
+
+  it('restores input focus when the combobox is inside another shadow root', async () => {
+    const wrapper = await fixture<HTMLElement>(html`<div></div>`);
+    const root = wrapper.attachShadow({ mode: 'open' });
+    const nested = document.createElement('fui-combobox') as FluentCombobox;
+    nested.label = 'Nested fruit';
+    nested.innerHTML = '<fui-combobox-option value="apple">Apple</fui-combobox-option>';
+    root.append(nested);
+    await elementUpdated(nested);
+    const nestedInput = nested.shadowRoot!.querySelector('input')!;
+    const option = nested.querySelector<HTMLElement>('[combobox-option]')!;
+    nestedInput.focus();
+    nested.show();
+    await elementUpdated(nested);
+    await aTimeout(60);
+    option.focus();
+    expect(root.activeElement === option).to.equal(true);
+    expect(nested.open).to.equal(true);
+    option.click();
+    await elementUpdated(nested);
+    expect(nested.value).to.equal('apple');
+    expect(nested.open).to.equal(false);
+    expect(nested.shadowRoot?.activeElement === nestedInput).to.equal(true);
+  });
+
+  it('still dismisses on external focus and window blur', async () => {
+    await useFlatOptions();
+    const outside = document.createElement('button');
+    outside.textContent = 'Outside';
+    combobox.after(outside);
+    try {
+      await press('ArrowDown');
+      await aTimeout(60);
+      outside.focus();
+      await elementUpdated(combobox);
+      expect(combobox.open).to.equal(false);
+      input.focus();
+      await press('ArrowDown');
+      options[0].focus();
+      await aTimeout(60);
+      outside.focus();
+      await elementUpdated(combobox);
+      expect(combobox.open).to.equal(false);
+      input.focus();
+      await press('ArrowDown');
+      options[0].focus();
+      window.dispatchEvent(new Event('blur'));
+      await elementUpdated(combobox);
+      expect(combobox.open).to.equal(false);
+    } finally {
+      outside.remove();
+    }
+  });
+
+  it('preserves multiple pointer selection without moving input focus', async () => {
+    combobox.multiple = true;
+    await elementUpdated(combobox);
+    await press('ArrowDown');
+    await aTimeout(60);
+    const rect = options[0].getBoundingClientRect();
+    await sendMouse({ type: 'click', position: [Math.round(rect.right - 8), Math.round(rect.y + rect.height / 2)] });
+    await elementUpdated(combobox);
+    expect(combobox.selectedOptions).to.deep.equal(['apple']);
+    expect(combobox.open).to.equal(true);
+    expect(combobox.shadowRoot?.activeElement).to.equal(input);
+  });
+
+  it('tracks the slotted highlight across shadow roots without moving input focus', async () => {
     await press('ArrowDown');
     expectActiveOption(options[0]);
     expect(input.getRootNode()).not.to.equal(options[0].getRootNode());
@@ -219,6 +698,186 @@ describe('combobox active option relationships', () => {
     await elementUpdated(combobox);
     expectActiveOption(null);
   });
+
+  for (const { browser, userAgent, liveRegion } of [
+    {
+      browser: 'Safari',
+      userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15',
+      liveRegion: true,
+    },
+    {
+      browser: 'iOS WebKit',
+      userAgent:
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 CriOS/140.0 Mobile/15E148 Safari/604.1',
+      liveRegion: true,
+    },
+    {
+      browser: 'Chrome',
+      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/157.0.0.0 Safari/537.36',
+      liveRegion: false,
+    },
+    {
+      browser: 'Edge',
+      userAgent:
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0',
+      liveRegion: false,
+    },
+    {
+      browser: 'Firefox',
+      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0',
+      liveRegion: false,
+    },
+  ]) {
+    it(`uses ${liveRegion ? 'live announcements' : 'element references without live announcements'} in ${browser}`, async () => {
+      const userAgentStub = stub(navigator, 'userAgent').get(() => userAgent);
+      try {
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+        if (!liveRegion) expectActiveOption(options[0]);
+        await settleHighlight();
+        expectActiveOption(options[0]);
+        expect(liveText()).to.equal(liveRegion ? 'Favorites, group, Red apple, 1 of 3' : '');
+        await press('ArrowDown');
+        expectActiveOption(options[1]);
+        expect(liveText()).to.equal(liveRegion ? 'Apricot, 2 of 3' : '');
+        await press('Escape');
+        expectActiveOption(null);
+        expect(liveText()).to.equal('');
+        expect(combobox.shadowRoot?.activeElement).to.equal(input);
+      } finally {
+        userAgentStub.restore();
+      }
+    });
+  }
+
+  for (const grouped of [false, true]) {
+    it(`publishes the WebKit ${grouped ? 'grouped' : 'flat'} opening highlight only after the popup renders`, async () => {
+      const userAgentStub = stub(navigator, 'userAgent').get(
+        () => 'Mozilla/5.0 AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15'
+      );
+      try {
+        if (!grouped) await useFlatOptions();
+        const listbox = combobox.shadowRoot!.querySelector('.combobox-listbox')!;
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+        expect(options[0].classList.contains('highlighted')).to.equal(true);
+        expect(combobox.value).to.equal('');
+        expect(input.ariaActiveDescendantElement).to.equal(null);
+        expect(liveText()).to.equal('');
+        expect(listbox.hasAttribute('hidden')).to.equal(true);
+        await elementUpdated(combobox);
+        expect(listbox.hasAttribute('hidden')).to.equal(false);
+        expect(input.ariaActiveDescendantElement).to.equal(null);
+        expect(liveText()).to.equal('');
+        await nextFrame();
+        await elementUpdated(combobox);
+        expectActiveOption(options[0]);
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
+        expect(combobox.shadowRoot!.activeElement === input).to.equal(true);
+      } finally {
+        userAgentStub.restore();
+      }
+    });
+  }
+
+  it('publishes the latest WebKit highlight when navigation overtakes the opening announcement', async () => {
+    const userAgentStub = stub(navigator, 'userAgent').get(
+      () => 'Mozilla/5.0 AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15'
+    );
+    try {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+      await elementUpdated(combobox);
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+      expect(options[1].classList.contains('highlighted')).to.equal(true);
+      expect(input.ariaActiveDescendantElement).to.equal(null);
+      expect(liveText()).to.equal('');
+      await nextFrame();
+      await elementUpdated(combobox);
+      expectActiveOption(options[1]);
+      expect(liveText()).to.equal('Favorites, group, Apricot, 2 of 3');
+      await press('ArrowDown');
+      expectActiveOption(options[2]);
+      expect(liveText()).to.equal('More fruit, group, Banana, 3 of 3');
+    } finally {
+      userAgentStub.restore();
+    }
+  });
+
+  for (const cancellation of ['Escape', 'Enter', 'disconnect', 'remove option', 'no match']) {
+    it(`discards a pending WebKit opening announcement on ${cancellation}`, async () => {
+      const userAgentStub = stub(navigator, 'userAgent').get(
+        () => 'Mozilla/5.0 AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15'
+      );
+      try {
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+        await elementUpdated(combobox);
+        if (cancellation === 'disconnect') {
+          combobox.remove();
+        } else if (cancellation === 'remove option') {
+          options[0].remove();
+        } else if (cancellation === 'no match') {
+          input.value = 'no match';
+          input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+        } else {
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: cancellation, bubbles: true, composed: true }));
+        }
+        await nextFrame();
+        await elementUpdated(combobox);
+        expect(input.ariaActiveDescendantElement).to.equal(null);
+        expect(liveText()).to.equal('');
+        expect(combobox.querySelector('.highlighted')).to.equal(null);
+        expect(combobox.value).to.equal(cancellation === 'Enter' ? 'apple' : '');
+        if (cancellation === 'Escape' || cancellation === 'Enter') {
+          await press('ArrowDown');
+          expectActiveOption(options[0]);
+          expect(liveText()).to.equal('Favorites, group, Red apple, 1 of 3');
+        }
+      } finally {
+        userAgentStub.restore();
+      }
+    });
+  }
+
+  for (const grouped of [false, true]) {
+    it(`keeps WebKit ${grouped ? 'grouped' : 'flat'} announcements through navigation, type-ahead, filtering, and reopening`, async () => {
+      const userAgentStub = stub(navigator, 'userAgent').get(
+        () => 'Mozilla/5.0 AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15'
+      );
+      try {
+        if (!grouped) await useFlatOptions();
+        await press('ArrowDown');
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
+        await press('ArrowDown');
+        expect(liveText()).to.equal('Apricot, 2 of 3');
+        await press('ArrowDown');
+        expect(liveText()).to.equal(`${grouped ? 'More fruit, group, ' : ''}Banana, 3 of 3`);
+        await press('ArrowUp');
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Apricot, 2 of 3`);
+        await type('app');
+        expectActiveOption(options[0]);
+        expect(liveText()).to.equal('Red apple, 1 of 3');
+        options[1].hidden = true;
+        await type('ban');
+        expectActiveOption(options[2]);
+        expect(liveText()).to.equal(`${grouped ? 'More fruit, group, ' : ''}Banana, 2 of 2`);
+        await type('no match');
+        expectActiveOption(null);
+        expect(liveText()).to.equal('');
+        await type('');
+        options[1].hidden = false;
+        await press('Escape');
+        await press('ArrowDown');
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
+        await press('Enter');
+        expect(combobox.value).to.equal('apple');
+        expect(liveText()).to.equal('');
+        await press('ArrowDown');
+        expectActiveOption(options[0]);
+        expect(liveText()).to.equal(`${grouped ? 'Favorites, group, ' : ''}Red apple, 1 of 3`);
+        expect(combobox.shadowRoot?.activeElement).to.equal(input);
+      } finally {
+        userAgentStub.restore();
+      }
+    });
+  }
 
   it('keeps ID and group/option/position announcements when element references are unsupported', async () => {
     const descriptors: { owner: object; descriptor: PropertyDescriptor }[] = [];

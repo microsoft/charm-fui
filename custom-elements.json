@@ -11730,6 +11730,17 @@
             },
             {
               "kind": "method",
+              "name": "cancelPendingWebKitHighlight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Discard an opening announcement after closing, clearing, or invalidating the highlight."
+            },
+            {
+              "kind": "method",
               "name": "chevronTemplate",
               "privacy": "protected",
               "description": "Generate the dropdown chevron icon template"
@@ -11829,6 +11840,25 @@
             },
             {
               "kind": "method",
+              "name": "getSelectableOption",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ComboboxOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ],
+              "description": "Get a selectable option owned by this combobox from an event target."
+            },
+            {
+              "kind": "method",
               "name": "getVisibleOptions",
               "privacy": "private",
               "return": {
@@ -11911,6 +11941,18 @@
               "name": "handleOptionClick",
               "privacy": "private",
               "description": "Handle option click event"
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionFocusOut",
+              "privacy": "private",
+              "description": "Dismiss when assistive-technology focus leaves an owned option for an outside target."
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionMouseDown",
+              "privacy": "private",
+              "description": "Preserve input focus without interfering with checkbox or non-primary actions."
             },
             {
               "kind": "field",
@@ -12063,7 +12105,7 @@
               },
               "privacy": "private",
               "default": "''",
-              "description": "Text announced by the polite live region whenever the highlighted option\nchanges on browsers without element-reference ARIA support. ID references\ncannot cross from the shadow input to light-DOM options, so those browsers\nuse an aria-live fallback. When arrow navigation crosses\ninto a new option-group, the group's label is prepended so screen\nreaders announce the section change (e.g. \"Add numbers, Upload order\")."
+              "description": "Text announced by the polite live region whenever the highlighted option\nchanges in WebKit or browsers without element-reference ARIA support.\nID references cannot cross from the shadow input to light-DOM options.\nWebKit retains element references alongside its aria-live fallback.\nWhen arrow navigation crosses\ninto a new option-group, the group's label is prepended so screen\nreaders announce the section change (e.g. \"Add numbers, Upload order\")."
             },
             {
               "kind": "field",
@@ -12091,6 +12133,14 @@
             },
             {
               "kind": "field",
+              "name": "optionMouseDownTargets",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<ComboboxOption>()",
+              "description": "Option hosts registered for direct accessibility activation and listener cleanup."
+            },
+            {
+              "kind": "field",
               "name": "optionMutationObserver",
               "type": {
                 "text": "MutationObserver | undefined"
@@ -12107,6 +12157,26 @@
               "privacy": "private",
               "default": "null",
               "description": "Track pending RAF ID for checkbox updates so we can cancel them"
+            },
+            {
+              "kind": "field",
+              "name": "pendingWebKitHighlight",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Defer WebKit's opening highlight announcement until the popup has rendered."
+            },
+            {
+              "kind": "field",
+              "name": "pendingWebKitHighlightRafId",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "Cancel the deferred opening announcement when its highlight is cleared."
             },
             {
               "kind": "field",
@@ -12218,6 +12288,17 @@
                 }
               },
               "description": "Update highlighting on option elements"
+            },
+            {
+              "kind": "method",
+              "name": "updateOptionMouseDownListeners",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Keep option-host activation listeners synchronized with slotted ownership."
             },
             {
               "kind": "method",

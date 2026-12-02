@@ -16,8 +16,12 @@ import styles from './combobox.styles.js';
 // Incrementing id used to give each combobox instance a unique listbox id.
 let comboboxListboxId = 0;
 
-function supportsActiveDescendantElement(input: HTMLInputElement): boolean {
-  return 'ariaActiveDescendantElement' in input;
+function needsWebKitLiveAnnouncements(): boolean {
+  const userAgent = navigator.userAgent;
+  // WebKit exposes the property, but VoiceOver misses slotted-option changes.
+  // Keep its live-region fallback rather than inferring speech support from the API.
+  const isWebKit = /AppleWebKit\//.test(userAgent) && !/(?:Chrome|Chromium|Edg|OPR)\//.test(userAgent);
+  return isWebKit;
 }
 
 /**
@@ -106,9 +110,10 @@ export class FluentCombobox extends Input {
 
   /**
    * Text announced by the polite live region whenever the highlighted option
-   * changes on browsers without element-reference ARIA support. ID references
-   * cannot cross from the shadow input to light-DOM options, so those browsers
-   * use an aria-live fallback. When arrow navigation crosses
+   * changes in WebKit or browsers without element-reference ARIA support.
+   * ID references cannot cross from the shadow input to light-DOM options.
+   * WebKit retains element references alongside its aria-live fallback.
+   * When arrow navigation crosses
    * into a new option-group, the group's label is prepended so screen
    * readers announce the section change (e.g. "Add numbers, Upload order").
    */
@@ -128,11 +133,20 @@ export class FluentCombobox extends Input {
   /** Track pending RAF ID for checkbox updates so we can cancel them */
   private pendingCheckboxUpdateRafId: number | null = null;
 
+  /** Defer WebKit's opening highlight announcement until the popup has rendered. */
+  private pendingWebKitHighlight = false;
+
+  /** Cancel the deferred opening announcement when its highlight is cleared. */
+  private pendingWebKitHighlightRafId: number | null = null;
+
   /** Track the last time a combobox-internal event changed the open state */
   private lastInternalStateChange: number = 0;
 
   /** MutationObserver for detecting changes to option elements */
   private optionMutationObserver?: MutationObserver;
+
+  /** Option hosts registered for direct accessibility activation and listener cleanup. */
+  private readonly optionMouseDownTargets = new Set<ComboboxOption>();
 
   /** Constructor for the component class. */
   public constructor() {
@@ -144,6 +158,30 @@ export class FluentCombobox extends Input {
   /** Dependencies for the component. */
   public static override get dependencies(): (typeof CharmElement)[] {
     return [Icon, Checkbox, ComboboxOption, ComboboxOptionGroup];
+  }
+
+  /** Synchronize owned option listeners and resume observation on connection. */
+  public override connectedCallback(): void {
+    super.connectedCallback();
+    this.updateOptionMouseDownListeners();
+    this.optionMutationObserver ??= new MutationObserver(() => {
+      this.updateOptionMouseDownListeners();
+      if (this.highlightedOption) {
+        const index = this.getVisibleOptions().indexOf(this.highlightedOption);
+        if (index !== this.highlightedIndex) {
+          this.highlightedIndex = index;
+          this.updateHighlighting();
+        }
+      }
+      this.requestUpdate();
+    });
+    this.optionMutationObserver.observe(this, {
+      childList: true,
+      subtree: true,
+      characterData: false,
+      attributes: true,
+      attributeFilter: ['hidden', 'disabled', 'aria-hidden', 'style', 'class'],
+    });
   }
 
   protected override firstUpdated(): void {
@@ -175,25 +213,7 @@ export class FluentCombobox extends Input {
     // Close dropdown on outside clicks
     document.addEventListener('click', this.handleDocumentClick);
 
-    // Set up MutationObserver to detect when option elements are added/removed
-    this.optionMutationObserver = new MutationObserver(() => {
-      if (this.highlightedOption) {
-        const index = this.getVisibleOptions().indexOf(this.highlightedOption);
-        if (index !== this.highlightedIndex) {
-          this.highlightedIndex = index;
-          this.updateHighlighting();
-        }
-      }
-      this.requestUpdate();
-    });
-
-    this.optionMutationObserver.observe(this, {
-      childList: true,
-      subtree: true,
-      characterData: false,
-      attributes: true,
-      attributeFilter: ['hidden', 'disabled', 'aria-hidden', 'style', 'class'],
-    });
+    this.updateOptionMouseDownListeners();
   }
 
   protected override willUpdate(changedProperties: PropertyValues): void {
@@ -206,6 +226,15 @@ export class FluentCombobox extends Input {
 
   protected override updated(changedProperties: PropertyValues): void {
     super.updated(changedProperties);
+
+    if (this.pendingWebKitHighlight && this.pendingWebKitHighlightRafId === null && this.open && this.isConnected) {
+      this.pendingWebKitHighlightRafId = requestAnimationFrame(() => {
+        this.pendingWebKitHighlightRafId = null;
+        this.pendingWebKitHighlight = false;
+        // Read the current highlight, not the option from the opening key.
+        this.updateHighlighting();
+      });
+    }
 
     // Update listbox max-height based on listSize when it opens or when listSize changes
     if ((changedProperties.has('listSize') || changedProperties.has('open')) && this.open) {
@@ -352,6 +381,7 @@ export class FluentCombobox extends Input {
    * Handle slot change to update checkboxes in multiple mode
    */
   protected override handleSlotChange = () => {
+    this.updateOptionMouseDownListeners();
     // Set multiple attribute on options
     const options = Array.from(this.querySelectorAll('[combobox-option]')) as ComboboxOption[];
     options.forEach(option => {
@@ -365,6 +395,9 @@ export class FluentCombobox extends Input {
 
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.cancelPendingWebKitHighlight();
+    this.optionMouseDownTargets.forEach(option => option.removeEventListener('mousedown', this.handleOptionMouseDown));
+    this.optionMouseDownTargets.clear();
     this.removeEventListener('click', this.handleHostClick);
 
     // Remove input listener if it exists
@@ -456,8 +489,10 @@ export class FluentCombobox extends Input {
   /**
    * Handle blur on the input element - close dropdown and validate input text
    */
-  private handleInputBlur = () => {
+  private handleInputBlur = (event: FocusEvent) => {
     if (this.disabled || this.readonly) return;
+    // Voice Access can focus an option before dispatching its activation click.
+    if (this.open && this.getSelectableOption(event.relatedTarget)) return;
     // If a combobox-internal state change just happened (within 50ms), don't close yet
     // This prevents the dropdown from closing when the chevron click blurs the input
     if (Date.now() - this.lastInternalStateChange < 50) return;
@@ -832,18 +867,28 @@ export class FluentCombobox extends Input {
       const opt = visible[this.highlightedIndex];
       this.highlightedOption = opt;
       opt.classList.add('highlighted');
-      if (this.input && supportsActiveDescendantElement(this.input)) {
+      if (this.input && Reflect.has(this.input, 'ariaActiveDescendantElement')) {
+        if (
+          needsWebKitLiveAnnouncements() &&
+          (this.pendingWebKitHighlight || this.shadowRoot?.querySelector('.combobox-listbox')?.hasAttribute('hidden'))
+        ) {
+          this.pendingWebKitHighlight = true;
+          this.requestUpdate();
+          return;
+        }
         this.input.ariaActiveDescendantElement = opt;
-        this.liveAnnouncement = '';
-        this.previousGroupLabel = null;
-        return;
+        if (!needsWebKitLiveAnnouncements()) {
+          this.liveAnnouncement = '';
+          this.previousGroupLabel = null;
+          return;
+        }
+      } else {
+        // Ensure the option has an id we can point aria-activedescendant at
+        if (!opt.id) {
+          opt.id = `${this.scope.tagName('combobox')}-${crypto.randomUUID()}`;
+        }
+        this.input?.setAttribute('aria-activedescendant', opt.id);
       }
-
-      // Ensure the option has an id we can point aria-activedescendant at
-      if (!opt.id) {
-        opt.id = `${this.scope.tagName('combobox')}-${crypto.randomUUID()}`;
-      }
-      this.input?.setAttribute('aria-activedescendant', opt.id);
 
       // Compose the polite-live announcement. Include the parent group's
       // label the first time we highlight an option inside that group so
@@ -859,14 +904,24 @@ export class FluentCombobox extends Input {
         : '';
       this.previousGroupLabel = groupLabel;
     } else {
+      this.cancelPendingWebKitHighlight();
       this.highlightedOption = null;
-      if (this.input && supportsActiveDescendantElement(this.input)) {
+      if (this.input && 'ariaActiveDescendantElement' in this.input) {
         this.input.ariaActiveDescendantElement = null;
       }
       this.input?.removeAttribute('aria-activedescendant');
       this.liveAnnouncement = '';
       this.previousGroupLabel = null;
     }
+  }
+
+  /** Discard an opening announcement after closing, clearing, or invalidating the highlight. */
+  private cancelPendingWebKitHighlight(): void {
+    if (this.pendingWebKitHighlightRafId !== null) {
+      cancelAnimationFrame(this.pendingWebKitHighlightRafId);
+      this.pendingWebKitHighlightRafId = null;
+    }
+    this.pendingWebKitHighlight = false;
   }
 
   /**
@@ -924,9 +979,57 @@ export class FluentCombobox extends Input {
   }
 
   /**
+   * Get a selectable option owned by this combobox from an event target.
+   */
+  private getSelectableOption(target: EventTarget | null): ComboboxOption | null {
+    if (!(target instanceof Element)) return null;
+    const option = target.closest<ComboboxOption>('[combobox-option]');
+    if (!option || option.closest('[combobox]') !== this) return null;
+    return this.getVisibleOptions().includes(option) ? option : null;
+  }
+
+  /** Keep option-host activation listeners synchronized with slotted ownership. */
+  private updateOptionMouseDownListeners(): void {
+    const options = new Set(
+      Array.from(this.querySelectorAll<ComboboxOption>('[combobox-option]')).filter(
+        option => option.closest('[combobox]') === this
+      )
+    );
+    this.optionMouseDownTargets.forEach(option => {
+      if (!options.has(option)) {
+        option.removeEventListener('mousedown', this.handleOptionMouseDown);
+        this.optionMouseDownTargets.delete(option);
+      }
+    });
+    options.forEach(option => {
+      if (!this.optionMouseDownTargets.has(option)) {
+        // Keep this listener on the host for cross-shadow accessibility activation.
+        option.addEventListener('mousedown', this.handleOptionMouseDown);
+        this.optionMouseDownTargets.add(option);
+      }
+    });
+  }
+
+  /** Preserve input focus without interfering with checkbox or non-primary actions. */
+  private handleOptionMouseDown = (event: MouseEvent) => {
+    if (this.disabled || this.readonly || event.button !== 0) return;
+    if (this.multiple && event.target instanceof Element && event.target.closest('[checkbox]')) return;
+    if (this.getSelectableOption(event.target)) {
+      event.preventDefault();
+    }
+  };
+
+  /** Dismiss when assistive-technology focus leaves an owned option for an outside target. */
+  private handleOptionFocusOut = (event: FocusEvent) => {
+    if (!this.getSelectableOption(event.target) || event.relatedTarget === this.input) return;
+    this.handleInputBlur(event);
+  };
+
+  /**
    * Handle option click event
    */
   private handleOptionClick = (event: MouseEvent) => {
+    if (this.disabled || this.readonly) return;
     const target = event.target as HTMLElement;
 
     // In multiple mode, if the click is on a checkbox, skip it - let the change event handle it
@@ -934,8 +1037,8 @@ export class FluentCombobox extends Input {
       return;
     }
 
-    const optionEl = target.closest('[combobox-option]') as ComboboxOption | null;
-    if (!optionEl || optionEl.disabled) return;
+    const optionEl = this.getSelectableOption(target);
+    if (!optionEl) return;
 
     event.stopPropagation();
 
@@ -964,6 +1067,9 @@ export class FluentCombobox extends Input {
       }
       this.updateAriaSelected();
       this.hide();
+      if (optionEl.matches(':focus-within')) {
+        this.input?.focus({ preventScroll: true });
+      }
       this.emitChange();
     }
   };
@@ -1073,6 +1179,7 @@ export class FluentCombobox extends Input {
         part="combobox-listbox"
         role="listbox"
         ?hidden=${!this.open}
+        @focusout=${this.handleOptionFocusOut}
         @click=${this.handleOptionClick}
         @slotchange=${this.handleSlotChange}
       >
