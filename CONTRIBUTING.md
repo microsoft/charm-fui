@@ -23,22 +23,49 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
 
 ## Development workflow
 
+Use **Node.js 24 LTS** (the version in [`.nvmrc`](./.nvmrc)) and
+**pnpm 9.15.9** (pinned in [`package.json`](./package.json)).
+If needed, install pnpm with `npm install -g pnpm@9.15.9`.
+Run the following commands from the repository root.
+
 1. **Fork & clone** the repo, then create a feature branch off `main`.
-2. Install deps: `pnpm install`.
-3. Make your changes.
-4. Run the checks locally:
+2. Install dependencies using the committed lockfile:
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
+3. **Set up test browsers if needed.** Tests use Playwright's Chromium, Firefox
+   and WebKit. On a clean machine, or after a Playwright upgrade, install the
+   matching browsers:
+   ```bash
+   pnpm exec playwright install
+   ```
+   Skip this step if the matching browsers are already installed. On Linux,
+   missing browser system dependencies can be installed separately:
+   ```bash
+   pnpm exec playwright install-deps
+   ```
+   The Linux system-dependency step modifies system packages and may require
+   administrator access. Run it only when needed and authorized. CI uses
+   `playwright install --with-deps` on its Ubuntu runner; neither browser nor
+   system-dependency installation runs automatically during `pnpm install`.
+4. Make your changes, then build before running checks and tests, as CI does:
+   ```bash
+   pnpm build
+   ```
+   Rebuild after source changes so tests use the updated compiled components.
+5. Run the checks locally:
    ```bash
    pnpm verify        # lint + prettier check
    pnpm test          # full test suite
    ```
-5. **Add a changelog entry** using changesets:
+6. **Add a changelog entry** using changesets:
    ```bash
    pnpm changeset
    ```
    The CLI will prompt you for the change type (`patch` / `minor` / `major`)
    and a short description. Commit the resulting `.changeset/*.md` file with
    your PR.
-6. Push your branch and open a pull request against `main`.
+7. Push your branch and open a pull request against `main`.
 
 ### Workflow permissions
 
