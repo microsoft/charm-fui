@@ -49,6 +49,9 @@ jobs:
       - name: Build packages
         run: pnpm build
 
+      - name: Verify packed package exports
+        run: pnpm test:package
+
   lint:
     name: Lint
     runs-on: ubuntu-latest
