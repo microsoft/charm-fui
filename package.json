@@ -14,21 +14,22 @@
       "types": "./index.d.ts"
     },
     "./react": {
-      "import": "./dist/react/index.js",
-      "types": "./dist/react/index.d.ts"
+      "import": "./react/index.js",
+      "types": "./react/index.d.ts"
     },
     "./dist/react": {
-      "import": "./dist/react/index.js",
-      "types": "./dist/react/index.d.ts"
+      "import": "./react/index.js",
+      "types": "./react/index.d.ts"
     },
+    "./dist/react/*": "./react/*",
     "./cdn/*": "./cdn/*",
     "./CHANGELOG.md": "./CHANGELOG.md",
     "./custom-elements.json": "./custom-elements.json",
-    "./custom-elements-jsx.d.ts": "./custom-elements-jsx.d.ts",
+    "./custom-elements-jsx.d.ts": "./custom-element-jsx.d.ts",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json",
     "./public/*": "./public/*",
-    "./react/*": "./dist/react/*"
+    "./react/*": "./react/*"
   },
   "repository": {
     "type": "git",
@@ -49,6 +50,7 @@
     "custom-elements.json",
     "custom-element-jsx.d.ts",
     "package.json",
+    "CHANGELOG.md",
     "README.md"
   ],
   "license": "MIT",
@@ -83,6 +85,7 @@
     "storybook:build:html": "cross-env BASE_PATH=components-html cem analyze && storybook build -c .storybook-html -o storybook-static-html",
     "storybook:build:react": "cross-env BASE_PATH=components-react cem analyze && storybook build -c .storybook-react -o storybook-static-react",
     "test": "web-test-runner",
+    "test:package": "node --test scripts/package-exports.test.js",
     "test:components-single": "web-test-runner -- --group",
     "test:performance": "web-test-runner --config ./web-test-runner.performance.config.js",
     "test:watch": "web-test-runner --watch",

@@ -44,10 +44,30 @@ pnpm storybook:build      # builds both static sites
 
 ```bash
 pnpm test                       # run all tests
+pnpm build && pnpm test:package  # verify exports in the packed package
 pnpm test:components-single     # run a single component's tests
 pnpm test:performance           # run performance tests
 pnpm test:watch                 # watch mode
 ```
+
+### React and JSX entrypoints
+
+Import React wrappers from `@charm-ux/fui/react`; `@charm-ux/fui/dist/react`
+remains an alias. Individual wrappers are available through either path, such
+as `@charm-ux/fui/react/FluentButton.js`.
+
+For custom-element JSX types, include this reference in a `.d.ts` file in
+your project:
+
+```typescript
+/// <reference types="@charm-ux/fui/custom-elements-jsx.d.ts" />
+```
+
+Use TypeScript's `moduleResolution: "node16"`, `"nodenext"`, or `"bundler"` to
+resolve these package exports. The plural JSX entry maps to the generated
+`custom-element-jsx.d.ts` file; React entries map to the packaged `react/`
+directory. The package regression checks a real tarball, consumer entrypoint
+resolution, and relative imports in the generated React and JSX files.
 
 ## Contributing
 
