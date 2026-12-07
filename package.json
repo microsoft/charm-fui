@@ -155,7 +155,7 @@
     "eslint-plugin-storybook": "10.6.7",
     "glob": "^14.0.2",
     "globals": "^15.13.0",
-    "globby": "^14.0.2",
+    "globby": "^16.2.4",
     "husky": "^9.0.11",
     "lint-staged": "^15.2.10",
     "plop": "^4.0.1",
