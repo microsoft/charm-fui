@@ -46,7 +46,7 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       # Detect changesets and either (a) version + push a branch that
       # a human opens a PR from, or (b) publish when the version has changed.
@@ -76,11 +76,26 @@ jobs:
           git commit -m "chore(release): release v${VERSION}"
           git push --force origin changeset-release/main
 
-      # No changesets: the release PR has already been merged. Build and publish.
+      # No changesets: validate in this workflow before publishing.
+      - name: Build packages
+        if: steps.changesets_check.outputs.has_changesets == 'false'
+        run: pnpm build
+
+      - name: Verify packages
+        if: steps.changesets_check.outputs.has_changesets == 'false'
+        run: pnpm verify
+
+      - name: Install Playwright Browsers
+        if: steps.changesets_check.outputs.has_changesets == 'false'
+        run: pnpm --filter @charm-ux/fui exec playwright install --with-deps
+
+      - name: Run tests
+        if: steps.changesets_check.outputs.has_changesets == 'false'
+        run: pnpm test
+
       - name: Publish to npm
         if: steps.changesets_check.outputs.has_changesets == 'false'
         run: |
-          pnpm build
           PKG_NAME=$(node -p "require('./package.json').name")
           PKG_VERSION=$(node -p "require('./package.json').version")
           if npm view "$PKG_NAME@$PKG_VERSION" version >/dev/null 2>&1; then
