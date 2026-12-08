@@ -1155,6 +1155,7 @@ export class FluentCombobox extends Input {
         class="combobox-listbox"
         part="combobox-listbox"
         role="listbox"
+        tabindex="-1"
         ?hidden=${!this.open}
         @click=${this.handleOptionClick}
         @slotchange=${this.handleSlotChange}

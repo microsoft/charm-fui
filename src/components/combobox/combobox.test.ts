@@ -261,6 +261,48 @@ describe('combobox active option relationships', () => {
     }
   });
 
+  for (const grouped of [false, true]) {
+    it(`skips the overflowing ${grouped ? 'grouped' : 'flat'} popup on real Tab navigation`, async () => {
+      if (!grouped) await useFlatOptions();
+      combobox.style.setProperty('--combobox-listbox-max-height', '40px');
+      const before = document.createElement('button');
+      before.textContent = 'Before combobox';
+      const after = document.createElement('button');
+      after.textContent = 'After combobox';
+      combobox.before(before);
+      combobox.after(after);
+      try {
+        await sendKeys({ press: 'ArrowDown' });
+        await settleHighlight();
+        const listbox = combobox.shadowRoot!.querySelector<HTMLElement>('.combobox-listbox')!;
+        expect(listbox.scrollHeight).to.be.greaterThan(listbox.clientHeight);
+        expectActiveOption(options[0]);
+        await sendKeys({ press: 'Tab' });
+        await settleHighlight();
+        const destination = combobox.shadowRoot!.activeElement;
+        expect(
+          document.activeElement === after,
+          `Tab reached ${destination?.tagName} role=${destination?.getAttribute('role')} instead of the next control`
+        ).to.equal(true);
+        expect(combobox.open).to.equal(false);
+        expect(input.getAttribute('aria-expanded')).to.equal('false');
+        expectActiveOption(null);
+        await sendKeys({ press: 'Shift+Tab' });
+        expect(combobox.shadowRoot!.activeElement === input).to.equal(true);
+        await sendKeys({ press: 'ArrowDown' });
+        await settleHighlight();
+        await sendKeys({ press: 'Shift+Tab' });
+        await settleHighlight();
+        expect(document.activeElement === before).to.equal(true);
+        expect(combobox.open).to.equal(false);
+        expectActiveOption(null);
+      } finally {
+        before.remove();
+        after.remove();
+      }
+    });
+  }
+
   it('keeps rapid owned-option focus for activation but dismisses when that option loses focus outside', async () => {
     const after = document.createElement('button');
     after.textContent = 'After combobox';

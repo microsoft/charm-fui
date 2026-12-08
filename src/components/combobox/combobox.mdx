@@ -10,6 +10,8 @@ In the editable input, Space inserts text, including in multiple-selection mode;
 
 Keyboard and dismissal listeners are restored when the same combobox is removed and reattached.
 
+The popup listbox is excluded from sequential Tab navigation even when it scrolls. Tab and Shift+Tab move from the input to the surrounding controls; programmatic option focus remains available for assistive-technology activation.
+
 On supporting Safari/WebKit, opening highlights the option visually immediately but publishes its active reference and live announcement on the next animation frame after the popup renders. Closing or clearing the highlight cancels pending publication; navigation before publication uses the latest highlighted option. This ordering is a compatibility experiment, not confirmed VoiceOver speech acceptance, and requires a real Mac retest.
 
 Options default to `tabindex="-1"` when they connect so assistive technologies can target them without adding Tab stops. Author-provided `tabindex` attributes and subsequent native attribute/property edits are preserved. Pointer selection keeps focus on the input; if an assistive technology focuses an option before activating it, single selection returns focus to the input for continued keyboard navigation.
