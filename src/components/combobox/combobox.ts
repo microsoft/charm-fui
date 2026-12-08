@@ -139,9 +139,6 @@ export class FluentCombobox extends Input {
   /** Cancel the deferred opening announcement when its highlight is cleared. */
   private pendingWebKitHighlightRafId: number | null = null;
 
-  /** Track the last time a combobox-internal event changed the open state */
-  private lastInternalStateChange: number = 0;
-
   /** MutationObserver for detecting changes to option elements */
   private optionMutationObserver?: MutationObserver;
 
@@ -163,6 +160,8 @@ export class FluentCombobox extends Input {
   /** Synchronize owned option listeners and resume observation on connection. */
   public override connectedCallback(): void {
     super.connectedCallback();
+    if (this.hasUpdated) this.addEventListeners();
+    this.addEventListener('focusout', this.handleFocusOut);
     this.updateOptionMouseDownListeners();
     this.optionMutationObserver ??= new MutationObserver(() => {
       this.updateOptionMouseDownListeners();
@@ -186,8 +185,11 @@ export class FluentCombobox extends Input {
 
   protected override firstUpdated(): void {
     super.firstUpdated();
+    this.addEventListeners();
+    this.updateOptionMouseDownListeners();
+  }
 
-    // Attach event listeners after first render
+  private addEventListeners(): void {
     this.addEventListener('click', this.handleHostClick);
 
     // Add input listener to the input element for typing detection
@@ -212,8 +214,6 @@ export class FluentCombobox extends Input {
 
     // Close dropdown on outside clicks
     document.addEventListener('click', this.handleDocumentClick);
-
-    this.updateOptionMouseDownListeners();
   }
 
   protected override willUpdate(changedProperties: PropertyValues): void {
@@ -395,6 +395,7 @@ export class FluentCombobox extends Input {
 
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.removeEventListener('focusout', this.handleFocusOut);
     this.cancelPendingWebKitHighlight();
     this.optionMouseDownTargets.forEach(option => option.removeEventListener('mousedown', this.handleOptionMouseDown));
     this.optionMouseDownTargets.clear();
@@ -490,15 +491,37 @@ export class FluentCombobox extends Input {
    * Handle blur on the input element - close dropdown and validate input text
    */
   private handleInputBlur = (event: FocusEvent) => {
-    if (this.disabled || this.readonly) return;
     // Voice Access can focus an option before dispatching its activation click.
-    if (this.open && this.getSelectableOption(event.relatedTarget)) return;
-    // If a combobox-internal state change just happened (within 50ms), don't close yet
-    // This prevents the dropdown from closing when the chevron click blurs the input
-    if (Date.now() - this.lastInternalStateChange < 50) return;
-    this.validateAndFixInputText();
-    this.hide();
+    if (event.relatedTarget) {
+      if (!this.ownsFocusTarget(event.relatedTarget)) {
+        this.validateAndFixInputText();
+        this.hide();
+      }
+      return;
+    }
+
+    // A null relatedTarget can occur across shadow boundaries. Resolve focus
+    // after the focus transition, not after an arbitrary time window.
+    queueMicrotask(() => {
+      let active = this.ownerDocument.activeElement;
+      while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+      if (!this.ownsFocusTarget(active)) {
+        this.validateAndFixInputText();
+        this.hide();
+      }
+    });
   };
+
+  private ownsFocusTarget(target: EventTarget | null): boolean {
+    for (let node = target instanceof Node ? target : null; node; ) {
+      if (node instanceof Element && node.hasAttribute('combobox-option')) {
+        return this.getSelectableOption(node) !== null;
+      }
+      if (node === this) return true;
+      node = node instanceof ShadowRoot ? node.host : node.parentNode;
+    }
+    return false;
+  }
 
   /**
    * Validate and fix input text based on freeform mode
@@ -563,8 +586,6 @@ export class FluentCombobox extends Input {
    */
   private handleChevronClick = (event: MouseEvent) => {
     if (this.disabled || this.readonly) return;
-    // Set this FIRST before anything else happens, so focus events that fire as a result know it's internal
-    this.lastInternalStateChange = Date.now();
     event.stopPropagation();
     event.preventDefault();
     this.toggle();
@@ -577,17 +598,9 @@ export class FluentCombobox extends Input {
     // If dropdown is closed, ignore
     if (!this.open) return;
 
-    // If a combobox-internal state change just happened (within 50ms), don't close yet
-    // This prevents the dropdown from closing immediately after being opened by chevron click
-    if (Date.now() - this.lastInternalStateChange < 50) return;
-
-    // If click is inside the combobox or on the combobox itself (retargeted from shadow DOM), ignore
-    const target = event.target as HTMLElement;
-    if (target === this || this.contains(target)) return;
-
-    // Also check if click is on the chevron (which is in shadow DOM)
-    const chevron = this.shadowRoot?.querySelector('.combobox-chevron');
-    if (chevron && (target === chevron || event.composedPath().includes(chevron))) return;
+    // The composed path retains ownership even when an outer shadow host
+    // retargets the event. Chevron handlers stop their own click propagation.
+    if (event.composedPath().includes(this)) return;
 
     // Click is outside - close dropdown
     this.hide();
@@ -597,7 +610,7 @@ export class FluentCombobox extends Input {
    * Handle keyboard navigation in the combobox input element
    */
   private handleInputKeyDown = (event: KeyboardEvent) => {
-    if (this.disabled) return;
+    if (this.disabled || this.readonly) return;
 
     // Handle combobox-specific keyboard navigation
     switch (event.key) {
@@ -631,7 +644,14 @@ export class FluentCombobox extends Input {
           }
         }
         return;
+      case ' ':
       case 'Enter':
+        // Editable inputs need native Space insertion. Retain Space activation
+        // for a noneditable input supplied by a select-only specialization.
+        if (event.key === ' ' && (!this.input?.readOnly || !this.open || this.highlightedIndex < 0)) {
+          if (this.input?.readOnly) event.preventDefault();
+          return;
+        }
         event.preventDefault();
         if (this.open && this.highlightedIndex >= 0) {
           const option = this.getOptionAtIndex(this.highlightedIndex);
@@ -675,40 +695,6 @@ export class FluentCombobox extends Input {
           this.hide();
         }
         return;
-      case ' ':
-        event.preventDefault();
-        if (this.open && this.highlightedIndex >= 0) {
-          const option = this.getOptionAtIndex(this.highlightedIndex);
-          if (option && !option.disabled) {
-            if (this.multiple) {
-              // In multiple mode, toggle selection without closing dropdown
-              if (!Array.isArray(this.selectedOptions)) {
-                this.selectedOptions = [];
-              }
-              const index = this.selectedOptions.indexOf(option.value);
-              if (index >= 0) {
-                this.selectedOptions.splice(index, 1);
-              } else {
-                this.selectedOptions.push(option.value);
-              }
-              // Trigger reactivity
-              this.selectedOptions = [...this.selectedOptions];
-              this.updateAriaSelected();
-              this.emitChange();
-            } else {
-              // In single selection mode, behave like Enter - select and close
-              this.value = option.value;
-              this.searchText = option.value;
-              if (this.input) {
-                this.input.value = option.value;
-              }
-              this.updateAriaSelected();
-              this.hide();
-              this.emitChange();
-            }
-          }
-        }
-        return;
       case 'Escape':
         if (this.open) {
           event.preventDefault();
@@ -727,13 +713,6 @@ export class FluentCombobox extends Input {
     event.stopImmediatePropagation();
 
     if (this.disabled) return;
-
-    // If a space was just added and dropdown is open with highlighted option, remove it
-    // This prevents space from being typed when we want to use it for selection
-    if (this.input && this.input.value.endsWith(' ') && this.open && this.highlightedIndex >= 0) {
-      this.input.value = this.input.value.slice(0, -1);
-      return;
-    }
 
     // Update searchText to track what user is typing
     if (this.input) {
@@ -1019,9 +998,9 @@ export class FluentCombobox extends Input {
     }
   };
 
-  /** Dismiss when assistive-technology focus leaves an owned option for an outside target. */
-  private handleOptionFocusOut = (event: FocusEvent) => {
-    if (!this.getSelectableOption(event.target) || event.relatedTarget === this.input) return;
+  /** Track focus leaving options or other owned controls, including nested shadow roots. */
+  private handleFocusOut = (event: FocusEvent) => {
+    if (event.composedPath()[0] === this.input) return;
     this.handleInputBlur(event);
   };
 
@@ -1080,7 +1059,6 @@ export class FluentCombobox extends Input {
   public show(): void {
     if (!this.open) {
       this.open = true;
-      this.lastInternalStateChange = Date.now();
       this.highlightedIndex = -1;
       // Reset searchText to match current value when opening
       this.searchText = this.input?.value || '';
@@ -1100,7 +1078,6 @@ export class FluentCombobox extends Input {
   public hide(): void {
     if (this.open) {
       this.open = false;
-      this.lastInternalStateChange = Date.now();
       this.highlightedIndex = -1;
       this.validateAndFixInputText();
       this.updateHighlighting();
@@ -1179,7 +1156,6 @@ export class FluentCombobox extends Input {
         part="combobox-listbox"
         role="listbox"
         ?hidden=${!this.open}
-        @focusout=${this.handleOptionFocusOut}
         @click=${this.handleOptionClick}
         @slotchange=${this.handleSlotChange}
       >

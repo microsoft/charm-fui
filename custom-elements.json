@@ -11711,6 +11711,16 @@
           ],
           "members": [
             {
+              "kind": "method",
+              "name": "addEventListeners",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "autocomplete",
               "type": {
@@ -11908,6 +11918,12 @@
             },
             {
               "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "description": "Track focus leaving options or other owned controls, including nested shadow roots."
+            },
+            {
+              "kind": "field",
               "name": "handleHostClick",
               "privacy": "private",
               "description": "Handle clicks on the host element\nOnly toggle if clicking on the border/label area (not input or chevron)"
@@ -11941,12 +11957,6 @@
               "name": "handleOptionClick",
               "privacy": "private",
               "description": "Handle option click event"
-            },
-            {
-              "kind": "field",
-              "name": "handleOptionFocusOut",
-              "privacy": "private",
-              "description": "Dismiss when assistive-technology focus leaves an owned option for an outside target."
             },
             {
               "kind": "field",
@@ -12064,16 +12074,6 @@
             },
             {
               "kind": "field",
-              "name": "lastInternalStateChange",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0",
-              "description": "Track the last time a combobox-internal event changed the open state"
-            },
-            {
-              "kind": "field",
               "name": "listboxId",
               "privacy": "private",
               "readonly": true,
@@ -12147,6 +12147,24 @@
               },
               "privacy": "private",
               "description": "MutationObserver for detecting changes to option elements"
+            },
+            {
+              "kind": "method",
+              "name": "ownsFocusTarget",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
             },
             {
               "kind": "field",
