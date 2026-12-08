@@ -35,10 +35,11 @@ Depending on your build process and any bundler you may be using, you may need t
 
 Prefer not to install via npm? See [CDN Installation](/?path=/docs/docs-getting-started-try-it-out--docs) for using the theme and components directly from a hosted CDN.
 
-{/* ```html */}
-{/* <!-- Theme stylesheet --> */}
-{/* <link rel="stylesheet" href="[URL].css" /> */}
-{/* ``` */}
+If your bundler supports CSS imports, you can instead add this to your application's JavaScript entry file:
+
+```javascript
+import '@charm-ux/fui/dist/themes/fluent/theme.css';
+```
 
 ## Use the components
 
