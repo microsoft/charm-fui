@@ -11740,7 +11740,7 @@
             },
             {
               "kind": "method",
-              "name": "cancelPendingWebKitHighlight",
+              "name": "cancelPendingOpeningHighlight",
               "privacy": "private",
               "return": {
                 "type": {
@@ -12178,17 +12178,17 @@
             },
             {
               "kind": "field",
-              "name": "pendingWebKitHighlight",
+              "name": "pendingOpeningHighlight",
               "type": {
                 "text": "boolean"
               },
               "privacy": "private",
               "default": "false",
-              "description": "Defer WebKit's opening highlight announcement until the popup has rendered."
+              "description": "Expose the rendered popup before publishing its opening active option."
             },
             {
               "kind": "field",
-              "name": "pendingWebKitHighlightRafId",
+              "name": "pendingOpeningHighlightRafId",
               "type": {
                 "text": "number | null"
               },

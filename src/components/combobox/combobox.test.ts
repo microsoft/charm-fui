@@ -29,10 +29,8 @@ describe('combobox active option relationships', () => {
   const nextFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
   const settleHighlight = async () => {
     await elementUpdated(combobox);
-    if (navigator.userAgent.includes('AppleWebKit/') && !navigator.userAgent.includes('Chrome/')) {
-      await nextFrame();
-      await elementUpdated(combobox);
-    }
+    await nextFrame();
+    await elementUpdated(combobox);
   };
   const expectActiveOption = (option: FluentComboboxOption | null) => {
     const isWebKit = navigator.userAgent.includes('AppleWebKit/') && !navigator.userAgent.includes('Chrome/');
@@ -74,6 +72,131 @@ describe('combobox active option relationships', () => {
     options = Array.from(combobox.querySelectorAll<FluentComboboxOption>('[combobox-option]'));
     input.focus();
   });
+
+  const recordActiveReferences = () => {
+    const ownDescriptor = Object.getOwnPropertyDescriptor(input, 'ariaActiveDescendantElement');
+    let owner: object | null = input;
+    let descriptor: PropertyDescriptor | undefined;
+    while (owner && !descriptor) {
+      descriptor = Object.getOwnPropertyDescriptor(owner, 'ariaActiveDescendantElement');
+      owner = Object.getPrototypeOf(owner);
+    }
+    const setter = descriptor?.set;
+    expect(setter).to.be.a('function');
+    const records: { option: Element; exposed: boolean; expanded: string | null; inputFocused: boolean }[] = [];
+    Object.defineProperty(input, 'ariaActiveDescendantElement', {
+      configurable: true,
+      get: () => descriptor?.get?.call(input),
+      set: (option: Element | null) => {
+        if (option) {
+          const listbox = combobox.shadowRoot!.querySelector<HTMLElement>('.combobox-listbox')!;
+          records.push({
+            option,
+            exposed:
+              !listbox.hidden &&
+              getComputedStyle(listbox).display !== 'none' &&
+              listbox.getClientRects().length > 0 &&
+              option.getClientRects().length > 0,
+            expanded: input.getAttribute('aria-expanded'),
+            inputFocused: combobox.shadowRoot!.activeElement === input,
+          });
+        }
+        setter!.call(input, option);
+      },
+    });
+    return {
+      records,
+      restore: () => {
+        if (ownDescriptor) {
+          Object.defineProperty(input, 'ariaActiveDescendantElement', ownDescriptor);
+        } else {
+          Reflect.deleteProperty(input, 'ariaActiveDescendantElement');
+        }
+      },
+    };
+  };
+
+  for (const grouped of [false, true]) {
+    for (const altKey of [false, true]) {
+      it(`exposes the ${grouped ? 'grouped' : 'flat'} popup before assigning the opening reference with ${altKey ? 'Alt+Down' : 'Down'}, including reopening`, async () => {
+        if (!grouped) await useFlatOptions();
+        const references = recordActiveReferences();
+        try {
+          for (let opening = 0; opening < 2; opening++) {
+            references.records.length = 0;
+            input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey, bubbles: true }));
+            expect(options[0].classList.contains('highlighted')).to.equal(true);
+            expect(references.records).to.deep.equal([]);
+            await elementUpdated(combobox);
+            await nextFrame();
+            await elementUpdated(combobox);
+            expect(references.records).to.deep.equal([
+              { option: options[0], exposed: true, expanded: 'true', inputFocused: true },
+            ]);
+            expectActiveOption(options[0]);
+            combobox.hide();
+            await elementUpdated(combobox);
+            expect(input.ariaActiveDescendantElement).to.equal(null);
+          }
+        } finally {
+          references.restore();
+        }
+      });
+    }
+  }
+
+  it('publishes only the current option when rapid navigation overtakes popup exposure', async () => {
+    const references = recordActiveReferences();
+    try {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      await elementUpdated(combobox);
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      expect(options[1].classList.contains('highlighted')).to.equal(true);
+      expect(references.records).to.deep.equal([]);
+      await nextFrame();
+      await elementUpdated(combobox);
+      expect(references.records).to.deep.equal([
+        { option: options[1], exposed: true, expanded: 'true', inputFocused: true },
+      ]);
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      expect(references.records[references.records.length - 1]?.option).to.equal(options[2]);
+      expect(references.records).to.have.length(2);
+    } finally {
+      references.restore();
+    }
+  });
+
+  for (const cancellation of ['close before render', 'close after render', 'disconnect']) {
+    it(`does not publish an opening reference on ${cancellation}`, async () => {
+      const parent = combobox.parentElement!;
+      const references = recordActiveReferences();
+      try {
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+        if (cancellation !== 'close before render') await elementUpdated(combobox);
+        if (cancellation === 'disconnect') {
+          combobox.remove();
+        } else {
+          combobox.hide();
+        }
+        await nextFrame();
+        await elementUpdated(combobox);
+        expect(references.records).to.deep.equal([]);
+        expectActiveOption(null);
+        if (cancellation === 'disconnect') parent.append(combobox);
+        await elementUpdated(combobox);
+        input.focus();
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+        await elementUpdated(combobox);
+        await nextFrame();
+        await elementUpdated(combobox);
+        expect(references.records).to.deep.equal([
+          { option: options[0], exposed: true, expanded: 'true', inputFocused: true },
+        ]);
+      } finally {
+        references.restore();
+      }
+    });
+  }
 
   for (const multiple of [false, true]) {
     it(`preserves editable spaces in ${multiple ? 'multiple' : 'single'} mode`, async () => {
@@ -1049,7 +1172,7 @@ describe('combobox active option relationships', () => {
       const userAgentStub = stub(navigator, 'userAgent').get(() => userAgent);
       try {
         input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
-        if (!liveRegion) expectActiveOption(options[0]);
+        expect(options[0].classList.contains('highlighted')).to.equal(true);
         await settleHighlight();
         expectActiveOption(options[0]);
         expect(liveText()).to.equal(liveRegion ? 'Favorites, group, Red apple, 1 of 3' : '');

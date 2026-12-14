@@ -133,11 +133,11 @@ export class FluentCombobox extends Input {
   /** Track pending RAF ID for checkbox updates so we can cancel them */
   private pendingCheckboxUpdateRafId: number | null = null;
 
-  /** Defer WebKit's opening highlight announcement until the popup has rendered. */
-  private pendingWebKitHighlight = false;
+  /** Expose the rendered popup before publishing its opening active option. */
+  private pendingOpeningHighlight = false;
 
   /** Cancel the deferred opening announcement when its highlight is cleared. */
-  private pendingWebKitHighlightRafId: number | null = null;
+  private pendingOpeningHighlightRafId: number | null = null;
 
   /** MutationObserver for detecting changes to option elements */
   private optionMutationObserver?: MutationObserver;
@@ -227,10 +227,10 @@ export class FluentCombobox extends Input {
   protected override updated(changedProperties: PropertyValues): void {
     super.updated(changedProperties);
 
-    if (this.pendingWebKitHighlight && this.pendingWebKitHighlightRafId === null && this.open && this.isConnected) {
-      this.pendingWebKitHighlightRafId = requestAnimationFrame(() => {
-        this.pendingWebKitHighlightRafId = null;
-        this.pendingWebKitHighlight = false;
+    if (this.pendingOpeningHighlight && this.pendingOpeningHighlightRafId === null && this.open && this.isConnected) {
+      this.pendingOpeningHighlightRafId = requestAnimationFrame(() => {
+        this.pendingOpeningHighlightRafId = null;
+        this.pendingOpeningHighlight = false;
         // Read the current highlight, not the option from the opening key.
         this.updateHighlighting();
       });
@@ -396,7 +396,7 @@ export class FluentCombobox extends Input {
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.removeEventListener('focusout', this.handleFocusOut);
-    this.cancelPendingWebKitHighlight();
+    this.cancelPendingOpeningHighlight();
     this.optionMouseDownTargets.forEach(option => option.removeEventListener('mousedown', this.handleOptionMouseDown));
     this.optionMouseDownTargets.clear();
     this.removeEventListener('click', this.handleHostClick);
@@ -846,15 +846,12 @@ export class FluentCombobox extends Input {
       const opt = visible[this.highlightedIndex];
       this.highlightedOption = opt;
       opt.classList.add('highlighted');
+      if (this.pendingOpeningHighlight || this.shadowRoot?.querySelector('.combobox-listbox')?.hasAttribute('hidden')) {
+        this.pendingOpeningHighlight = true;
+        this.requestUpdate();
+        return;
+      }
       if (this.input && Reflect.has(this.input, 'ariaActiveDescendantElement')) {
-        if (
-          needsWebKitLiveAnnouncements() &&
-          (this.pendingWebKitHighlight || this.shadowRoot?.querySelector('.combobox-listbox')?.hasAttribute('hidden'))
-        ) {
-          this.pendingWebKitHighlight = true;
-          this.requestUpdate();
-          return;
-        }
         this.input.ariaActiveDescendantElement = opt;
         if (!needsWebKitLiveAnnouncements()) {
           this.liveAnnouncement = '';
@@ -883,7 +880,7 @@ export class FluentCombobox extends Input {
         : '';
       this.previousGroupLabel = groupLabel;
     } else {
-      this.cancelPendingWebKitHighlight();
+      this.cancelPendingOpeningHighlight();
       this.highlightedOption = null;
       if (this.input && 'ariaActiveDescendantElement' in this.input) {
         this.input.ariaActiveDescendantElement = null;
@@ -895,12 +892,12 @@ export class FluentCombobox extends Input {
   }
 
   /** Discard an opening announcement after closing, clearing, or invalidating the highlight. */
-  private cancelPendingWebKitHighlight(): void {
-    if (this.pendingWebKitHighlightRafId !== null) {
-      cancelAnimationFrame(this.pendingWebKitHighlightRafId);
-      this.pendingWebKitHighlightRafId = null;
+  private cancelPendingOpeningHighlight(): void {
+    if (this.pendingOpeningHighlightRafId !== null) {
+      cancelAnimationFrame(this.pendingOpeningHighlightRafId);
+      this.pendingOpeningHighlightRafId = null;
     }
-    this.pendingWebKitHighlight = false;
+    this.pendingOpeningHighlight = false;
   }
 
   /**
