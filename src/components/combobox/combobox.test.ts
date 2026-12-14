@@ -117,16 +117,60 @@ describe('combobox active option relationships', () => {
   };
 
   for (const grouped of [false, true]) {
+    it(`opens the ${grouped ? 'grouped' : 'flat'} popup with Alt+Down without activating or committing an option`, async () => {
+      if (!grouped) await useFlatOptions();
+      const changes = spy();
+      combobox.addEventListener('change', changes);
+      for (let opening = 0; opening < 2; opening++) {
+        await sendKeys({ press: 'Alt+ArrowDown' });
+        await settleHighlight();
+        expect(combobox.open).to.equal(true);
+        expect(input.getAttribute('aria-expanded')).to.equal('true');
+        expectActiveOption(null);
+        expect(liveText()).to.equal('');
+        expect(combobox.shadowRoot!.activeElement === input).to.equal(true);
+        await sendKeys({ press: 'Enter' });
+        await settleHighlight();
+        expect(combobox.open).to.equal(false);
+        expect(combobox.value).to.equal('');
+        expect(input.value).to.equal('');
+        expect(changes.callCount).to.equal(0);
+      }
+      await sendKeys({ press: 'Alt+ArrowDown' });
+      await settleHighlight();
+      await sendKeys({ press: 'ArrowDown' });
+      await settleHighlight();
+      expectActiveOption(options[0]);
+      await sendKeys({ press: 'Alt+ArrowDown' });
+      await settleHighlight();
+      expectActiveOption(options[0]);
+      await sendKeys({ press: 'ArrowDown' });
+      await settleHighlight();
+      expectActiveOption(options[1]);
+      await sendKeys({ press: 'Enter' });
+      await settleHighlight();
+      expect(combobox.value).to.equal('apricot');
+      expect(changes.callCount).to.equal(1);
+    });
+  }
+
+  for (const grouped of [false, true]) {
     for (const altKey of [false, true]) {
-      it(`exposes the ${grouped ? 'grouped' : 'flat'} popup before assigning the opening reference with ${altKey ? 'Alt+Down' : 'Down'}, including reopening`, async () => {
+      it(`exposes the ${grouped ? 'grouped' : 'flat'} popup before assigning the opening reference with ${altKey ? 'Alt+Down then Down' : 'Down'}, including reopening`, async () => {
         if (!grouped) await useFlatOptions();
         const references = recordActiveReferences();
         try {
           for (let opening = 0; opening < 2; opening++) {
             references.records.length = 0;
             input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey, bubbles: true }));
+            if (altKey) {
+              await settleHighlight();
+              expectActiveOption(null);
+              expect(references.records).to.deep.equal([]);
+              input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+            }
             expect(options[0].classList.contains('highlighted')).to.equal(true);
-            expect(references.records).to.deep.equal([]);
+            if (!altKey) expect(references.records).to.deep.equal([]);
             await elementUpdated(combobox);
             await nextFrame();
             await elementUpdated(combobox);

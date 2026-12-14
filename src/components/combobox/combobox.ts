@@ -616,6 +616,10 @@ export class FluentCombobox extends Input {
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
+        if (event.altKey) {
+          if (!this.open) this.show();
+          return;
+        }
         if (!this.open) {
           this.show();
           // Immediately highlight the first selectable option
