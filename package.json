@@ -1,6 +1,6 @@
 {
   "name": "@charm-ux/fui",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "packageManager": "pnpm@9.15.9",
   "type": "module",
   "author": "Microsoft Corporation",

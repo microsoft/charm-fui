@@ -1,5 +1,21 @@
 # Change Log - @charm-ux/fui
 
+## 0.0.5
+
+### Patch Changes
+
+- 029849f: Preserve spaces when typing in editable comboboxes and dismiss the popup when focus leaves, even immediately after opening. Keep focus transitions to owned options and controls inside the popup interaction, including shadow DOM.
+
+  Restore input and dismissal listeners when the same combobox is disconnected and reattached.
+
+  Exclude scrollable popup listboxes from sequential Tab navigation so focus leaves the input for the next control instead of stopping in the popup.
+
+  Defer the opening active-option reference until after the popup renders in all browsers. Keep visual highlighting immediate, use the latest option after rapid navigation, and cancel pending publication on close or disconnect.
+
+  Open with Alt+Down without activating an option; the first unmodified Down activates the first option. Preserve the current highlight if Alt+Down is repeated while open.
+
+- 18ad128: Fix React entrypoints and the existing plural JSX declaration entry to resolve to their packaged files, preserving the public import paths. Include the changelog so its declared export is available.
+
 ## 0.0.4
 
 ### Patch Changes
