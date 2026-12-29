@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@charm-ux/core':
-        specifier: 0.5.2
-        version: 0.5.2(@floating-ui/utils@0.2.10)
+        specifier: 1.0.0
+        version: 1.0.0(@floating-ui/utils@0.2.10)
       '@lit/context':
         specifier: ^1.1.6
         version: 1.1.6
@@ -29,8 +29,8 @@ importers:
         specifier: ^2.31.0
         version: 2.31.0(@types/node@24.10.1)
       '@charm-ux/theming':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 1.0.0
+        version: 1.0.0
       '@custom-elements-manifest/analyzer':
         specifier: ^0.10.3
         version: 0.10.10
@@ -391,11 +391,11 @@ packages:
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
 
-  '@charm-ux/core@0.5.2':
-    resolution: {integrity: sha512-AoRhS1uxROP4MFqU+S95JhOG21W0/0wpvKAqK4QhPqN6h+PNMnZbmciYsmZkquH6libW9j057+T9EpdoYJz7pw==}
+  '@charm-ux/core@1.0.0':
+    resolution: {integrity: sha512-VgNHBLs2G/86jX4VGhij6hauXRxKLDuFrtkzE6uqtY0yrXo5GV9XGP66mqJmjojv4WORwSCv1K3OMPX8c21HbQ==}
 
-  '@charm-ux/theming@0.2.0':
-    resolution: {integrity: sha512-quG2OeDmGb4vpso45JcxQtPSYiUPOBmSCy1SH/IZ8eSzYMe0Av39ytLIu0csNmrR6r0mZxVWppXIUa0Ue8DIvQ==}
+  '@charm-ux/theming@1.0.0':
+    resolution: {integrity: sha512-+C/GAiCIoSkbEiOKkMbiKN0ebOA1zQN0SZM25jzrwhrIsAeMcdVOecMEH3UzONGHsLxQxHkLpCWxPeVH92eZUg==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -4591,6 +4591,11 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
+    engines: {node: '>=14'}
+    hasBin: true
+
   prettier@3.7.3:
     resolution: {integrity: sha512-QgODejq9K3OzoBbuyobZlUhznP5SKwPqp+6Q6xw6o8gnhr4O85L2U915iM2IDcfF2NPXVaM9zlo9tdwipnYwzg==}
     engines: {node: '>=14'}
@@ -5691,7 +5696,7 @@ snapshots:
       human-id: 4.1.3
       prettier: 2.8.8
 
-  '@charm-ux/core@0.5.2(@floating-ui/utils@0.2.10)':
+  '@charm-ux/core@1.0.0(@floating-ui/utils@0.2.10)':
     dependencies:
       '@floating-ui/dom': 1.7.4
       composed-offset-position: 0.0.6(@floating-ui/utils@0.2.10)
@@ -5699,10 +5704,10 @@ snapshots:
     transitivePeerDependencies:
       - '@floating-ui/utils'
 
-  '@charm-ux/theming@0.2.0':
+  '@charm-ux/theming@1.0.0':
     dependencies:
       chroma-js: 2.6.0
-      prettier: 3.7.3
+      prettier: 3.10.3
 
   '@colors/colors@1.5.0':
     optional: true
@@ -10142,6 +10147,8 @@ snapshots:
   prelude-ls@1.2.1: {}
 
   prettier@2.8.8: {}
+
+  prettier@3.10.3: {}
 
   prettier@3.7.3: {}
 
